@@ -1165,3 +1165,11 @@ img {
         transition: none;
     }
 }
+
+
+/* Center the museum cards in the available carousel space. */
+@media (min-width: 651px) {
+    .museum-track {
+        justify-content: safe center;
+    }
+}
