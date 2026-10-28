@@ -982,3 +982,141 @@ img {
         grid-template-columns: 1fr;
     }
 }
+
+/* ABOUT US AND CONTACTS */
+
+.info-page {
+    min-height: 80vh;
+    background: #121212;
+    color: #E6E0D6;
+    display: flex;
+    align-items: center;
+    padding: 100px 8%;
+}
+
+.info-page-content {
+    max-width: 750px;
+}
+
+.info-eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #b9ad96;
+}
+
+.info-page h1,
+.bibliography-page h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 7vw, 90px);
+    font-weight: normal;
+    line-height: 1.1;
+    margin: 25px 0 35px;
+}
+
+    .info-page h1 em {
+        color: #c6b18b;
+        font-weight: normal;
+    }
+
+.info-page p,
+.bibliography-page p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #c9c4ba;
+    max-width: 600px;
+}
+
+.info-placeholder {
+    margin-top: 45px;
+    padding: 25px;
+    border-left: 2px solid #8A542B;
+    background: rgba(255,255,255,0.04);
+    color: #c9c4ba;
+    line-height: 1.8;
+}
+
+
+/* BIBLIOGRAPHY */
+
+.bibliography-page {
+    min-height: 85vh;
+    background: #0b0b0b;
+    color: #E6E0D6;
+    padding: 100px 8%;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 50px;
+    overflow: hidden;
+}
+
+    .bibliography-page h1 span {
+        color: #8A542B;
+    }
+
+.bibliography-placeholder {
+    margin-top: 60px;
+    border-top: 1px solid #6B6F4E;
+    padding-top: 25px;
+}
+
+    .bibliography-placeholder > span {
+        color: #a8a08f;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .bibliography-placeholder h2 {
+        font-family: Georgia, serif;
+        font-size: 36px;
+        font-weight: normal;
+        margin: 18px 0;
+    }
+
+.bibliography-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+    .bibliography-decoration > span {
+        letter-spacing: 5px;
+        font-size: 12px;
+    }
+
+.bibliography-circle {
+    width: min(100%, 350px);
+    aspect-ratio: 1;
+    border: 1px solid #8A542B;
+    border-radius: 50%;
+    background: radial-gradient(circle, #4B1E23 0%, #1C2430 55%, #0b0b0b 75%);
+}
+
+.bibliography-decoration p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .info-page {
+        padding: 80px 7%;
+        min-height: 70vh;
+    }
+
+    .bibliography-page {
+        grid-template-columns: 1fr;
+        padding: 80px 7%;
+    }
+
+    .bibliography-decoration {
+        display: none;
+    }
+}
+

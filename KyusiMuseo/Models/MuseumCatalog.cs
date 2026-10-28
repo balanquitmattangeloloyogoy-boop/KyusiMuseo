@@ -18,7 +18,7 @@ namespace KyusiMuseo.Models
                     Category = "HISTORICAL LANDMARK",
                     Location = "Quezon Memorial Circle",
                     Description = "Discover the history and legacy of Manuel L. Quezon.",
-                    ImageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Quezon%20Memorial%20Circle%20-%20Quezon%20Memorial%20Shrine.jpg?width=1200"
+                    ImageUrl = "/Content/images/Memorial.jpg"
                 },
                 new Museum
                 {
@@ -27,7 +27,7 @@ namespace KyusiMuseo.Models
                     Category = "HERITAGE HOUSE",
                     Location = "Quezon Memorial Circle",
                     Description = "Explore a reconstructed family home connected to the life of Manuel L. Quezon.",
-                    ImageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/0324jfQuezon%20Heritage%20House%20Memorial%20Circlefvf%2021.jpg?width=1200"
+                    ImageUrl = "/Content/images/circle.jpg"
                 },
                 new Museum
                 {
@@ -36,7 +36,8 @@ namespace KyusiMuseo.Models
                     Category = "EXECUTIVE COLLECTION",
                     Location = "Quezon Memorial Circle",
                     Description = "Discover historical vehicles associated with Philippine presidents.",
-                    ImageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Presidential%20Car%20Museum%2C%20Diliman%2C%20Quezon%20City.jpg?width=1200"
+                    ImageUrl = "/Content/images/CAr.jpg"
+
                 },
                 new Museum
                 {
@@ -45,7 +46,7 @@ namespace KyusiMuseo.Models
                     Category = "ARCHITECTURE",
                     Location = "Quezon City",
                     Description = "Explore a heritage space connected to architecture and design.",
-                    ImageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Quezon%20Memorial%20Circle%20Balay%20Modernismo.jpg?width=1200"
+                    ImageUrl = "/Content/images/modernismo.jpg"
                 },
                 new Museum
                 {
@@ -54,7 +55,7 @@ namespace KyusiMuseo.Models
                     Category = "WOMEN'S HISTORY",
                     Location = "Quezon City",
                     Description = "Discover stories about women's contributions to Philippine history.",
-                    ImageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Tandang%20Sora%20Women's%20Museum%20(front)%2C%20Q.C.%2C%20Mar%202025.jpg?width=1200"
+                    ImageUrl = "/Content/images/tandang.jpg"
                 }
             };
         }

@@ -19,22 +19,19 @@ namespace KyusiMuseo.Controllers
         public ActionResult About()
         {
             ViewBag.Title = "About Us";
-            ViewBag.Message = "Information about Kyusi Museo will be added soon.";
-            return View("ComingSoon");
+            return View();
         }
 
         public ActionResult Bibliography()
         {
             ViewBag.Title = "Bibliography";
-            ViewBag.Message = "Verified research sources will be added here.";
-            return View("ComingSoon");
+            return View();
         }
 
         public ActionResult Contacts()
         {
             ViewBag.Title = "Contacts";
-            ViewBag.Message = "Official contact information will be added here.";
-            return View("ComingSoon");
+            return View();
         }
     }
 }
