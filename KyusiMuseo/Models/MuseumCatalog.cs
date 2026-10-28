@@ -18,7 +18,7 @@ namespace KyusiMuseo.Models
                     Category = "HISTORICAL LANDMARK",
                     Location = "Quezon Memorial Circle",
                     Description = "Discover the history and legacy of Manuel L. Quezon.",
-                    ImageUrl = "/Content/images/quezon-shrine.jpg"
+                    ImageUrl = "/Content/images/Memorial.jpg"
                 },
                 new Museum
                 {
@@ -27,7 +27,7 @@ namespace KyusiMuseo.Models
                     Category = "HERITAGE HOUSE",
                     Location = "Quezon Memorial Circle",
                     Description = "Explore a reconstructed family home connected to the life of Manuel L. Quezon.",
-                    ImageUrl = "/Content/images/tahanan.jpg"
+                    ImageUrl = "/Content/images/circle.jpg"
                 },
                 new Museum
                 {
@@ -36,7 +36,7 @@ namespace KyusiMuseo.Models
                     Category = "EXECUTIVE COLLECTION",
                     Location = "Quezon Memorial Circle",
                     Description = "Discover historical vehicles associated with Philippine presidents.",
-                    ImageUrl = "/Content/images/presidential-cars.jpg"
+                    ImageUrl = "/Content/images/CAr.jpg"
                 },
                 new Museum
                 {
@@ -45,7 +45,7 @@ namespace KyusiMuseo.Models
                     Category = "ARCHITECTURE",
                     Location = "Quezon City",
                     Description = "Explore a heritage space connected to architecture and design.",
-                    ImageUrl = "/Content/images/bahay-modernismo.jpg"
+                    ImageUrl = "/Content/images/modernismo.jpg"
                 },
                 new Museum
                 {
@@ -54,7 +54,7 @@ namespace KyusiMuseo.Models
                     Category = "WOMEN'S HISTORY",
                     Location = "Quezon City",
                     Description = "Discover stories about women's contributions to Philippine history.",
-                    ImageUrl = "/Content/images/tandang-sora.jpg"
+                    ImageUrl = "/Content/images/tandang.jpg"
                 }
             };
         }
