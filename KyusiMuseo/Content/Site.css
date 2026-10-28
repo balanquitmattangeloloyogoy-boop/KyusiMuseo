@@ -1120,3 +1120,48 @@ img {
     }
 }
 
+
+
+/* Featured museums: equal cards by default, expand the hovered card */
+@media (min-width: 651px) {
+    .museum-track {
+        align-items: stretch;
+        padding-top: 12px;
+        padding-bottom: 18px;
+    }
+    .museum-track .museum-card,
+    .museum-track .museum-card.is-featured {
+        flex: 0 0 280px;
+        height: 410px;
+        transition: flex-basis .38s ease, border-color .25s ease, box-shadow .38s ease;
+    }
+    .museum-track .museum-card:hover,
+    .museum-track .museum-card:focus-within {
+        flex-basis: 500px;
+        border-color: #e9c783;
+        box-shadow: 0 12px 34px rgba(0,0,0,.35);
+        z-index: 2;
+    }
+    .museum-track .museum-card .museum-image {
+        transition: transform .45s ease;
+    }
+    .museum-track .museum-card:hover .museum-image,
+    .museum-track .museum-card:focus-within .museum-image {
+        transform: scale(1.07);
+    }
+    .museum-track .museum-card .museum-arrow {
+        opacity: 0;
+        transform: translateX(-5px);
+    }
+    .museum-track .museum-card:hover .museum-arrow,
+    .museum-track .museum-card:focus-within .museum-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .museum-track .museum-card,
+    .museum-track .museum-card .museum-image {
+        transition: none;
+    }
+}
