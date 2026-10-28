@@ -1,0 +1,62 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace KyusiMuseo.Models
+{
+    public static class MuseumCatalog
+    {
+        public static List<Museum> GetMuseums()
+        {
+            return new List<Museum>
+            {
+                new Museum
+                {
+                    Slug = "quezon-memorial-shrine",
+                    Name = "Quezon Memorial Shrine / Museo ni Manuel L. Quezon",
+                    Category = "HISTORICAL LANDMARK",
+                    Location = "Quezon Memorial Circle",
+                    Description = "Discover the history and legacy of Manuel L. Quezon.",
+                    ImageUrl = "/Content/images/quezon-shrine.jpg"
+                },
+                new Museum
+                {
+                    Slug = "tahanan-ni-manuel-l-quezon",
+                    Name = "Tahanan ni Manuel L. Quezon",
+                    Category = "HERITAGE HOUSE",
+                    Location = "Quezon Memorial Circle",
+                    Description = "Explore a reconstructed family home connected to the life of Manuel L. Quezon.",
+                    ImageUrl = "/Content/images/tahanan.jpg"
+                },
+                new Museum
+                {
+                    Slug = "presidential-car-museum",
+                    Name = "Presidential Car Museum",
+                    Category = "EXECUTIVE COLLECTION",
+                    Location = "Quezon Memorial Circle",
+                    Description = "Discover historical vehicles associated with Philippine presidents.",
+                    ImageUrl = "/Content/images/presidential-cars.jpg"
+                },
+                new Museum
+                {
+                    Slug = "bahay-modernismo",
+                    Name = "Bahay Modernismo",
+                    Category = "ARCHITECTURE",
+                    Location = "Quezon City",
+                    Description = "Explore a heritage space connected to architecture and design.",
+                    ImageUrl = "/Content/images/bahay-modernismo.jpg"
+                },
+                new Museum
+                {
+                    Slug = "tandang-sora-womens-museum",
+                    Name = "Tandang Sora Women's Museum",
+                    Category = "WOMEN'S HISTORY",
+                    Location = "Quezon City",
+                    Description = "Discover stories about women's contributions to Philippine history.",
+                    ImageUrl = "/Content/images/tandang-sora.jpg"
+                }
+            };
+        }
+    }
+}

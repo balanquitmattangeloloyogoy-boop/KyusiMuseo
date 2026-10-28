@@ -1,0 +1,101 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewBag.Title - Kyusi Museo</title>
+
+    <link rel="stylesheet"
+          href="@Url.Content("~/Content/site.css")" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="@Url.Action("Index", "Home")">
+            Kyusi Museo
+        </a>
+
+        <button class="mobile-menu-toggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                id="mobileMenuToggle">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="@Url.Action("Index", "Home")">Home</a>
+
+            <div class="nav-dropdown">
+                <button type="button"
+                        class="nav-dropdown-toggle"
+                        id="museumDropdownToggle"
+                        aria-expanded="false">
+                    Museums <span>⌄</span>
+                </button>
+
+                <div class="dropdown-menu" id="museumDropdownMenu">
+                    <a href="@Url.Action("Details", "Museums", new { id = "quezon-memorial-shrine" })">
+                        Quezon Memorial Shrine / Museo ni Manuel L. Quezon
+                    </a>
+
+                    <a href="@Url.Action("Details", "Museums", new { id = "tahanan-ni-manuel-l-quezon" })">
+                        Tahanan ni Manuel L. Quezon
+                    </a>
+
+                    <a href="@Url.Action("Details", "Museums", new { id = "presidential-car-museum" })">
+                        Presidential Car Museum
+                    </a>
+
+                    <a href="@Url.Action("Details", "Museums", new { id = "bahay-modernismo" })">
+                        Bahay Modernismo
+                    </a>
+
+                    <a href="@Url.Action("Details", "Museums", new { id = "tandang-sora-womens-museum" })">
+                        Tandang Sora Women's Museum
+                    </a>
+                </div>
+            </div>
+
+            <a href="@Url.Action("About", "Home")">About</a>
+            <a href="@Url.Action("Bibliography", "Home")">Bibliography</a>
+            <a href="@Url.Action("Contacts", "Home")">Contacts</a>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-description">
+                <p>
+                    Discover the history, art, and cultural heritage
+                    of Quezon City through its museums and landmarks.
+                </p>
+            </div>
+
+            <div class="footer-brand">
+                <div class="footer-logo">K</div>
+                <p>KYUSI MUSEO.</p>
+            </div>
+
+            <div class="footer-contact">
+                <p>♧ &nbsp; Contact details coming soon</p>
+                <p>✉ &nbsp; Official email coming soon</p>
+                <p>⌖ &nbsp; Quezon City, Philippines</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© @DateTime.Now.Year Kyusi Museo</span>
+            <span>Celebrating Quezon City's Heritage</span>
+        </div>
+    </footer>
+
+    <script src="@Url.Content("~/Scripts/site.js")"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>
