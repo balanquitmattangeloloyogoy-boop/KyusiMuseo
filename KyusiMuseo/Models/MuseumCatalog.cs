@@ -37,8 +37,6 @@ namespace KyusiMuseo.Models
                     Location = "Quezon Memorial Circle",
                     Description = "Discover historical vehicles associated with Philippine presidents.",
                     ImageUrl = "/Content/images/CAr.jpg"
-                    ImageUrl = "/Content/images/CAr.jpg"
-                    ImageUrl = "/Content/images/CAr.jpg"
 
                 },
                 new Museum
