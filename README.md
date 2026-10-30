@@ -1,0 +1,166 @@
+# KYUSI MUSEO
+## GitHub Collaboration Guide for Developers
+
+### Introduction
+
+Hello, team!
+
+Since we are three developers working on the **KyusiMuseo website**, we will use **GitHub and Visual Studio 2026** to work together.
+
+Each developer will have their own branch to make changes without affecting the main project. This will help us organize our work, avoid errors, and prevent problems when combining our code.
+
+Our GitHub Repository:
+
+https://github.com/balanquitmattangeloloyogoy-boop/KyusiMuseo
+
+---
+
+## PART 1: TASK ASSIGNMENTS
+
+We will divide the work into two main groups. One developer will handle the homepage and other pages, while two developers will handle the five museum pages because they require more work.
+
+### Developer 1 — Homepage and Other Pages
+
+**Assigned Branch:** `feature/home-pages`
+
+**Tasks:**
+1. Create and improve the homepage design.
+2. Manage the navigation bar and its links.
+3. Improve the Featured Museums carousel.
+4. Create and design the About Us page.
+5. Create and design the Bibliography page.
+6. Create and design the Contacts page.
+7. Manage the overall website colors and design.
+8. Make sure the assigned pages work properly on computers and mobile devices.
+9. Fix errors related to the assigned pages.
+
+### Developer 2 — Museum Pages (Group A)
+
+**Assigned Branch:** `feature/museum-group-a`
+
+**Assigned Museums:**
+1. Quezon Memorial Shrine / Museo ni Manuel L. Quezon
+2. Tahanan ni Manuel L. Quezon
+3. Presidential Car Museum
+
+**Tasks:**
+1. Create a separate page for each assigned museum.
+2. Add the museum's history and background.
+3. Add important information about the museum.
+4. Add clear and appropriate museum pictures.
+5. Organize the information so visitors can easily read it.
+6. Add the sources used for the museum information.
+7. Make sure the museum pages work properly.
+8. Test and fix errors in the assigned pages.
+
+### Developer 3 — Museum Pages (Group B)
+
+**Assigned Branch:** `feature/museum-group-b`
+
+**Assigned Museums:**
+1. Bahay Modernismo
+2. Tandang Sora Women's Museum
+
+**Tasks:**
+1. Create a separate page for each assigned museum.
+2. Add the museum's history and background.
+3. Add important information about the museum.
+4. Add clear and appropriate museum pictures.
+5. Organize the information so visitors can easily read it.
+6. Add the sources used for the museum information.
+7. Make sure the museum pages work properly.
+8. Test and fix errors in the assigned pages.
+9. Help Developer 2 with shared museum features when needed.
+
+**Important:** Developers 2 and 3 should communicate when working on the museum section to make sure the pages have a similar design.
+
+---
+
+## PART 2: HOW TO JOIN THE GITHUB REPOSITORY
+
+### Step 1: Create a GitHub Account
+
+1. Open https://github.com
+2. Create an account if you do not have one.
+3. Log in to your GitHub account.
+
+### Step 2: Accept the Invitation
+
+1. Wait for the invitation from the project owner.
+2. Open your GitHub notifications or email.
+3. Accept the invitation.
+4. Open the KyusiMuseo repository.
+
+**Note:** The repository is private, so you need permission before you can access it.
+
+---
+
+## PART 3: HOW TO OPEN THE PROJECT IN VISUAL STUDIO 2026
+
+### Step 1: Clone the Repository
+
+1. Open Visual Studio 2026.
+2. Click **Clone a repository**.
+3. Copy and paste this repository link:
+
+   https://github.com/balanquitmattangeloloyogoy-boop/KyusiMuseo
+
+4. Choose an empty folder on your computer.
+5. Click **Clone**.
+6. Wait for the project to finish downloading.
+
+### Step 2: Open the Project
+
+1. Find the KyusiMuseo solution file (`.sln`).
+2. Open it using Visual Studio 2026.
+3. Wait for the project to load and restore any required packages.
+4. Run the project using `Ctrl + F5` to check if it works.
+
+If the project does not run, inform the team before making changes.
+
+---
+
+## PART 4: HOW TO CREATE YOUR OWN BRANCH
+
+A branch is a separate place where you can work on your assigned tasks without directly changing the main project.
+
+### Steps:
+
+1. Open the KyusiMuseo project in Visual Studio.
+2. Make sure you are on the `master` branch.
+3. Click **Git → New Branch**.
+4. Enter your assigned branch name.
+5. Make sure the new branch is created from `master`.
+6. Click **Create Branch**.
+
+### Branch Assignments
+
+| Developer | Branch Name |
+|---|---|
+| Developer 1 | `feature/home-pages` |
+| Developer 2 | `feature/museum-group-a` |
+| Developer 3 | `feature/museum-group-b` |
+
+**Important:** Always check your current branch before editing the project. Do not make changes directly to `master`.
+
+---
+
+## PART 5: HOW TO SAVE AND UPLOAD YOUR WORK
+
+After finishing your assigned task, follow these steps.
+
+### Step 1: Save Your Files
+
+1. Save all the files you edited.
+2. Make sure there are no errors in your code.
+3. Run the website to test your changes.
+
+### Step 2: Commit Your Changes
+
+1. Click **Git → Git Changes**.
+2. Review the files you changed.
+3. Write a short commit message.
+
+Examples:
+- `Updated homepage design`
+- `Added Que
