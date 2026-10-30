@@ -1,5 +1,52 @@
 ﻿
 document.addEventListener("DOMContentLoaded", function () {
+    // Homepage slideshow: auto-change, previous/next and pause
+    const hero = document.getElementById("heroSlideshow");
+    if (hero) {
+        const slides = Array.from(hero.querySelectorAll(".hero-slide"));
+        const status = document.getElementById("heroSlideStatus");
+        const pause = document.getElementById("heroPause");
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let index = 0, paused = reduced, timer = null;
+        function show(i) {
+            index = (i + slides.length) % slides.length;
+            slides.forEach(function (slide, n) {
+                slide.classList.toggle("is-active", n === index);
+                slide.setAttribute("aria-hidden", String(n !== index));
+            });
+            if (status) status.textContent = String(index + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+        }
+        function start() {
+            if (timer) clearInterval(timer);
+            timer = null;
+            if (!paused && !document.hidden && slides.length > 1) timer = setInterval(function () { show(index + 1); }, 5000);
+        }
+        const prev = document.getElementById("heroPrevious");
+        const next = document.getElementById("heroNext");
+        if (prev) prev.addEventListener("click", function () { show(index - 1); start(); });
+        if (next) next.addEventListener("click", function () { show(index + 1); start(); });
+        if (pause) pause.addEventListener("click", function () {
+            paused = !paused;
+            pause.textContent = paused ? "Play" : "Pause";
+            pause.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+            start();
+        });
+        document.addEventListener("visibilitychange", start);
+        if (reduced && pause) { pause.textContent = "Play"; pause.setAttribute("aria-label", "Play slideshow"); }
+        show(0); start();
+    }
+
+    // Reveal homepage sections as visitors scroll
+    const sections = document.querySelectorAll(".section-heading, .about-copy, .goal-card");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) { entry.target.classList.add("is-visible"); obs.unobserve(entry.target); }
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(function (el) { el.classList.add("kyusi-reveal"); observer.observe(el); });
+    }
+
     // =====================================
     // MUSEUM CAROUSEL
     // =====================================
