@@ -1173,3 +1173,21 @@ img {
         justify-content: safe center;
     }
 }
+
+/* Homepage photo slideshow and scroll animations */
+.hero { isolation:isolate; }
+.hero-slideshow { position:absolute; inset:0; z-index:0; overflow:hidden; }
+.hero-slide { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1s ease; }
+.hero-slide.is-active { opacity:1; }
+.hero .hero-overlay { z-index:1; pointer-events:none; }
+.hero-content, .hero-caption, .hero-slide-controls { position:relative; z-index:2; }
+.hero-content { animation:kyusi-appear .8s ease both; }
+.hero-slide-controls { position:absolute; bottom:20px; right:6.4%; display:flex; align-items:center; gap:9px; }
+.hero-slide-controls button { padding:6px 11px; border:1px solid #bca77e; border-radius:5px; background:rgba(0,0,0,.6); color:#f1e2c5; cursor:pointer; }
+.hero-slide-controls button:hover { background:#4b1e23; }
+.hero-slide-controls span { font-size:12px; color:#f1e2c5; }
+.kyusi-reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+.kyusi-reveal.is-visible { opacity:1; transform:none; }
+@keyframes kyusi-appear { from {opacity:0;transform:translateY(20px)} to {opacity:1;transform:translateY(0)} }
+@media(max-width:650px) { .hero-slide-controls { right:7%; bottom:50px; } .hero-caption { bottom:16px; position:absolute; } }
+@media(prefers-reduced-motion:reduce) { .hero-slide,.hero-content,.kyusi-reveal {animation:none!important;transition:none!important;transform:none!important;} .kyusi-reveal {opacity:1;} }
