@@ -19,7 +19,7 @@ https://github.com/balanquitmattangeloloyogoy-boop/KyusiMuseo
 
 We will divide the work into two main groups. One developer will handle the homepage and other pages, while two developers will handle the five museum pages because they require more work.
 
-### Developer 1 — Homepage and Other Pages
+### Developer 1 (NUCOS) — Homepage and Other Pages
 
 **Assigned Branch:** `feature/home-pages`
 
@@ -34,7 +34,7 @@ We will divide the work into two main groups. One developer will handle the home
 8. Make sure the assigned pages work properly on computers and mobile devices.
 9. Fix errors related to the assigned pages.
 
-### Developer 2 — Museum Pages (Group A)
+### Developer 2 (BALANQUIT) — Museum Pages (Group A)
 
 **Assigned Branch:** `feature/museum-group-a`
 
@@ -53,7 +53,7 @@ We will divide the work into two main groups. One developer will handle the home
 7. Make sure the museum pages work properly.
 8. Test and fix errors in the assigned pages.
 
-### Developer 3 — Museum Pages (Group B)
+### Developer 3 (GRAGASIN) — Museum Pages (Group B)
 
 **Assigned Branch:** `feature/museum-group-b`
 
