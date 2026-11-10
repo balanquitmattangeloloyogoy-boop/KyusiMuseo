@@ -63,11 +63,11 @@
             <div class="pc-impetus-copy">
                 <p class="pc-label">02 &mdash; IMPETUS</p><h2>Architect of<br />Diplomacy</h2><h3>Carlos P. Romulo</h3>
                 <p>Carlos P. Romulo, a Filipino journalist, soldier, diplomat, and global leader who dedicated over 50 years of his life to serving the Philippines. Carlos P. Romulo became known as the &ldquo;Voice of Freedom.&rdquo; He was also the first Asian to be the President of the United Nations General Assembly. Through his achievements and leadership, Romulo proved that Filipinos could make a significant impact on the world stage.</p>
-                <div id="pc-romulo-extra" hidden><p>His writing and diplomacy helped bring Philippine perspectives to an international audience. This section introduces the person behind the museum's Romulo-related displays.</p></div>
+                <div id="pc-romulo-extra" hidden><h3 class="pc-romulo-extra-heading">Family was an important source of strength and support in the life of Carlos P. Romulo.</h3><div class="pc-romulo-extra-columns"><p>He married Virginia Llamas, the 1922 Philippine Carnival Queen, in 1924, and together they raised four sons. His work as a soldier, journalist, and diplomat often kept him away from home for extended periods, and his family endured years of separation as he served the nation abroad.</p><p>Romulo’s life was also marked by personal loss, including the death of his eldest son, Carlos Jr. in 1957. In later years, he found companionship with American journalist Beth Day. Despite the demands of public service and the challenges he faced, family remained a constant and deeply personal anchor throughout his life.</p></div></div>
                 <button type="button" class="pc-text-button" id="pc-romulo-toggle" aria-expanded="false" aria-controls="pc-romulo-extra">Show More +</button>
                 <div class="pc-romulo-facts"><div><b>50+ years</b><small>SERVING THE PHILIPPINES</small></div><div><b>&ldquo;Voice of Freedom&rdquo;</b><small>KNOWN AS</small></div><div><b>First Asian</b><small>UN GENERAL ASSEMBLY PRESIDENT</small></div></div>
             </div>
-            <div class="pc-portrait-placeholder"><img src="@Url.Content("~/Content/images/carlos-romulo.png")" alt="Carlos P. Romulo portrait" onerror="this.style.display='none';" onload="this.nextElementSibling.style.display='none';" /><div class="pc-portrait-fallback"><span>CARLOS P. ROMULO</span><p>Add carlos-romulo.png to Content/images</p></div></div>
+            <div class="pc-portrait-placeholder" id="pc-romulo-portrait" hidden><img src="@Url.Content("~/Content/images/carlos-romulo.png")" alt="Carlos P. Romulo portrait" onerror="this.style.display='none';" onload="this.nextElementSibling.style.display='none';" /><div class="pc-portrait-fallback"><span>CARLOS P. ROMULO</span><p>Add carlos-romulo.png to Content/images</p></div></div>
         </div>
     </section>
 
@@ -330,6 +330,21 @@
 
     /* Timeline markers are drawn with CSS: no text glyphs to become garbled. */
     .pcmuseum .pc-timeline-brief b{display:block;width:10px;height:10px;border-radius:50%;background:#ead8b7;font-size:0;line-height:0;margin:0 0 12px}
+
+    /* Impetus: reveal the Figma-style extended story and portrait together. */
+    .pcmuseum #pc-romulo-portrait[hidden],.pcmuseum #pc-romulo-extra[hidden]{display:none!important}
+    .pcmuseum .pc-impetus-layout:has(#pc-romulo-portrait[hidden]){grid-template-columns:minmax(0,1fr);max-width:760px}
+    .pcmuseum .pc-portrait-placeholder{border:0;background:transparent;height:auto;min-height:470px;overflow:hidden;align-self:stretch}
+    .pcmuseum .pc-portrait-placeholder img{display:block;max-width:100%;width:100%;height:100%;max-height:760px;object-fit:contain;object-position:center bottom}
+    .pcmuseum .pc-portrait-revealed{animation:pcPortraitReveal .55s ease-out both}
+    .pcmuseum #pc-romulo-extra:not([hidden]){animation:pcStoryReveal .4s ease-out both}
+    .pcmuseum .pc-romulo-extra-heading{font:clamp(19px,2vw,26px)/1.35 Georgia,serif;margin:22px 0 14px;color:#ebdcc1}
+    .pcmuseum .pc-romulo-extra-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .pcmuseum .pc-romulo-extra-columns p{font-size:14px;line-height:1.75;color:#c5b8a8;margin:0}
+    @@keyframes pcPortraitReveal{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:translateX(0)}}
+    @@keyframes pcStoryReveal{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+    @@media(max-width:850px){.pcmuseum .pc-impetus-layout:has(#pc-romulo-portrait[hidden]){max-width:none}.pcmuseum .pc-romulo-extra-columns{grid-template-columns:1fr}.pcmuseum .pc-portrait-placeholder{min-height:320px}}
+    @@media(prefers-reduced-motion:reduce){.pcmuseum .pc-portrait-revealed,.pcmuseum #pc-romulo-extra:not([hidden]){animation:none}}
 </style>
 <script>
 (function(){
@@ -349,7 +364,7 @@
       });
     }
     var more=document.getElementById('pc-romulo-toggle'),extra=document.getElementById('pc-romulo-extra');
-    if(more&&extra){more.addEventListener('click',function(){var open=extra.hidden;extra.hidden=!open;more.setAttribute('aria-expanded',String(open));more.textContent=open?'Show Less -':'Show More +';});}
+    if(more&&extra){var portrait=document.getElementById('pc-romulo-portrait');more.addEventListener('click',function(){var open=extra.hidden;extra.hidden=!open;if(portrait){portrait.hidden=!open;portrait.classList.toggle('pc-portrait-revealed',open);}more.setAttribute('aria-expanded',String(open));more.textContent=open?'Show Less -':'Show More +';});}
     var tabs=Array.prototype.slice.call(document.querySelectorAll('#pc-showcase-tabs [data-showcase]'));
     var items=[
       ['Congressional Medal Award (Silver Plated)','United States Marine Corps Plaque','Carlos P. Romulo Centennial Philippine Silver Proof 500-Piso Coin','Congressional Medal Award (Gold Plated)','ASEAN Ministerial Commemorative Pen','Portrait of C. P. Romulo made from metal','Vintage World Time Desk Clock','Honorary Doctor of Humane Certificate','Plaque of Recognition from Malaysia','Vintage Swiss Clock']
