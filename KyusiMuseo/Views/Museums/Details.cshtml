@@ -31,9 +31,9 @@
                 <p class="pc-label">01 &mdash; MUSEUM OVERVIEW</p>
                 <h2>From a warehouse in Pampanga<br />to the Quezon Memorial Circle</h2>
                 <div class="pc-timeline-brief">
-                    <div><b>&#8226;</b><strong>Before opening</strong><p>The cars were kept in a warehouse in Pampanga.</p></div>
-                    <div><b>&#8226;</b><strong>Restored and moved</strong><p>Brought to the museum so the public could see them and know more about their history.</p></div>
-                    <div><b>&#8226;</b><strong>August 19, 2018</strong><p>The museum opened, to let people see the cars used by the former presidents of the Philippines.</p></div>
+                    <div><b aria-hidden="true"></b><strong>Before opening</strong><p>The cars were kept in a warehouse in Pampanga.</p></div>
+                    <div><b aria-hidden="true"></b><strong>Restored and moved</strong><p>Brought to the museum so the public could see them and know more about their history.</p></div>
+                    <div><b aria-hidden="true"></b><strong>August 19, 2018</strong><p>The museum opened, to let people see the cars used by the former presidents of the Philippines.</p></div>
                 </div>
                 <div class="pc-stats">
                     <div><strong>12</strong><small>Presidential cars</small></div><div><strong>13</strong><small>Presidents</small></div><div><strong>4</strong><small>Other historical vehicles</small></div><div><strong>16</strong><small>Vehicles in total</small></div>
@@ -327,6 +327,9 @@
     .pcmuseum .pc-slider-nav{flex-wrap:wrap}
     .pcmuseum #pc-showcase-image-label{display:none!important}
     .pcmuseum .pc-showcase-description,.pcmuseum .pc-car-details{overflow-wrap:anywhere}
+
+    /* Timeline markers are drawn with CSS: no text glyphs to become garbled. */
+    .pcmuseum .pc-timeline-brief b{display:block;width:10px;height:10px;border-radius:50%;background:#ead8b7;font-size:0;line-height:0;margin:0 0 12px}
 </style>
 <script>
 (function(){
