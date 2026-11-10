@@ -110,7 +110,7 @@
 </div></section>
 <section class="pc-section pc-services" id="pc-services">
         <div class="pc-container pc-services-grid">
-            <div><p class="pc-label">05 &mdash; SERVICES</p><h2>Services</h2><div class="pc-service-cards">
+            <div class="pc-services-info"><p class="pc-label">05 &mdash; SERVICES</p><h2>Services</h2><div class="pc-service-cards">
                 <div class="pc-dark-card"><p class="pc-label">LOCATION</p><p>Quezon Memorial Circle, Elliptical Road, Quezon City, Philippines</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Presidential+Car+Museum+Quezon+Memorial+Circle" target="_blank" rel="noopener noreferrer">Get directions</a></div>
                 <div class="pc-dark-card"><p class="pc-label">OPERATING HOURS</p><p>Tuesday to Sunday<br />9:00 a.m. &ndash; 5:00 p.m.</p></div>
                 <div class="pc-dark-card"><p class="pc-label">CONTACT NUMBER</p><p>09194696987</p><a href="tel:09194696987">Call &#8599;</a></div>
@@ -243,6 +243,53 @@
       .pcmuseum .pc-car-stage{height:240px}
     }
     @@media(prefers-reduced-motion:reduce){.pcmuseum .pc-reveal.is-visible{animation:none}}
+
+    /* Presidential Car Museum Services: Figma desktop composition */
+    .pcmuseum section#pc-services > .pc-container.pc-services-grid{
+        width:min(1120px,calc(100% - 80px));
+        max-width:1120px;
+        margin-inline:auto;
+        display:grid;
+        grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+        column-gap:32px;
+        align-items:start;
+    }
+    .pcmuseum section#pc-services > .pc-container.pc-services-grid > .pc-services-info{
+        grid-column:1;
+        min-width:0;
+    }
+    .pcmuseum section#pc-services > .pc-container.pc-services-grid > .pc-mission{
+        grid-column:2;
+        grid-row:1;
+        width:100%;
+        min-width:0;
+        margin:0;
+        align-self:stretch;
+    }
+    .pcmuseum section#pc-services .pc-service-cards{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:14px;
+    }
+    .pcmuseum section#pc-services .pc-service-wide{grid-column:1/-1}
+    .pcmuseum section#pc-services .pc-services-info > h2{margin-bottom:24px}
+    @@media(max-width:850px){
+        .pcmuseum section#pc-services > .pc-container.pc-services-grid{
+            width:calc(100% - 44px);
+            grid-template-columns:minmax(0,1fr);
+            gap:24px;
+        }
+        .pcmuseum section#pc-services > .pc-container.pc-services-grid > .pc-services-info,
+        .pcmuseum section#pc-services > .pc-container.pc-services-grid > .pc-mission{
+            grid-column:1;
+            grid-row:auto;
+        }
+    }
+    @@media(max-width:540px){
+        .pcmuseum section#pc-services > .pc-container.pc-services-grid{width:calc(100% - 32px)}
+        .pcmuseum section#pc-services .pc-service-cards{grid-template-columns:minmax(0,1fr)}
+        .pcmuseum section#pc-services .pc-service-wide{grid-column:1}
+    }
 </style>
 <script>
 (function(){
