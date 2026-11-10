@@ -391,6 +391,29 @@
       }
       .pcmuseum #pc-overview .pc-overview-image{height:clamp(260px,24vw,390px)}
     }
+    /* Consistent wide desktop layout across all Presidential Car Museum sections. */
+    @@media(min-width:1100px){
+      .pcmuseum #pc-impetus>.pc-container.pc-impetus-layout,
+      .pcmuseum #pc-impetus>.pc-container.pc-impetus-layout:has(#pc-romulo-portrait[hidden]),
+      .pcmuseum #pc-showcases>.pc-container,
+      .pcmuseum #pc-filipino>.pc-container.pc-filipino-grid,
+      .pcmuseum #pc-cars>.pc-container,
+      .pcmuseum #pc-services>.pc-container.pc-services-grid{
+        width:calc(100% - 112px);
+        max-width:1660px;
+        margin-left:auto;
+        margin-right:auto;
+      }
+      .pcmuseum #pc-impetus>.pc-container.pc-impetus-layout,
+      .pcmuseum #pc-impetus>.pc-container.pc-impetus-layout:has(#pc-romulo-portrait[hidden]){
+        grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+        gap:clamp(36px,4vw,76px);
+      }
+      .pcmuseum #pc-impetus .pc-impetus-copy{max-width:650px}
+      .pcmuseum #pc-impetus .pc-impetus-copy>p:not(.pc-label){max-width:620px}
+      .pcmuseum #pc-filipino>.pc-container.pc-filipino-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,76px)}
+      .pcmuseum #pc-services>.pc-container.pc-services-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(36px,4vw,76px);align-items:start}
+    }
 </style>
 <script>
 (function(){
