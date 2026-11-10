@@ -1,28 +1,160 @@
-﻿
 @model KyusiMuseo.Models.Museum
 
 @{
     ViewBag.Title = Model.Name;
 }
 
-<section class="placeholder-page">
-    <p class="eyebrow">@Model.Category</p>
+@if (Model.Slug == "presidential-car-museum")
+{
+    <div class="pcm-page">
+        <section class="pcm-hero" aria-labelledby="pcm-title">
+            <img src="@Url.Content(Model.ImageUrl)" alt="Presidential Car Museum exhibition" class="pcm-hero-image" />
+            <div class="pcm-hero-shade"></div>
+            <div class="pcm-wrap pcm-hero-content">
+                <p class="pcm-kicker">KYUSI MUSEO / EXECUTIVE COLLECTION</p>
+                <h1 id="pcm-title">Presidential Car<br />Museum</h1>
+                <p class="pcm-lead">A journey through Philippine history, told through the vehicles associated with the nation's presidents.</p>
+                <a href="#pcm-discover" class="pcm-gold-button">Discover the museum <span aria-hidden="true">↗</span></a>
+            </div>
+            <span class="pcm-hero-index">QUEZON MEMORIAL CIRCLE · QUEZON CITY</span>
+        </section>
 
-    <h1>@Model.Name</h1>
+        <nav class="pcm-subnav" aria-label="Presidential Car Museum sections">
+            <a href="#pcm-discover">Overview</a>
+            <a href="#pcm-exhibit">Exhibition</a>
+            <a href="#pcm-services">Visitor services</a>
+            <a href="#pcm-showcase">Car showcase</a>
+        </nav>
 
-    <p>@Model.Location</p>
+        <section class="pcm-section pcm-intro pcm-wrap" id="pcm-discover">
+            <div>
+                <p class="pcm-kicker">DISCOVER THE COLLECTION</p>
+                <h2>More than just<br /><em>automobiles.</em></h2>
+            </div>
+            <div class="pcm-copy">
+                <p>The Presidential Car Museum offers visitors a glimpse into the history of the Philippine presidency through vehicles associated with former national leaders.</p>
+                <p>Located within Quezon Memorial Circle, the museum invites visitors to explore how transportation and public service intersect with the country's past.</p>
+                <a class="pcm-text-link" href="#pcm-exhibit">Explore the exhibition <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
 
-    <img class="museum-placeholder-image"
-         src="@Url.Content(Model.ImageUrl)"
-         alt="@Model.Name" />
+        <section class="pcm-section pcm-exhibit" id="pcm-exhibit">
+            <div class="pcm-wrap">
+                <div class="pcm-section-heading">
+                    <div><p class="pcm-kicker">INSIDE THE MUSEUM</p><h2>Explore the exhibition</h2></div>
+                    <span class="pcm-heading-number">01 / EXHIBITION</span>
+                </div>
+                <div class="pcm-exhibit-grid">
+                    <figure class="pcm-exhibit-main">
+                        <img src="@Url.Content(Model.ImageUrl)" alt="View of the Presidential Car Museum collection" loading="lazy" />
+                        <figcaption>Presidential Car Museum <span>QUEZON CITY</span></figcaption>
+                    </figure>
+                    <div class="pcm-exhibit-aside">
+                        <p class="pcm-kicker">A LOOK INTO HISTORY</p>
+                        <h3>Vehicles that carry stories.</h3>
+                        <p>Explore an exhibition dedicated to presidential vehicles and the historical moments surrounding their use.</p>
+                        <p class="pcm-muted">More exhibition photographs and detailed vehicle information will be added as the collection content is finalized.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <p>
-        Detailed historical information, visiting details, and
-        other verified research about this museum will be added soon.
-    </p>
+        <section class="pcm-section pcm-services pcm-wrap" id="pcm-services">
+            <div class="pcm-section-heading">
+                <div><p class="pcm-kicker">PLAN YOUR VISIT</p><h2>Visitor information</h2></div>
+                <span class="pcm-heading-number">02 / VISIT</span>
+            </div>
+            <div class="pcm-info-grid">
+                <div class="pcm-info-card"><span class="pcm-info-icon" aria-hidden="true">⌖</span><h3>Location</h3><p>Quezon Memorial Circle<br />Quezon City, Philippines</p></div>
+                <div class="pcm-info-card"><span class="pcm-info-icon" aria-hidden="true">◷</span><h3>Opening hours</h3><p>Schedule to be confirmed. Please check official museum announcements before visiting.</p></div>
+                <div class="pcm-info-card"><span class="pcm-info-icon" aria-hidden="true">ⓘ</span><h3>Visitor services</h3><p>Service details are tentative and will be updated once confirmed.</p></div>
+            </div>
+        </section>
 
-    <a class="back-home"
-       href="@Url.Action("Index", "Home")#featured">
-        ← Back to Museums
-    </a>
-</section>
+        <section class="pcm-section pcm-showcase" id="pcm-showcase">
+            <div class="pcm-wrap">
+                <p class="pcm-kicker">COMING SOON</p>
+                <h2>Car <em>showcase</em></h2>
+                <p>Individual presidential vehicle stories and photographs will be featured here soon.</p>
+                <div class="pcm-showcase-placeholder" aria-label="Car showcase coming soon"><span>COLLECTION IN PROGRESS</span></div>
+            </div>
+        </section>
+
+        <div class="pcm-bottom pcm-wrap">
+            <a href="@Url.Action("Index", "Home")#featured">← Back to all museums</a>
+            <a href="#pcm-title">Back to top ↑</a>
+        </div>
+    </div>
+
+    <style>
+        /* Scoped styles: these do not change the homepage or other museum pages. */
+        .pcm-page { background:#0c0b09; color:#e8dfcc; font-family:Arial,Helvetica,sans-serif; }
+        .pcm-page * { box-sizing:border-box; }
+        .pcm-page .pcm-wrap { width:min(1160px,88%); margin-inline:auto; }
+        .pcm-page .pcm-kicker { color:#bda477; font-size:10px; letter-spacing:2.5px; font-weight:700; margin:0 0 18px; }
+        .pcm-page h1,.pcm-page h2,.pcm-page h3 { font-family:Georgia,'Times New Roman',serif; font-weight:400; line-height:1.1; }
+        .pcm-hero { min-height:700px; min-height:95svh; position:relative; display:flex; align-items:center; overflow:hidden; background:#201c16; }
+        .pcm-hero-image,.pcm-hero-shade { position:absolute; inset:0; width:100%; height:100%; }
+        .pcm-hero-image { object-fit:cover; object-position:center; }
+        .pcm-hero-shade { background:linear-gradient(90deg,rgba(6,6,5,.94) 0%,rgba(6,6,5,.78) 38%,rgba(6,6,5,.22) 100%),linear-gradient(0deg,rgba(6,6,5,.7),transparent 35%); }
+        .pcm-hero-content { position:relative; z-index:1; padding:140px 0 110px; }
+        .pcm-hero h1 { font-size:clamp(54px,7.5vw,110px); letter-spacing:-2px; color:#f0e4cd; margin:0 0 25px; }
+        .pcm-lead { font-size:15px; line-height:1.9; max-width:480px; color:#d1c9ba; margin:0 0 30px; }
+        .pcm-gold-button { display:inline-flex; align-items:center; gap:25px; background:#d9bc83; color:#16130f; padding:13px 22px; font-size:12px; font-weight:700; text-decoration:none; transition:background .2s,transform .2s; }
+        .pcm-gold-button:hover { background:#f1e3c8; transform:translateY(-2px); }
+        .pcm-hero-index { position:absolute; bottom:25px; right:6%; color:#d6c6a7; font-size:10px; letter-spacing:1.5px; z-index:1; }
+        .pcm-subnav { display:flex; justify-content:center; flex-wrap:wrap; gap:30px; padding:18px 20px; border-block:1px solid #302b24; background:#12100e; }
+        .pcm-subnav a { text-decoration:none; color:#c5b8a2; font-size:11px; letter-spacing:1px; }
+        .pcm-subnav a:hover,.pcm-text-link:hover,.pcm-bottom a:hover { color:#e6c68d; }
+        .pcm-section { padding-top:105px; padding-bottom:105px; scroll-margin-top:85px; }
+        .pcm-intro { display:grid; grid-template-columns:1fr 1fr; gap:12%; align-items:start; }
+        .pcm-intro h2,.pcm-section-heading h2,.pcm-showcase h2 { color:#e9dec8; font-size:clamp(36px,4.5vw,62px); margin:0; }
+        .pcm-page em { color:#bb9c69; font-weight:400; }
+        .pcm-copy p,.pcm-exhibit-aside p,.pcm-showcase p { color:#afa89d; font-size:14px; line-height:2; margin:0 0 20px; }
+        .pcm-text-link { display:inline-block; color:#d9bc83; font-size:12px; margin-top:12px; text-decoration:none; border-bottom:1px solid #8b7654; padding-bottom:6px; }
+        .pcm-section-heading { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:42px; }
+        .pcm-heading-number { color:#7f776a; font-size:10px; letter-spacing:2px; white-space:nowrap; }
+        .pcm-exhibit { background:#14120f; }
+        .pcm-exhibit-grid { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr); gap:50px; align-items:center; }
+        .pcm-exhibit-main { margin:0; background:#201c16; }
+        .pcm-exhibit-main img { width:100%; height:440px; object-fit:cover; }
+        .pcm-exhibit-main figcaption { display:flex; justify-content:space-between; gap:12px; padding:16px 18px; font-size:11px; color:#e1d4be; }
+        .pcm-exhibit-main figcaption span { color:#968c7c; font-size:9px; letter-spacing:1px; }
+        .pcm-exhibit-aside h3 { color:#e8dec9; font-size:35px; margin:0 0 20px; }
+        .pcm-exhibit-aside .pcm-muted { color:#81796d; font-size:12px; }
+        .pcm-info-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+        .pcm-info-card { border:1px solid #383127; padding:30px; background:#14120f; min-height:215px; }
+        .pcm-info-icon { color:#d9bc83; font-size:23px; }
+        .pcm-info-card h3 { font-size:25px; margin:24px 0 12px; color:#e9dec8; }
+        .pcm-info-card p { color:#a9a094; font-size:12px; line-height:1.9; margin:0; }
+        .pcm-showcase { background:#14120f; text-align:center; }
+        .pcm-showcase p { max-width:550px; margin:20px auto 35px; }
+        .pcm-showcase-placeholder { min-height:210px; display:grid; place-items:center; border:1px dashed #443a2c; background:linear-gradient(135deg,#191612,#100f0d); color:#8d7d64; }
+        .pcm-showcase-placeholder span { font-size:11px; letter-spacing:3px; }
+        .pcm-bottom { display:flex; justify-content:space-between; gap:20px; padding-top:25px; padding-bottom:40px; }
+        .pcm-bottom a { color:#c5b8a2; text-decoration:none; font-size:12px; }
+        @@media (max-width:750px) {
+            .pcm-page .pcm-wrap { width:90%; }
+            .pcm-hero { min-height:620px; }
+            .pcm-hero h1 { font-size:clamp(46px,11vw,76px); }
+            .pcm-hero-shade { background:linear-gradient(90deg,rgba(6,6,5,.92),rgba(6,6,5,.5)); }
+            .pcm-intro,.pcm-exhibit-grid,.pcm-info-grid { grid-template-columns:1fr; gap:30px; }
+            .pcm-section { padding-top:65px; padding-bottom:65px; }
+            .pcm-section-heading { align-items:start; flex-direction:column; }
+            .pcm-exhibit-main img { height:280px; }
+            .pcm-subnav { gap:16px; }
+            .pcm-info-card { min-height:unset; }
+        }
+    </style>
+}
+else
+{
+    <section class="placeholder-page">
+        <p class="eyebrow">@Model.Category</p>
+        <h1>@Model.Name</h1>
+        <p>@Model.Location</p>
+        <img class="museum-placeholder-image" src="@Url.Content(Model.ImageUrl)" alt="@Model.Name" />
+        <p>Detailed historical information, visiting details, and other verified research about this museum will be added soon.</p>
+        <a class="back-home" href="@Url.Action("Index", "Home")#featured">← Back to Museums</a>
+    </section>
+}
