@@ -1208,3 +1208,41 @@ img {
 .site-footer .footer-contact-icon{flex:0 0 16px;color:#e9d9b9;font-size:18px;line-height:1.15;text-align:center}
 @media(max-width:850px){.site-footer .footer-main{width:calc(100% - 48px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:28px}.site-footer .footer-description{grid-column:1 / -1;border-right:0;border-bottom:1px solid #312b24;padding:0 0 24px}.site-footer .footer-brand{border-right:1px solid #312b24}.site-footer .footer-contact{padding-left:28px}}
 @media(max-width:540px){.site-footer .footer-main{width:calc(100% - 40px);grid-template-columns:minmax(0,1fr);gap:25px;padding:35px 0}.site-footer .footer-description,.site-footer .footer-brand{grid-column:auto;border-right:0;border-bottom:1px solid #312b24;padding:0 0 25px}.site-footer .footer-contact{padding:0}.site-footer .footer-description p{max-width:none}}
+
+
+/* Compact footer matching the Figma reference (desktop three columns). */
+.site-footer { background:#171513; border-top:1px solid #29251f; }
+.site-footer .footer-main {
+  box-sizing:border-box; width:min(1120px,calc(100% - 120px)); max-width:1120px;
+  margin:0 auto; padding:34px 0; min-height:195px;
+  display:grid; grid-template-columns:1.15fr .9fr 1.1fr; gap:0; align-items:center;
+}
+.site-footer .footer-description {
+  box-sizing:border-box; min-height:110px; height:auto; padding:0 34px 0 0;
+  border-right:1px solid #312b24; display:flex; align-items:center;
+}
+.site-footer .footer-description p { font-size:12px; line-height:1.65; max-width:325px; margin:0; font-weight:400; }
+.site-footer .footer-brand {
+  box-sizing:border-box; min-height:110px; height:auto; padding:0 20px;
+  border-top:0; border-bottom:0; border-right:1px solid #312b24;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px;
+}
+.site-footer .footer-emblem { width:62px; height:62px; max-width:100%; object-fit:contain; }
+.site-footer .footer-wordmark { width:125px; height:auto; max-height:30px; object-fit:contain; }
+.site-footer .footer-brand-fallback { display:none !important; }
+.site-footer .footer-contact { padding:0 0 0 42px; min-width:0; }
+.site-footer .footer-contact p { margin:0 0 11px; font-size:12px; line-height:1.45; gap:12px; }
+.site-footer .footer-contact p:last-child { margin-bottom:0; }
+.site-footer .footer-contact-icon { font-size:15px; flex-basis:16px; }
+@media(max-width:850px) {
+  .site-footer .footer-main { width:calc(100% - 60px); padding:30px 0; min-height:0; grid-template-columns:1fr 1fr; row-gap:22px; }
+  .site-footer .footer-description { grid-column:1/-1; min-height:0; border-right:0; border-bottom:1px solid #312b24; padding:0 0 20px; }
+  .site-footer .footer-brand { min-height:105px; border-right:1px solid #312b24; border-bottom:0; padding:0 16px; }
+  .site-footer .footer-contact { padding-left:25px; }
+}
+@media(max-width:540px) {
+  .site-footer .footer-main { width:calc(100% - 40px); padding:26px 0; grid-template-columns:1fr; gap:18px; }
+  .site-footer .footer-description { grid-column:auto; padding:0 0 18px; }
+  .site-footer .footer-brand { min-height:0; padding:0 0 18px; border-right:0; border-bottom:1px solid #312b24; }
+  .site-footer .footer-contact { padding:0; }
+}
