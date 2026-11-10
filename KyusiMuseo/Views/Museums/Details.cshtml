@@ -6,7 +6,7 @@
 {
 <div class="pcmuseum">
     <section class="pc-hero" id="pc-top">
-        <img class="pc-hero-photo" src="@Url.Content(Model.ImageUrl)" alt="Presidential cars inside the museum" />
+        <img class="pc-hero-photo" src="@Url.Content("~/Content/images/presidential-hero.jpg")" onerror="this.onerror=null;this.src='@Url.Content(Model.ImageUrl)';" alt="Presidential cars inside the museum" />
         <div class="pc-hero-overlay"></div>
         <div class="pc-container pc-hero-body">
             <p class="pc-label">01 &mdash; MUSEUM &middot; QUEZON MEMORIAL CIRCLE</p>
@@ -67,7 +67,7 @@
                 <button type="button" class="pc-text-button" id="pc-romulo-toggle" aria-expanded="false" aria-controls="pc-romulo-extra">Show More +</button>
                 <div class="pc-romulo-facts"><div><b>50+ years</b><small>SERVING THE PHILIPPINES</small></div><div><b>&ldquo;Voice of Freedom&rdquo;</b><small>KNOWN AS</small></div><div><b>First Asian</b><small>UN GENERAL ASSEMBLY PRESIDENT</small></div></div>
             </div>
-            <div class="pc-portrait-placeholder"><img src="@Url.Content("~/Content/images/carlos-romulo.png")" alt="Carlos P. Romulo portrait" onerror="this.style.display='none';" /><div class="pc-portrait-fallback"><span>CARLOS P. ROMULO</span><p>Add carlos-romulo.png to Content/images</p></div></div>
+            <div class="pc-portrait-placeholder"><img src="@Url.Content("~/Content/images/carlos-romulo.png")" alt="Carlos P. Romulo portrait" onerror="this.style.display='none';" onload="this.nextElementSibling.style.display='none';" /><div class="pc-portrait-fallback"><span>CARLOS P. ROMULO</span><p>Add carlos-romulo.png to Content/images</p></div></div>
         </div>
     </section>
 
@@ -212,18 +212,54 @@
       .pcmuseum .pc-hero-photo{animation:none}
       .pcmuseum .pc-dark-card,.pcmuseum .pc-paper-card,.pcmuseum .pc-thumb-image{transition:none}
     }
+
+    /* Figma desktop proportions and consistent readable layouts */
+    .pcmuseum .pc-container{width:min(1120px,calc(100% - 96px))}
+    .pcmuseum .pc-hero{min-height:720px}
+    .pcmuseum .pc-hero-body{padding-top:160px;padding-bottom:70px}
+    .pcmuseum .pc-hero-photo{object-position:center center}
+    .pcmuseum .pc-overview-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:48px;align-items:start}
+    .pcmuseum .pc-impetus-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:50px}
+    .pcmuseum .pc-filipino-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px}
+    .pcmuseum .pc-showcase-layout{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr)}
+    .pcmuseum .pc-car-stage{height:clamp(350px,39vw,540px)}
+    .pcmuseum .pc-car-year{font-size:clamp(125px,22vw,310px);letter-spacing:-.055em}
+    .pcmuseum .pc-car-image-pending{height:100%;width:min(100%,760px)}
+    .pcmuseum .pc-car-image-pending span{font-size:11px;max-width:90%;overflow-wrap:anywhere}
+    .pcmuseum .pc-showcase-description{display:flex;flex-direction:column;gap:12px;min-height:220px}
+    .pcmuseum .pc-next-showcase{margin-top:auto}
+    .pcmuseum .pc-portrait-placeholder img{object-fit:contain}
+    .pcmuseum .pc-reveal{opacity:1;transform:none}
+    .pcmuseum .pc-reveal.is-visible{animation:pc-section-enter .6s ease-out both}
+    @@keyframes pc-section-enter{from{opacity:.75;transform:translateY(12px)}to{opacity:1;transform:none}}
+    @@media(max-width:900px){
+      .pcmuseum .pc-container{width:calc(100% - 44px)}
+      .pcmuseum .pc-overview-grid,.pcmuseum .pc-impetus-layout,.pcmuseum .pc-filipino-grid,.pcmuseum .pc-showcase-layout{grid-template-columns:minmax(0,1fr);gap:32px}
+      .pcmuseum .pc-car-stage{height:320px}
+    }
+    @@media(max-width:540px){
+      .pcmuseum .pc-container{width:calc(100% - 32px)}
+      .pcmuseum .pc-hero-body{padding-top:130px}
+      .pcmuseum .pc-car-stage{height:240px}
+    }
+    @@media(prefers-reduced-motion:reduce){.pcmuseum .pc-reveal.is-visible{animation:none}}
 </style>
 <script>
 (function(){
 
-    // Reveal sections as visitors scroll. If unsupported, content stays visible.
-    var revealTargets=document.querySelectorAll('.pcmuseum .pc-section .pc-container > *, .pcmuseum .pc-service-cards > *, .pcmuseum .pc-gallery');
+    // Keep all sections readable even during fast scrolling or when scripts are delayed.
+    var revealTargets=document.querySelectorAll('.pcmuseum .pc-section .pc-container > *');
     if('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
       var observer=new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}
-        );
-      },{threshold:0.06,rootMargin:'0px 0px -20px 0px'});
-      Array.prototype.forEach.call(revealTargets,function(el){el.classList.add('pc-reveal');observer.observe(el);});
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+        });
+      },{threshold:0,rootMargin:'0px 0px 120px 0px'});
+      Array.prototype.forEach.call(revealTargets,function(el){
+        if(el.getBoundingClientRect().top < window.innerHeight + 100){return;}
+        el.classList.add('pc-reveal');
+        observer.observe(el);
+      });
     }
     var more=document.getElementById('pc-romulo-toggle'),extra=document.getElementById('pc-romulo-extra');
     if(more&&extra){more.addEventListener('click',function(){var open=extra.hidden;extra.hidden=!open;more.setAttribute('aria-expanded',String(open));more.textContent=open?'Show Less -':'Show More +';});}
