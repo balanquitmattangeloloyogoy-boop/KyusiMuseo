@@ -103,10 +103,10 @@
 <div class="pc-container">
 <p class="pc-label">PRESIDENTIAL CARS &amp; HISTORICAL VEHICLES</p>
 <h2 class="pc-car-heading" id="pc-car-heading">Sasakyang Douglas MacArthur</h2>
-<div class="pc-car-stage"><span class="pc-car-year" id="pc-car-year">1934</span><div class="pc-car-image-pending"><img id="pc-car-photo" src="@Url.Content("~/Content/images/car-01.png")" alt="1934 Cadillac V16 Transformable Town Car Cabriolet" onerror="this.style.display='none'" /><span id="pc-car-photo-label">Vehicle photograph pending</span></div></div>
+<div class="pc-car-stage"><span class="pc-car-year" id="pc-car-year">1934</span><div class="pc-car-image-pending"><img id="pc-car-photo" src="@Url.Content("~/Content/images/car-01.png")" alt="1934 Cadillac V16 Transformable Town Car Cabriolet" onerror="this.style.display='none'" /><span id="pc-car-photo-label" hidden></span></div></div>
 <div class="pc-car-controls"><button type="button" id="pc-car-prev" aria-label="Previous vehicle">Previous</button><button type="button" id="pc-car-next" aria-label="Next vehicle">Next</button><span id="pc-car-position">01 / 17</span></div>
 <div class="pc-car-details"><div class="pc-dark-card"><p class="pc-label" id="pc-car-category">Sasakyang Douglas MacArthur</p><h3 id="pc-car-title">1934 Cadillac V16 Transformable Town Car Cabriolet</h3><p id="pc-car-description">Cadillac V16 was used by both President Manuel Quezon and General Douglas MacArthur. It was Quezon’s first presidential car in 1935 until it was turned over to General MacArthur in 1937 to honor him with his new title as Field Marshal of the Philippine Army. This V16 has the body style of the transformable Town Cabriolet, a variant of the steel-roofed limousine. The grille-mounted Philippine flag at the front is the first of the fender-mounted flags in the Philippine presidential cars. The car was briefly used as a state car, and was subsequently replaced with a newer yet equally rare Chrysler Airflow.</p></div><div class="pc-dark-card"><p class="pc-label">TECHNICAL SPECIFICATIONS</p><h3 id="pc-spec-title">1934 Cadillac V16 Transformable Town Car Cabriolet</h3><p id="pc-car-status">01 / 17</p><div class="pc-car-specs" id="pc-car-specs"><div><small>SERVICE YEARS</small><b>1935–1936</b></div><div><small>BODY STYLE</small><b>Four-door limousine</b></div><div><small>ENGINE</small><b>7.4-liter V16-cylinder</b></div><div><small>POWER</small><b>167 PS</b></div><div><small>TORQUE</small><b>N/A</b></div><div><small>TRANSMISSION</small><b>3-speed manual</b></div><div><small>PASSENGERS</small><b>5</b></div><div><small>WHEELBASE</small><b>3,912 mm (154 in)</b></div><div><small>LENGTH</small><b>5,883 mm (240 in)</b></div><div><small>WIDTH</small><b>1,956 mm (77 in)</b></div><div><small>HEIGHT</small><b>1,765 mm (69.5 in)</b></div><div><small>WEIGHT</small><b>3,000 kg</b></div></div></div></div>
-<p class="pc-label pc-space-top">Vehicle information and specifications are based on the supplied CONTENT.pdf. Vehicle photos will appear when corresponding images are added.</p>
+
 </div></section>
 <section class="pc-section pc-services" id="pc-services">
         <div class="pc-container pc-services-grid">
@@ -315,6 +315,12 @@
     .pcmuseum .pc-service-cards a{padding:8px 15px}
     .pcmuseum .pc-dark-card,.pcmuseum .pc-paper-card{overflow-wrap:break-word}
     @@media(max-width:540px){.pcmuseum{font-size:15px}.pcmuseum .pc-label{font-size:11px}}
+
+    /* Vehicle navigation uses readable pill buttons rather than cramped circles. */
+    .pcmuseum .pc-car-controls button{width:auto;min-width:105px;height:42px;padding:0 17px;border-radius:24px;font-size:14px;line-height:1.2;white-space:nowrap}
+    .pcmuseum .pc-car-controls{gap:12px;align-items:center}
+    .pcmuseum #pc-car-photo-label{display:none!important}
+    .pcmuseum .pc-car-image-pending{background:transparent;border:0}
 </style>
 <script>
 (function(){
@@ -362,7 +368,7 @@ function setCar(n){
  document.getElementById('pc-car-status').textContent=pos+' / '+cars.length;
  var specs=document.getElementById('pc-car-specs');specs.textContent='';
  d[4].forEach(function(pair){var p=pair.split('|'),cell=document.createElement('div'),label=document.createElement('small'),value=document.createElement('b');label.textContent=p[0].toUpperCase();value.textContent=p[1];cell.appendChild(label);cell.appendChild(value);specs.appendChild(cell);});
- var photo=document.getElementById('pc-car-photo');photo.style.display='block';photo.src=imageBase+'car-'+pos+'.png';photo.alt=d[1];document.getElementById('pc-car-photo-label').textContent='Vehicle photograph pending';
+ var photo=document.getElementById('pc-car-photo');photo.style.display='block';photo.src=imageBase+'car-'+pos+'.png';photo.alt=d[1];document.getElementById('pc-car-photo-label').textContent='';
 }
 document.getElementById('pc-car-prev').addEventListener('click',function(){setCar(car-1);});
 document.getElementById('pc-car-next').addEventListener('click',function(){setCar(car+1);});
