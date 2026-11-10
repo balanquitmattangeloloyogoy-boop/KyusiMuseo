@@ -157,7 +157,7 @@
     .pcmuseum .pc-overview-grid,.pcmuseum .pc-impetus-layout,.pcmuseum .pc-filipino-grid,.pcmuseum .pc-showcase-layout,.pcmuseum .pc-car-details{grid-template-columns:repeat(2,minmax(0,1fr))}
     .pcmuseum .pc-showcase-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr)}
     .pcmuseum .pc-car-details{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
-    .pcmuseum .pc-hero{height:auto;min-height:100vh;min-height:100svh;width:100%;padding-bottom:0}
+    .pcmuseum .pc-hero{height:100vh;height:100svh;min-height:100vh;min-height:100svh;width:100%;padding-bottom:0}
     .pcmuseum .pc-hero-body{width:min(1120px,88%);margin-inline:auto}
     .pcmuseum .pc-hero h1,.pcmuseum h2,.pcmuseum h3{overflow-wrap:break-word}
     .pcmuseum .pc-timeline-brief,.pcmuseum .pc-stats,.pcmuseum .pc-romulo-facts{min-width:0}
@@ -376,6 +376,8 @@
     }
 .pcmuseum .pc-slider-nav button{width:42px!important;min-width:42px!important;height:42px!important;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;font-size:23px!important;line-height:1;transition:background .2s ease,color .2s ease,transform .2s ease}.pcmuseum .pc-slider-nav button:hover{transform:translateY(-2px)}
 .pcmuseum .pc-car-controls button{width:42px!important;min-width:42px!important;height:42px!important;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;font-size:23px!important;line-height:1;transition:background .2s ease,color .2s ease,transform .2s ease}.pcmuseum .pc-car-controls button:hover{transform:translateY(-2px)}
+    /* Keep the next section completely below the first viewport. */
+    .pcmuseum .pc-hero{box-sizing:border-box;min-height:100vh;min-height:100svh;height:100vh;height:100svh}
 </style>
 <script>
 (function(){
