@@ -1,158 +1,169 @@
 @model KyusiMuseo.Models.Museum
-
 @{
     ViewBag.Title = Model.Name;
 }
-
 @if (Model.Slug == "presidential-car-museum")
 {
-    <div class="pcm-page">
-        <section class="pcm-hero" aria-labelledby="pcm-title">
-            <img src="@Url.Content(Model.ImageUrl)" alt="Presidential Car Museum exhibition" class="pcm-hero-image" />
-            <div class="pcm-hero-shade"></div>
-            <div class="pcm-wrap pcm-hero-content">
-                <p class="pcm-kicker">KYUSI MUSEO / EXECUTIVE COLLECTION</p>
-                <h1 id="pcm-title">Presidential Car<br />Museum</h1>
-                <p class="pcm-lead">A journey through Philippine history, told through the vehicles associated with the nation's presidents.</p>
-                <a href="#pcm-discover" class="pcm-gold-button">Discover the museum <span aria-hidden="true">↗</span></a>
+<div class="pcmuseum">
+    <section class="pc-hero" id="pc-top">
+        <img class="pc-hero-photo" src="@Url.Content(Model.ImageUrl)" alt="Presidential cars inside the museum" />
+        <div class="pc-hero-overlay"></div>
+        <div class="pc-container pc-hero-body">
+            <p class="pc-label">01 — MUSEUM · QUEZON MEMORIAL CIRCLE</p>
+            <h1>Presidential Car<br />Museum</h1>
+            <p class="pc-subtitle">Museo ng Pampangulong Sasakyan</p>
+            <p class="pc-hero-description">The Presidential Car Museum, also called Museo ng Pampangulong Sasakyan, is located at the Quezon Memorial Circle in Quezon City.</p>
+            <div class="pc-hero-facts">
+                <div><small>OPERATING HOURS</small><strong>Tuesday to Sunday<br />9:00 a.m. – 5:00 p.m.</strong></div>
+                <div><small>ADMISSION FEE</small><strong>Free</strong></div>
+                <div><small>LOCATION</small><strong>Quezon Memorial Circle,<br />Elliptical Road, Quezon City</strong></div>
             </div>
-            <span class="pcm-hero-index">QUEZON MEMORIAL CIRCLE · QUEZON CITY</span>
-        </section>
-
-        <nav class="pcm-subnav" aria-label="Presidential Car Museum sections">
-            <a href="#pcm-discover">Overview</a>
-            <a href="#pcm-exhibit">Exhibition</a>
-            <a href="#pcm-services">Visitor services</a>
-            <a href="#pcm-showcase">Car showcase</a>
-        </nav>
-
-        <section class="pcm-section pcm-intro pcm-wrap" id="pcm-discover">
-            <div>
-                <p class="pcm-kicker">DISCOVER THE COLLECTION</p>
-                <h2>More than just<br /><em>automobiles.</em></h2>
-            </div>
-            <div class="pcm-copy">
-                <p>The Presidential Car Museum offers visitors a glimpse into the history of the Philippine presidency through vehicles associated with former national leaders.</p>
-                <p>Located within Quezon Memorial Circle, the museum invites visitors to explore how transportation and public service intersect with the country's past.</p>
-                <a class="pcm-text-link" href="#pcm-exhibit">Explore the exhibition <span aria-hidden="true">↗</span></a>
-            </div>
-        </section>
-
-        <section class="pcm-section pcm-exhibit" id="pcm-exhibit">
-            <div class="pcm-wrap">
-                <div class="pcm-section-heading">
-                    <div><p class="pcm-kicker">INSIDE THE MUSEUM</p><h2>Explore the exhibition</h2></div>
-                    <span class="pcm-heading-number">01 / EXHIBITION</span>
-                </div>
-                <div class="pcm-exhibit-grid">
-                    <figure class="pcm-exhibit-main">
-                        <img src="@Url.Content(Model.ImageUrl)" alt="View of the Presidential Car Museum collection" loading="lazy" />
-                        <figcaption>Presidential Car Museum <span>QUEZON CITY</span></figcaption>
-                    </figure>
-                    <div class="pcm-exhibit-aside">
-                        <p class="pcm-kicker">A LOOK INTO HISTORY</p>
-                        <h3>Vehicles that carry stories.</h3>
-                        <p>Explore an exhibition dedicated to presidential vehicles and the historical moments surrounding their use.</p>
-                        <p class="pcm-muted">More exhibition photographs and detailed vehicle information will be added as the collection content is finalized.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="pcm-section pcm-services pcm-wrap" id="pcm-services">
-            <div class="pcm-section-heading">
-                <div><p class="pcm-kicker">PLAN YOUR VISIT</p><h2>Visitor information</h2></div>
-                <span class="pcm-heading-number">02 / VISIT</span>
-            </div>
-            <div class="pcm-info-grid">
-                <div class="pcm-info-card"><span class="pcm-info-icon" aria-hidden="true">⌖</span><h3>Location</h3><p>Quezon Memorial Circle<br />Quezon City, Philippines</p></div>
-                <div class="pcm-info-card"><span class="pcm-info-icon" aria-hidden="true">◷</span><h3>Opening hours</h3><p>Schedule to be confirmed. Please check official museum announcements before visiting.</p></div>
-                <div class="pcm-info-card"><span class="pcm-info-icon" aria-hidden="true">ⓘ</span><h3>Visitor services</h3><p>Service details are tentative and will be updated once confirmed.</p></div>
-            </div>
-        </section>
-
-        <section class="pcm-section pcm-showcase" id="pcm-showcase">
-            <div class="pcm-wrap">
-                <p class="pcm-kicker">COMING SOON</p>
-                <h2>Car <em>showcase</em></h2>
-                <p>Individual presidential vehicle stories and photographs will be featured here soon.</p>
-                <div class="pcm-showcase-placeholder" aria-label="Car showcase coming soon"><span>COLLECTION IN PROGRESS</span></div>
-            </div>
-        </section>
-
-        <div class="pcm-bottom pcm-wrap">
-            <a href="@Url.Action("Index", "Home")#featured">← Back to all museums</a>
-            <a href="#pcm-title">Back to top ↑</a>
+            <nav class="pc-section-nav" aria-label="Museum page sections">
+                <a href="#pc-overview">01 Overview</a><a href="#pc-impetus">02 Impetus</a><a href="#pc-filipino">03 I Am a Filipino</a><a href="#pc-cars">04 Cars</a><a href="#pc-services">05 Services</a>
+            </nav>
         </div>
-    </div>
+    </section>
 
-    <style>
-        /* Scoped styles: these do not change the homepage or other museum pages. */
-        .pcm-page { background:#0c0b09; color:#e8dfcc; font-family:Arial,Helvetica,sans-serif; }
-        .pcm-page * { box-sizing:border-box; }
-        .pcm-page .pcm-wrap { width:min(1160px,88%); margin-inline:auto; }
-        .pcm-page .pcm-kicker { color:#bda477; font-size:10px; letter-spacing:2.5px; font-weight:700; margin:0 0 18px; }
-        .pcm-page h1,.pcm-page h2,.pcm-page h3 { font-family:Georgia,'Times New Roman',serif; font-weight:400; line-height:1.1; }
-        .pcm-hero { min-height:700px; min-height:95svh; position:relative; display:flex; align-items:center; overflow:hidden; background:#201c16; }
-        .pcm-hero-image,.pcm-hero-shade { position:absolute; inset:0; width:100%; height:100%; }
-        .pcm-hero-image { object-fit:cover; object-position:center; }
-        .pcm-hero-shade { background:linear-gradient(90deg,rgba(6,6,5,.94) 0%,rgba(6,6,5,.78) 38%,rgba(6,6,5,.22) 100%),linear-gradient(0deg,rgba(6,6,5,.7),transparent 35%); }
-        .pcm-hero-content { position:relative; z-index:1; padding:140px 0 110px; }
-        .pcm-hero h1 { font-size:clamp(54px,7.5vw,110px); letter-spacing:-2px; color:#f0e4cd; margin:0 0 25px; }
-        .pcm-lead { font-size:15px; line-height:1.9; max-width:480px; color:#d1c9ba; margin:0 0 30px; }
-        .pcm-gold-button { display:inline-flex; align-items:center; gap:25px; background:#d9bc83; color:#16130f; padding:13px 22px; font-size:12px; font-weight:700; text-decoration:none; transition:background .2s,transform .2s; }
-        .pcm-gold-button:hover { background:#f1e3c8; transform:translateY(-2px); }
-        .pcm-hero-index { position:absolute; bottom:25px; right:6%; color:#d6c6a7; font-size:10px; letter-spacing:1.5px; z-index:1; }
-        .pcm-subnav { display:flex; justify-content:center; flex-wrap:wrap; gap:30px; padding:18px 20px; border-block:1px solid #302b24; background:#12100e; }
-        .pcm-subnav a { text-decoration:none; color:#c5b8a2; font-size:11px; letter-spacing:1px; }
-        .pcm-subnav a:hover,.pcm-text-link:hover,.pcm-bottom a:hover { color:#e6c68d; }
-        .pcm-section { padding-top:105px; padding-bottom:105px; scroll-margin-top:85px; }
-        .pcm-intro { display:grid; grid-template-columns:1fr 1fr; gap:12%; align-items:start; }
-        .pcm-intro h2,.pcm-section-heading h2,.pcm-showcase h2 { color:#e9dec8; font-size:clamp(36px,4.5vw,62px); margin:0; }
-        .pcm-page em { color:#bb9c69; font-weight:400; }
-        .pcm-copy p,.pcm-exhibit-aside p,.pcm-showcase p { color:#afa89d; font-size:14px; line-height:2; margin:0 0 20px; }
-        .pcm-text-link { display:inline-block; color:#d9bc83; font-size:12px; margin-top:12px; text-decoration:none; border-bottom:1px solid #8b7654; padding-bottom:6px; }
-        .pcm-section-heading { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:42px; }
-        .pcm-heading-number { color:#7f776a; font-size:10px; letter-spacing:2px; white-space:nowrap; }
-        .pcm-exhibit { background:#14120f; }
-        .pcm-exhibit-grid { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr); gap:50px; align-items:center; }
-        .pcm-exhibit-main { margin:0; background:#201c16; }
-        .pcm-exhibit-main img { width:100%; height:440px; object-fit:cover; }
-        .pcm-exhibit-main figcaption { display:flex; justify-content:space-between; gap:12px; padding:16px 18px; font-size:11px; color:#e1d4be; }
-        .pcm-exhibit-main figcaption span { color:#968c7c; font-size:9px; letter-spacing:1px; }
-        .pcm-exhibit-aside h3 { color:#e8dec9; font-size:35px; margin:0 0 20px; }
-        .pcm-exhibit-aside .pcm-muted { color:#81796d; font-size:12px; }
-        .pcm-info-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-        .pcm-info-card { border:1px solid #383127; padding:30px; background:#14120f; min-height:215px; }
-        .pcm-info-icon { color:#d9bc83; font-size:23px; }
-        .pcm-info-card h3 { font-size:25px; margin:24px 0 12px; color:#e9dec8; }
-        .pcm-info-card p { color:#a9a094; font-size:12px; line-height:1.9; margin:0; }
-        .pcm-showcase { background:#14120f; text-align:center; }
-        .pcm-showcase p { max-width:550px; margin:20px auto 35px; }
-        .pcm-showcase-placeholder { min-height:210px; display:grid; place-items:center; border:1px dashed #443a2c; background:linear-gradient(135deg,#191612,#100f0d); color:#8d7d64; }
-        .pcm-showcase-placeholder span { font-size:11px; letter-spacing:3px; }
-        .pcm-bottom { display:flex; justify-content:space-between; gap:20px; padding-top:25px; padding-bottom:40px; }
-        .pcm-bottom a { color:#c5b8a2; text-decoration:none; font-size:12px; }
-        @@media (max-width:750px) {
-            .pcm-page .pcm-wrap { width:90%; }
-            .pcm-hero { min-height:620px; }
-            .pcm-hero h1 { font-size:clamp(46px,11vw,76px); }
-            .pcm-hero-shade { background:linear-gradient(90deg,rgba(6,6,5,.92),rgba(6,6,5,.5)); }
-            .pcm-intro,.pcm-exhibit-grid,.pcm-info-grid { grid-template-columns:1fr; gap:30px; }
-            .pcm-section { padding-top:65px; padding-bottom:65px; }
-            .pcm-section-heading { align-items:start; flex-direction:column; }
-            .pcm-exhibit-main img { height:280px; }
-            .pcm-subnav { gap:16px; }
-            .pcm-info-card { min-height:unset; }
-        }
-    </style>
+    <section class="pc-section pc-overview" id="pc-overview">
+        <div class="pc-container pc-overview-grid">
+            <div class="pc-overview-story">
+                <img class="pc-overview-image" src="@Url.Content(Model.ImageUrl)" alt="Museum display of presidential vehicles" loading="lazy" />
+                <p class="pc-label">01 — MUSEUM OVERVIEW</p>
+                <h2>From a warehouse in Pampanga<br />to the Quezon Memorial Circle</h2>
+                <div class="pc-timeline-brief">
+                    <div><b>●</b><strong>Before opening</strong><p>The cars were previously kept in a warehouse in Pampanga.</p></div>
+                    <div><b>●</b><strong>Restored and moved</strong><p>Vehicles were prepared for display so visitors could learn their history.</p></div>
+                    <div><b>●</b><strong>August 19, 2018</strong><p>The museum opened to the public.</p></div>
+                </div>
+                <div class="pc-stats">
+                    <div><strong>12</strong><small>Presidential cars</small></div><div><strong>13</strong><small>Presidents</small></div><div><strong>4</strong><small>Other historical vehicles</small></div><div><strong>16</strong><small>Vehicles in total</small></div>
+                </div>
+                <p class="pc-label">VEHICLES USED BY DIFFERENT PRESIDENTS, INCLUDING</p>
+                <div class="pc-pills"><span>Emilio Aguinaldo</span><span>Manuel L. Quezon</span><span>Manuel Roxas</span><span>Ferdinand Marcos</span><span>Corazon Aquino</span></div>
+                <p class="pc-bodycopy">These cars were part of the presidents' lives while they were in office. The collection offers a look at how presidential cars changed through the years.</p>
+                <p class="pc-label pc-space-top">WHEN YOU ARRIVE</p>
+                <ul class="pc-visit-list"><li>See vehicles used by former presidents up close.</li><li>Learn who used each car and its history.</li><li>Explore historical vehicles from different periods.</li><li>Compare older car models with newer ones.</li></ul>
+            </div>
+            <div class="pc-overview-side">
+                <div class="pc-paper-card">
+                    <p class="pc-label">MUSEUM OVERVIEW</p>
+                    <h3>Presidential Car Museum</h3>
+                    <p class="pc-paper-subtitle">Museo ng Pampangulong Sasakyan</p>
+                    <div class="pc-paper-table"><div><span>Location</span><b>Quezon Memorial Circle, Elliptical Road, Quezon City, Philippines</b></div><div><span>Contact Number</span><b>09194696987</b></div><div><span>Emails</span><b>presidentialcarmuseum@gmail.com<br />pcm@nhcp.gov.ph</b></div><div><span>Operating Hours</span><b>Tuesday to Sunday 9:00 a.m. – 5:00 p.m.</b></div><div><span>Admission Fee</span><b>Free</b></div></div>
+                    <div class="pc-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Presidential+Car+Museum+Quezon+Memorial+Circle" target="_blank" rel="noopener noreferrer">↗ Get directions</a></div>
+                    <h4>About</h4><p>The Presidential Car Museum is located at the Quezon Memorial Circle in Quezon City. It opened on August 19, 2018, allowing visitors to learn about historical presidential vehicles.</p>
+                </div>
+                <div class="pc-dark-card"><p class="pc-label">ALSO INSIDE</p><h3>Tamang Asal sa Kalsada (TASK) Central Hub</h3><p>The museum also features a road-safety learning area that introduces visitors to responsible behavior on the road.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pc-section pc-impetus" id="pc-impetus">
+        <div class="pc-container pc-impetus-layout">
+            <div class="pc-impetus-copy">
+                <p class="pc-label">02 — IMPETUS</p><h2>Architect of<br />Diplomacy</h2><h3>Carlos P. Romulo</h3>
+                <p>Carlos P. Romulo was a Filipino journalist, soldier, diplomat, and global leader who dedicated decades of his life to public service. Known as the “Voice of Freedom,” he became the first Asian president of the United Nations General Assembly.</p>
+                <div id="pc-romulo-extra" hidden><p>His writing and diplomacy helped bring Philippine perspectives to an international audience. This section introduces the person behind the museum's Romulo-related displays.</p></div>
+                <button type="button" class="pc-text-button" id="pc-romulo-toggle" aria-expanded="false" aria-controls="pc-romulo-extra">Show More +</button>
+                <div class="pc-romulo-facts"><div><b>50+ years</b><small>SERVING THE PHILIPPINES</small></div><div><b>“Voice of Freedom”</b><small>KNOWN AS</small></div><div><b>First Asian</b><small>UN GENERAL ASSEMBLY PRESIDENT</small></div></div>
+            </div>
+            <div class="pc-portrait-placeholder" role="img" aria-label="Portrait space for Carlos P. Romulo; image to be added"><span>CARLOS P. ROMULO</span><p>Portrait image pending</p></div>
+        </div>
+    </section>
+
+    <section class="pc-section pc-showcases" id="pc-showcases">
+        <div class="pc-container">
+            <div class="pc-heading-row"><div><p class="pc-label">02 — IMPETUS · SHOWCASES</p><h2>Showcases</h2></div><div class="pc-slider-nav"><span id="pc-showcase-counter">01 / 06</span><button type="button" id="pc-showcase-prev" aria-label="Previous showcase">←</button><button type="button" id="pc-showcase-next" aria-label="Next showcase">→</button></div></div>
+            <div class="pc-thumbnails" id="pc-showcase-tabs" role="tablist" aria-label="Museum showcases">
+                <button type="button" class="pc-thumb is-selected" role="tab" aria-selected="true" data-showcase="0"><span class="pc-thumb-image">01</span><small>01 &nbsp; Showcase 1</small></button>
+                <button type="button" class="pc-thumb" role="tab" aria-selected="false" data-showcase="1"><span class="pc-thumb-image">02</span><small>02 &nbsp; Showcase 2</small></button>
+                <button type="button" class="pc-thumb" role="tab" aria-selected="false" data-showcase="2"><span class="pc-thumb-image">03</span><small>03 &nbsp; Showcase 3</small></button>
+                <button type="button" class="pc-thumb" role="tab" aria-selected="false" data-showcase="3"><span class="pc-thumb-image">04</span><small>04 &nbsp; Showcase 4</small></button>
+                <button type="button" class="pc-thumb" role="tab" aria-selected="false" data-showcase="4"><span class="pc-thumb-image">05</span><small>05 &nbsp; Showcase 5</small></button>
+                <button type="button" class="pc-thumb" role="tab" aria-selected="false" data-showcase="5"><span class="pc-thumb-image">06</span><small>06 &nbsp; Showcase 6</small></button>
+            </div>
+            <div class="pc-showcase-layout">
+                <div>
+                    <div class="pc-display-image"><span id="pc-showcase-image-label">SHOWCASE 1 · PHOTO PENDING</span></div>
+                    <div class="pc-dark-card pc-showcase-description"><h3 id="pc-showcase-title">01 &nbsp; Showcase 1</h3><p id="pc-showcase-description">The display features honors and personal items associated with Carlos P. Romulo, reflecting his life in diplomacy and public service.</p><button type="button" id="pc-showcase-next-bottom" class="pc-next-showcase">NEXT SHOWCASE <strong id="pc-showcase-next-title">Showcase 2 →</strong></button></div>
+                </div>
+                <div class="pc-dark-card pc-items-panel"><div class="pc-items-heading"><span>ITEMS ON DISPLAY</span><b id="pc-item-count">10</b></div><ol id="pc-items-list"><li>Congressional Medal Award (Silver Plated)</li><li>United States Marine Corps Plaque</li><li>Carlos P. Romulo Centennial Philippine Silver Proof 500-Piso Coin</li><li>Congressional Medal Award (Gold Plated)</li><li>ASEAN Ministerial Commemorative Pen</li><li>Portrait of C. P. Romulo made from metal</li><li>Vintage World Time Desk Clock</li><li>Honorary Doctor of Humane Certificate</li><li>Plaque of Recognition from Malaysia</li><li>Vintage Swiss Clock</li></ol></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pc-section pc-filipino" id="pc-filipino">
+        <div class="pc-container pc-filipino-grid">
+            <div class="pc-paper-card"><p class="pc-label">03 — I AM A FILIPINO</p><p class="pc-label">BY CARLOS P. ROMULO</p><h2>I Am a Filipino</h2><div class="pc-paper-table"><div><span>Item</span><b>Original copy of the Philippines Herald newspaper daily</b></div><div><span>Issue date</span><b>August 16, 1941</b></div><div><span>Romulo's role</span><b>Editor and publisher</b></div><div><span>Later honor</span><b>1942 Pulitzer Prize for distinguished correspondence</b></div></div><h4>About</h4><p>The August 16, 1941 issue of the Philippines Herald featured “I Am a Filipino.” Romulo's writing reflected Filipino identity and the country's place in the world.</p></div>
+            <div class="pc-history-timeline"><p class="pc-label">THE ISSUE THAT MADE HISTORY</p><div><h3>August 16, 1941</h3><p>The Philippines Herald publishes “I Am a Filipino.”</p></div><div><h3>The following month</h3><p>Romulo continues writing about the Philippines and its people.</p></div><div><h3>1942</h3><p>Romulo receives the Pulitzer Prize for distinguished correspondence.</p></div></div>
+        </div>
+    </section>
+
+    <section class="pc-section pc-cars" id="pc-cars">
+        <div class="pc-container">
+            <p class="pc-label">PRESIDENTIAL CARS</p><h2 class="pc-car-heading">KARWAHENG APACIBLE</h2>
+            <div class="pc-car-stage"><span class="pc-car-year">1900s</span><div class="pc-car-image-pending"><span>HISTORICAL VEHICLE IMAGE PENDING</span></div></div>
+            <div class="pc-car-controls"><button type="button" id="pc-car-prev" aria-label="Previous vehicle">←</button><button type="button" id="pc-car-next" aria-label="Next vehicle">→</button><span id="pc-car-position">01 / 16</span></div>
+            <div class="pc-car-details"><div class="pc-dark-card"><p class="pc-label">PRESIDENTIAL VEHICLE COLLECTION</p><h3 id="pc-car-title">Karwaheng Apacible</h3><p id="pc-car-description">A historical carriage associated with the Apacible family. Detailed images and information for the remaining vehicles will be added when the Car Showcase is finalized.</p></div><div class="pc-dark-card"><p class="pc-label">THE COLLECTION</p><h3>Vehicle information</h3><p id="pc-car-status">01 — Karwaheng Apacible</p><p class="pc-faint">Additional photographs, specifications, and individual vehicle histories are being prepared.</p></div></div>
+        </div>
+    </section>
+
+    <section class="pc-section pc-services" id="pc-services">
+        <div class="pc-container pc-services-grid">
+            <div><p class="pc-label">05 — SERVICES</p><h2>Services</h2><div class="pc-service-cards">
+                <div class="pc-dark-card"><p class="pc-label">LOCATION</p><p>Quezon Memorial Circle, Elliptical Road, Quezon City, Philippines</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Presidential+Car+Museum+Quezon+Memorial+Circle" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div>
+                <div class="pc-dark-card"><p class="pc-label">OPERATING HOURS</p><p>Tuesday to Sunday<br />9:00 a.m. – 5:00 p.m.</p></div>
+                <div class="pc-dark-card"><p class="pc-label">CONTACT NUMBER</p><p>09194696987</p><a href="tel:09194696987">Call ↗</a></div>
+                <div class="pc-dark-card"><p class="pc-label">ADMISSION FEE</p><p>Free</p></div>
+                <div class="pc-dark-card pc-service-wide"><p class="pc-label">EMAILS</p><p>presidentialcarmuseum@gmail.com<br />pcm@nhcp.gov.ph</p><a href="mailto:presidentialcarmuseum@gmail.com">Email ↗</a></div>
+            </div>
+            <div class="pc-dark-card pc-mission"><p class="pc-label">NATIONAL HISTORICAL COMMISSION OF THE PHILIPPINES</p><h3>Mission</h3><p>The National Historical Commission of the Philippines works to promote Philippine history and cultural heritage through research, conservation, and education.</p><h3>Vision</h3><p>A society that values its history and takes pride in its cultural heritage.</p><p class="pc-faint">Visitor details shown here follow the provided design and should be confirmed with the museum before visiting.</p></div>
+        </div>
+    </section>
+</div>
+<style>
+    .pcmuseum{background:#100f0d;color:#eee3cc;font:14px/1.7 Arial,Helvetica,sans-serif}
+    .pcmuseum *{box-sizing:border-box}.pcmuseum .pc-container{width:min(1120px,88%);margin:0 auto}.pcmuseum h1,.pcmuseum h2,.pcmuseum h3,.pcmuseum h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12}.pcmuseum h2{font-size:clamp(32px,4vw,53px);margin:0 0 28px}.pcmuseum p{margin-top:0}.pcmuseum a{color:inherit}.pcmuseum button{cursor:pointer}.pcmuseum .pc-label{font-size:10px;letter-spacing:2px;font-weight:bold;color:#bfb19a;margin:0 0 18px;text-transform:uppercase}
+    .pc-hero{min-height:740px;min-height:100svh;position:relative;display:flex;align-items:center;background:#1c1b17}.pc-hero-photo,.pc-hero-overlay{position:absolute;inset:0;width:100%;height:100%}.pc-hero-photo{object-fit:cover}.pc-hero-overlay{background:linear-gradient(90deg,rgba(4,4,3,.92),rgba(5,5,4,.55) 58%,rgba(0,0,0,.23)),linear-gradient(0deg,rgba(0,0,0,.92),transparent 48%)}.pc-hero-body{position:relative;padding:145px 0 55px}.pc-hero h1{font-size:clamp(56px,7.4vw,100px);line-height:1.01;letter-spacing:-2px;margin:0 0 16px;color:#f5e8ce}.pc-subtitle{font-size:18px;color:#e3d8c7}.pc-hero-description{max-width:475px;font-size:15px;line-height:1.9;color:#e2d7c8;margin:12px 0 60px}.pc-hero-facts{border-top:1px solid #b9a98b;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:22px 0 32px;max-width:720px}.pc-hero-facts small{display:block;color:#aea498;letter-spacing:1.5px;font-size:10px;margin-bottom:8px}.pc-hero-facts strong{display:block;font-size:13px;font-weight:400;line-height:1.5}.pc-section-nav{display:flex;flex-wrap:wrap;gap:26px}.pc-section-nav a{text-decoration:none;color:#a79f93;font-size:11px}.pc-section-nav a:first-child,.pc-section-nav a:hover{color:#f2dfb8}
+    .pc-section{padding:105px 0;scroll-margin-top:25px}.pc-overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px}.pc-overview-image{width:100%;height:245px;object-fit:cover;border-radius:14px;margin-bottom:30px}.pc-overview-story h2{font-size:clamp(27px,3vw,39px)}.pc-timeline-brief{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0;border-bottom:1px solid #332f28;padding-bottom:30px}.pc-timeline-brief b{display:block;color:#ead8b7}.pc-timeline-brief strong{font-size:11px}.pc-timeline-brief p{font-size:11px;color:#a79d90;line-height:1.6;margin-top:8px}.pc-stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #342e26;margin-bottom:35px;padding:18px 0}.pc-stats div{border-right:1px solid #342e26;padding:0 12px}.pc-stats div:first-child{padding-left:0}.pc-stats div:last-child{border:0}.pc-stats strong{font:30px Georgia,serif;display:block}.pc-stats small{display:block;color:#c4b9aa;font-size:10px}.pc-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}.pc-pills span{background:#201d19;border:1px solid #353028;border-radius:25px;padding:5px 13px;font-size:10px}.pc-bodycopy,.pc-visit-list{font-size:12px;color:#c0b5a6}.pc-space-top{margin-top:26px!important}.pc-visit-list{padding-left:19px}.pc-visit-list li{margin-bottom:8px}
+    .pc-paper-card{background:#eeece7;color:#191715;border-radius:16px;padding:35px}.pc-paper-card .pc-label{color:#4e4941}.pc-paper-card h3{font-size:32px;margin:0}.pc-paper-subtitle{font-size:11px;margin:6px 0 24px}.pc-paper-table{border-block:1px solid #9c9891;padding:15px 0;margin:22px 0}.pc-paper-table>div{display:grid;grid-template-columns:33% 1fr;gap:12px;margin:10px 0;font-size:11px}.pc-paper-table b{font-weight:400;overflow-wrap:anywhere}.pc-paper-card h4{font-size:22px;margin:20px 0 10px}.pc-paper-card>p:last-child{font-size:12px;line-height:1.9}.pc-actions a,.pc-service-cards a{display:inline-block;text-decoration:none;border:1px solid currentColor;border-radius:25px;padding:6px 14px;font-size:11px}.pc-dark-card{background:#1a1816;border:1px solid #2c2823;border-radius:13px;padding:26px}.pc-dark-card h3{font-size:24px;margin:0 0 14px}.pc-dark-card p{font-size:12px;color:#c6bbab;line-height:1.9}.pc-overview-side>.pc-dark-card{margin-top:18px}
+    .pc-impetus{background:radial-gradient(ellipse at 78% 45%,#30241b,#100f0d 58%)}.pc-impetus-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;min-height:530px;align-items:center}.pc-impetus h2{font-size:clamp(46px,5vw,76px);margin-bottom:10px}.pc-impetus h3{font:14px Arial,sans-serif;margin-bottom:16px}.pc-impetus-copy>p:not(.pc-label),#pc-romulo-extra p{font-size:13px;color:#c5b8a8;max-width:450px}.pc-text-button{border:0;border-bottom:1px solid #b9a98b;background:transparent;color:#e9d9b9;padding:8px 0;font-size:12px}.pc-romulo-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;border-top:1px solid #6e6150;margin-top:25px;padding-top:18px}.pc-romulo-facts b{display:block;font:18px Georgia,serif}.pc-romulo-facts small{font-size:9px;color:#aa9f90;letter-spacing:1px}.pc-portrait-placeholder{height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7d6c59;border:1px dashed #463a2e;border-radius:10px;background:radial-gradient(ellipse at center,#34261c,#17130f 70%)}.pc-portrait-placeholder span{font:28px Georgia,serif}.pc-portrait-placeholder p{font-size:11px}
+    .pc-heading-row{display:flex;justify-content:space-between;align-items:end;gap:20px}.pc-slider-nav{display:flex;align-items:center;gap:10px}.pc-slider-nav span{font:16px Georgia,serif;margin-right:10px}.pc-slider-nav button,.pc-car-controls button{border:1px solid #9d8b6d;border-radius:50%;background:transparent;color:#e8d8b9;width:36px;height:36px}.pc-slider-nav button:hover,.pc-car-controls button:hover{background:#d9c5a3;color:#17130f}.pc-thumbnails{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:15px 0 30px}.pc-thumb{padding:0 0 8px;background:none;border:0;border-bottom:2px solid transparent;color:#b5a99a;text-align:left;min-width:0}.pc-thumb.is-selected{border-bottom-color:#e9d5ad;color:#f5e5ca}.pc-thumb-image{display:grid;place-items:center;height:80px;background:#201d19;border:1px solid #342f29;border-radius:7px;font:24px Georgia,serif;color:#685d50}.pc-thumb small{display:block;font-size:10px;margin-top:7px}.pc-showcase-layout{display:grid;grid-template-columns:1.5fr .85fr;gap:24px}.pc-display-image{min-height:315px;background:linear-gradient(135deg,#24201a,#10100f);border:1px dashed #494036;border-radius:10px;display:grid;place-items:center}.pc-display-image span{font-size:11px;letter-spacing:2px;color:#a89a83}.pc-showcase-description{margin-top:18px;min-height:215px}.pc-showcase-description h3{font-size:31px}.pc-next-showcase{border:0;border-top:1px solid #373129;padding:15px 0 0;background:transparent;color:#b8ac9b;text-align:left;width:100%;font-size:10px;letter-spacing:1px;margin-top:15px}.pc-next-showcase strong{display:block;color:#f0e0c3;font:19px Georgia,serif;letter-spacing:0}.pc-items-heading{display:flex;justify-content:space-between;border-bottom:1px solid #4a4034;padding-bottom:15px;font-size:10px;letter-spacing:1.5px}.pc-items-heading b{font:19px Georgia,serif}.pc-items-panel ol{padding-left:24px;font-size:12px;color:#cbbfaf}.pc-items-panel li{padding:11px 0;border-bottom:1px solid #322c25}
+    .pc-filipino{padding:160px 0}.pc-filipino-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:90px}.pc-filipino .pc-paper-card h2{font-size:47px;margin-bottom:25px}.pc-history-timeline>div{border-left:1px solid #bcae95;padding:0 0 40px 25px;position:relative}.pc-history-timeline>div:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#ead7b3;left:-5px;top:4px}.pc-history-timeline h3{font-size:25px;margin:0 0 7px}.pc-history-timeline p{font-size:12px;color:#baafa0}
+    .pc-car-heading{font-size:30px!important;letter-spacing:1px}.pc-car-stage{height:390px;position:relative;display:grid;place-items:center;overflow:hidden}.pc-car-year{font:clamp(130px,23vw,330px) Georgia,serif;letter-spacing:-12px;color:#38342e;line-height:1;position:absolute}.pc-car-image-pending{z-index:1;border:1px dashed #65553c;background:#181511b8;padding:45px 60px;color:#ad9674;font-size:11px;letter-spacing:2px;text-align:center}.pc-car-controls{display:flex;align-items:center;gap:9px;margin-bottom:30px}.pc-car-controls span{margin-left:auto;font-size:11px;letter-spacing:2px}.pc-car-details{display:grid;grid-template-columns:1fr 1.4fr;gap:20px}.pc-faint{color:#85796b!important}
+    .pc-services-grid{display:grid;grid-template-columns:1.3fr .8fr;gap:55px}.pc-service-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pc-service-cards .pc-dark-card{padding:22px}.pc-service-cards .pc-dark-card p:not(.pc-label){font-size:15px;color:#f1e4ce}.pc-service-wide{grid-column:1/-1}.pc-mission{align-self:start;padding:35px}.pc-mission h3{font-size:31px;margin-top:24px}.pc-mission h3:not(:first-of-type){border-top:1px solid #393129;padding-top:24px}
+    @media(max-width:850px){.pcmuseum .pc-container{width:90%}.pc-overview-grid,.pc-impetus-layout,.pc-filipino-grid,.pc-services-grid{grid-template-columns:1fr;gap:30px}.pc-showcase-layout{grid-template-columns:1fr}.pc-thumbnails{grid-template-columns:repeat(3,1fr)}.pc-section{padding:65px 0}.pc-filipino{padding:75px 0}.pc-portrait-placeholder{height:260px}.pc-hero-body{padding-top:135px}.pc-hero-facts{gap:12px}}
+    @media(max-width:540px){.pc-hero h1{font-size:49px}.pc-hero-facts{grid-template-columns:1fr 1fr}.pc-section-nav{gap:12px}.pc-overview-story h2{font-size:28px}.pc-timeline-brief{grid-template-columns:1fr}.pc-stats{grid-template-columns:repeat(2,1fr);row-gap:20px}.pc-thumbnails{grid-template-columns:repeat(2,1fr)}.pc-service-cards,.pc-car-details{grid-template-columns:1fr}.pc-service-wide{grid-column:auto}.pc-paper-card{padding:24px}.pc-paper-table>div{grid-template-columns:1fr}.pc-hero-description{margin-bottom:28px}.pc-romulo-facts{grid-template-columns:1fr 1fr}.pc-car-stage{height:240px}.pc-car-image-pending{padding:20px}}
+    @media(prefers-reduced-motion:reduce){.pcmuseum *{scroll-behavior:auto!important}}
+</style>
+@section scripts {
+<script>
+(function(){
+    var more=document.getElementById('pc-romulo-toggle'),extra=document.getElementById('pc-romulo-extra');
+    if(more&&extra){more.addEventListener('click',function(){var open=extra.hidden;extra.hidden=!open;more.setAttribute('aria-expanded',String(open));more.textContent=open?'Show Less −':'Show More +';});}
+    var tabs=Array.prototype.slice.call(document.querySelectorAll('#pc-showcase-tabs [data-showcase]'));
+    var items=[
+      ['Congressional Medal Award (Silver Plated)','United States Marine Corps Plaque','Carlos P. Romulo Centennial Philippine Silver Proof 500-Piso Coin','Congressional Medal Award (Gold Plated)','ASEAN Ministerial Commemorative Pen','Portrait of C. P. Romulo made from metal','Vintage World Time Desk Clock','Honorary Doctor of Humane Certificate','Plaque of Recognition from Malaysia','Vintage Swiss Clock']
+    ];
+    var descriptions=['The display features honors and personal items associated with Carlos P. Romulo, reflecting his life in diplomacy and public service.','Exhibition notes and item details for Showcase 2 are being prepared.','Photographs and information for Showcase 3 are pending.','Exhibition notes and item details for Showcase 4 are being prepared.','Photographs and information for Showcase 5 are pending.','Exhibition notes and item details for Showcase 6 are being prepared.'];
+    var current=0;
+    function setShowcase(n){current=(n+tabs.length)%tabs.length;tabs.forEach(function(tab,i){tab.classList.toggle('is-selected',i===current);tab.setAttribute('aria-selected',String(i===current));});document.getElementById('pc-showcase-counter').textContent=String(current+1).padStart(2,'0')+' / 06';document.getElementById('pc-showcase-title').textContent=String(current+1).padStart(2,'0')+'  Showcase '+(current+1);document.getElementById('pc-showcase-description').textContent=descriptions[current];document.getElementById('pc-showcase-image-label').textContent='SHOWCASE '+(current+1)+' · PHOTO PENDING';document.getElementById('pc-showcase-next-title').textContent='Showcase '+((current+1)%6+1)+' →';var list=document.getElementById('pc-items-list');list.innerHTML='';if(current===0){items[0].forEach(function(item){var li=document.createElement('li');li.textContent=item;list.appendChild(li);});document.getElementById('pc-item-count').textContent='10';}else{var li=document.createElement('li');li.textContent='Item list pending confirmation';list.appendChild(li);document.getElementById('pc-item-count').textContent='—';}}
+    tabs.forEach(function(tab){tab.addEventListener('click',function(){setShowcase(Number(tab.getAttribute('data-showcase')));});});
+    document.getElementById('pc-showcase-prev').addEventListener('click',function(){setShowcase(current-1);});
+    document.getElementById('pc-showcase-next').addEventListener('click',function(){setShowcase(current+1);});
+    document.getElementById('pc-showcase-next-bottom').addEventListener('click',function(){setShowcase(current+1);});
+    var car=0;
+    function setCar(n){car=(n+16)%16;document.getElementById('pc-car-position').textContent=String(car+1).padStart(2,'0')+' / 16';document.getElementById('pc-car-title').textContent=car===0?'Karwaheng Apacible':'Vehicle '+String(car+1).padStart(2,'0')+' — Coming soon';document.getElementById('pc-car-description').textContent=car===0?'A historical carriage associated with the Apacible family. Detailed images and information for the remaining vehicles will be added when the Car Showcase is finalized.':'This vehicle profile is not finalized yet. Historical details and photographs will be added after review.';document.getElementById('pc-car-status').textContent=String(car+1).padStart(2,'0')+' / 16 · '+(car===0?'Karwaheng Apacible':'Profile pending');}
+    document.getElementById('pc-car-prev').addEventListener('click',function(){setCar(car-1);});
+    document.getElementById('pc-car-next').addEventListener('click',function(){setCar(car+1);});
+})();
+</script>
+}
 }
 else
 {
     <section class="placeholder-page">
-        <p class="eyebrow">@Model.Category</p>
-        <h1>@Model.Name</h1>
-        <p>@Model.Location</p>
+        <p class="eyebrow">@Model.Category</p><h1>@Model.Name</h1><p>@Model.Location</p>
         <img class="museum-placeholder-image" src="@Url.Content(Model.ImageUrl)" alt="@Model.Name" />
         <p>Detailed historical information, visiting details, and other verified research about this museum will be added soon.</p>
         <a class="back-home" href="@Url.Action("Index", "Home")#featured">← Back to Museums</a>
