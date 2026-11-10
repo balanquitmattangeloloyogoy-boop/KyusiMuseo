@@ -378,6 +378,10 @@
 .pcmuseum .pc-car-controls button{width:42px!important;min-width:42px!important;height:42px!important;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;font-size:23px!important;line-height:1;transition:background .2s ease,color .2s ease,transform .2s ease}.pcmuseum .pc-car-controls button:hover{transform:translateY(-2px)}
     /* Keep the next section completely below the first viewport. */
     .pcmuseum .pc-hero{box-sizing:border-box;min-height:100vh;min-height:100svh;height:100vh;height:100svh}
+    /* Keep Carlos P. Romulo's entire portrait visible, like the Figma reference. */
+    .pcmuseum #pc-romulo-portrait{position:relative;min-height:540px;height:clamp(540px,52vw,720px);max-height:none;overflow:visible;align-self:end;background:transparent}
+    .pcmuseum #pc-romulo-portrait img{position:absolute;inset:auto 0 0 0;width:100%;height:100%;max-height:none;object-fit:contain;object-position:center bottom}
+    @@media(max-width:900px){.pcmuseum #pc-romulo-portrait{height:clamp(340px,70vw,560px);min-height:340px}}
 </style>
 <script>
 (function(){
