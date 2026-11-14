@@ -113,6 +113,60 @@
 .qh-modal>p:last-child{font-size:15px;line-height:1.7}
 .qh-modal-close{position:absolute;right:18px;top:15px;background:none;color:#fff;border:0;font-size:28px;cursor:pointer}
 @@media(max-width:760px){.qh-hero{padding:110px 22px 40px;min-height:100svh}.qh-hero-facts{grid-template-columns:1fr;gap:8px}.qh-hero-facts p{margin:4px 0}.qh-overview-grid{grid-template-columns:1fr}.qh-overview{padding:65px 20px}.qh-guidelines{margin-top:30px}.qh-detail-row{grid-template-columns:1fr;gap:5px}.qh-gallery{height:70vh;min-height:440px}}
+@@media(min-width:761px) and (max-width:1100px){
+.qh-hero{padding:110px 5vw 45px}
+.qh-hero h1{font-size:clamp(46px,6vw,70px)}
+.qh-overview{padding:75px 5vw}
+.qh-overview-grid{gap:35px}
+.qh-detail-row{grid-template-columns:1fr;gap:6px}
+.qh-details{padding:28px}
+}
+@@media(max-width:760px){
+.qh-page{width:100%;max-width:100%;overflow-x:clip}
+.qh-hero{height:auto;min-height:100svh;align-items:flex-end;padding:100px 20px 34px}
+.qh-hero-bg{background-position:center center;background-image:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.56) 65%,rgba(0,0,0,.3)),url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')}
+.qh-hero-content{width:100%;min-width:0}
+.qh-hero h1{font-size:clamp(34px,9vw,56px);line-height:1.08;overflow-wrap:break-word;margin:14px 0}
+.qh-intro{font-size:14px;line-height:1.55;max-width:100%}
+.qh-hero-facts{grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:18px;padding-top:14px}
+.qh-hero-facts>div:first-child{grid-column:1/-1}
+.qh-hero-facts small{font-size:9px;line-height:1.4}
+.qh-hero-facts p{font-size:12px;line-height:1.5}
+.qh-scroll-cue{margin-top:12px}
+.qh-overview{padding:60px 20px}
+.qh-overview-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+.qh-story,.qh-details{min-width:0}
+.qh-story h2{font-size:36px}
+.qh-story>p:not(.qh-kicker){font-size:15px;line-height:1.75}
+.qh-guidelines{margin-top:28px;padding:20px}
+.qh-guidelines h3{font-size:22px}
+.qh-details{padding:24px 20px;border-radius:16px}
+.qh-details h2{font-size:32px}
+.qh-detail-row{grid-template-columns:1fr;gap:6px;margin:20px 0;overflow-wrap:anywhere}
+.qh-gallery{height:75svh;min-height:430px}
+.qh-gallery-slide{background-position:center}
+.qh-gallery-caption{bottom:95px}
+.qh-gallery-caption h2{font-size:clamp(36px,9vw,54px)}
+.qh-detail-button{min-height:44px}
+.qh-gallery-controls button{width:44px;height:44px}
+.qh-modal-backdrop{padding:12px}
+.qh-modal{padding:22px 18px;max-height:calc(100svh - 24px)}
+.qh-modal h2{font-size:30px}
+}
+@@media(max-width:380px){
+.qh-hero{padding:88px 16px 24px}
+.qh-hero h1{font-size:clamp(30px,8.5vw,38px)}
+.qh-intro{font-size:13px}
+.qh-hero-facts{gap:8px 12px}
+.qh-hero-facts p{font-size:11px}
+.qh-overview{padding:50px 16px}
+.qh-gallery{min-height:400px}
+}
+@@media(max-height:650px) and (max-width:760px){
+.qh-hero{padding-top:90px;min-height:100svh}
+.qh-hero h1{font-size:clamp(30px,7.5vw,44px)}
+.qh-intro{font-size:13px}
+}
 @@media(prefers-reduced-motion:reduce){.qh-gallery-slide{transition:none}}
 </style>
 @section scripts {
