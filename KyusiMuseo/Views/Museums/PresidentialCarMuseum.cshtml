@@ -563,3 +563,74 @@ document.getElementById('pc-car-prev').addEventListener('click',function(){setCa
 document.getElementById('pc-car-next').addEventListener('click',function(){setCar(car+1);});
 })();
 </script>
+
+<style>
+.pcmuseum .pc-passport-trigger{position:fixed;bottom:22px;left:22px;z-index:1100;background:#211d1a;color:#f2e4c9;border:1px solid #a78b61;border-radius:40px;padding:12px 18px;font:600 14px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 28px #0008}
+.pcmuseum .pc-passport-trigger:hover{background:#3a3026;box-shadow:0 0 16px #b8996480}
+.pcmuseum .pc-passport-track{display:inline-block;width:56px;height:6px;margin:0 9px;border-radius:8px;background:#49322e;vertical-align:middle;overflow:hidden}
+.pcmuseum .pc-passport-fill{display:block;height:100%;width:0;background:#d7b47c;transition:width .3s}
+.pcmuseum .pc-passport-shade{position:fixed;inset:0;background:#000b;z-index:1200;display:none;align-items:center;justify-content:center;padding:18px}
+.pcmuseum .pc-passport-shade.is-open{display:flex}
+.pcmuseum .pc-passport-dialog{background:#1c1917;border:1px solid #40372e;border-radius:24px;color:#eee1cc;width:min(100%,690px);max-height:90vh;overflow:auto;padding:32px 36px;box-shadow:0 25px 80px #000b}
+.pcmuseum .pc-passport-dialog h2{font:normal clamp(27px,4vw,38px) Georgia,serif;margin:0 0 12px;color:#f0e1c5}
+.pcmuseum .pc-passport-dialog p{font-size:16px;line-height:1.6;color:#c5b9a9;margin:0 0 20px}
+.pcmuseum .pc-passport-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:24px}
+.pcmuseum .pc-passport-stamp{border:1px solid #9e865f;border-radius:17px;min-height:114px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;text-align:center;padding:12px 6px;transform:rotate(-2deg);background:#211c19}
+.pcmuseum .pc-passport-stamp:nth-child(even){transform:rotate(2deg)}
+.pcmuseum .pc-passport-stamp span{font-size:28px;filter:grayscale(1);opacity:.45}
+.pcmuseum .pc-passport-stamp strong{font-size:13px}
+.pcmuseum .pc-passport-stamp.is-earned{background:#33291f;border-color:#e5c48a}
+.pcmuseum .pc-passport-stamp.is-earned span{filter:none;opacity:1}
+.pcmuseum .pc-passport-dialog .pc-passport-status{color:#f0dfbf;font-weight:bold}
+.pcmuseum .pc-passport-close{background:transparent;color:#f3e7d4;border:1px solid #c7b899;border-radius:28px;padding:11px 22px;cursor:pointer;font-weight:bold}
+.pcmuseum .pc-passport-close:hover{background:#3a3026}
+@media(max-width:520px){.pcmuseum .pc-passport-dialog{padding:23px 17px}.pcmuseum .pc-passport-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pcmuseum .pc-passport-stamp{min-height:96px}.pcmuseum .pc-passport-trigger{left:12px;bottom:12px;padding:10px 13px}}
+</style>
+
+<button type="button" class="pc-passport-trigger" id="pc-passport-open" aria-haspopup="dialog">🎟️ Passport <span class="pc-passport-track"><span class="pc-passport-fill" id="pc-passport-fill"></span></span><span id="pc-passport-count">0/6</span></button>
+<div class="pc-passport-shade" id="pc-passport-shade">
+ <div class="pc-passport-dialog" role="dialog" aria-modal="true" aria-labelledby="pc-passport-heading" tabindex="-1" id="pc-passport-dialog">
+  <h2 id="pc-passport-heading">Your visit passport</h2>
+  <p>Explore the museum to collect stamps. Progress is saved on this device.</p>
+  <div class="pc-passport-grid">
+   <div class="pc-passport-stamp" data-stamp="arrived"><span>🏛️</span><strong>Arrived</strong></div>
+   <div class="pc-passport-stamp" data-stamp="romulo"><span>🏅</span><strong>Met Romulo</strong></div>
+   <div class="pc-passport-stamp" data-stamp="issue"><span>📰</span><strong>Read the issue</strong></div>
+   <div class="pc-passport-stamp" data-stamp="cars"><span>🚙</span><strong>View 5 cars</strong></div>
+   <div class="pc-passport-stamp" data-stamp="showcases"><span>🏅</span><strong>View 3 showcases</strong></div>
+   <div class="pc-passport-stamp" data-stamp="services"><span>🧭</span><strong>Visit services</strong></div>
+  </div>
+  <p class="pc-passport-status" id="pc-passport-status">Keep exploring to collect all six stamps!</p>
+  <button type="button" class="pc-passport-close" id="pc-passport-close">Keep exploring</button>
+ </div>
+</div>
+
+<script>
+(function(){
+ var root=document.querySelector('.pcmuseum'),shade=document.getElementById('pc-passport-shade'),dialog=document.getElementById('pc-passport-dialog');
+ if(!root||!shade)return;
+ var key='kyusimuseo-presidential-passport-v1',data={earned:{},cars:[],showcases:[]};
+ try{var saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object'){data.earned=saved.earned||{};data.cars=Array.isArray(saved.cars)?saved.cars:[];data.showcases=Array.isArray(saved.showcases)?saved.showcases:[];}}catch(e){}
+ function render(){var count=0;root.querySelectorAll('[data-stamp]').forEach(function(el){var ok=!!data.earned[el.getAttribute('data-stamp')];el.classList.toggle('is-earned',ok);if(ok)count++;});document.getElementById('pc-passport-count').textContent=count+'/6';document.getElementById('pc-passport-fill').style.width=(count/6*100)+'%';document.getElementById('pc-passport-status').textContent=count===6?"You're a Museum Curator. Come visit in person — it's free!":'You have '+count+' of 6 stamps. Keep exploring!';}
+ function save(){try{localStorage.setItem(key,JSON.stringify(data));}catch(e){}render();}
+ function earn(name){if(!data.earned[name]){data.earned[name]=true;save();}}
+ function track(list,name,value,needed){if(value===null||value===undefined)return;value=String(value);if(data[list].indexOf(value)===-1){data[list].push(value);if(data[list].length>=needed)data.earned[name]=true;save();}}
+ var open=document.getElementById('pc-passport-open'),close=document.getElementById('pc-passport-close');
+ function show(){shade.classList.add('is-open');dialog.focus();document.body.style.overflow='hidden';}
+ function hide(){shade.classList.remove('is-open');document.body.style.overflow='';open.focus();}
+ open.addEventListener('click',show);close.addEventListener('click',hide);
+ shade.addEventListener('click',function(e){if(e.target===shade)hide();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&shade.classList.contains('is-open'))hide();});
+ var targets=[['pc-overview','arrived'],['pc-impetus','romulo'],['pc-filipino','issue'],['pc-services','services']];
+ if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){var name=entry.target.getAttribute('data-passport-section');earn(name);observer.unobserve(entry.target);}});},{threshold:0.22});targets.forEach(function(pair){var el=document.getElementById(pair[0]);if(el){el.setAttribute('data-passport-section',pair[1]);observer.observe(el);}});}
+ else{targets.forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.addEventListener('click',function(){earn(pair[1]);});});}
+ var carPrev=document.getElementById('pc-car-prev'),carNext=document.getElementById('pc-car-next');
+ function recordCar(){var position=document.getElementById('pc-car-position');if(position){var match=position.textContent.match(/\d+/);if(match)track('cars','cars',match[0],5);}}
+ [carPrev,carNext].forEach(function(btn){if(btn)btn.addEventListener('click',function(){setTimeout(recordCar,0);});});
+ var carSection=document.getElementById('pc-cars');if(carSection&&'IntersectionObserver' in window){var carObserver=new IntersectionObserver(function(entries){if(entries[0].isIntersecting){recordCar();carObserver.disconnect();}},{threshold:0.15});carObserver.observe(carSection);}
+ function recordShowcase(){var selected=document.querySelector('#pc-showcase-tabs [data-showcase].is-selected');if(selected)track('showcases','showcases',selected.getAttribute('data-showcase'),3);}
+ var showcaseSection=document.getElementById('pc-showcases');
+ if(showcaseSection){showcaseSection.addEventListener('click',function(){setTimeout(recordShowcase,0);});if('IntersectionObserver' in window){var showcaseObserver=new IntersectionObserver(function(entries){if(entries[0].isIntersecting){recordShowcase();showcaseObserver.disconnect();}},{threshold:0.15});showcaseObserver.observe(showcaseSection);}}
+ render();
+})();
+</script>
