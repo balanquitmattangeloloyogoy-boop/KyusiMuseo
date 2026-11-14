@@ -95,6 +95,19 @@
 .qh-detail-footer{padding:45px 6vw;background:#16130f}
 @@media(max-width:760px){.qh-detail-header{padding:100px 22px 35px}.qh-story-slide{min-height:85svh}.qh-story-overlay{background:linear-gradient(0deg,rgba(5,5,5,.97),rgba(5,5,5,.78) 65%,rgba(5,5,5,.4))}.qh-story-content{padding:65px 22px}.qh-story-top,.qh-story-body{grid-template-columns:1fr;gap:14px}.qh-story-top h2{font-size:25px}.qh-story-top h3{font-size:23px}.qh-story-body>div{display:none}.qh-story-body p{font-size:14px}.qh-lower-story{grid-template-columns:1fr;padding:35px 22px}.qh-lower-photo{min-height:50svh}}
 
+/* Keep floor controls in normal flow below the fixed global navigation. */
+.qh-detail-page{position:relative}
+.qh-detail-header.qh-detail-header-compact{
+  margin-top:0;
+  padding-top:94px;
+  position:relative;
+  z-index:1;
+}
+.qh-detail-header-compact .qh-back{display:inline-flex;align-items:center;min-height:44px}
+.qh-detail-header-compact nav{flex-shrink:0}
+@@media(max-width:760px){
+ .qh-detail-header.qh-detail-header-compact{padding-top:92px}
+}
 /* Compact floor navigation: story one starts immediately beneath the site navbar. */
 .qh-detail-header.qh-detail-header-compact{
   padding:18px clamp(22px,6vw,100px);
