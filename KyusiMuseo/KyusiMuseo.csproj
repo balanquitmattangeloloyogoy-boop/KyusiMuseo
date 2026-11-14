@@ -172,7 +172,6 @@
     <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\Home\Contacts.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
-    <Content Include="Views\Museums\Details.cshtml" />
     <Content Include="Views\Museums\QuezonMemorialShrine.cshtml" />
     <Content Include="Views\Museums\TahananNiManuelLQuezon.cshtml" />
     <Content Include="Views\Museums\PresidentialCarMuseum.cshtml" />

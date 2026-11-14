@@ -7,25 +7,42 @@ namespace KyusiMuseo.Controllers
 {
     public class MuseumsController : Controller
     {
-        public ActionResult Details(string id)
+        public ActionResult QuezonMemorialShrine()
+        {
+            return GetMuseum("quezon-memorial-shrine", "QuezonMemorialShrine");
+        }
+
+        public ActionResult TahananNiManuelLQuezon()
+        {
+            return GetMuseum("tahanan-ni-manuel-l-quezon", "TahananNiManuelLQuezon");
+        }
+
+        public ActionResult PresidentialCarMuseum()
+        {
+            return GetMuseum("presidential-car-museum", "PresidentialCarMuseum");
+        }
+
+        public ActionResult BahayModernismo()
+        {
+            return GetMuseum("bahay-modernismo", "BahayModernismo");
+        }
+
+        public ActionResult TandangSoraWomensMuseum()
+        {
+            return GetMuseum("tandang-sora-womens-museum", "TandangSoraWomensMuseum");
+        }
+
+        private ActionResult GetMuseum(string slug, string viewName)
         {
             var museum = MuseumCatalog.GetMuseums()
-                .FirstOrDefault(m => m.Slug == id);
+                .FirstOrDefault(m => m.Slug == slug);
 
             if (museum == null)
             {
                 return HttpNotFound();
             }
 
-            switch (museum.Slug)
-            {
-                case "quezon-memorial-shrine": return View("QuezonMemorialShrine", museum);
-                case "tahanan-ni-manuel-l-quezon": return View("TahananNiManuelLQuezon", museum);
-                case "presidential-car-museum": return View("PresidentialCarMuseum", museum);
-                case "bahay-modernismo": return View("BahayModernismo", museum);
-                case "tandang-sora-womens-museum": return View("TandangSoraWomensMuseum", museum);
-                default: return HttpNotFound();
-            }
+            return View(viewName, museum);
         }
     }
 }
