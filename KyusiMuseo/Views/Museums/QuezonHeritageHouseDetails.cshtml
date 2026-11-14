@@ -8,11 +8,25 @@
     <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery" class="qh-floating-back" aria-label="Back to Heritage House">&larr; Back</a>
     @if (isUpper) {
         <div class="qh-detail-stories">
-            <article class="qh-story-slide" id="story-1">
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content"><div class="qh-story-top"><h2>01 THE QUEZON HERITAGE HOUSE</h2><h3>A Place of Refuge and Comfort</h3><h3 class="qh-story-muted">The Weekend House</h3></div>
-<div class="qh-story-body"><div></div><div class="qh-story-main"><p>Acquired in 1927, the Quezon Heritage House at 45 Gilmore Street, New Manila, served as the family's beloved “Lucky House” and weekend retreat. Located on land formerly owned by Doña Magdalena Hemady, its peaceful surroundings helped President Manuel L. Quezon recover from tuberculosis. The two-story, American Colonial-style residence is the only surviving home associated with the Quezon family, preserving their personal history and connection to Philippine independence.</p></div><div class="qh-story-secondary"><section class="qh-story-subtopic"><h4>The Weekend House</h4><p>The Quezon House, located at 45 Gilmore Street, Barangay Mariana, New Manila, was the centerpiece of the Quezon-Avanceña residential compound. Barangay Mariana, named after Doña Hemady’s daughter, covered 166 hectares. Known as the family’s “Lucky House,” it served as their peaceful weekend retreat, while they lived on Roberts Street in Pasay during weekdays, having previously rented a home in Santa Ana, Manila. The family later acquired three adjoining lots to expand their property.</p></section><section class="qh-story-subtopic"><h4>Architecture</h4><p>The Quezon house is a two story beige and white concrete affair originally built in the northeast part of New Manila. American Colonial style architecture dominated the stretch of mansions in the area.</p></section><section class="qh-story-subtopic"><h4>The Staircase</h4><p>Certain architectural elements of a house carry visible semblance from nature's forceful aesthetics creating sheer elegance and uncompromised functionality. A spiral staircase can be drawn from the twisted visual form of the shell of a snail. This technology, which was once called 'The Curve of Life', displays a unique radial arrangement of the steps where the flight curls around itself which in turn occupies a minimum amount of space. The charm of spiral staircases endures in modern architecture long after its birth in the classical period.</p></section></div></div></div>
+            <article class="qh-story-slide qh-figma-intro" id="story-1">
+  <div class="qh-figma-inner">
+    <div class="qh-figma-heading">
+      <h2>A Place of Refuge and Comfort</h2>
+      <h2>The Weekend House</h2>
+      <h2>Architecture</h2>
+    </div>
+    <div class="qh-figma-columns">
+      <div class="qh-figma-panel qh-figma-primary"><p>Acquired in 1927, the Quezon Heritage House at 45 Gilmore Street, New Manila, served as the family's beloved “Lucky House” and weekend retreat. Located on land formerly owned by Doña Magdalena Hemady, its peaceful surroundings helped President Manuel L. Quezon recover from tuberculosis. The two-story, American Colonial-style residence is the only surviving home associated with the Quezon family, preserving their personal history and connection to Philippine independence.</p></div>
+      <div class="qh-figma-panel qh-figma-muted"><p>The Quezon House, located at 45 Gilmore Street, Barangay Mariana, New Manila, was the centerpiece of the Quezon-Avanceña residential compound. Barangay Mariana, named after Doña Hemady’s daughter, covered 166 hectares. Known as the family’s “Lucky House,” it served as their peaceful weekend retreat, while they lived on Roberts Street in Pasay during weekdays, having previously rented a home in Santa Ana, Manila. The family later acquired three adjoining lots to expand their property.</p></div>
+      <div class="qh-figma-panel qh-figma-muted"><p>The Quezon house is a two story beige and white concrete affair originally built in the northeast part of New Manila. American Colonial style architecture dominated the stretch of mansions in the area.</p></div>
+    </div>
+  </div>
+</article>
+<article class="qh-story-slide qh-staircase-story">
+ <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
+ <div class="qh-story-overlay"></div>
+ <div class="qh-story-content"><div class="qh-story-top"><h2>THE STAIRCASE</h2><h3>The Curve of Life</h3><h3></h3></div>
+ <div class="qh-story-body"><div></div><div class="qh-story-main"><p>Certain architectural elements of a house carry visible semblance from nature's forceful aesthetics creating sheer elegance and uncompromised functionality. A spiral staircase can be drawn from the twisted visual form of the shell of a snail. This technology, which was once called 'The Curve of Life', displays a unique radial arrangement of the steps where the flight curls around itself which in turn occupies a minimum amount of space. The charm of spiral staircases endures in modern architecture long after its birth in the classical period.</p></div><div></div></div></div>
 </article>
 <article class="qh-story-slide" id="story-2">
 <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
@@ -104,6 +118,34 @@
 .qh-floating-back:hover,.qh-floating-back:focus-visible{background:#e8c78f;color:#17120d}
 .qh-detail-stories .qh-story-slide:first-child{min-height:100svh}
 @@media(max-width:760px){.qh-detail-page{padding-top:78px}.qh-floating-back{margin:12px 22px 16px}}
+
+/* Figma text-detail panel: three equal columns, first active and others subdued. */
+.qh-detail-page .qh-figma-intro{
+ display:block;min-height:100svh;height:auto;background:#0e0d0b;
+ color:#e7ddca;padding:0;isolation:auto;
+}
+.qh-figma-inner{width:100%;padding:32px clamp(22px,6vw,100px) 90px}
+.qh-figma-heading,.qh-figma-columns{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ column-gap:clamp(24px,4vw,72px);
+}
+.qh-figma-heading{border-bottom:1px solid rgba(222,213,198,.45);padding:0 0 30px}
+.qh-figma-heading h2{font:400 clamp(18px,1.65vw,25px)/1.3 Georgia,serif;margin:0}
+.qh-figma-heading h2:not(:first-child){color:#706b65}
+.qh-figma-columns{padding-top:26px}
+.qh-figma-panel{min-width:0}
+.qh-figma-panel p{font:400 clamp(13px,1vw,15px)/1.75 Arial,Helvetica,sans-serif;margin:0;overflow-wrap:break-word}
+.qh-figma-muted{color:#615e5a}
+@@media(max-width:760px){
+ .qh-figma-inner{padding:25px 22px 70px}
+ .qh-figma-heading,.qh-figma-columns{grid-template-columns:1fr;gap:18px}
+ .qh-figma-heading{padding-bottom:20px}
+ .qh-figma-heading h2:not(:first-child){display:none}
+ .qh-figma-columns{padding-top:22px}
+ .qh-figma-panel p{font-size:14px}
+ .qh-figma-muted{color:#aaa39a}
+}
+
 /* Normal scrolling with subtle reveal animations; no scroll locking. */
 .qh-story-slide .qh-story-top,
 .qh-story-slide .qh-story-main,
