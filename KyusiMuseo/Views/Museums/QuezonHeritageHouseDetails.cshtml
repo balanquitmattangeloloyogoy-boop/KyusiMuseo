@@ -5,7 +5,7 @@
     var isUpper = floor == "upper";
 }
 <main class="qh-detail-page">
-    <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery" class="qh-floating-back" aria-label="Back to Heritage House" onclick="if (window.history.length > 1 &amp;&amp; document.referrer &amp;&amp; new URL(document.referrer).origin === window.location.origin) { window.history.back(); return false; }">&larr; Back</a>
+    <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery" class="qh-floating-back" aria-label="Back to Heritage House">&larr; Back</a>
     @if (isUpper) {
         <div class="qh-detail-stories">
             <article class="qh-story-slide qh-figma-intro qh-scroll-story" id="story-1" data-steps="3"><div class="qh-intro-photo" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div><div class="qh-intro-shade"></div>
