@@ -5,10 +5,7 @@
     var isUpper = floor == "upper";
 }
 <main class="qh-detail-page">
-    <header class="qh-detail-header qh-detail-header-compact">
-        <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery" class="qh-back">&larr; Back to Heritage House</a>
-        <nav aria-label="Floor selection"><a class="@(isUpper ? "selected" : "")" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "upper" })">Upper Floor</a><a class="@(!isUpper ? "selected" : "")" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "lower" })">Lower Floor</a></nav>
-    </header>
+    <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery" class="qh-floating-back" aria-label="Back to Heritage House">&larr; Back</a>
     @if (isUpper) {
         <div class="qh-detail-stories">
             <article class="qh-story-slide" id="story-1">
@@ -54,7 +51,6 @@
             <div class="qh-lower-copy"><span class="qh-eyebrow">THE QUEZON HERITAGE HOUSE</span><h2>Explore the Lower Floor</h2><p>The lower floor introduces visitors to the preserved spaces, furniture, and everyday life of the Quezon family. Explore the interior and learn more about the family's history at the heritage house.</p><a href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "upper" })">Continue to the Upper Floor &rarr;</a></div>
         </section>
     }
-    <footer class="qh-detail-footer"><a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery">&larr; Return to museum overview</a></footer>
 </main>
 <style>
 .qh-detail-page{background:#0d0c0b;color:#f0e2c9;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
@@ -95,41 +91,19 @@
 .qh-detail-footer{padding:45px 6vw;background:#16130f}
 @@media(max-width:760px){.qh-detail-header{padding:100px 22px 35px}.qh-story-slide{min-height:85svh}.qh-story-overlay{background:linear-gradient(0deg,rgba(5,5,5,.97),rgba(5,5,5,.78) 65%,rgba(5,5,5,.4))}.qh-story-content{padding:65px 22px}.qh-story-top,.qh-story-body{grid-template-columns:1fr;gap:14px}.qh-story-top h2{font-size:25px}.qh-story-top h3{font-size:23px}.qh-story-body>div{display:none}.qh-story-body p{font-size:14px}.qh-lower-story{grid-template-columns:1fr;padding:35px 22px}.qh-lower-photo{min-height:50svh}}
 
-/* The global site header is absolute and occupies the first 80px.
-   Reserve that space BEFORE the floor toolbar so links cannot overlap. */
+/* Single unobtrusive back button; no extra top or bottom bars. */
 .qh-detail-page{position:relative}
-.qh-detail-header.qh-detail-header-compact{
-  position:relative;
-  z-index:2;
-  padding:96px clamp(22px,6vw,100px) 16px;
-  min-height:0;
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  gap:14px 24px;
-  flex-wrap:wrap;
-  background:#16130f;
+.qh-floating-back{
+ position:absolute;top:98px;left:clamp(22px,6vw,100px);z-index:5;
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:9px 17px;border:1px solid rgba(232,199,143,.7);
+ border-radius:24px;background:rgba(16,13,10,.82);
+ color:#f0d6a7;text-decoration:none;font-size:14px;
+ transition:background .2s ease,color .2s ease;
 }
-.qh-detail-header-compact .qh-back{
-  display:inline-flex;
-  align-items:center;
-  min-height:44px;
-  line-height:1.4;
-}
-.qh-detail-header.qh-detail-header-compact nav{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:10px;
-  margin:0;
-}
-.qh-detail-header-compact nav a{padding:10px 16px}
-.qh-detail-stories .qh-story-slide:first-child{min-height:calc(100svh - 156px)}
-@@media(max-width:760px){
- .qh-detail-header.qh-detail-header-compact{padding:90px 22px 18px;align-items:stretch}
- .qh-detail-header.qh-detail-header-compact nav{width:100%}
- .qh-detail-header-compact nav a{flex:1;text-align:center}
-}
+.qh-floating-back:hover,.qh-floating-back:focus-visible{background:#e8c78f;color:#17120d}
+.qh-detail-stories .qh-story-slide:first-child{min-height:100svh}
+@@media(max-width:760px){.qh-floating-back{top:88px;left:22px}}
 /* Normal scrolling with subtle reveal animations; no scroll locking. */
 .qh-story-slide .qh-story-top,
 .qh-story-slide .qh-story-main,
