@@ -577,6 +577,36 @@ html:has(.qh-detail-page) body > main {overflow:visible!important;}
  .qh-lower-photo{min-height:45svh}
 }
 
+
+/* Full-screen story sections on every viewport; content may grow when needed. */
+.qh-detail-page .qh-detail-stories > .qh-scroll-story{
+ min-height:100vh!important;
+ min-height:100svh!important;
+ height:auto!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ width:100%!important;
+}
+.qh-detail-page .qh-detail-stories > .qh-scroll-story:first-child{
+ min-height:100vh!important;
+ min-height:100svh!important;
+}
+.qh-detail-page .qh-detail-stories > .qh-scroll-story > .qh-scroll-stage{
+ width:100%!important;
+ flex:0 0 auto;
+}
+.qh-detail-page .qh-detail-stories > .qh-scroll-story .qh-story-background,
+.qh-detail-page .qh-detail-stories > .qh-scroll-story .qh-intro-photo{
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+ background-position:center center!important;
+}
+@supports (height:100dvh){
+ .qh-detail-page .qh-detail-stories > .qh-scroll-story,
+ .qh-detail-page .qh-detail-stories > .qh-scroll-story:first-child{min-height:100dvh!important}
+}
+
 </style>
 
 <script>
