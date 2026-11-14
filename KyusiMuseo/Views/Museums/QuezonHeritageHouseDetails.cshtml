@@ -494,6 +494,89 @@ html:has(.qh-detail-page) body > main {overflow:visible!important;}
    padding-bottom:clamp(36px,5vh,70px)!important;
  }
 }
+
+/* Responsive layout: desktop 3 columns, tablet 2, phone 1. */
+.qh-detail-page{width:100%;max-width:100%;overflow-x:clip!important}
+.qh-detail-page .qh-scroll-story{width:100%;min-width:0}
+.qh-detail-page .qh-scroll-story .qh-scroll-stage{max-width:100%;min-width:0}
+.qh-detail-page .qh-scroll-story .qh-story-top > *,
+.qh-detail-page .qh-scroll-story .qh-story-body > *,
+.qh-detail-page .qh-figma-heading > *,
+.qh-detail-page .qh-figma-columns > *{min-width:0;overflow-wrap:anywhere}
+.qh-detail-page .qh-scroll-story p{overflow-wrap:break-word;hyphens:auto}
+.qh-floating-back{min-height:44px;max-width:calc(100% - 32px)}
+@@media (min-width:761px) and (max-width:1100px){
+ .qh-detail-page .qh-scroll-story .qh-story-top,
+ .qh-detail-page .qh-scroll-story .qh-story-body{grid-template-columns:26% minmax(0,1fr) minmax(0,1fr);gap:22px}
+ .qh-detail-page .qh-scroll-story .qh-story-top h2{font-size:clamp(19px,2.5vw,28px)}
+ .qh-detail-page .qh-scroll-story .qh-story-top h3{font-size:clamp(18px,2.3vw,24px)}
+ .qh-detail-page .qh-scroll-story .qh-story-body p{font-size:14px;line-height:1.7}
+ .qh-detail-page .qh-figma-heading,.qh-detail-page .qh-figma-columns{gap:22px}
+}
+@@media (max-width:760px){
+ .qh-detail-page{padding-top:76px!important}
+ .qh-floating-back{margin:10px 18px 12px!important}
+ .qh-detail-page .qh-scroll-story{min-height:100svh!important;display:flex!important;flex-direction:column;justify-content:center}
+ .qh-detail-page .qh-scroll-story:first-child{min-height:calc(100svh - 145px)!important}
+ .qh-detail-page .qh-scroll-story .qh-scroll-stage{
+   min-height:0!important;height:auto!important;
+   padding:38px 22px 55px!important;display:block!important
+ }
+ .qh-detail-page .qh-scroll-story .qh-story-content,
+ .qh-detail-page .qh-scroll-story .qh-figma-inner{padding:38px 22px 55px!important}
+ .qh-detail-page .qh-scroll-story .qh-story-top,
+ .qh-detail-page .qh-scroll-story .qh-story-body{grid-template-columns:1fr 1fr!important;gap:18px!important}
+ .qh-detail-page .qh-scroll-story .qh-story-top h2{grid-column:1/-1;font-size:clamp(22px,4vw,30px)}
+ .qh-detail-page .qh-scroll-story .qh-story-top h3{font-size:clamp(18px,3vw,23px)}
+ .qh-detail-page .qh-scroll-story .qh-story-body>div:first-child{display:none!important}
+ .qh-detail-page .qh-scroll-story .qh-story-body p{font-size:14px;line-height:1.7}
+ .qh-detail-page .qh-figma-heading,.qh-detail-page .qh-figma-columns{grid-template-columns:1fr 1fr!important;gap:18px!important}
+ .qh-detail-page .qh-figma-heading h2{font-size:clamp(18px,3vw,23px)}
+ .qh-detail-page .qh-figma-panel p{font-size:14px;line-height:1.7}
+ .qh-detail-page .qh-figma-intro .qh-intro-shade,
+ .qh-detail-page .qh-scroll-story .qh-story-overlay{background:rgba(5,5,5,.83)!important}
+}
+@@media (max-width:560px){
+ .qh-detail-page{padding-top:68px!important}
+ .qh-detail-page .qh-scroll-story{min-height:100svh!important;justify-content:flex-start}
+ .qh-detail-page .qh-scroll-story:first-child{min-height:calc(100svh - 130px)!important}
+ .qh-detail-page .qh-scroll-story .qh-story-content,
+ .qh-detail-page .qh-scroll-story .qh-figma-inner,
+ .qh-detail-page .qh-scroll-story .qh-scroll-stage{padding:34px 18px 54px!important}
+ .qh-detail-page .qh-scroll-story .qh-story-top,
+ .qh-detail-page .qh-scroll-story .qh-story-body,
+ .qh-detail-page .qh-figma-heading,
+ .qh-detail-page .qh-figma-columns{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ .qh-detail-page .qh-scroll-story .qh-story-top h2,
+ .qh-detail-page .qh-scroll-story .qh-story-top h3,
+ .qh-detail-page .qh-scroll-story .qh-story-main,
+ .qh-detail-page .qh-scroll-story .qh-story-secondary,
+ .qh-detail-page .qh-figma-heading h2,
+ .qh-detail-page .qh-figma-panel{
+   grid-column:auto!important;grid-row:auto!important;
+   display:block!important;opacity:1!important;visibility:visible!important;
+   transform:none!important
+ }
+ .qh-detail-page .qh-scroll-story .qh-story-top{gap:12px!important}
+ .qh-detail-page .qh-scroll-story .qh-story-top h2{font-size:clamp(23px,6vw,30px)}
+ .qh-detail-page .qh-scroll-story .qh-story-top h3,
+ .qh-detail-page .qh-figma-heading h2{font-size:clamp(20px,5vw,25px)}
+ .qh-detail-page .qh-scroll-story .qh-story-body{padding-top:22px;gap:22px!important}
+ .qh-detail-page .qh-scroll-story .qh-story-body p,
+ .qh-detail-page .qh-figma-panel p{font-size:14px;line-height:1.75}
+ .qh-detail-page .qh-figma-heading{border:0;padding-bottom:0}
+ .qh-detail-page .qh-figma-columns{padding-top:18px}
+ .qh-detail-page .qh-figma-heading h2:not(:first-child){display:block!important}
+ .qh-detail-page .qh-scroll-story .qh-story-secondary h4{display:none!important}
+ .qh-detail-page .qh-scroll-story .qh-story-top h3:empty{display:none!important}
+ .qh-detail-page .qh-figma-intro .qh-intro-shade,
+ .qh-detail-page .qh-scroll-story .qh-story-overlay{background:rgba(5,5,5,.87)!important}
+ .qh-detail-page .qh-scroll-story .qh-story-background,
+ .qh-detail-page .qh-scroll-story .qh-intro-photo{background-position:center!important}
+ .qh-lower-story{grid-template-columns:1fr!important;padding:30px 18px!important}
+ .qh-lower-photo{min-height:45svh}
+}
+
 </style>
 
 <script>
