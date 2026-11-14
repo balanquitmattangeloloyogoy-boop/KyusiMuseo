@@ -47,55 +47,15 @@
 
     <section class="qh-gallery" id="qh-gallery" aria-label="Heritage House floors">
         <div class="qh-gallery-slide is-active" data-floor="upper" style="background-image:linear-gradient(0deg,rgba(0,0,0,.68),transparent 58%),url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')">
-            <div class="qh-gallery-caption"><p class="qh-kicker">02 &mdash; EXPLORE THE HOUSE</p><h2>UPPER FLOOR</h2><button type="button" class="qh-detail-button" data-detail="upper">View details <span aria-hidden="true">&rarr;</span></button></div>
+            <div class="qh-gallery-caption"><p class="qh-kicker">02 &mdash; EXPLORE THE HOUSE</p><h2>UPPER FLOOR</h2><a class="qh-detail-button" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "upper" })">View details <span aria-hidden="true">&rarr;</span></a></div>
         </div>
         <div class="qh-gallery-slide" data-floor="lower" style="background-image:linear-gradient(0deg,rgba(0,0,0,.68),transparent 58%),url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')">
-            <div class="qh-gallery-caption"><p class="qh-kicker">02 &mdash; EXPLORE THE HOUSE</p><h2>LOWER FLOOR</h2><button type="button" class="qh-detail-button" data-detail="lower">View details <span aria-hidden="true">&rarr;</span></button></div>
+            <div class="qh-gallery-caption"><p class="qh-kicker">02 &mdash; EXPLORE THE HOUSE</p><h2>LOWER FLOOR</h2><a class="qh-detail-button" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "lower" })">View details <span aria-hidden="true">&rarr;</span></a></div>
         </div>
         <div class="qh-gallery-controls"><button type="button" id="qh-prev" aria-label="Previous floor">&#8592;</button><span id="qh-slide-count">01 / 02</span><button type="button" id="qh-next" aria-label="Next floor">&#8594;</button></div>
     </section>
 
 
-    <section class="qh-story-viewer" id="qh-story-viewer" aria-label="Upper floor historical stories" hidden>
-        <div class="qh-story-viewer-bar"><span>QUEZON HERITAGE HOUSE &mdash; UPPER FLOOR</span><button type="button" id="qh-story-close" aria-label="Return to floor gallery">Close &times;</button></div>
-        <div class="qh-story-stage" aria-live="polite"><article class="qh-story-slide is-active" data-story-index="0" aria-hidden="false" >
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content"><div class="qh-story-top"><h2>01 THE QUEZON HERITAGE HOUSE</h2><h3>A Place of Refuge and Comfort</h3><h3 class="qh-story-muted">The Weekend House</h3></div>
-<div class="qh-story-body"><div></div><p>Acquired in 1927, the Quezon Heritage House at 45 Gilmore Street, New Manila, served as the family's beloved Lucky House and weekend retreat. Its peaceful surroundings helped President Manuel L. Quezon recover from tuberculosis. The American Colonial-style home preserves the family's history and connection to Philippine independence.</p><p class="qh-story-muted">The Quezon family spent peaceful weekends at the house, away from their public duties.</p></div></div>
-</article>
-<article class="qh-story-slide" data-story-index="1" aria-hidden="true" hidden>
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content"><div class="qh-story-top"><h2>02 FAMILY TIME</h2><h3>Family Time</h3><h3 class="qh-story-muted">Ilong, Ilong, Ilong</h3></div>
-<div class="qh-story-body"><div></div><p>Despite his busy life, President Manuel L. Quezon valued family time. He enjoyed listening to his daughters read, playing with his son Nonong, and dancing with Doña Aurora.</p><p class="qh-story-muted">The family also enjoyed simple games and traditions during their time together.</p></div></div>
-</article>
-<article class="qh-story-slide" data-story-index="2" aria-hidden="true" hidden>
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content"><div class="qh-story-top"><h2>03 DOÑA AURORA</h2><h3>Doña Aurora</h3><h3 class="qh-story-muted">A Lasting Legacy</h3></div>
-<div class="qh-story-body"><div></div><p>Doña Aurora Aragon Quezon, the Philippines' First Lady, supported President Quezon and played an important role in the country's journey toward independence. She enjoyed embroidery, literature, music, and teaching her children.</p><p class="qh-story-muted">Her dedication to family and public service remains an important part of the Quezon family's story.</p></div></div>
-</article>
-<article class="qh-story-slide" data-story-index="3" aria-hidden="true" hidden>
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content"><div class="qh-story-top"><h2>04 NEW MANILA: THEN &amp; NOW</h2><h3>New Manila: Then &amp; Now</h3><h3 class="qh-story-muted">The Commonwealth</h3></div>
-<div class="qh-story-body"><div></div><p>In 1927, the Quezon family acquired a house on Gilmore Street in New Manila. Its peaceful surroundings helped President Quezon recover from illness. The neighborhood has changed over time, but the home remains an important part of its history.</p><p class="qh-story-muted">President Quezon led the Philippine Commonwealth during the country's transition toward independence.</p></div></div>
-</article>
-<article class="qh-story-slide" data-story-index="4" aria-hidden="true" hidden>
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content"><div class="qh-story-top"><h2>05 KITCHEN &amp; FOOD TRADITION</h2><h3>Kitchen &amp; Food Tradition</h3><h3 class="qh-story-muted">Cocido Español</h3></div>
-<div class="qh-story-body"><div></div><p>Despite being president, Manuel L. Quezon preferred simple Filipino meals. His favorites included cocido español, salted eggs with tomatoes, grilled fish, adobo, sinigang, paksiw, and tinute. He also enjoyed coffee, hot chocolate, and afternoon tea.</p><p class="qh-story-muted">A rich stew with meat and vegetables that was part of the family's food traditions.</p></div></div>
-</article>
-<article class="qh-story-slide" data-story-index="5" aria-hidden="true" hidden>
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content"><div class="qh-story-top"><h2>06 TUBERCULOSIS AND ITS AGE</h2><h3>Tuberculosis and Its Age</h3><h3 class="qh-story-muted">MLQ and His Sickness</h3></div>
-<div class="qh-story-body"><div></div><p>Tuberculosis is an infectious disease that primarily affects the lungs. Before modern antibiotics, rest, nutrition, and fresh air were common parts of treatment. President Manuel L. Quezon died from tuberculosis in Saranac Lake, New York.</p><p class="qh-story-muted">Quezon continued his work despite illness, with support from his family.</p></div></div>
-</article></div>
-        <nav class="qh-story-controls" aria-label="Story navigation"><button type="button" id="qh-story-prev" aria-label="Previous story">&larr; Previous</button><span id="qh-story-counter">01 / 06</span><button type="button" id="qh-story-next" aria-label="Next story">Next &rarr;</button></nav>
-    </section>
     <div class="qh-modal-backdrop" id="qh-modal" hidden>
         <div class="qh-modal" role="dialog" aria-modal="true" aria-labelledby="qh-modal-title" tabindex="-1">
             <button type="button" class="qh-modal-close" id="qh-modal-close" aria-label="Close details">&times;</button>
@@ -141,7 +101,7 @@
 .qh-gallery-slide.is-active{opacity:1;visibility:visible}
 .qh-gallery-caption{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);text-align:center;width:90%;color:#fff1d5}
 .qh-gallery-caption h2{font-size:clamp(38px,5vw,66px);margin:10px 0 18px}
-.qh-detail-button{border:0;background:#e9c68c;color:#16120d;border-radius:8px;padding:14px 25px;font-weight:bold;cursor:pointer}
+.qh-detail-button{display:inline-block;text-decoration:none;border:0;background:#e9c68c;color:#16120d;border-radius:8px;padding:14px 25px;font-weight:bold;cursor:pointer}
 .qh-detail-button:hover{background:#fff0cf}
 .qh-gallery-controls{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:20px;align-items:center;z-index:2}
 .qh-gallery-controls button{border:1px solid #e6d3b3;background:#15120eb0;color:#f6e6cb;border-radius:50%;width:36px;height:36px;cursor:pointer}
@@ -210,31 +170,6 @@
 }
 @@media(prefers-reduced-motion:reduce){.qh-gallery-slide{transition:none}}
 
-/* User-controlled Upper Floor historical story */
-.qh-story-viewer[hidden],.qh-story-slide[hidden]{display:none!important}
-.qh-story-viewer{position:relative;background:#0e0d0b;color:#f3e4c9}
-.qh-story-viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px clamp(20px,5vw,85px);background:#14120f;font-size:11px;letter-spacing:1.6px}
-.qh-story-viewer-bar button{border:1px solid #9d8766;border-radius:22px;background:transparent;color:#f3e4c9;padding:9px 16px;cursor:pointer}
-.qh-story-stage{position:relative;min-height:80svh}
-.qh-story-slide{position:relative;min-height:80svh;isolation:isolate;animation:qhStoryEnter .6s ease both}
-.qh-story-background,.qh-story-overlay{position:absolute;inset:0;z-index:-2}
-.qh-story-background{background-size:cover;background-position:center}
-.qh-story-overlay{z-index:-1;background:linear-gradient(90deg,rgba(7,7,7,.25),rgba(7,7,7,.85) 43%,rgba(7,7,7,.94))}
-.qh-story-content{padding:clamp(55px,8vh,110px) clamp(24px,5vw,85px);width:100%}
-.qh-story-top,.qh-story-body{display:grid;grid-template-columns:30% minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,50px)}
-.qh-story-top{padding-bottom:25px;border-bottom:1px solid #e8d7ba80}
-.qh-story-top h2{font:600 clamp(22px,2.3vw,34px)/1.2 Georgia,serif;margin:0}
-.qh-story-top h3{font:400 clamp(20px,2vw,30px)/1.3 Georgia,serif;margin:0}
-.qh-story-body{padding-top:34px}
-.qh-story-body p{font-size:clamp(14px,1.2vw,17px);line-height:1.85;margin:0}
-.qh-story-muted{opacity:.48}
-.qh-story-controls{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,60px);padding:18px;background:#14120f}
-.qh-story-controls button{border:1px solid #b89b6d;border-radius:25px;background:transparent;color:#f4e3c8;padding:12px 18px;min-height:44px;cursor:pointer}
-.qh-story-controls button:hover,.qh-story-viewer-bar button:hover{background:#e9c68c;color:#17120d}
-.qh-story-controls span{font-size:13px;letter-spacing:2px;white-space:nowrap}
-@@keyframes qhStoryEnter{from{opacity:.3;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
-@@media(max-width:760px){.qh-story-stage,.qh-story-slide{min-height:70svh}.qh-story-overlay{background:linear-gradient(0deg,rgba(5,5,5,.97),rgba(5,5,5,.78) 60%,rgba(5,5,5,.25))}.qh-story-content{padding:55px 22px 70px}.qh-story-top{grid-template-columns:1fr;gap:12px}.qh-story-top h2{font-size:25px}.qh-story-top h3{font-size:23px}.qh-story-body{grid-template-columns:1fr;gap:14px;padding-top:25px}.qh-story-body>div{display:none}.qh-story-body p{font-size:14px}.qh-story-controls{gap:12px}.qh-story-controls button{padding:10px 12px;font-size:12px}.qh-story-viewer-bar{font-size:9px;letter-spacing:.7px}}
-@@media(prefers-reduced-motion:reduce){.qh-story-slide{animation:none}}
 </style>
 @section scripts {
 <script>
@@ -245,30 +180,7 @@
     document.getElementById('qh-prev').addEventListener('click',function(){show(current-1);});
     document.getElementById('qh-next').addEventListener('click',function(){show(current+1);});
 
-    var storySlides=document.querySelectorAll('.qh-story-slide'),storyIndex=0;
-    function setStory(index){
-        storyIndex=(index+storySlides.length)%storySlides.length;
-        storySlides.forEach(function(slide,i){var active=i===storyIndex;slide.hidden=!active;slide.setAttribute('aria-hidden',active?'false':'true');slide.classList.toggle('is-active',active);});
-        document.getElementById('qh-story-counter').textContent=('0'+(storyIndex+1)).slice(-2)+' / 06';
-    }
-    document.getElementById('qh-story-prev').addEventListener('click',function(){setStory(storyIndex-1);});
-    document.getElementById('qh-story-next').addEventListener('click',function(){setStory(storyIndex+1);});
-    document.getElementById('qh-story-close').addEventListener('click',function(){document.getElementById('qh-story-viewer').hidden=true;document.getElementById('qh-gallery').scrollIntoView({behavior:'smooth'});});
     function close(){modal.hidden=true;document.body.style.overflow='';}
-    document.querySelectorAll('.qh-detail-button').forEach(function(button){button.addEventListener('click',function(){
-        var upper=button.getAttribute('data-detail')==='upper';
-        if(upper){
-            var viewer=document.getElementById('qh-story-viewer');
-            viewer.hidden=false;
-            setStory(0);
-            viewer.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-            return;
-        }
-        document.getElementById('qh-modal-title').textContent=upper?'Upper Floor':'Lower Floor';
-        document.getElementById('qh-modal-image').src=upper?'@Url.Content("~/Content/images/quezon-heritage-upper.png")':'@Url.Content("~/Content/images/quezon-heritage-lower.png")';
-        document.getElementById('qh-modal-copy').textContent=upper?'Explore the upper floor of the Quezon Heritage House and its preserved architectural details.':'Explore the lower floor, furnished living spaces, and the history of the Quezon family home.';
-        modal.hidden=false;document.body.style.overflow='hidden';document.querySelector('.qh-modal').focus();
-    });});
     document.getElementById('qh-modal-close').addEventListener('click',close);
     modal.addEventListener('click',function(e){if(e.target===modal)close();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close();});
