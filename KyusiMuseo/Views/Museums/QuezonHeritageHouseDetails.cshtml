@@ -5,9 +5,8 @@
     var isUpper = floor == "upper";
 }
 <main class="qh-detail-page">
-    <header class="qh-detail-header">
+    <header class="qh-detail-header qh-detail-header-compact">
         <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery" class="qh-back">&larr; Back to Heritage House</a>
-        <div><span class="qh-eyebrow">QUEZON HERITAGE HOUSE</span><h1>@(isUpper ? "Upper Floor" : "Lower Floor")</h1><p>Scroll to explore the history and stories of the Quezon family.</p></div>
         <nav aria-label="Floor selection"><a class="@(isUpper ? "selected" : "")" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "upper" })">Upper Floor</a><a class="@(!isUpper ? "selected" : "")" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "lower" })">Lower Floor</a></nav>
     </header>
     @if (isUpper) {
@@ -96,6 +95,25 @@
 .qh-detail-footer{padding:45px 6vw;background:#16130f}
 @@media(max-width:760px){.qh-detail-header{padding:100px 22px 35px}.qh-story-slide{min-height:85svh}.qh-story-overlay{background:linear-gradient(0deg,rgba(5,5,5,.97),rgba(5,5,5,.78) 65%,rgba(5,5,5,.4))}.qh-story-content{padding:65px 22px}.qh-story-top,.qh-story-body{grid-template-columns:1fr;gap:14px}.qh-story-top h2{font-size:25px}.qh-story-top h3{font-size:23px}.qh-story-body>div{display:none}.qh-story-body p{font-size:14px}.qh-lower-story{grid-template-columns:1fr;padding:35px 22px}.qh-lower-photo{min-height:50svh}}
 
+/* Compact floor navigation: story one starts immediately beneath the site navbar. */
+.qh-detail-header.qh-detail-header-compact{
+  padding:18px clamp(22px,6vw,100px);
+  min-height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  background:#16130f;
+}
+.qh-detail-header-compact nav{margin:0}
+.qh-detail-header-compact nav a{padding:10px 16px}
+.qh-detail-stories .qh-story-slide:first-child{min-height:calc(100svh - 76px)}
+@@media(max-width:760px){
+ .qh-detail-header.qh-detail-header-compact{padding:14px 22px;min-height:0;gap:12px}
+ .qh-detail-header-compact nav{width:100%}
+ .qh-detail-header-compact nav a{flex:1;text-align:center}
+}
 /* Normal scrolling with subtle reveal animations; no scroll locking. */
 .qh-story-slide .qh-story-top,
 .qh-story-slide .qh-story-main,
