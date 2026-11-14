@@ -365,4 +365,16 @@
  filter:none!important;transform:none!important;transition:none!important;
 }
 .qh-detail-page .qh-scroll-story .qh-story-secondary h4{display:none!important}
+
+/* Force all three Figma columns to full opacity, including their headings. */
+.qh-detail-page .qh-figma-intro .qh-figma-heading > h2,
+.qh-detail-page .qh-figma-intro .qh-figma-heading > h2:not(:first-child),
+.qh-detail-page .qh-figma-intro .qh-figma-columns > .qh-figma-panel,
+.qh-detail-page .qh-figma-intro .qh-figma-columns > .qh-figma-panel p,
+.qh-detail-page .qh-figma-intro .qh-figma-muted,
+.qh-detail-page .qh-figma-intro .qh-figma-muted p{
+ color:#f0e2c9!important;opacity:1!important;visibility:visible!important;
+ -webkit-text-fill-color:#f0e2c9!important;filter:none!important;
+ text-shadow:none!important;
+}
 </style>
