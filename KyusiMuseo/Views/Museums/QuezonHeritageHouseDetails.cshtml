@@ -647,6 +647,26 @@ html:has(.qh-detail-page) body > main {overflow:visible!important;}
  }
 }
 
+
+/* Detail page: remove empty band beneath the shared navigation. */
+.qh-detail-page{padding-top:0!important;margin-top:0!important;position:relative!important}
+.qh-detail-page > .qh-floating-back{
+ position:absolute!important;top:16px!important;right:clamp(20px,5vw,90px)!important;
+ left:auto!important;margin:0!important;z-index:30!important;
+ background:rgba(12,10,8,.85)!important;
+ border:1px solid #d9b87d!important;border-radius:30px!important;
+ padding:11px 20px!important;display:inline-flex!important;align-items:center!important;
+ text-decoration:none!important;color:#f0d9ac!important;
+}
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story:first-child > .qh-scroll-stage{
+ padding-top:clamp(92px,12vh,120px)!important;
+}
+@@media(max-width:760px){
+ .qh-detail-page > .qh-floating-back{top:12px!important;right:18px!important}
+ .qh-detail-page .qh-detail-stories > article.qh-scroll-story:first-child > .qh-scroll-stage{
+  padding-top:85px!important;
+ }
+}
 </style>
 
 <script>
