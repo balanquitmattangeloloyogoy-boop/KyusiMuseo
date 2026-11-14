@@ -95,4 +95,61 @@
 .qh-lower-copy a{color:#e8c78f}
 .qh-detail-footer{padding:45px 6vw;background:#16130f}
 @@media(max-width:760px){.qh-detail-header{padding:100px 22px 35px}.qh-story-slide{min-height:85svh}.qh-story-overlay{background:linear-gradient(0deg,rgba(5,5,5,.97),rgba(5,5,5,.78) 65%,rgba(5,5,5,.4))}.qh-story-content{padding:65px 22px}.qh-story-top,.qh-story-body{grid-template-columns:1fr;gap:14px}.qh-story-top h2{font-size:25px}.qh-story-top h3{font-size:23px}.qh-story-body>div{display:none}.qh-story-body p{font-size:14px}.qh-lower-story{grid-template-columns:1fr;padding:35px 22px}.qh-lower-photo{min-height:50svh}}
+
+/* Normal scrolling with subtle reveal animations; no scroll locking. */
+.qh-story-slide .qh-story-top,
+.qh-story-slide .qh-story-main,
+.qh-story-slide .qh-story-secondary{
+  transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.qh-story-slide.qh-reveal-ready:not(.qh-in-view) .qh-story-top,
+.qh-story-slide.qh-reveal-ready:not(.qh-in-view) .qh-story-main,
+.qh-story-slide.qh-reveal-ready:not(.qh-in-view) .qh-story-secondary{
+  opacity:0;
+  transform:translateY(22px);
+}
+.qh-story-slide.qh-in-view .qh-story-top,
+.qh-story-slide.qh-in-view .qh-story-main,
+.qh-story-slide.qh-in-view .qh-story-secondary{
+  opacity:1;
+  transform:translateY(0);
+}
+.qh-story-slide .qh-story-main{transition-delay:.10s}
+.qh-story-slide .qh-story-secondary{transition-delay:.20s}
+@@media(prefers-reduced-motion:reduce){
+  .qh-story-slide .qh-story-top,
+  .qh-story-slide .qh-story-main,
+  .qh-story-slide .qh-story-secondary{
+    transition:none!important;opacity:1!important;transform:none!important;
+  }
+}
 </style>
+<script>
+(function(){
+  function initHeritageReveals(){
+    var slides=document.querySelectorAll('.qh-detail-stories .qh-story-slide');
+    if(!slides.length || !('IntersectionObserver' in window) ||
+       window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('qh-in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.08,rootMargin:'0px 0px -35px 0px'});
+    slides.forEach(function(slide){
+      var rect=slide.getBoundingClientRect();
+      if(rect.top<window.innerHeight && rect.bottom>0){
+        slide.classList.add('qh-in-view');
+      }else{
+        slide.classList.add('qh-reveal-ready');
+        observer.observe(slide);
+      }
+    });
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',initHeritageReveals);
+  }else{initHeritageReveals();}
+})();
+</script>
