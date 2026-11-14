@@ -607,6 +607,46 @@ html:has(.qh-detail-page) body > main {overflow:visible!important;}
  .qh-detail-page .qh-detail-stories > .qh-scroll-story:first-child{min-height:100dvh!important}
 }
 
+
+/* Final viewport layout correction: top-aligned text and full-height sections. */
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story{
+ display:block!important;
+ position:relative!important;
+ min-height:100vh!important;
+ min-height:100svh!important;
+ height:auto!important;
+ padding:0!important;
+}
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story > .qh-scroll-stage{
+ position:relative!important;
+ top:auto!important;
+ display:block!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:100vh!important;
+ min-height:100svh!important;
+ padding:clamp(38px,6vh,65px) clamp(22px,5vw,95px) 55px!important;
+ margin:0!important;
+}
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story > .qh-scroll-stage .qh-story-top,
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story > .qh-scroll-stage .qh-figma-heading{
+ margin-top:0!important;
+}
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-story-background,
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-story-overlay,
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-intro-photo,
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-intro-shade{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;
+ margin:0!important;
+ background-size:cover!important;background-position:center!important;
+}
+@@media(max-width:760px){
+ .qh-detail-page .qh-detail-stories > article.qh-scroll-story > .qh-scroll-stage{
+   padding:32px 20px 48px!important;
+ }
+}
+
 </style>
 
 <script>
