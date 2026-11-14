@@ -448,6 +448,22 @@
         width:100%;height:100%;object-fit:contain;object-position:center center;
       }
     }
+
+    /* Align the hero copy with the Kyusi Museo brand at the left of the navbar. */
+    @@media (min-width: 900px) {
+      .pcmuseum .pc-hero-body {
+        width: calc(100% - 12.8%);
+        max-width: none;
+        margin-left: 6.4%;
+        margin-right: 6.4%;
+      }
+      .pcmuseum .pc-hero-body > h1,
+      .pcmuseum .pc-hero-body > .pc-label,
+      .pcmuseum .pc-hero-body > .pc-subtitle,
+      .pcmuseum .pc-hero-body > .pc-hero-description,
+      .pcmuseum .pc-hero-body > .pc-hero-facts,
+      .pcmuseum .pc-hero-body > .pc-section-nav { margin-left: 0; }
+    }
 </style>
 <script>
 (function(){
