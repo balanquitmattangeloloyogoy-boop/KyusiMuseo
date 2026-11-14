@@ -1207,3 +1207,38 @@ img {
 .site-footer .footer-contact-icon{flex:0 0 15px;color:#e9d9b9;font-size:15px;line-height:1.2;text-align:center}
 @media(max-width:850px){.site-footer .footer-main{width:calc(100% - 48px);grid-template-columns:1fr 1fr;row-gap:18px}.site-footer .footer-description{grid-column:1/-1;height:auto;border-right:0;border-bottom:1px solid #312b24;padding:0 0 18px}.site-footer .footer-brand{border-right:1px solid #312b24}.site-footer .footer-contact{padding-left:24px}}
 @media(max-width:540px){.site-footer .footer-main{width:calc(100% - 40px);grid-template-columns:1fr;gap:16px;padding:24px 0}.site-footer .footer-description{grid-column:auto}.site-footer .footer-brand{height:auto;padding:0 0 18px;border-right:0;border-bottom:1px solid #312b24}.site-footer .footer-contact{padding:0}}
+
+
+/* KyusiMuseo: subtle gold interactive glow */
+.museum-track .museum-card {
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.museum-track .museum-card:hover,
+.museum-track .museum-card:focus-within {
+    border-color: rgba(225, 185, 109, .75);
+    box-shadow: 0 0 0 1px rgba(225, 185, 109, .35), 0 10px 30px rgba(0, 0, 0, .3), 0 0 22px rgba(225, 185, 109, .24);
+}
+.museum-track .museum-card-link:focus-visible {
+    outline: 2px solid #e7c88a;
+    outline-offset: 4px;
+}
+.site-header a,
+.site-header button,
+.main-nav a,
+.main-nav button {
+    transition: color .25s ease, text-shadow .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.site-header a:hover,
+.site-header a:focus-visible,
+.main-nav a:hover,
+.main-nav a:focus-visible {
+    color: #f4d79c;
+    text-shadow: 0 0 12px rgba(230, 187, 105, .55);
+}
+@media (prefers-reduced-motion: reduce) {
+    .museum-track .museum-card,
+    .site-header a, .site-header button,
+    .main-nav a, .main-nav button {
+        transition: none;
+    }
+}
