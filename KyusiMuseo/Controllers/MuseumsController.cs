@@ -12,10 +12,15 @@ namespace KyusiMuseo.Controllers
             return GetMuseum("quezon-memorial-shrine", "QuezonMemorialShrine");
         }
 
-        public ActionResult TahananNiManuelLQuezon()
+
+        public ActionResult QuezonHeritageHouseDetails()
         {
-            return GetMuseum("tahanan-ni-manuel-l-quezon", "TahananNiManuelLQuezon");
+            return GetMuseum(
+                "tahanan-ni-manuel-l-quezon",
+                "QuezonHeritageHouseDetails"
+            );
         }
+
 
         public ActionResult PresidentialCarMuseum()
         {
