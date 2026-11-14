@@ -67,7 +67,7 @@
     }
 </main>
 <style>
-.qh-detail-page{background:#0d0c0b;color:#f0e2c9;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+.qh-detail-page{background:#0d0c0b;color:#f0e2c9;font-family:Arial,Helvetica,sans-serif;overflow-x:clip}
 .qh-detail-page *{box-sizing:border-box}
 .qh-detail-header{padding:clamp(100px,11vw,155px) clamp(22px,6vw,100px) 45px;background:#16130f}
 .qh-back,.qh-detail-footer a{color:#e7c891;text-decoration:none;font-size:14px}
@@ -457,6 +457,17 @@ html:has(.qh-detail-page) .qh-detail-stories {
  scroll-snap-type:none!important;
  overscroll-behavior:auto!important;
 }
+
+/* FIX: overflow-x:hidden creates a SECOND vertical scroll container.
+   clip does not create a scroll container, leaving the browser's one scrollbar. */
+.qh-detail-page,
+.qh-detail-page .qh-detail-stories,
+.qh-detail-page .qh-scroll-story,
+.qh-detail-page .qh-scroll-stage {
+ overflow-x:clip!important;
+ overflow-y:visible!important;
+}
+html:has(.qh-detail-page) body > main {overflow:visible!important;}
 </style>
 
 <script>
