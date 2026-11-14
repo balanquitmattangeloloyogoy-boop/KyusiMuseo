@@ -667,6 +667,27 @@ html:has(.qh-detail-page) body > main {overflow:visible!important;}
   padding-top:85px!important;
  }
 }
+
+/* Keep the Back action clearly separated from the top navigation. */
+.qh-detail-page > a.qh-floating-back{
+ top:74px!important;
+ right:clamp(20px,5vw,90px)!important;
+ left:auto!important;
+ z-index:50!important;
+ background:#e8c78f!important;
+ color:#17120d!important;
+ border:2px solid #e8c78f!important;
+ font-weight:700!important;
+ box-shadow:0 4px 18px rgba(0,0,0,.5)!important;
+}
+.qh-detail-page > a.qh-floating-back:hover,
+.qh-detail-page > a.qh-floating-back:focus-visible{
+ background:#fff0cf!important;
+ color:#17120d!important;
+}
+@@media(max-width:760px){
+ .qh-detail-page > a.qh-floating-back{top:68px!important;right:18px!important}
+}
 </style>
 
 <script>
