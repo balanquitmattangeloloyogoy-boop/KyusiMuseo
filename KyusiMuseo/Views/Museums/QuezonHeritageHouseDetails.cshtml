@@ -60,10 +60,29 @@
 </article>
         </div>
     } else {
-        <section class="qh-lower-story">
-            <div class="qh-lower-photo" role="img" aria-label="Quezon Heritage House lower floor interior"></div>
-            <div class="qh-lower-copy"><span class="qh-eyebrow">THE QUEZON HERITAGE HOUSE</span><h2>Explore the Lower Floor</h2><p>The lower floor introduces visitors to the preserved spaces, furniture, and everyday life of the Quezon family. Explore the interior and learn more about the family's history at the heritage house.</p><a href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "upper" })">Continue to the Upper Floor &rarr;</a></div>
-        </section>
+        <section class="qh-ethics-section" aria-labelledby="qh-ethics-title">
+ <div class="qh-ethics-layout">
+  <header class="qh-ethics-intro"><span class="qh-ethics-eyebrow">LOWER FLOOR</span><h1 id="qh-ethics-title">MANUEL L. QUEZON<br />CODE OF ETHICS</h1><span class="qh-ethics-accent"></span></header>
+  <ol class="qh-ethics-list">
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">01</span><p>Have faith in Divine Providence that guides the destinies of men and nations.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">02</span><p>Love your country for it is the home of your people, the seat of your affections, and the source of your happiness and well-being. Its defense is your primary duty. Be ready at all times to sacrifice and die for it if necessary.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">03</span><p>Respect the Constitution which is the expression of your sovereign will. The government is your government. It has been established for your safety and welfare. Obey the laws and see that they are observed by all and that public officials comply with their duties.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">04</span><p>Pay your taxes willingly and promptly. Citizenship implies not only rights but also obligations.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">05</span><p>Safeguard the purity of suffrage and abide by the decisions of the majority.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">06</span><p>Love and respect your parents. It is your duty to serve them gratefully and well.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">07</span><p>Value your honor as you value your life. Poverty with honor is preferable to wealth with dishonor.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">08</span><p>Be truthful and be honest in thought and in action. Be just and charitable, courteous but dignified in your dealings with your fellow men.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">09</span><p>Lead a clean and frugal life. Do not indulge in frivolity or pretense. Be simple in your dress and modest in your behavior.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">10</span><p>Live up to the noble traditions of our people. Venerate the memory of our heroes. Their lives point the way to duty and honor.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">11</span><p>Be industrious. Be not afraid or ashamed to do manual labor. Productive toil is conducive to economic security and adds to the wealth of the nation.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">12</span><p>Rely on your own efforts for your progress and happiness. Be not easily discouraged. Persevere in the pursuit of your legitimate ambitions.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">13</span><p>Do your work cheerfully, thoroughly, and well. Work badly done is worse than work undone. Do not leave for tomorrow what you can do today.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">14</span><p>Contribute to the welfare of your community and promote social justice. You do not live for yourselves and your families alone. You are a part of society to which you owe definite responsibilities.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">15</span><p>Cultivate the habit of using goods made in the Philippines. Patronize the products and trades of your countrymen.</p></li>
+   <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">16</span><p>Use and develop our natural resources and conservation for posterity. They are the inalienable heritage of our people. Do not traffic with your citizenship.</p></li>
+  </ol>
+ </div>
+</section>
     }
 </main>
 <style>
@@ -734,6 +753,31 @@ html:has(.qh-detail-page) .qh-detail-stories{
   padding-bottom:55px!important;
  }
 }
+
+/* Lower floor: Figma-style ethics list, natural page scroll and staggered row reveals. */
+.qh-detail-page .qh-ethics-section{background:#0d0c0b;color:#e9dcc3;min-height:100svh;padding:clamp(55px,7vw,115px) clamp(24px,6vw,105px) 100px}
+.qh-ethics-layout{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.15fr);gap:clamp(35px,7vw,140px);max-width:1500px;margin:0 auto;align-items:start}
+.qh-ethics-intro{position:sticky;top:clamp(95px,12vh,150px);padding-top:6px}
+.qh-ethics-eyebrow{display:block;color:#b79a61;font:600 11px/1.4 Arial,sans-serif;letter-spacing:2px;margin-bottom:15px}
+.qh-ethics-intro h1{font:400 clamp(25px,2.8vw,44px)/1.12 Georgia,serif;letter-spacing:.035em;margin:0;max-width:450px}
+.qh-ethics-accent{display:block;background:#ad9364;width:46px;height:1px;margin-top:23px}
+.qh-ethics-list{list-style:none;margin:0;padding:0;min-width:0}
+.qh-ethics-item{display:grid;grid-template-columns:clamp(65px,7vw,110px) minmax(0,1fr);gap:clamp(18px,2vw,36px);padding:22px 0;border-bottom:1px solid rgba(204,178,130,.11);align-items:start}
+.qh-ethics-item:first-child{padding-top:0}
+.qh-ethics-number{font:400 clamp(38px,4vw,65px)/1 Georgia,serif;color:#766440}
+.qh-ethics-item p{font:400 clamp(17px,1.5vw,23px)/1.28 Georgia,serif;letter-spacing:.025em;margin:0;max-width:580px}
+.qh-ethics-section.qh-ethics-animate .qh-ethics-item:not(.qh-ethics-visible){opacity:0;transform:translateY(24px)}
+.qh-ethics-section .qh-ethics-item{transition:opacity .65s ease,transform .65s ease}
+@@media(max-width:760px){
+ .qh-detail-page .qh-ethics-section{padding:95px 22px 65px}
+ .qh-ethics-layout{grid-template-columns:minmax(0,1fr);gap:40px}
+ .qh-ethics-intro{position:static}
+ .qh-ethics-item{grid-template-columns:65px minmax(0,1fr);gap:16px}
+ .qh-ethics-item p{font-size:18px}
+}
+@@media(prefers-reduced-motion:reduce){
+ .qh-ethics-section .qh-ethics-item{opacity:1!important;transform:none!important;transition:none!important}
+}
 </style>
 
 <script>
@@ -759,5 +803,20 @@ html:has(.qh-detail-page) .qh-detail-stories{
     }
   });
   page.classList.add('qh-reveal-ready');
+})();
+</script>
+<script>
+(function(){
+ var section=document.querySelector('.qh-ethics-section');
+ if(!section || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var rows=Array.prototype.slice.call(section.querySelectorAll('.qh-ethics-item'));
+ var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('qh-ethics-visible');observer.unobserve(entry.target);}});
+ },{threshold:0.12,rootMargin:'0px 0px -5% 0px'});
+ rows.forEach(function(row){
+  if(row.getBoundingClientRect().top < window.innerHeight*.92){row.classList.add('qh-ethics-visible');}
+  else{observer.observe(row);}
+ });
+ section.classList.add('qh-ethics-animate');
 })();
 </script>
