@@ -1,0 +1,90 @@
+@model KyusiMuseo.Models.Museum
+@{
+    ViewBag.Title = "Quezon Heritage House - Floor Details";
+    var floor = (Request.QueryString["floor"] ?? "upper").ToLowerInvariant() == "lower" ? "lower" : "upper";
+    var isUpper = floor == "upper";
+}
+<main class="qh-detail-page">
+    <header class="qh-detail-header">
+        <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery" class="qh-back">&larr; Back to Heritage House</a>
+        <div><span class="qh-eyebrow">QUEZON HERITAGE HOUSE</span><h1>@(isUpper ? "Upper Floor" : "Lower Floor")</h1><p>Scroll to explore the history and stories of the Quezon family.</p></div>
+        <nav aria-label="Floor selection"><a class="@(isUpper ? "selected" : "")" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "upper" })">Upper Floor</a><a class="@(!isUpper ? "selected" : "")" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "lower" })">Lower Floor</a></nav>
+    </header>
+    @if (isUpper) {
+        <div class="qh-detail-stories">
+            <article class="qh-story-slide" id="story-1">
+<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
+<div class="qh-story-overlay"></div>
+<div class="qh-story-content"><div class="qh-story-top"><h2>01 THE QUEZON HERITAGE HOUSE</h2><h3>A Place of Refuge and Comfort</h3><h3 class="qh-story-muted">The Weekend House</h3></div>
+<div class="qh-story-body"><div></div><p>Acquired in 1927, the Quezon Heritage House at 45 Gilmore Street, New Manila, served as the family's beloved Lucky House and weekend retreat. Its peaceful surroundings helped President Manuel L. Quezon recover from tuberculosis. The American Colonial-style home preserves the family's history and connection to Philippine independence.</p><p class="qh-story-muted">The Quezon family spent peaceful weekends at the house, away from their public duties.</p></div></div>
+</article>
+<article class="qh-story-slide" id="story-2">
+<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
+<div class="qh-story-overlay"></div>
+<div class="qh-story-content"><div class="qh-story-top"><h2>02 FAMILY TIME</h2><h3>Family Time</h3><h3 class="qh-story-muted">Ilong, Ilong, Ilong</h3></div>
+<div class="qh-story-body"><div></div><p>Despite his busy life, President Manuel L. Quezon valued family time. He enjoyed listening to his daughters read, playing with his son Nonong, and dancing with Doña Aurora.</p><p class="qh-story-muted">The family also enjoyed simple games and traditions during their time together.</p></div></div>
+</article>
+<article class="qh-story-slide" id="story-3">
+<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
+<div class="qh-story-overlay"></div>
+<div class="qh-story-content"><div class="qh-story-top"><h2>03 DOÑA AURORA</h2><h3>Doña Aurora</h3><h3 class="qh-story-muted">A Lasting Legacy</h3></div>
+<div class="qh-story-body"><div></div><p>Doña Aurora Aragon Quezon, the Philippines' First Lady, supported President Quezon and played an important role in the country's journey toward independence. She enjoyed embroidery, literature, music, and teaching her children.</p><p class="qh-story-muted">Her dedication to family and public service remains an important part of the Quezon family's story.</p></div></div>
+</article>
+<article class="qh-story-slide" id="story-4">
+<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
+<div class="qh-story-overlay"></div>
+<div class="qh-story-content"><div class="qh-story-top"><h2>04 NEW MANILA: THEN &amp; NOW</h2><h3>New Manila: Then &amp; Now</h3><h3 class="qh-story-muted">The Commonwealth</h3></div>
+<div class="qh-story-body"><div></div><p>In 1927, the Quezon family acquired a house on Gilmore Street in New Manila. Its peaceful surroundings helped President Quezon recover from illness. The neighborhood has changed over time, but the home remains an important part of its history.</p><p class="qh-story-muted">President Quezon led the Philippine Commonwealth during the country's transition toward independence.</p></div></div>
+</article>
+<article class="qh-story-slide" id="story-5">
+<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
+<div class="qh-story-overlay"></div>
+<div class="qh-story-content"><div class="qh-story-top"><h2>05 KITCHEN &amp; FOOD TRADITION</h2><h3>Kitchen &amp; Food Tradition</h3><h3 class="qh-story-muted">Cocido Español</h3></div>
+<div class="qh-story-body"><div></div><p>Despite being president, Manuel L. Quezon preferred simple Filipino meals. His favorites included cocido español, salted eggs with tomatoes, grilled fish, adobo, sinigang, paksiw, and tinute. He also enjoyed coffee, hot chocolate, and afternoon tea.</p><p class="qh-story-muted">A rich stew with meat and vegetables that was part of the family's food traditions.</p></div></div>
+</article>
+<article class="qh-story-slide" id="story-6">
+<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
+<div class="qh-story-overlay"></div>
+<div class="qh-story-content"><div class="qh-story-top"><h2>06 TUBERCULOSIS AND ITS AGE</h2><h3>Tuberculosis and Its Age</h3><h3 class="qh-story-muted">MLQ and His Sickness</h3></div>
+<div class="qh-story-body"><div></div><p>Tuberculosis is an infectious disease that primarily affects the lungs. Before modern antibiotics, rest, nutrition, and fresh air were common parts of treatment. President Manuel L. Quezon died from tuberculosis in Saranac Lake, New York.</p><p class="qh-story-muted">Quezon continued his work despite illness, with support from his family.</p></div></div>
+</article>
+        </div>
+    } else {
+        <section class="qh-lower-story">
+            <div class="qh-lower-photo" role="img" aria-label="Quezon Heritage House lower floor interior"></div>
+            <div class="qh-lower-copy"><span class="qh-eyebrow">THE QUEZON HERITAGE HOUSE</span><h2>Explore the Lower Floor</h2><p>The lower floor introduces visitors to the preserved spaces, furniture, and everyday life of the Quezon family. Explore the interior and learn more about the family's history at the heritage house.</p><a href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "upper" })">Continue to the Upper Floor &rarr;</a></div>
+        </section>
+    }
+    <footer class="qh-detail-footer"><a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery">&larr; Return to museum overview</a></footer>
+</main>
+<style>
+.qh-detail-page{background:#0d0c0b;color:#f0e2c9;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+.qh-detail-page *{box-sizing:border-box}
+.qh-detail-header{padding:clamp(100px,11vw,155px) clamp(22px,6vw,100px) 45px;background:#16130f}
+.qh-back,.qh-detail-footer a{color:#e7c891;text-decoration:none;font-size:14px}
+.qh-eyebrow{font-size:11px;letter-spacing:2px;color:#cdb88e}
+.qh-detail-header h1{font:400 clamp(42px,6vw,82px)/1.1 Georgia,serif;margin:24px 0 12px}
+.qh-detail-header p{color:#d7c9b7;font-size:16px}
+.qh-detail-header nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.qh-detail-header nav a{border:1px solid #927b58;border-radius:24px;padding:12px 18px;color:#e8d5b6;text-decoration:none;min-height:44px}
+.qh-detail-header nav a.selected,.qh-detail-header nav a:hover{background:#e8c78f;color:#17120d}
+.qh-story-slide{position:relative;isolation:isolate;min-height:95svh;display:flex;align-items:flex-start}
+.qh-story-background,.qh-story-overlay{position:absolute;inset:0;z-index:-2}
+.qh-story-background{background-size:cover;background-position:center}
+.qh-story-overlay{z-index:-1;background:linear-gradient(90deg,rgba(7,7,7,.28),rgba(7,7,7,.84) 43%,rgba(7,7,7,.95))}
+.qh-story-content{width:100%;padding:clamp(65px,9vh,125px) clamp(22px,6vw,100px)}
+.qh-story-top,.qh-story-body{display:grid;grid-template-columns:30% minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,50px)}
+.qh-story-top{padding-bottom:25px;border-bottom:1px solid #e8d7ba80}
+.qh-story-top h2{font:600 clamp(22px,2.3vw,34px)/1.2 Georgia,serif;margin:0}
+.qh-story-top h3{font:400 clamp(20px,2vw,30px)/1.3 Georgia,serif;margin:0}
+.qh-story-body{padding-top:34px}
+.qh-story-body p{font-size:clamp(14px,1.2vw,17px);line-height:1.85;margin:0}
+.qh-story-muted{opacity:.6}
+.qh-lower-story{min-height:90svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:55px 6vw}
+.qh-lower-photo{min-height:65svh;background:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")') center/cover;border-radius:14px}
+.qh-lower-copy h2{font:400 clamp(36px,4vw,64px)/1.1 Georgia,serif}
+.qh-lower-copy p{line-height:1.9;max-width:580px}
+.qh-lower-copy a{color:#e8c78f}
+.qh-detail-footer{padding:45px 6vw;background:#16130f}
+@@media(max-width:760px){.qh-detail-header{padding:100px 22px 35px}.qh-story-slide{min-height:85svh}.qh-story-overlay{background:linear-gradient(0deg,rgba(5,5,5,.97),rgba(5,5,5,.78) 65%,rgba(5,5,5,.4))}.qh-story-content{padding:65px 22px}.qh-story-top,.qh-story-body{grid-template-columns:1fr;gap:14px}.qh-story-top h2{font-size:25px}.qh-story-top h3{font-size:23px}.qh-story-body>div{display:none}.qh-story-body p{font-size:14px}.qh-lower-story{grid-template-columns:1fr;padding:35px 22px}.qh-lower-photo{min-height:50svh}}
+</style>
