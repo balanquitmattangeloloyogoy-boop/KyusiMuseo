@@ -21,7 +21,6 @@ namespace KyusiMuseo.Controllers
             );
         }
 
-
         public ActionResult PresidentialCarMuseum()
         {
             return GetMuseum("presidential-car-museum", "PresidentialCarMuseum");
