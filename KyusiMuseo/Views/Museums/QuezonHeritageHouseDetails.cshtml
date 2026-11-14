@@ -688,6 +688,52 @@ html:has(.qh-detail-page) body > main {overflow:visible!important;}
 @@media(max-width:760px){
  .qh-detail-page > a.qh-floating-back{top:68px!important;right:18px!important}
 }
+
+/* Section-by-section scrolling: one browser scrollbar, no overlapping panels.
+   Proximity snapping avoids trapping users when a section has long text. */
+html:has(.qh-detail-page) {
+ scroll-snap-type:y proximity!important;
+ scroll-padding-top:0!important;
+}
+html:has(.qh-detail-page) body,
+html:has(.qh-detail-page) .qh-detail-page,
+html:has(.qh-detail-page) .qh-detail-stories{
+ scroll-snap-type:none!important;
+}
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story{
+ scroll-snap-align:start!important;
+ scroll-snap-stop:normal!important;
+ min-height:100vh!important;
+ min-height:100dvh!important;
+ margin:0!important;
+ border:0!important;
+ box-sizing:border-box!important;
+ overflow:clip!important;
+}
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story > .qh-scroll-stage{
+ box-sizing:border-box!important;
+ min-height:100vh!important;
+ min-height:100dvh!important;
+ height:auto!important;
+ padding-top:clamp(96px,12vh,130px)!important;
+ padding-bottom:clamp(50px,7vh,85px)!important;
+}
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-story-background,
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-story-overlay,
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-intro-photo,
+.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-intro-shade{
+ inset:0!important;
+ position:absolute!important;
+ height:100%!important;
+ pointer-events:none!important;
+}
+@@media(max-width:760px){
+ html:has(.qh-detail-page){scroll-snap-type:y proximity!important}
+ .qh-detail-page .qh-detail-stories > article.qh-scroll-story > .qh-scroll-stage{
+  padding-top:95px!important;
+  padding-bottom:55px!important;
+ }
+}
 </style>
 
 <script>
