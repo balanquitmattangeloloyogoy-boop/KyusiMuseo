@@ -1242,3 +1242,51 @@ img {
         transition: none;
     }
 }
+
+
+/* Cross-device scrolling and responsive refinements */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: clamp(64px, 8vw, 96px);
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    min-width: 0;
+    overflow-x: clip;
+}
+img, video, iframe { max-width: 100%; }
+img { height: auto; }
+button, a { -webkit-tap-highlight-color: rgba(225,185,109,.15); }
+button, input, select, textarea { max-width: 100%; }
+:where(section[id], article[id], div[id]) { scroll-margin-top: 85px; }
+/* Keep horizontal museum carousel smooth without forcing the whole page to snap. */
+.museum-track {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+}
+@media (hover: none), (pointer: coarse) {
+    /* Hover effects should not stick on touchscreens. */
+    .museum-track .museum-card:hover {
+        box-shadow: none;
+    }
+    .museum-track .museum-card:focus-within {
+        box-shadow: 0 0 0 1px rgba(225,185,109,.45);
+    }
+    .site-header a:hover, .main-nav a:hover { text-shadow: none; }
+}
+@media (max-width: 1024px) {
+    .site-header { padding-left: 5%; padding-right: 5%; }
+    .main-nav { gap: clamp(10px, 2vw, 22px); }
+}
+@media (max-width: 650px) {
+    html { scroll-padding-top: 68px; }
+    :where(section[id], article[id], div[id]) { scroll-margin-top: 68px; }
+    .site-header { padding-left: 20px; padding-right: 20px; }
+    .hero-content { max-width: 100%; }
+    .museum-track { scroll-padding-inline: 12px; }
+    .site-footer .footer-main { width: calc(100% - 36px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    html, .museum-track { scroll-behavior: auto !important; }
+    .kyusi-reveal { opacity: 1; transform: none; }
+}

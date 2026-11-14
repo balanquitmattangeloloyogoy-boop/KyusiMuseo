@@ -459,6 +459,59 @@
       .pcmuseum .pc-hero-body > .pc-hero-facts,
       .pcmuseum .pc-hero-body > .pc-section-nav { margin-left: 0; }
     }
+
+    /* Android phone layout: override desktop widths and large portrait sizes */
+    @@media (max-width: 767px) {
+      .pcmuseum { width:100%; max-width:100%; overflow-x:hidden; }
+      .pcmuseum .pc-container,
+      .pcmuseum #pc-overview>.pc-container,
+      .pcmuseum #pc-impetus>.pc-container,
+      .pcmuseum #pc-showcases>.pc-container,
+      .pcmuseum #pc-filipino>.pc-container,
+      .pcmuseum #pc-cars>.pc-container,
+      .pcmuseum #pc-services>.pc-container.pc-services-grid {
+        width:calc(100% - 32px)!important; max-width:none!important;
+        margin-inline:16px!important; min-width:0;
+      }
+      .pcmuseum .pc-overview-grid,
+      .pcmuseum .pc-impetus-layout,
+      .pcmuseum .pc-filipino-grid,
+      .pcmuseum .pc-showcase-layout,
+      .pcmuseum .pc-car-details,
+      .pcmuseum #pc-services>.pc-container.pc-services-grid {
+        display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:22px!important;
+      }
+      .pcmuseum .pc-hero { min-height:100svh; height:auto; }
+      .pcmuseum .pc-hero-body { padding:112px 0 42px!important; }
+      .pcmuseum .pc-hero h1 { font-size:clamp(38px,11vw,58px)!important; letter-spacing:-1px; overflow-wrap:break-word; }
+      .pcmuseum .pc-hero-description { font-size:15px; margin-bottom:24px; }
+      .pcmuseum .pc-hero-facts { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+      .pcmuseum .pc-hero-facts>div:last-child { grid-column:1/-1; }
+      .pcmuseum .pc-section-nav { gap:12px 16px; }
+      .pcmuseum .pc-section-nav a { font-size:13px; padding:5px 0; }
+      .pcmuseum .pc-section { padding:58px 0; }
+      .pcmuseum h2 { font-size:clamp(30px,8vw,42px); }
+      .pcmuseum #pc-impetus #pc-romulo-portrait {
+        width:100%; height:min(115vw,520px)!important; min-height:0!important;
+        max-height:520px; padding:0!important; margin:0 auto; overflow:hidden;
+      }
+      .pcmuseum #pc-impetus #pc-romulo-portrait img {
+        width:100%; height:100%; object-fit:contain; object-position:center bottom;
+      }
+      .pcmuseum .pc-thumbnails { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .pcmuseum .pc-stats, .pcmuseum .pc-romulo-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .pcmuseum .pc-timeline-brief { grid-template-columns:minmax(0,1fr); }
+      .pcmuseum .pc-service-cards, .pcmuseum .pc-car-specs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .pcmuseum .pc-service-wide { grid-column:1/-1; }
+      .pcmuseum .pc-dark-card, .pcmuseum .pc-paper-card { max-width:100%; }
+      .pcmuseum p, .pcmuseum li, .pcmuseum a { overflow-wrap:anywhere; }
+    }
+    @@media (max-width: 390px) {
+      .pcmuseum .pc-service-cards { grid-template-columns:minmax(0,1fr); }
+      .pcmuseum .pc-hero-facts { grid-template-columns:minmax(0,1fr); }
+      .pcmuseum .pc-hero-facts>div:last-child { grid-column:auto; }
+    }
+
 </style>
 <script>
 (function(){
