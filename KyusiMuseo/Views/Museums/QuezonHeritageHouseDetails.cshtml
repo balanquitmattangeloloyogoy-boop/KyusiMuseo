@@ -94,7 +94,7 @@
 /* Single unobtrusive back button; no extra top or bottom bars. */
 .qh-detail-page{position:relative}
 .qh-floating-back{
- position:absolute;top:98px;left:clamp(22px,6vw,100px);z-index:5;
+ position:relative;top:auto;left:auto;z-index:5;margin:22px clamp(22px,6vw,100px);
  display:inline-flex;align-items:center;justify-content:center;
  padding:9px 17px;border:1px solid rgba(232,199,143,.7);
  border-radius:24px;background:rgba(16,13,10,.82);
@@ -103,7 +103,7 @@
 }
 .qh-floating-back:hover,.qh-floating-back:focus-visible{background:#e8c78f;color:#17120d}
 .qh-detail-stories .qh-story-slide:first-child{min-height:100svh}
-@@media(max-width:760px){.qh-floating-back{top:88px;left:22px}}
+@@media(max-width:760px){.qh-floating-back{margin:18px 22px}}
 /* Normal scrolling with subtle reveal animations; no scroll locking. */
 .qh-story-slide .qh-story-top,
 .qh-story-slide .qh-story-main,
