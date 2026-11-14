@@ -834,6 +834,53 @@ html:has(.qh-detail-page) .qh-detail-stories{
 .qh-aurora-timeline strong{color:#e2c58e}
 @@media(max-width:800px){.qh-lower-exhibits{padding:45px 20px 70px}.qh-lower-exhibits .qh-lower-house,.qh-lower-exhibits .qh-aurora-feature,.qh-lower-exhibits .qh-exhibit-split{grid-template-columns:1fr;gap:25px}.qh-house-photo,.qh-exhibit-photo{min-height:320px}.qh-aurora-art{min-height:240px}.qh-stamp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @@media(max-width:500px){.qh-stamp-grid{grid-template-columns:1fr}.qh-lower-exhibits>article{padding:55px 0}.qh-lower-exhibits .qh-lower-house{padding:18px}.qh-house-photo,.qh-exhibit-photo{min-height:260px}}
+
+/* Desktop ethics: a single visible page scrollbar, with the list completing first. */
+@@media (min-width: 801px) {
+ .qh-detail-page .qh-ethics-section {
+   height:100vh;height:100dvh;min-height:0!important;
+   padding:clamp(65px,9vh,105px) clamp(24px,6vw,105px) 35px!important;
+   overflow:hidden;
+ }
+ .qh-detail-page .qh-ethics-layout{height:100%;align-items:center}
+ .qh-detail-page .qh-ethics-intro{position:static;align-self:center}
+ .qh-detail-page .qh-ethics-list{
+   height:min(72vh,720px);height:min(72dvh,720px);
+   overflow-y:auto;overflow-x:hidden;
+   overscroll-behavior:contain;
+   scrollbar-width:none;
+   padding:0 10px 0 0!important;
+   scroll-behavior:auto;
+   align-self:center;
+ }
+ .qh-detail-page .qh-ethics-list::-webkit-scrollbar{display:none}
+ .qh-detail-page .qh-ethics-item{
+   min-height:calc(min(72dvh,720px)/3)!important;
+   padding:18px 0!important;
+ }
+}
+.qh-lower-exhibits .qh-exhibit-reveal{opacity:1;transform:none}
+.qh-lower-exhibits.qh-exhibits-animate .qh-exhibit-reveal:not(.qh-exhibit-visible){
+ opacity:0;transform:translateY(35px)
+}
+.qh-lower-exhibits.qh-exhibits-animate .qh-exhibit-reveal{
+ transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)
+}
+.qh-lower-exhibits.qh-exhibits-animate .qh-stamp-grid>div,
+.qh-lower-exhibits.qh-exhibits-animate .qh-aurora-timeline>li{
+ transition:opacity .65s ease,transform .65s ease
+}
+.qh-lower-exhibits.qh-exhibits-animate .qh-stamp-grid>div:not(.qh-exhibit-visible),
+.qh-lower-exhibits.qh-exhibits-animate .qh-aurora-timeline>li:not(.qh-exhibit-visible){
+ opacity:0;transform:translateY(22px)
+}
+@@media (prefers-reduced-motion:reduce){
+ .qh-lower-exhibits .qh-exhibit-reveal,
+ .qh-lower-exhibits .qh-stamp-grid>div,
+ .qh-lower-exhibits .qh-aurora-timeline>li{
+  opacity:1!important;transform:none!important;transition:none!important
+ }
+}
 </style>
 
 <script>
@@ -874,5 +921,46 @@ html:has(.qh-detail-page) .qh-detail-stories{
   else{observer.observe(row);}
  });
  section.classList.add('qh-ethics-animate');
+})();
+</script>
+
+<script>
+(function(){
+ var ethics=document.querySelector('.qh-ethics-section');
+ var list=ethics && ethics.querySelector('.qh-ethics-list');
+ var desktop=window.matchMedia('(min-width: 801px)');
+ if(ethics && list){
+  ethics.addEventListener('wheel',function(e){
+   if(!desktop.matches || e.ctrlKey || !e.deltaY)return;
+   var max=list.scrollHeight-list.clientHeight;
+   if(max<2)return;
+   var delta=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?window.innerHeight:1);
+   var canMove=delta>0?list.scrollTop<max-1:list.scrollTop>1;
+   if(canMove){
+    e.preventDefault();
+    list.scrollTop=Math.max(0,Math.min(max,list.scrollTop+delta));
+   }
+  },{passive:false});
+ }
+ var container=document.querySelector('.qh-lower-exhibits');
+ if(!container)return;
+ var items=Array.prototype.slice.call(container.querySelectorAll('.qh-exhibit-reveal,.qh-stamp-grid>div,.qh-aurora-timeline>li'));
+ if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+   if(entry.isIntersecting){
+    entry.target.classList.add('qh-exhibit-visible');
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:0.08,rootMargin:'0px 0px -8% 0px'});
+ items.forEach(function(item){
+  if(item.getBoundingClientRect().top<window.innerHeight*.92){
+   item.classList.add('qh-exhibit-visible');
+  }else{
+   observer.observe(item);
+  }
+ });
+ container.classList.add('qh-exhibits-animate');
 })();
 </script>
