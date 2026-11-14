@@ -881,6 +881,58 @@ html:has(.qh-detail-page) .qh-detail-stories{
   opacity:1!important;transform:none!important;transition:none!important
  }
 }
+
+/* Fill the desktop viewport with each lower-floor exhibit, without clipping long content. */
+@@media (min-width: 801px) {
+ .qh-detail-page .qh-lower-exhibits{
+   padding:0 clamp(26px,5vw,90px)!important;
+ }
+ .qh-detail-page .qh-lower-exhibits > article{
+   width:100%!important;
+   max-width:1600px!important;
+   min-height:100vh!important;
+   min-height:100dvh!important;
+   margin:0 auto!important;
+   padding:clamp(55px,7vh,90px) 0!important;
+   box-sizing:border-box!important;
+   align-content:center!important;
+   align-items:center!important;
+ }
+ .qh-detail-page .qh-lower-exhibits > article.qh-lower-house{
+   min-height:calc(100dvh - 48px)!important;
+   margin:24px auto!important;
+   padding:clamp(30px,4vw,65px)!important;
+ }
+ .qh-detail-page .qh-lower-exhibits .qh-exhibit-split,
+ .qh-detail-page .qh-lower-exhibits .qh-aurora-feature{
+   grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+   gap:clamp(40px,5vw,100px)!important;
+ }
+ .qh-detail-page .qh-lower-exhibits h2{
+   font-size:clamp(32px,2.9vw,54px)!important;
+ }
+ .qh-detail-page .qh-lower-exhibits p{
+   font-size:clamp(16px,1.15vw,20px)!important;
+ }
+ .qh-detail-page .qh-lower-exhibits .qh-exhibit-lead,
+ .qh-detail-page .qh-lower-exhibits blockquote{
+   font-size:clamp(25px,2.25vw,40px)!important;
+   line-height:1.2!important;
+ }
+ .qh-detail-page .qh-lower-exhibits .qh-exhibit-narrative{
+   max-width:1450px!important;
+ }
+ .qh-detail-page .qh-house-photo,
+ .qh-detail-page .qh-exhibit-photo{
+   min-height:clamp(440px,72dvh,820px)!important;
+ }
+ .qh-detail-page .qh-aurora-art{
+   min-height:clamp(440px,72dvh,820px)!important;
+ }
+ .qh-detail-page .qh-stamp-grid>div{
+   min-height:clamp(200px,25dvh,300px)!important;
+ }
+}
 </style>
 
 <script>
