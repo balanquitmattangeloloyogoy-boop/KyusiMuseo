@@ -1,0 +1,12 @@
+@model KyusiMuseo.Models.Museum
+@{
+    ViewBag.Title = Model.Name;
+}
+<section class="placeholder-page">
+    <p class="eyebrow">@Model.Category</p>
+    <h1>@Model.Name</h1>
+    <p>@Model.Location</p>
+    <img class="museum-placeholder-image" src="@Url.Content(Model.ImageUrl)" alt="@Model.Name" />
+    <p>Content for Quezon Memorial Shrine will be added here soon.</p>
+    <a class="back-home" href="@Url.Action("Index", "Home")#featured">Back to Museums</a>
+</section>
