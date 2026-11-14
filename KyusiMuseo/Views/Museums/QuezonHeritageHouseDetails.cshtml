@@ -313,25 +313,39 @@
  .qh-detail-page .qh-scroll-story .qh-story-main,
  .qh-detail-page .qh-scroll-story .qh-story-secondary{transition:none!important;transform:none!important}
 }
+
+/* All historical columns visible together, with no scroll-driven fading. */
+.qh-detail-page .qh-scroll-story .qh-figma-heading h2,
+.qh-detail-page .qh-scroll-story .qh-figma-panel,
+.qh-detail-page .qh-scroll-story .qh-story-top h3,
+.qh-detail-page .qh-scroll-story .qh-story-main,
+.qh-detail-page .qh-scroll-story .qh-story-secondary{
+ opacity:1!important;visibility:visible!important;transform:none!important;
+ transition:none!important;color:#f0e2c9;
+}
+.qh-detail-page .qh-scroll-story .qh-story-top h3:empty{display:none}
+.qh-detail-page .qh-scroll-story .qh-story-secondary h4{display:none}
+.qh-detail-page .qh-scroll-story{min-height:100svh!important;height:auto!important}
+.qh-detail-page .qh-scroll-story .qh-scroll-stage{position:relative!important;top:auto!important;min-height:100svh;height:auto}
+.qh-detail-page .qh-scroll-story .qh-story-background,
+.qh-detail-page .qh-scroll-story .qh-story-overlay,
+.qh-detail-page .qh-scroll-story .qh-intro-photo,
+.qh-detail-page .qh-scroll-story .qh-intro-shade{position:absolute!important;inset:0!important;height:auto!important;margin:0!important}
+.qh-detail-page .qh-scroll-story .qh-story-content{position:relative!important}
+.qh-detail-page .qh-figma-intro .qh-figma-heading h2:not(:first-child),
+.qh-detail-page .qh-figma-intro .qh-figma-muted{color:#77716a!important}
+@@media(max-width:480px){
+ .qh-detail-page .qh-scroll-story .qh-figma-heading h2,
+ .qh-detail-page .qh-scroll-story .qh-figma-panel,
+ .qh-detail-page .qh-scroll-story .qh-story-top h3,
+ .qh-detail-page .qh-scroll-story .qh-story-main,
+ .qh-detail-page .qh-scroll-story .qh-story-secondary{display:block!important}
+ .qh-detail-page .qh-scroll-story .qh-figma-heading,
+ .qh-detail-page .qh-scroll-story .qh-figma-columns{grid-template-columns:1fr;gap:18px}
+ .qh-detail-page .qh-scroll-story .qh-figma-heading h2,
+ .qh-detail-page .qh-scroll-story .qh-figma-panel,
+ .qh-detail-page .qh-scroll-story .qh-story-top h3,
+ .qh-detail-page .qh-scroll-story .qh-story-main,
+ .qh-detail-page .qh-scroll-story .qh-story-secondary{grid-column:auto!important;grid-row:auto!important}
+}
 </style>
-<script>
-(function(){
- var stories=Array.prototype.slice.call(document.querySelectorAll('.qh-detail-page .qh-scroll-story'));
- if(!stories.length)return;
- function update(){
-  var vh=window.innerHeight||1;
-  stories.forEach(function(story){
-   var r=story.getBoundingClientRect();
-   var steps=story.classList.contains('qh-figma-intro')?3:story.querySelector('.qh-story-secondary p')?2:1;
-   var distance=Math.max(1,r.height-vh);
-   var progress=Math.max(0,Math.min(.999,(0-r.top)/distance));
-   story.setAttribute('data-active',String(Math.min(steps-1,Math.floor(progress*steps))));
-  });
- }
- var queued=false;
- function onScroll(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;update()})}}
- window.addEventListener('scroll',onScroll,{passive:true});
- window.addEventListener('resize',onScroll);
- update();
-})();
-</script>
