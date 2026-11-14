@@ -17,6 +17,11 @@ namespace KyusiMuseo.Controllers
             return GetMuseum("tahanan-ni-manuel-l-quezon", "TahananNiManuelLQuezon");
         }
 
+        public ActionResult QuezonHeritageHouseDetails()
+        {
+            return GetMuseum("tahanan-ni-manuel-l-quezon", "QuezonHeritageHouseDetails");
+        }
+
         public ActionResult PresidentialCarMuseum()
         {
             return GetMuseum("presidential-car-museum", "PresidentialCarMuseum");
