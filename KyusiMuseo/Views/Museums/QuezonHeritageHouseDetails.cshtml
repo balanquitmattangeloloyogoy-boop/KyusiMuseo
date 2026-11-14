@@ -95,36 +95,39 @@
 .qh-detail-footer{padding:45px 6vw;background:#16130f}
 @@media(max-width:760px){.qh-detail-header{padding:100px 22px 35px}.qh-story-slide{min-height:85svh}.qh-story-overlay{background:linear-gradient(0deg,rgba(5,5,5,.97),rgba(5,5,5,.78) 65%,rgba(5,5,5,.4))}.qh-story-content{padding:65px 22px}.qh-story-top,.qh-story-body{grid-template-columns:1fr;gap:14px}.qh-story-top h2{font-size:25px}.qh-story-top h3{font-size:23px}.qh-story-body>div{display:none}.qh-story-body p{font-size:14px}.qh-lower-story{grid-template-columns:1fr;padding:35px 22px}.qh-lower-photo{min-height:50svh}}
 
-/* Keep floor controls in normal flow below the fixed global navigation. */
+/* The global site header is absolute and occupies the first 80px.
+   Reserve that space BEFORE the floor toolbar so links cannot overlap. */
 .qh-detail-page{position:relative}
 .qh-detail-header.qh-detail-header-compact{
-  margin-top:0;
-  padding-top:94px;
   position:relative;
-  z-index:1;
-}
-.qh-detail-header-compact .qh-back{display:inline-flex;align-items:center;min-height:44px}
-.qh-detail-header-compact nav{flex-shrink:0}
-@@media(max-width:760px){
- .qh-detail-header.qh-detail-header-compact{padding-top:92px}
-}
-/* Compact floor navigation: story one starts immediately beneath the site navbar. */
-.qh-detail-header.qh-detail-header-compact{
-  padding:18px clamp(22px,6vw,100px);
-  min-height:76px;
+  z-index:2;
+  padding:96px clamp(22px,6vw,100px) 16px;
+  min-height:0;
   display:flex;
   justify-content:space-between;
-  align-items:center;
-  gap:18px;
+  align-items:flex-end;
+  gap:14px 24px;
   flex-wrap:wrap;
   background:#16130f;
 }
-.qh-detail-header-compact nav{margin:0}
+.qh-detail-header-compact .qh-back{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  line-height:1.4;
+}
+.qh-detail-header.qh-detail-header-compact nav{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:0;
+}
 .qh-detail-header-compact nav a{padding:10px 16px}
-.qh-detail-stories .qh-story-slide:first-child{min-height:calc(100svh - 76px)}
+.qh-detail-stories .qh-story-slide:first-child{min-height:calc(100svh - 156px)}
 @@media(max-width:760px){
- .qh-detail-header.qh-detail-header-compact{padding:14px 22px;min-height:0;gap:12px}
- .qh-detail-header-compact nav{width:100%}
+ .qh-detail-header.qh-detail-header-compact{padding:90px 22px 18px;align-items:stretch}
+ .qh-detail-header.qh-detail-header-compact nav{width:100%}
  .qh-detail-header-compact nav a{flex:1;text-align:center}
 }
 /* Normal scrolling with subtle reveal animations; no scroll locking. */
