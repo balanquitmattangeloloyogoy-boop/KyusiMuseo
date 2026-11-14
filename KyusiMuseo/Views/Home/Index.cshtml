@@ -58,8 +58,7 @@
                 <article class="museum-card @(i == 1 ? "is-featured" : "")">
 
                     <a class="museum-card-link"
-                       href="@Url.Action("Details", "Museums",
-                           new { id = museum.Slug })"
+                       href="@Url.Action(museum.Slug == "quezon-memorial-shrine" ? "QuezonMemorialShrine" : museum.Slug == "tahanan-ni-manuel-l-quezon" ? "TahananNiManuelLQuezon" : museum.Slug == "presidential-car-museum" ? "PresidentialCarMuseum" : museum.Slug == "bahay-modernismo" ? "BahayModernismo" : "TandangSoraWomensMuseum", "Museums")"
                        aria-label="View @museum.Name">
 
                         <img class="museum-image"
