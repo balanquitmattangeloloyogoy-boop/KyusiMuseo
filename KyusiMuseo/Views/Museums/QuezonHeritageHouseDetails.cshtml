@@ -430,6 +430,33 @@
 .qh-detail-page .qh-scroll-story > .qh-scroll-stage {
  opacity:1;
 }
+
+/* Detail page: immediate, native wheel/trackpad scrolling. */
+html:has(.qh-detail-page),
+html:has(.qh-detail-page) body {
+ scroll-behavior:auto!important;
+ scroll-snap-type:none!important;
+ overscroll-behavior-y:auto!important;
+ height:auto!important;
+ overflow-y:visible!important;
+}
+html:has(.qh-detail-page) body {
+ overflow-x:clip!important;
+}
+html:has(.qh-detail-page) body > main,
+html:has(.qh-detail-page) .qh-detail-page,
+html:has(.qh-detail-page) .qh-detail-stories {
+ height:auto!important;
+ max-height:none!important;
+ overflow-y:visible!important;
+ scroll-snap-type:none!important;
+}
+.qh-detail-page .qh-scroll-story,
+.qh-detail-page .qh-scroll-story .qh-scroll-stage {
+ scroll-behavior:auto!important;
+ scroll-snap-type:none!important;
+ overscroll-behavior:auto!important;
+}
 </style>
 
 <script>
