@@ -1,0 +1,85 @@
+/* Bahay Modernismo interactions. No globals or dependencies on other museum pages. */
+(function () {
+    "use strict";
+    const root=document.getElementById("bm");
+    if(!root)return;
+    const q=s=>root.querySelector(s), all=s=>Array.from(root.querySelectorAll(s));
+    const data=JSON.parse(q("#bm-data").textContent);
+    const asset=name=>root.dataset.images+encodeURIComponent(name);
+    const fallback=root.dataset.fallback;
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion=reduced?"auto":"smooth";
+    const E=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!=null)el.textContent=txt;return el;};
+    const button=(cls,label,txt)=>{const el=E("button",cls,txt);el.type="button";el.setAttribute("aria-label",label);return el;};
+    function setPhoto(img,name){img.onerror=()=>{img.onerror=null;if(img.classList.contains("bm-city-model")){img.hidden=true;return;}img.src=fallback;};img.src=asset(name);}
+    all("img[data-photo]").forEach(img=>setPhoto(img,img.dataset.photo));
+    q("#bm-about-copy").textContent=data.about;
+    const disclosure=q("#bm-toggle");
+    disclosure.addEventListener("click",()=>{let open=disclosure.getAttribute("aria-expanded")!=="true";disclosure.setAttribute("aria-expanded",String(open));q("#bm-residence-copy").classList.toggle("is-open",open);disclosure.textContent=open?"Show Less -":"Show More +";});
+    let groupIndex=0,topicIndex=0,transition=0,activeImg=q("#bm-exhibit-img"),nextImg=q("#bm-exhibit-next");
+    const thumbs=q("#bm-thumbnails"),title=q("#bm-exhibit-title"),copy=q("#bm-exhibit-copy");
+    const twoParts=body=>{let sentences=body.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)||[body];sentences=sentences.map(s=>s.trim()).filter(Boolean);return sentences.length>2?[sentences.slice(0,Math.ceil(sentences.length*.64)).join(" "),sentences.slice(Math.ceil(sentences.length*.64)).join(" ")]:[body,""];};
+    function getTopic(){const group=data.groups[groupIndex];return [group].concat(group.more)[topicIndex]||group;}
+    data.groups.forEach((group,i)=>{
+        const b=button("",group.title);b.dataset.index=i;b.setAttribute("aria-pressed","false");
+        const img=E("img");img.alt="";img.loading="lazy";setPhoto(img,group.img);b.append(img,E("span","",String(i+1).padStart(2,"0")));b.addEventListener("click",()=>selectExhibit(i,0,true));thumbs.append(b);
+    });
+    function updateSelected(scroll){
+        Array.from(thumbs.children).forEach((b,i)=>{b.classList.toggle("is-active",i===groupIndex);b.setAttribute("aria-pressed",String(i===groupIndex));});
+        if(scroll){const b=thumbs.children[groupIndex];thumbs.scrollTo({left:b.offsetLeft-thumbs.offsetLeft-(thumbs.clientWidth-b.clientWidth)/2,behavior:motion});}
+        const nav=q("#bm-subnav");nav.replaceChildren();
+        const group=data.groups[groupIndex];if(group.more.length)[group].concat(group.more).forEach((item,i)=>{let b=button(i===topicIndex?"is-active":"",item.title,item.title);b.setAttribute("aria-pressed",String(i===topicIndex));b.addEventListener("click",()=>selectExhibit(groupIndex,i,false));nav.append(b);});
+    }
+    function setText(item){const [lead,context]=twoParts(item.body);title.textContent=item.title;q("#bm-exhibit-kicker").textContent="EXHIBIT "+String(groupIndex+1).padStart(2,"0")+(item.sub?" · "+item.sub:"");q("#bm-exhibit-text").textContent=lead;q("#bm-context-label").textContent=context?"Context":"";q("#bm-exhibit-context").textContent=context;q("#bm-full-text").hidden=!context;copy.classList.remove("is-changing");}
+    function selectExhibit(index,sub,scroll,instant){
+        groupIndex=(index+data.groups.length)%data.groups.length;
+        topicIndex=Math.min(Math.max(sub||0,0),data.groups[groupIndex].more.length);
+        updateSelected(scroll);
+        const item=getTopic(),token=++transition;
+        if(instant||reduced){setPhoto(activeImg,item.img);activeImg.style.opacity="1";nextImg.style.opacity="0";setText(item);return;}
+        copy.classList.add("is-changing");
+        const incoming=nextImg,outgoing=activeImg;incoming.style.opacity="0";
+        const probe=new Image();
+        function finish(src){if(token!==transition)return;incoming.src=src;incoming.alt=item.title;incoming.style.opacity="1";outgoing.style.opacity="0";activeImg=incoming;nextImg=outgoing;setText(item);}
+        probe.onload=()=>finish(probe.src);probe.onerror=()=>finish(fallback);probe.src=asset(item.img);
+    }
+    all("[data-exhibit-dir]").forEach(b=>b.addEventListener("click",()=>selectExhibit(groupIndex+Number(b.dataset.exhibitDir),0,true)));
+    all("[data-exhibit]").forEach(b=>b.addEventListener("click",()=>{selectExhibit(Number(b.dataset.exhibit),Number(b.dataset.sub||0),true);q("#bm-exhibits").scrollIntoView({behavior:motion,block:"start"});}));
+    thumbs.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();selectExhibit(groupIndex+(e.key==="ArrowRight"?1:-1),0,true);thumbs.children[groupIndex].focus({preventScroll:true});}});
+    let touch=null;const stage=q("#bm-exhibit-stage");
+    stage.addEventListener("touchstart",e=>{if(e.target.closest("button,.bm-thumbnails"))return;touch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY];},{passive:true});
+    stage.addEventListener("touchend",e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];touch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)selectExhibit(groupIndex+(dx<0?1:-1),0,true);},{passive:true});
+    selectExhibit(0,0,false,true);
+    const [cityLead,cityRest]=twoParts(data.cityIntro);
+    const cityParts=data.cityIntro.split(/(?<=\.)\s+(?=[A-Z])/);
+    q("#bm-city-lead").textContent=cityParts[0]||cityLead;
+    q("#bm-city-copy").textContent=cityParts.length>1?cityParts.slice(1).join("\n\n"):cityRest;
+    const modal=q("#bm-modal");let cityIndex=0,modalKind="",lastFocus=null;
+    function openModal(kind,item){modalKind=kind;lastFocus=document.activeElement;setPhoto(q("#bm-modal-img"),item.image||item.img);q("#bm-modal-img").alt=item.title;q("#bm-modal-title").textContent=item.title;q("#bm-modal-year").textContent=item.year||"";q("#bm-modal-sub").textContent=item.sub||(kind==="city"?"QUEZON CITY · FROM HERE TO MODERNITY":"BAHAY MODERNISMO");q("#bm-modal-body").textContent=item.body;q("#bm-modal-body").scrollTop=0;q("#bm-modal-controls").hidden=kind!=="city";if(!modal.open){modal.showModal();document.body.style.overflow="hidden";}q("#bm-modal-close").focus();}
+    function closeModal(){if(modal.open)modal.close();}
+    modal.addEventListener("close",()=>{document.body.style.overflow="";if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});});
+    q("#bm-modal-close").addEventListener("click",closeModal);
+    modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+    function selectCity(i,open){cityIndex=(i+data.city.length)%data.city.length;all(".bm-city-cards button,.bm-city-dots button").forEach(b=>{b.classList.toggle("is-active",Number(b.dataset.city)===cityIndex);b.setAttribute("aria-pressed",String(Number(b.dataset.city)===cityIndex));});if(open){const remembered=lastFocus;openModal("city",data.city[cityIndex]);if(remembered&&remembered.closest("#bm-city"))lastFocus=remembered;}}
+    data.city.forEach((item,i)=>{const card=button("",item.title);card.dataset.city=i;const img=E("img");img.alt="";img.loading="lazy";setPhoto(img,item.image);card.append(img,E("span","",item.title));card.addEventListener("click",()=>selectCity(i,true));q("#bm-city-cards").append(card);const dot=button("",item.title);dot.dataset.city=i;dot.addEventListener("click",()=>selectCity(i,true));q("#bm-city-dots").append(dot);});
+    selectCity(0,false);
+    q("#bm-modal-prev").addEventListener("click",()=>selectCity(cityIndex-1,true));q("#bm-modal-next").addEventListener("click",()=>selectCity(cityIndex+1,true));
+    modal.addEventListener("keydown",e=>{if(modalKind==="city"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();selectCity(cityIndex+(e.key==="ArrowRight"?1:-1),true);}});
+    q("#bm-full-text").addEventListener("click",()=>openModal("exhibit",getTopic()));
+    q("#bm-timeline-intro").textContent=data.timelineIntro;
+    data.years.forEach(item=>{const node=E("article","bm-year-node"),card=E("div","bm-year-card");card.append(E("h3","",item.year),E("p","",item.body));node.append(card);q("#bm-year-nodes").append(node);});
+    const timeline=q("#bm-timeline-scroll");
+    function timelineBy(dir){timeline.scrollBy({left:dir*Math.max(360,timeline.clientWidth*.72),behavior:motion});}
+    q("#bm-timeline-prev").addEventListener("click",()=>timelineBy(-1));q("#bm-timeline-next").addEventListener("click",()=>timelineBy(1));
+    const updateTimeline=()=>{q("#bm-timeline-prev").disabled=timeline.scrollLeft<3;q("#bm-timeline-next").disabled=timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-3;};
+    timeline.addEventListener("scroll",updateTimeline,{passive:true});window.addEventListener("resize",updateTimeline);updateTimeline();
+    timeline.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();timelineBy(e.key==="ArrowRight"?1:-1);}});
+    // Native horizontal scrolling and trackpad gestures remain available. Mouse drag is an additional option.
+    let drag=null;timeline.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;drag={x:e.clientX,left:timeline.scrollLeft};timeline.setPointerCapture(e.pointerId);timeline.style.cursor="grabbing";});
+    timeline.addEventListener("pointermove",e=>{if(!drag)return;timeline.scrollLeft=drag.left+drag.x-e.clientX;});
+    ["pointerup","pointercancel","lostpointercapture"].forEach(event=>timeline.addEventListener(event,()=>{drag=null;timeline.style.cursor="";}));
+    let mode="overview",eraIndex=0;
+    data.eras.forEach((item,i)=>{const b=button("",item.title,item.title);b.dataset.era=i;b.addEventListener("click",()=>{eraIndex=i;if(mode==="overview")mode="read";renderEra();});q("#bm-era-track").append(b);const card=button("", "Read "+item.title);card.append(E("h3","",item.title),E("p","",item.body));card.addEventListener("click",()=>{eraIndex=i;mode="read";renderEra();});q("#bm-era-overview").append(card);});
+    function renderEra(){const overview=mode==="overview";all("[data-mode]").forEach(b=>{const checked=b.dataset.mode===mode;b.classList.toggle("is-active",checked);b.setAttribute("aria-pressed",String(checked));});all("[data-era]").forEach((b,i)=>{b.classList.toggle("is-active",i===eraIndex&&!overview);b.classList.toggle("is-overview",overview);b.setAttribute("aria-pressed",String(i===eraIndex&&!overview));});q("#bm-era-overview").hidden=!overview;q("#bm-era-detail").hidden=overview;q("#bm-era-nav").hidden=overview;if(overview)return;const item=data.eras[eraIndex];q("#bm-era-count").textContent=String(eraIndex+1).padStart(2,"0")+" / 05";q("#bm-era-title").textContent=item.title;const body=q("#bm-era-body");body.replaceChildren();if(mode==="read")body.append(E("p","",item.body));else{(item.body.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)||[item.body]).map(s=>s.trim()).filter(Boolean).forEach((sentence,i)=>{const card=E("div","bm-sentence");card.append(E("span","",String(i+1)),E("p","",sentence));body.append(card);});}body.scrollTop=0;body.classList.remove("bm-animate");void body.offsetWidth;body.classList.add("bm-animate");q("#bm-era-prev").disabled=eraIndex===0;q("#bm-era-next").disabled=eraIndex===data.eras.length-1;}
+    all("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;renderEra();}));q("#bm-era-prev").addEventListener("click",()=>{if(eraIndex>0){eraIndex--;renderEra();}});q("#bm-era-next").addEventListener("click",()=>{if(eraIndex<data.eras.length-1){eraIndex++;renderEra();}});renderEra();
+})();

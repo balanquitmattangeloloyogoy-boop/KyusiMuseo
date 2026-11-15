@@ -176,6 +176,9 @@
     <Content Include="Views\Museums\TahananNiManuelLQuezon.cshtml" />
     <Content Include="Views\Museums\PresidentialCarMuseum.cshtml" />
     <Content Include="Views\Museums\BahayModernismo.cshtml" />
+    <Content Include="Content\BahayModernismo.css" />
+    <Content Include="Scripts\bahay-modernismo.js" />
+    <Content Include="Content\images\bahay-modernismo\**\*.*" />
     <Content Include="Views\Museums\TandangSoraWomensMuseum.cshtml" />
     <Content Include="Views\Home\Bibliography.cshtml" />
   </ItemGroup>
