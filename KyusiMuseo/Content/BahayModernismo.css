@@ -219,3 +219,8 @@
 .bm .bm-figure.is-active{box-shadow:0 0 0 1px var(--bm-gold),0 3px 16px #0006}
 .bm .bm-figure img{width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.bm .bm-figures{gap:6px;margin-bottom:12px}.bm .bm-figure-strip{gap:8px}.bm .bm-figure{width:88px;height:59px;flex-basis:88px}}
+
+/* Larger figure selections only; keep the main exhibit carousel unchanged. */
+.bm .bm-figure{width:clamp(116px,10vw,156px);height:clamp(77px,6.67vw,104px);flex:0 0 clamp(116px,10vw,156px)}
+.bm .bm-figure-strip{gap:12px;max-width:100%}
+@media(max-width:760px){.bm .bm-figure{width:104px;height:70px;flex-basis:104px}}

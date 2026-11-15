@@ -54,7 +54,7 @@
         const incoming=nextImg,outgoing=activeImg;incoming.style.opacity="0";
         const probe=new Image();
         function finish(src){if(token!==transition)return;incoming.src=src;incoming.alt=item.title;incoming.style.opacity="1";outgoing.style.opacity="0";activeImg=incoming;nextImg=outgoing;setText(item);}
-        probe.onload=()=>finish(probe.src);probe.onerror=()=>{if(token===transition){setText(item);}};probe.src=asset(item.img);
+        probe.onload=()=>finish(probe.src);probe.onerror=()=>{if(token!==transition)return;activeImg.style.opacity="0";nextImg.style.opacity="0";setText(item);};probe.src=asset(item.img);
     }
     all("[data-exhibit-dir]").forEach(b=>b.addEventListener("click",()=>selectExhibit(groupIndex+Number(b.dataset.exhibitDir),0,true)));
     function scrollSection(target,content){
