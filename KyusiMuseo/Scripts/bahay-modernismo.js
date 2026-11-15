@@ -30,7 +30,7 @@
         const nav=q("#bm-subnav");nav.replaceChildren();
         const group=data.groups[groupIndex];if(group.more.length)[group].concat(group.more).forEach((item,i)=>{let b=button(i===topicIndex?"is-active":"",item.title,item.title);b.setAttribute("aria-pressed",String(i===topicIndex));b.addEventListener("click",()=>selectExhibit(groupIndex,i,false));nav.append(b);});
     }
-    function setText(item){const [lead,context]=twoParts(item.body);title.textContent=item.title;q("#bm-exhibit-kicker").textContent="EXHIBIT "+String(groupIndex+1).padStart(2,"0")+(item.sub?" · "+item.sub:"");q("#bm-exhibit-text").textContent=lead;q("#bm-context-label").textContent=context?"Context":"";q("#bm-exhibit-context").textContent=context;q("#bm-full-text").hidden=!context;copy.classList.remove("is-changing");}
+    function setText(item){const [lead,context]=twoParts(item.body);title.textContent=item.title;q("#bm-exhibit-kicker").textContent="EXHIBIT "+String(groupIndex+1).padStart(2,"0")+(item.sub?" \u00b7 "+item.sub:"");q("#bm-exhibit-text").textContent=lead;q("#bm-context-label").textContent=context?"Context":"";q("#bm-exhibit-context").textContent=context;q("#bm-full-text").hidden=!context;copy.classList.remove("is-changing");}
     function selectExhibit(index,sub,scroll,instant){
         groupIndex=(index+data.groups.length)%data.groups.length;
         topicIndex=Math.min(Math.max(sub||0,0),data.groups[groupIndex].more.length);
@@ -55,13 +55,13 @@
     q("#bm-city-lead").textContent=cityParts[0]||cityLead;
     q("#bm-city-copy").textContent=cityParts.length>1?cityParts.slice(1).join("\n\n"):cityRest;
     const modal=q("#bm-modal");let cityIndex=0,modalKind="",lastFocus=null;
-    function openModal(kind,item){modalKind=kind;lastFocus=document.activeElement;setPhoto(q("#bm-modal-img"),item.image||item.img);q("#bm-modal-img").alt=item.title;q("#bm-modal-title").textContent=item.title;q("#bm-modal-year").textContent=item.year||"";q("#bm-modal-sub").textContent=item.sub||(kind==="city"?"QUEZON CITY · FROM HERE TO MODERNITY":"BAHAY MODERNISMO");q("#bm-modal-body").textContent=item.body;q("#bm-modal-body").scrollTop=0;q("#bm-modal-controls").hidden=kind!=="city";if(!modal.open){modal.showModal();document.body.style.overflow="hidden";}q("#bm-modal-close").focus();}
+    function openModal(kind,item){modalKind=kind;lastFocus=document.activeElement;setPhoto(q("#bm-modal-img"),item.image||item.img);q("#bm-modal-img").alt=item.title;q("#bm-modal-title").textContent=item.title;q("#bm-modal-year").textContent=item.year||"";q("#bm-modal-sub").textContent=item.sub||(kind==="city"?"QUEZON CITY \u00b7 FROM HERE TO MODERNITY":"BAHAY MODERNISMO");q("#bm-modal-body").textContent=item.body;q("#bm-modal-body").scrollTop=0;q("#bm-modal-controls").hidden=kind!=="city";if(!modal.open){modal.showModal();document.body.style.overflow="hidden";}q("#bm-modal-close").focus();}
     function closeModal(){if(modal.open)modal.close();}
     modal.addEventListener("close",()=>{document.body.style.overflow="";if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});});
     q("#bm-modal-close").addEventListener("click",closeModal);
     modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
     function selectCity(i,open){cityIndex=(i+data.city.length)%data.city.length;all(".bm-city-cards button,.bm-city-dots button").forEach(b=>{b.classList.toggle("is-active",Number(b.dataset.city)===cityIndex);b.setAttribute("aria-pressed",String(Number(b.dataset.city)===cityIndex));});if(open){const remembered=lastFocus;openModal("city",data.city[cityIndex]);if(remembered&&remembered.closest("#bm-city"))lastFocus=remembered;}}
-    data.city.forEach((item,i)=>{const card=button("",item.title);card.dataset.city=i;const img=E("img");img.alt="";img.loading="lazy";setPhoto(img,item.image);card.append(img,E("span","",item.title));card.addEventListener("click",()=>selectCity(i,true));q("#bm-city-cards").append(card);const dot=button("",item.title);dot.dataset.city=i;dot.addEventListener("click",()=>selectCity(i,true));q("#bm-city-dots").append(dot);});
+    data.city.forEach((item,i)=>{const card=button("",item.title);card.dataset.city=i;const img=E("img");img.alt="";img.loading="lazy";setPhoto(img,item.thumbnail||item.image);card.append(img,E("span","",item.title));card.addEventListener("click",()=>selectCity(i,true));q("#bm-city-cards").append(card);const dot=button("",item.title);dot.dataset.city=i;dot.addEventListener("click",()=>selectCity(i,true));q("#bm-city-dots").append(dot);});
     selectCity(0,false);
     q("#bm-modal-prev").addEventListener("click",()=>selectCity(cityIndex-1,true));q("#bm-modal-next").addEventListener("click",()=>selectCity(cityIndex+1,true));
     modal.addEventListener("keydown",e=>{if(modalKind==="city"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();selectCity(cityIndex+(e.key==="ArrowRight"?1:-1),true);}});

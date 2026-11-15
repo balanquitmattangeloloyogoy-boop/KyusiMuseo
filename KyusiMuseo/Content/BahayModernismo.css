@@ -1,4 +1,4 @@
-/* Bahay Modernismo — scoped to this museum. All proportions follow the 1280px Figma desktop layout, with fluid screen sizing. */
+/* Bahay Modernismo - scoped to this museum. All proportions follow the 1280px Figma desktop layout, with fluid screen sizing. */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
 .bm {--bm-bg:#0f0e0c;--bm-gold:#e6c587;--bm-cream:#f3e5c8;--bm-copy:#e2dad1;--bm-muted:#a09a93;--bm-card:#181614;--bm-border:#2a251e;--bm-pad:clamp(24px,6.25vw,120px);background:var(--bm-bg);color:var(--bm-copy);font-family:Inter,Arial,sans-serif;line-height:1.6;overflow:clip}
 .bm *, .bm *::before,.bm *::after{box-sizing:border-box}
@@ -163,3 +163,25 @@
 @media(max-width:760px){.bm{--bm-pad:24px}.bm .bm-hero{min-height:760px}.bm .bm-hero-content{padding-top:125px;padding-bottom:40px}.bm .bm-hero h1{font-size:clamp(53px,12vw,84px)}.bm .bm-hero-scrim{background:linear-gradient(90deg,#000c,#0003),linear-gradient(0deg,#000c,transparent 55%)}.bm .bm-facts{grid-template-columns:1fr 1fr;gap:17px;margin-top:36px}.bm .bm-facts>div:last-child{grid-column:1/-1}.bm .bm-about{grid-template-columns:1fr;padding-top:64px}.bm .bm-info{padding:27px}.bm .bm-exhibit-stage{min-height:760px}.bm .bm-exhibit-content{padding-top:250px}.bm .bm-exhibit-description{grid-template-columns:1fr;gap:12px;font-size:14px}.bm .bm-exhibit-context{display:none}.bm .bm-full-text{display:inline-flex}.bm .bm-thumbnails button{flex-basis:calc((100% - 32px)/4)}.bm .bm-city{min-height:720px}.bm .bm-city-copy{width:100%}.bm .bm-city-model{width:78%;opacity:.32}.bm .bm-city-inner{padding-top:75px;padding-bottom:65px}.bm .bm-city h2{font-size:43px}.bm .bm-timeline-intro{width:350px;padding-right:25px}.bm .bm-year-node{width:210px}.bm .bm-year-card{width:190px}.bm .bm-era-header{flex-wrap:wrap;margin-bottom:45px}.bm .bm-desktop{display:none}.bm .bm-era-overview{grid-template-columns:1fr 1fr}.bm .bm-era-detail{grid-template-columns:1fr;min-height:unset}.bm .bm-era-track button{font-size:9px;overflow-wrap:anywhere;letter-spacing:0}.bm .bm-era-body{max-height:450px}.bm .bm-modal-grid{grid-template-columns:1fr;min-height:0}.bm .bm-modal-photo{min-height:220px}.bm .bm-modal-content{padding:56px 24px 24px}.bm .bm-modal-year{bottom:20px}.bm .bm-modal-body{max-height:unset}.bm .bm-modal-close{top:12px;right:12px}}
 @media(max-width:440px){.bm .bm-era-overview{grid-template-columns:1fr}.bm .bm-mode button{padding:8px 16px}.bm .bm-info dl{grid-template-columns:90px 1fr;gap:12px}.bm .bm-city-cards button{flex-basis:90px}}
 @media(prefers-reduced-motion:reduce){.bm *, .bm *::before,.bm *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Wide-screen Modernity layout: reserve a dedicated column for the Figma cutout.
+   Use the full available width instead of an absolute image that leaves an empty half. */
+.bm .bm-chevron{display:inline-block;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 4px 4px 2px}
+.bm .bm-direction-icon{font-size:19px;line-height:1}
+.bm .bm-outline{align-items:center;gap:8px}
+.bm .bm-info dl{grid-template-columns:minmax(104px, .8fr) minmax(0, 2fr)}
+.bm .bm-city{min-height:max(720px,88vh);min-height:max(720px,88svh)}
+.bm .bm-city-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:clamp(24px,4vw,80px);padding-top:clamp(66px,8vw,120px);padding-bottom:0;padding-left:calc(var(--bm-pad) + 24px)}
+.bm .bm-city-copy{width:100%;padding-bottom:clamp(66px,8vw,120px);min-width:0}
+.bm .bm-city h2{font-size:clamp(38px,4vw,70px);letter-spacing:.025em;max-width:800px;overflow-wrap:normal}
+.bm .bm-city-lead{font-size:clamp(20px,1.7vw,27px)}
+.bm #bm-city-copy{font-size:clamp(15px,1.05vw,18px)}
+.bm .bm-city-visual{height:clamp(580px,78vh,1000px);min-width:0;position:relative;display:flex;align-items:flex-end;justify-content:center;align-self:end}
+.bm .bm-city-model{position:relative;inset:auto;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center bottom;opacity:1;filter:drop-shadow(0 12px 45px #0005)}
+.bm .bm-city-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;overflow:visible;padding:8px 2px 10px}
+.bm .bm-city-cards button{width:100%;min-width:0;max-width:none;min-height:108px;font-size:clamp(9px,.8vw,12px);overflow-wrap:break-word;letter-spacing:.025em}
+.bm .bm-city-cards img{height:clamp(45px,4.4vw,78px);object-fit:cover}
+.bm .bm-modal-photo img{object-fit:contain;object-position:center 65%;padding:0 6px}
+@media(max-width:1100px){.bm .bm-city-inner{padding-left:var(--bm-pad);grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:18px}.bm .bm-city h2{font-size:clamp(34px,4.2vw,50px)}.bm .bm-city-visual{height:clamp(450px,72vh,700px)}.bm .bm-city-cards{gap:6px}.bm .bm-city-cards button{padding:6px;font-size:10px}}
+@media(max-width:760px){.bm .bm-city{min-height:unset}.bm .bm-city-inner{grid-template-columns:minmax(0,1fr);padding-top:64px;gap:16px}.bm .bm-city-copy{padding-bottom:10px}.bm .bm-city-visual{height:clamp(300px,75vw,500px)}.bm .bm-city-model{opacity:1}.bm .bm-city h2{font-size:clamp(34px,7vw,48px)}.bm .bm-city-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.bm .bm-city-cards button{min-height:100px;font-size:8px}.bm .bm-info dl{grid-template-columns:minmax(85px, .8fr) minmax(0, 2fr)}}
+@media(max-width:440px){.bm .bm-city-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.bm .bm-city-cards button{font-size:10px}.bm .bm-city-cards img{height:58px}}
