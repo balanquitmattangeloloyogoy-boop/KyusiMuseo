@@ -60,7 +60,7 @@ document.getElementById('pc-car-next').addEventListener('click',function(){setCa
  if(!root||!shade)return;
  var key='kyusimuseo-presidential-passport-v1',data={earned:{},cars:[],showcases:[]};
  try{var saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object'){data.earned=saved.earned||{};data.cars=Array.isArray(saved.cars)?saved.cars:[];data.showcases=Array.isArray(saved.showcases)?saved.showcases:[];}}catch(e){}
- function render(){var count=0;document.querySelectorAll('[data-stamp]').forEach(function(el){var ok=!!data.earned[el.getAttribute('data-stamp')];el.classList.toggle('is-earned',ok);if(ok)count++;});document.getElementById('pc-passport-count').textContent=count+'/6';document.getElementById('pc-passport-fill').style.width=(count/6*100)+'%';document.getElementById('pc-passport-status').textContent=count===6?"You're a Museum Curator. Come visit in person - it's free!":'You have '+count+' of 6 stamps. Keep exploring!';}
+ function render(){var count=0;document.querySelectorAll('[data-stamp]').forEach(function(el){var ok=!!data.earned[el.getAttribute('data-stamp')];el.classList.toggle('is-earned',ok);if(ok)count++;});document.getElementById('pc-passport-count').textContent=count+'/5';document.getElementById('pc-passport-fill').style.width=(count/5*100)+'%';document.getElementById('pc-passport-status').textContent=count===5?"You're a Museum Curator. Come visit in person - it's free!":'You have '+count+' of 5 stamps. Keep exploring!';}
  function save(){try{localStorage.setItem(key,JSON.stringify(data));}catch(e){}render();}
  function earn(name){if(!data.earned[name]){data.earned[name]=true;save();}}
  function track(list,name,value,needed){if(value===null||value===undefined)return;value=String(value);if(data[list].indexOf(value)===-1){data[list].push(value);if(data[list].length>=needed)data.earned[name]=true;save();}}
@@ -70,7 +70,7 @@ document.getElementById('pc-car-next').addEventListener('click',function(){setCa
  open.addEventListener('click',show);close.addEventListener('click',hide);
  shade.addEventListener('click',function(e){if(e.target===shade)hide();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&shade.classList.contains('is-open'))hide();});
- var targets=[['pc-overview','arrived'],['pc-impetus','romulo'],['pc-filipino','issue'],['pc-services','services']];
+ var targets=[['pc-overview','arrived'],['pc-impetus','romulo'],['pc-filipino','issue']];
  if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){var name=entry.target.getAttribute('data-passport-section');earn(name);observer.unobserve(entry.target);}});},{threshold:0.22});targets.forEach(function(pair){var el=document.getElementById(pair[0]);if(el){el.setAttribute('data-passport-section',pair[1]);observer.observe(el);}});}
  else{targets.forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.addEventListener('click',function(){earn(pair[1]);});});}
  var carPrev=document.getElementById('pc-car-prev'),carNext=document.getElementById('pc-car-next');
