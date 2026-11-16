@@ -304,7 +304,7 @@
 
 /* Compact, zoom-friendly exhibit with a full-width, left-aligned reading layout. */
 .bm .bm-exhibit-stage{min-height:42rem;background:#201b14}
-.bm .bm-exhibit-stage .bm-exhibit-image{object-fit:contain;object-position:center;transform:none}
+.bm .bm-exhibit-stage .bm-exhibit-image{object-fit:cover;object-position:center center;transform:none}
 .bm .bm-exhibit-content{width:100%;max-width:none;margin-inline:0;padding-inline:clamp(1.5rem,4%,4rem);padding-top:7rem;padding-bottom:1.75rem;text-align:left}
 .bm .bm-exhibit-copy h2{font-size:2.5rem;max-width:none;text-align:left}
 .bm .bm-exhibit-description{gap:1.75rem;font-size:1rem;max-height:16rem}
