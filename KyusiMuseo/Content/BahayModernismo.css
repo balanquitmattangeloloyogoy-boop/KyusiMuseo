@@ -322,20 +322,25 @@
 .bm .bm-photo-toggle[aria-pressed="true"] .bm-eye-slash{display:none}
 @media(max-width:760px){.bm .bm-exhibit-stage{min-height:40rem}.bm .bm-exhibit-stage .bm-exhibit-image{object-fit:cover}.bm .bm-exhibit-content{padding-top:7rem;padding-bottom:1.5rem;padding-inline:1.25rem}.bm .bm-exhibit-copy h2{font-size:1.875rem}.bm .bm-exhibit-description{gap:1rem;max-height:16rem}.bm .bm-photo-toggle{right:1rem;top:1rem}.bm .bm-thumbnails button{flex:1 0 5rem;max-width:none}.bm .bm-thumbnails img{height:3.25rem}}
 
-/* Stable exhibit reading area; preserve the complete photo over a soft full-bleed extension. */
-.bm .bm-exhibit-stage::before{content:"";position:absolute;inset:-24px;background-image:var(--bm-exhibit-backdrop,none);background-size:cover;background-position:center;filter:blur(20px) brightness(.72);pointer-events:none}
-.bm .bm-exhibit-stage .bm-exhibit-image{object-fit:contain;object-position:center center;transform:none}
+/* Stable reading area and full-bleed exhibit photography. */
+.bm .bm-exhibit-stage .bm-exhibit-image{object-fit:cover;object-position:center center;transform:none;z-index:0;transition:opacity .58s cubic-bezier(.22,.61,.36,1)}
+.bm .bm-exhibit-scrim{z-index:2}
+.bm .bm-exhibit-content{z-index:3}
+.bm .bm-exhibit-copy{transition:opacity .18s ease,transform .18s ease}
+.bm .bm-exhibit-copy.is-changing{opacity:0;transform:translateY(4px)}
 .bm .bm-exhibit-scrim{background:linear-gradient(180deg,transparent 8%,rgba(15,14,12,.16) 27%,rgba(15,14,12,.65) 55%,rgba(15,14,12,.92) 100%),linear-gradient(90deg,rgba(15,14,12,.2),transparent 65%)}
 .bm .bm-exhibit-content{padding-top:4rem}
 .bm .bm-figures{height:4.75rem;min-height:4.75rem;margin-bottom:.75rem}
 .bm .bm-figures:empty{display:flex;visibility:hidden}
-.bm .bm-exhibit-copy h2{min-height:2.3em;line-height:1.15;margin:0 0 .4rem}
-.bm .bm-exhibit-description{height:16rem;min-height:16rem;max-height:16rem;overflow-y:auto;scrollbar-gutter:stable;align-content:start}
+.bm .bm-exhibit-copy h2{min-height:2.3em;line-height:1.15;margin:0 0 .4rem;display:flex;align-items:flex-end}
+.bm .bm-exhibit-description{height:11rem;min-height:11rem;max-height:11rem;overflow-y:auto;scrollbar-gutter:stable;align-content:start}
 .bm .bm-exhibit-description:focus-visible{outline:1px solid var(--bm-gold);outline-offset:3px}
 .bm .bm-modal[open]{animation:none;transform-origin:center center;will-change:transform,opacity}
 .bm .bm-modal[open]::backdrop{animation:bm-backdrop-in .38s ease both}
 .bm .bm-modal.is-closing::backdrop{animation:bm-backdrop-out .26s ease both}
 @keyframes bm-backdrop-in{from{background:rgba(15,14,12,0)}to{background:rgba(15,14,12,.78)}}
 @keyframes bm-backdrop-out{from{background:rgba(15,14,12,.78)}to{background:rgba(15,14,12,0)}}
-@media(max-width:760px){.bm .bm-exhibit-content{padding-top:4rem}.bm .bm-figures{height:6rem;min-height:6rem}.bm .bm-exhibit-copy h2{min-height:3.45em}.bm .bm-exhibit-description{height:16rem;min-height:16rem;max-height:16rem}}
+@media(max-width:760px){.bm .bm-exhibit-content{padding-top:4rem}.bm .bm-figures{height:6rem;min-height:6rem}.bm .bm-exhibit-copy h2{min-height:3.45em}.bm .bm-exhibit-description{height:13rem;min-height:13rem;max-height:13rem}}
 @media(prefers-reduced-motion:reduce){.bm .bm-modal[open]::backdrop,.bm .bm-modal.is-closing::backdrop{animation:none}}
+
+@media(prefers-reduced-motion:reduce){.bm .bm-exhibit-stage .bm-exhibit-image,.bm .bm-exhibit-copy{transition:none}}

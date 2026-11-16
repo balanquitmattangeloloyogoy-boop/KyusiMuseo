@@ -80,11 +80,10 @@
         }
     }
     function appendFacts(container,rows){container.replaceChildren();rows.forEach(([label,value])=>{container.append(E("dt","",label),E("dd","",value));});container.hidden=!rows.length;}
-    function setText(item){
+    function setText(item,displayGroup=groupIndex){
         const [lead,context]=twoParts(item.body),rows=item.facts||(context?[["Context",context]]:[]);
-        stage.style.setProperty("--bm-exhibit-backdrop",'url("'+asset(item.img)+'")');
         title.textContent=item.title;
-        q("#bm-exhibit-kicker").textContent="EXHIBIT "+String(groupIndex+1).padStart(2,"0")+(item.sub?" \u2022 "+item.sub:"");
+        q("#bm-exhibit-kicker").textContent="EXHIBIT "+String(displayGroup+1).padStart(2,"0")+(item.sub?" \u2022 "+item.sub:"");
         q("#bm-exhibit-text").textContent=item.lead||lead;
         appendFacts(q("#bm-exhibit-context"),rows);
         q(".bm-exhibit-description").classList.toggle("has-facts",rows.length>0);
@@ -92,18 +91,45 @@
         copy.classList.remove("is-changing");
         schedulePhotoView();
     }
+    let exhibitAnimating=false,pendingExhibit=null;
     function selectExhibit(index,sub,scroll,instant){
         restorePhotoControls();
         groupIndex=(index+data.groups.length)%data.groups.length;
         topicIndex=Math.min(Math.max(sub||0,0),data.groups[groupIndex].more.length);
         updateSelected(scroll);
-        const item=getTopic(),token=++transition;
-        if(instant||reduced){setPhoto(activeImg,item.img);activeImg.style.opacity="1";nextImg.style.opacity="0";setText(item);return;}
-        copy.classList.add("is-changing");
-        const incoming=nextImg,outgoing=activeImg;incoming.style.opacity="0";
-        const probe=new Image();
-        function finish(src){if(token!==transition)return;incoming.src=src;incoming.alt=item.title;incoming.style.opacity="1";outgoing.style.opacity="0";activeImg=incoming;nextImg=outgoing;setText(item);}
-        probe.onload=()=>finish(probe.src);probe.onerror=()=>{if(token!==transition)return;activeImg.style.opacity="0";nextImg.style.opacity="0";setText(item);};probe.src=asset(item.img);
+        const request={item:getTopic(),group:groupIndex,instant:instant||reduced};
+        if(exhibitAnimating){pendingExhibit=request;return;}
+        renderExhibit(request);
+    }
+    function renderExhibit(request){
+        const {item,group,instant}=request;
+        if(instant){setPhoto(activeImg,item.img);activeImg.alt=item.title;activeImg.style.opacity="1";nextImg.style.opacity="0";setText(item,group);return;}
+        exhibitAnimating=true;
+        const incoming=nextImg,outgoing=activeImg,probe=new Image();
+        function complete(){
+            exhibitAnimating=false;
+            if(pendingExhibit){const next=pendingExhibit;pendingExhibit=null;renderExhibit(next);}
+        }
+        function ready(){
+            if(pendingExhibit){complete();return;}
+            incoming.style.transition="none";incoming.style.opacity="0";incoming.style.zIndex="1";outgoing.style.zIndex="0";
+            incoming.src=probe.src;incoming.alt=item.title;
+            void incoming.offsetWidth;
+            incoming.style.transition="";
+            copy.classList.add("is-changing");
+            window.setTimeout(()=>{
+                incoming.style.opacity="1";
+                setText(item,group);
+                window.setTimeout(()=>{
+                    outgoing.style.transition="none";outgoing.style.opacity="0";outgoing.style.zIndex="0";
+                    incoming.style.zIndex="0";void outgoing.offsetWidth;outgoing.style.transition="";
+                    activeImg=incoming;nextImg=outgoing;complete();
+                },600);
+            },180);
+        }
+        probe.onload=()=>{if(probe.decode){probe.decode().then(ready,ready);}else ready();};
+        probe.onerror=()=>{complete();};
+        probe.src=asset(item.img);
     }
     all("[data-exhibit-dir]").forEach(b=>b.addEventListener("click",()=>selectExhibit(groupIndex+Number(b.dataset.exhibitDir),0,true)));
     function scrollSection(target,content){
