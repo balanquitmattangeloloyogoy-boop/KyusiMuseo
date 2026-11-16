@@ -682,3 +682,23 @@
   .pcmuseum #pc-cars .pc-car-details { grid-template-columns: minmax(0, 1fr) !important; }
   .pcmuseum #pc-cars .pc-car-details > .pc-dark-card { min-height: 0; }
 }
+
+
+/* Compact vehicle heading spacing; keep controls anchored below fixed car stage. */
+.pcmuseum #pc-cars .pc-container > .pc-label { margin-bottom: 8px; }
+.pcmuseum #pc-cars #pc-car-vehicle-label { margin-top: 12px; margin-bottom: 12px; }
+.pcmuseum #pc-cars #pc-car-heading {
+  display: block;
+  min-height: 0;
+  margin: 0 0 6px;
+  line-height: 1.16;
+  overflow-wrap: break-word;
+}
+.pcmuseum #pc-cars #pc-car-model-caption {
+  min-height: 0;
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+@media (min-width: 851px) {
+  .pcmuseum #pc-cars #pc-car-heading { max-width: 100%; }
+}
