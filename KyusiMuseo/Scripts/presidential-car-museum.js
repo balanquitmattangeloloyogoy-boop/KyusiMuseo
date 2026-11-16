@@ -59,7 +59,26 @@ var cars=Array.prototype.map.call(document.querySelectorAll('#pc-car-data .pc-ca
  return [entry.querySelector('.pc-entry-name').textContent,entry.querySelector('.pc-entry-model').textContent,entry.querySelector('.pc-entry-year').textContent,entry.querySelector('.pc-entry-description').textContent,specs,entry.getAttribute('data-car-image')];
 });
 var car=0;
-function setCar(n){
+var carStage=document.querySelector('#pc-cars .pc-car-stage');
+var carSection=document.getElementById('pc-cars');
+var carMotionReduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var carTransitionTimer=null;
+var carTransitionSequence=0;
+function animateCarChange(direction){
+ if(!carStage || carMotionReduced)return;
+ carTransitionSequence++;
+ var sequence=carTransitionSequence;
+ if(carTransitionTimer)window.clearTimeout(carTransitionTimer);
+ carStage.classList.remove('pc-car-entering','pc-car-from-next','pc-car-from-prev');
+ void carStage.offsetWidth;
+ carStage.classList.add(direction<0?'pc-car-from-prev':'pc-car-from-next','pc-car-entering');
+ carTransitionTimer=window.setTimeout(function(){
+  if(sequence===carTransitionSequence)carStage.classList.remove('pc-car-entering','pc-car-from-next','pc-car-from-prev');
+ },720);
+}
+function setCar(n,initial){
+ var previousCar=car;
+
  car=(n+cars.length)%cars.length;
  var d=cars[car],pos=String(car+1).padStart(2,'0');
  document.getElementById('pc-car-heading').textContent=d[0];
@@ -75,6 +94,7 @@ function setCar(n){
  var specs=document.getElementById('pc-car-specs');specs.textContent='';
  d[4].forEach(function(pair){var p=pair.split('|'),cell=document.createElement('div'),label=document.createElement('small'),value=document.createElement('b');label.textContent=p[0].toUpperCase();value.textContent=p[1];cell.appendChild(label);cell.appendChild(value);specs.appendChild(cell);});
  var photo=document.getElementById('pc-car-photo');photo.style.display='block';photo.src=d[5];photo.alt=d[1];document.getElementById('pc-car-photo-label').textContent='';
+ if(!initial)animateCarChange(n<previousCar?-1:1);
  var indices=document.querySelectorAll('#pc-car-indices button');Array.prototype.forEach.call(indices,function(btn,i){btn.classList.toggle('is-active',i===car);btn.setAttribute('aria-current',i===car?'true':'false');});
 }
 var indicesRoot=document.getElementById('pc-car-indices');
@@ -82,7 +102,20 @@ if(indicesRoot){cars.forEach(function(item,i){var btn=document.createElement('bu
 document.getElementById('pc-car-prev').addEventListener('click',function(){setCar(car-1);});
 document.getElementById('pc-car-next').addEventListener('click',function(){setCar(car+1);});
 // Initialize the first vehicle immediately, without requiring a Next click.
-if (cars.length) setCar(0);
+if (cars.length) setCar(0,true);
+// Keyboard navigation works when the car gallery is in view, without hijacking text fields.
+if(carSection){
+ carSection.setAttribute('tabindex','0');
+ carSection.setAttribute('aria-label','Presidential car gallery. Use left and right arrow keys to change vehicles.');
+ carSection.addEventListener('keydown',function(event){
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.target.closest('input, textarea, select'))return;
+  if(event.key==='ArrowRight'){event.preventDefault();setCar(car+1);}
+  else if(event.key==='ArrowLeft'){event.preventDefault();setCar(car-1);}
+ });
+}
+// Keep keyboard navigation discoverable after clicking the gallery arrows.
+['pc-car-prev','pc-car-next'].forEach(function(id){var button=document.getElementById(id);if(button)button.setAttribute('aria-keyshortcuts',id==='pc-car-prev'?'ArrowLeft':'ArrowRight');});
 })();
 
 
