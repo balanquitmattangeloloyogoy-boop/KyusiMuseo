@@ -489,3 +489,90 @@
 @media (max-width: 900px) {
   .pcmuseum .pc-section { scroll-margin-top: 0; }
 }
+
+/* Center section content vertically */
+@media (min-width: 901px) {
+    .pcmuseum #pc-impetus,
+    .pcmuseum #pc-filipino {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        padding-block: 40px;
+    }
+
+        .pcmuseum #pc-impetus > .pc-container,
+        .pcmuseum #pc-filipino > .pc-container {
+            margin-block: auto;
+            align-items: center;
+        }
+
+        .pcmuseum #pc-impetus #pc-romulo-portrait {
+            height: min(70svh, 700px);
+            align-self: center;
+        }
+}
+
+/* Keep Passport away from car navigation */
+.pc-passport-trigger {
+    left: auto;
+    right: 22px;
+    bottom: auto;
+    top: 90px;
+}
+
+@media (max-width: 520px) {
+    .pc-passport-trigger {
+        right: 12px;
+        top: 76px;
+    }
+}
+
+/* Full-screen, vertically centered museum sections */
+@media (min-width: 901px) {
+    .pcmuseum #pc-overview,
+    .pcmuseum #pc-impetus,
+    .pcmuseum #pc-filipino,
+    .pcmuseum #pc-showcases {
+        box-sizing: border-box;
+        min-height: 100svh;
+        height: auto;
+        padding-block: clamp(32px, 5vh, 72px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+        .pcmuseum #pc-overview > .pc-container,
+        .pcmuseum #pc-impetus > .pc-container.pc-impetus-layout,
+        .pcmuseum #pc-filipino > .pc-container.pc-filipino-grid,
+        .pcmuseum #pc-showcases > .pc-container {
+            margin-block: auto;
+            align-items: center !important;
+            min-height: 0;
+        }
+
+        .pcmuseum #pc-impetus .pc-impetus-copy {
+            align-self: center !important;
+        }
+
+        .pcmuseum #pc-impetus #pc-romulo-portrait {
+            align-self: center !important;
+            height: min(70svh, 700px);
+            padding: 0;
+        }
+
+            .pcmuseum #pc-impetus #pc-romulo-portrait img {
+                object-position: center center;
+            }
+
+    .pcmuseum #pc-cars {
+        box-sizing: border-box;
+        min-height: 100svh;
+        padding-top: clamp(30px, 5vh, 70px);
+    }
+
+        .pcmuseum #pc-cars .pc-car-stage {
+            height: min(70svh, 680px);
+        }
+}
+
