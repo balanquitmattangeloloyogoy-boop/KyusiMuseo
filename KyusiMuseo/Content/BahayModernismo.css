@@ -352,3 +352,12 @@
 .bm .bm-exhibit-copy h2{display:block;align-content:safe end;height:2.3em;min-height:2.3em;max-height:2.3em;overflow-y:auto}
 .bm .bm-exhibit-copy .bm-kicker{height:2.6em;min-height:2.6em;max-height:2.6em;overflow-y:auto}
 @media(max-width:760px){.bm .bm-exhibit-stage{height:44rem;min-height:44rem;max-height:44rem}.bm .bm-exhibit-copy h2{height:3.45em;min-height:3.45em;max-height:3.45em}}
+
+/* Keep native white scrollbars out of the exhibit overlay. */
+.bm .bm-exhibit-copy h2,.bm .bm-exhibit-copy .bm-kicker{scrollbar-width:none;-ms-overflow-style:none}
+.bm .bm-exhibit-copy h2::-webkit-scrollbar,.bm .bm-exhibit-copy .bm-kicker::-webkit-scrollbar{display:none;width:0;height:0}
+.bm .bm-exhibit-description{color-scheme:dark;scrollbar-width:thin;scrollbar-color:#a19279 transparent}
+.bm .bm-exhibit-description::-webkit-scrollbar{width:6px;background:transparent}
+.bm .bm-exhibit-description::-webkit-scrollbar-track{background:transparent;border:0}
+.bm .bm-exhibit-description::-webkit-scrollbar-thumb{background:#a19279;border-radius:6px;border:0}
+.bm .bm-exhibit-description::-webkit-scrollbar-button{display:none;width:0;height:0}
