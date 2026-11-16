@@ -13,6 +13,14 @@
     const button=(cls,label,txt)=>{const el=E("button",cls,txt);el.type="button";el.setAttribute("aria-label",label);return el;};
     function setPhoto(img,name){img.onerror=()=>{img.onerror=null;if(img.classList.contains("bm-city-model")){img.hidden=true;return;}if(img.closest(".bm-exhibit-stage")){img.removeAttribute("src");return;}img.src=fallback;};img.src=asset(name);}
     all("img[data-photo]").forEach(img=>setPhoto(img,img.dataset.photo));
+    const residenceToggle=q(".bm-residence-toggle"),residenceMore=q("#bm-residence-more");
+    if(residenceToggle&&residenceMore){residenceToggle.addEventListener("click",()=>{
+        const open=residenceToggle.getAttribute("aria-expanded")!=="true";
+        residenceMore.hidden=!open;
+        residenceToggle.setAttribute("aria-expanded",String(open));
+        residenceToggle.firstChild.nodeValue=open?"Show Less ":"Show More ";
+    });}
+
 
     let groupIndex=0,topicIndex=0,transition=0,activeImg=q("#bm-exhibit-img"),nextImg=q("#bm-exhibit-next");
     const thumbs=q("#bm-thumbnails"),title=q("#bm-exhibit-title"),copy=q("#bm-exhibit-copy"),stage=q("#bm-exhibit-stage"),reveal=q("#bm-photo-reveal");
