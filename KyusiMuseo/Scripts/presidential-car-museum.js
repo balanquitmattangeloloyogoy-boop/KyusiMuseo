@@ -63,8 +63,8 @@ function setCar(n){
  car=(n+cars.length)%cars.length;
  var d=cars[car],pos=String(car+1).padStart(2,'0');
  document.getElementById('pc-car-heading').textContent=d[0];
- var subtitle=document.getElementById('pc-car-subtitle');if(subtitle)subtitle.textContent=d[1];
- var vehicleLabel=document.getElementById('pc-car-vehicle-label');if(vehicleLabel)vehicleLabel.textContent='VEHICLE · '+pos+' / '+cars.length;
+ var subtitle=document.getElementById('pc-car-model-caption');if(subtitle)subtitle.textContent=d[1];
+ var vehicleLabel=document.getElementById('pc-car-vehicle-label');if(vehicleLabel)vehicleLabel.textContent='VEHICLE - '+pos+' / '+cars.length;
  document.getElementById('pc-car-category').textContent=d[0];
  document.getElementById('pc-car-title').textContent=d[1];
  document.getElementById('pc-spec-title').textContent=d[1];
