@@ -289,3 +289,15 @@
 .bm .bm-modal-caption{margin-top:8px}
 @media(max-width:760px){.bm .bm-modal-photo{height:clamp(300px,52vh,460px);padding:0}.bm .bm-modal-photo img{padding:8px;object-position:center 25%}.bm .bm-modal-callout{bottom:20px;left:22px}}
 @media(prefers-reduced-motion:reduce){.bm .bm-residence-toggle span{transition:none}}
+
+/* Manual photo-only control, persistent figure strip, and larger landmark imagery. */
+.bm .bm-photo-toggle{position:absolute;top:clamp(18px,3vw,36px);right:var(--bm-pad);z-index:6;padding:9px 15px;border:1px solid rgba(255,255,255,.55);border-radius:24px;background:rgba(15,14,12,.65);color:#fff;font-size:13px;line-height:1.3;cursor:pointer;backdrop-filter:blur(6px)}
+.bm .bm-photo-toggle:hover,.bm .bm-photo-toggle:focus-visible{background:#201b14;border-color:var(--bm-gold)}
+.bm .bm-figure-strip{scroll-behavior:auto;overscroll-behavior-x:contain}
+.bm .bm-modal-grid{position:relative;isolation:isolate;overflow:hidden}
+.bm .bm-modal-photo{isolation:auto;overflow:visible;background:none}
+.bm .bm-modal-photo img{width:145%;max-width:none;height:100%;object-fit:cover;object-position:center; padding:0;inset:0 auto 0 0;z-index:0}
+.bm .bm-modal-photo::after{inset:0 -45% 0 0;z-index:1;background:linear-gradient(90deg,transparent 35%,rgba(15,14,12,.45) 58%,#0f0e0c 100%),linear-gradient(0deg,rgba(15,14,12,.91),rgba(15,14,12,.28) 28%,transparent 55%)}
+.bm .bm-modal-content{position:relative;z-index:3;background:transparent}
+.bm .bm-modal-callout{z-index:2}
+@media(max-width:760px){.bm .bm-modal-photo{overflow:hidden}.bm .bm-modal-photo img{width:100%;height:100%;object-fit:cover;object-position:center;padding:0}.bm .bm-modal-photo::after{inset:0;background:linear-gradient(0deg,#0f0e0c,rgba(15,14,12,.3) 32%,transparent 65%)}.bm .bm-photo-toggle{top:16px;right:16px}}
