@@ -601,3 +601,25 @@
     .pcmuseum #pc-cars .pc-car-year { top: 10%; font-size: clamp(75px, 22vw, 115px); }
     .pcmuseum #pc-cars .pc-car-image-pending { inset: 36% 0 2%; width: 100%; }
 }
+
+
+/* Figma vehicle composition: smaller centered car, year behind it, compact controls. */
+@media (min-width: 851px) {
+  .pcmuseum #pc-cars .pc-container { width: min(1120px, 88%); }
+  .pcmuseum #pc-cars .pc-car-stage { height: clamp(330px, 36vw, 475px); margin-top: 0; }
+  .pcmuseum #pc-cars .pc-car-year {
+    top: 9%; z-index: 1; font-size: clamp(140px, 19vw, 245px);
+    color: #38342f; opacity: 1; letter-spacing: -.06em;
+  }
+  .pcmuseum #pc-cars .pc-car-image-pending {
+    inset: 34% 15% 5%; width: 70%; z-index: 2;
+  }
+  .pcmuseum #pc-cars .pc-car-image-pending img { max-width: 100%; max-height: 100%; }
+  .pcmuseum #pc-cars .pc-car-heading { max-width: 520px; font-size: clamp(26px, 2.6vw, 38px)!important; }
+  .pcmuseum #pc-cars .pc-car-controls { margin: 0 0 35px; }
+}
+.pcmuseum #pc-cars .pc-car-model-caption { margin: 4px 0 0; font-size: 12px; color: #c8bca9; }
+@media (max-width: 850px) {
+  .pcmuseum #pc-cars .pc-car-year { z-index: 1; color: #38342f; opacity: 1; }
+  .pcmuseum #pc-cars .pc-car-image-pending { z-index: 2; }
+}
