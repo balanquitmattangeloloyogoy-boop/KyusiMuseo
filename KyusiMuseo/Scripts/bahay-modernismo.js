@@ -14,11 +14,23 @@
     function setPhoto(img,name){img.onerror=()=>{img.onerror=null;if(img.classList.contains("bm-city-model")){img.hidden=true;return;}if(img.closest(".bm-exhibit-stage")){img.removeAttribute("src");return;}img.src=fallback;};img.src=asset(name);}
     all("img[data-photo]").forEach(img=>setPhoto(img,img.dataset.photo));
 
-    const disclosure=q("#bm-toggle");
-    disclosure.addEventListener("click",()=>{let open=disclosure.getAttribute("aria-expanded")!=="true";disclosure.setAttribute("aria-expanded",String(open));q("#bm-residence-copy").classList.toggle("is-open",open);disclosure.textContent=open?"Show Less -":"Show More +";});
     let groupIndex=0,topicIndex=0,transition=0,activeImg=q("#bm-exhibit-img"),nextImg=q("#bm-exhibit-next");
-    const thumbs=q("#bm-thumbnails"),title=q("#bm-exhibit-title"),copy=q("#bm-exhibit-copy");
-    const twoParts=body=>{let sentences=body.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)||[body];sentences=sentences.map(s=>s.trim()).filter(Boolean);return sentences.length>2?[sentences.slice(0,Math.ceil(sentences.length*.64)).join(" "),sentences.slice(Math.ceil(sentences.length*.64)).join(" ")]:[body,""];};
+    const thumbs=q("#bm-thumbnails"),title=q("#bm-exhibit-title"),copy=q("#bm-exhibit-copy"),stage=q("#bm-exhibit-stage"),reveal=q("#bm-photo-reveal");
+    const content=q(".bm-exhibit-content");let photoTimer=null,stageVisible=false;
+    function clearPhotoTimer(){if(photoTimer!==null){window.clearTimeout(photoTimer);photoTimer=null;}}
+    function schedulePhotoView(){clearPhotoTimer();if(!stageVisible||document.hidden||stage.classList.contains("is-photo-only"))return;photoTimer=window.setTimeout(()=>{if(!stageVisible||document.hidden)return;if(content.contains(document.activeElement)){schedulePhotoView();return;}stage.classList.add("is-photo-only");content.inert=true;reveal.hidden=false;},60000);}
+    function restorePhotoControls(){stage.classList.remove("is-photo-only");content.inert=false;reveal.hidden=true;schedulePhotoView();}
+    reveal.addEventListener("click",()=>{restorePhotoControls();});
+    stage.addEventListener("click",()=>{if(!stage.classList.contains("is-photo-only"))schedulePhotoView();});
+    stage.addEventListener("keydown",()=>{if(!stage.classList.contains("is-photo-only"))schedulePhotoView();});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)clearPhotoTimer();else schedulePhotoView();});
+    if("IntersectionObserver" in window){new IntersectionObserver(entries=>{stageVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.4;if(stageVisible){if(!stage.classList.contains("is-photo-only"))schedulePhotoView();}else clearPhotoTimer();},{threshold:[0,.4]}).observe(stage);}else{stageVisible=true;}
+    const twoParts=body=>{
+        const boundaries=Array.from(body.matchAll(/[.!?](?=\s+[A-Z])/g),m=>m.index+1);
+        if(boundaries.length<2)return [body,""];
+        const target=Math.floor(body.length*.62),at=boundaries.reduce((a,b)=>Math.abs(b-target)<Math.abs(a-target)?b:a);
+        return [body.slice(0,at).trim(),body.slice(at).trim()];
+    };
     function getTopic(){const group=data.groups[groupIndex];return [group].concat(group.more)[topicIndex]||group;}
     data.groups.forEach((group,i)=>{
         const b=button("",group.title);b.dataset.index=i;b.setAttribute("aria-pressed","false");
@@ -43,8 +55,18 @@
             nav.append(strip);
         }
     }
-    function setText(item){const [lead,context]=twoParts(item.body);title.textContent=item.title;q("#bm-exhibit-kicker").textContent="EXHIBIT "+String(groupIndex+1).padStart(2,"0")+(item.sub?" \u00b7 "+item.sub:"");q("#bm-exhibit-text").textContent=lead;q("#bm-context-label").textContent=context?"Context":"";q("#bm-exhibit-context").textContent=context;q("#bm-full-text").hidden=!context;copy.classList.remove("is-changing");}
+    function appendFacts(container,rows){container.replaceChildren();rows.forEach(([label,value])=>{container.append(E("dt","",label),E("dd","",value));});container.hidden=!rows.length;}
+    function setText(item){
+        const [lead,context]=twoParts(item.body),rows=item.facts||(context?[["Context",context]]:[]);
+        title.textContent=item.title;
+        q("#bm-exhibit-kicker").textContent="EXHIBIT "+String(groupIndex+1).padStart(2,"0")+(item.sub?" \u2022 "+item.sub:"");
+        q("#bm-exhibit-text").textContent=item.lead||lead;
+        appendFacts(q("#bm-exhibit-context"),rows);
+        copy.classList.remove("is-changing");
+        schedulePhotoView();
+    }
     function selectExhibit(index,sub,scroll,instant){
+        restorePhotoControls();
         groupIndex=(index+data.groups.length)%data.groups.length;
         topicIndex=Math.min(Math.max(sub||0,0),data.groups[groupIndex].more.length);
         updateSelected(scroll);
@@ -72,7 +94,7 @@
         scrollSection("#bm-exhibit-stage");
     }));
     thumbs.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();selectExhibit(groupIndex+(e.key==="ArrowRight"?1:-1),0,true);thumbs.children[groupIndex].focus({preventScroll:true});}});
-    let touch=null;const stage=q("#bm-exhibit-stage");
+    let touch=null;
     stage.addEventListener("touchstart",e=>{if(e.target.closest("button,.bm-thumbnails"))return;touch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY];},{passive:true});
     stage.addEventListener("touchend",e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];touch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)selectExhibit(groupIndex+(dx<0?1:-1),0,true);},{passive:true});
     selectExhibit(0,0,false,true);
@@ -81,7 +103,20 @@
     q("#bm-city-lead").textContent=cityParts[0]||cityLead;
     q("#bm-city-copy").textContent=cityParts.length>1?cityParts.slice(1).join("\n\n"):cityRest;
     const modal=q("#bm-modal");let cityIndex=0,modalKind="",lastFocus=null;
-    function openModal(kind,item){modalKind=kind;lastFocus=document.activeElement;setPhoto(q("#bm-modal-img"),item.image||item.img);q("#bm-modal-img").alt=item.title;q("#bm-modal-title").textContent=item.title;q("#bm-modal-year").textContent=item.year||"";q("#bm-modal-sub").textContent=item.sub||(kind==="city"?"QUEZON CITY \u00b7 FROM HERE TO MODERNITY":"BAHAY MODERNISMO");q("#bm-modal-body").textContent=item.body;q("#bm-modal-body").scrollTop=0;q("#bm-modal-controls").hidden=kind!=="city";if(!modal.open){modal.showModal();document.body.style.overflow="hidden";}q("#bm-modal-close").focus();}
+    function openModal(kind,item){
+        modalKind=kind;if(!modal.open)lastFocus=document.activeElement;
+        setPhoto(q("#bm-modal-img"),item.image||item.img);
+        q("#bm-modal-img").alt=item.title;
+        q("#bm-modal-title").textContent=item.title;
+        q("#bm-modal-year").textContent=item.year||"";
+        q("#bm-modal-caption").textContent=item.caption||"";
+        q("#bm-modal-sub").textContent=item.sub||"QUEZON CITY \u2022 FROM HERE TO MODERNITY";
+        const body=q("#bm-modal-body");body.replaceChildren(E("p","bm-modal-lead",item.lead||item.body));
+        if(item.facts&&item.facts.length){const facts=E("dl","bm-modal-facts");appendFacts(facts,item.facts);body.append(facts);}
+        body.scrollTop=0;
+        q("#bm-modal-controls").hidden=kind!=="city";
+        if(!modal.open){modal.showModal();document.body.style.overflow="hidden";q("#bm-modal-close").focus();}
+    }
     function closeModal(){if(modal.open)modal.close();}
     modal.addEventListener("close",()=>{document.body.style.overflow="";if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});});
     q("#bm-modal-close").addEventListener("click",closeModal);
@@ -91,7 +126,6 @@
     selectCity(0,false);
     q("#bm-modal-prev").addEventListener("click",()=>selectCity(cityIndex-1,true));q("#bm-modal-next").addEventListener("click",()=>selectCity(cityIndex+1,true));
     modal.addEventListener("keydown",e=>{if(modalKind==="city"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();selectCity(cityIndex+(e.key==="ArrowRight"?1:-1),true);}});
-    q("#bm-full-text").addEventListener("click",()=>openModal("exhibit",getTopic()));
     q("#bm-timeline-intro").textContent=data.timelineIntro;
     data.years.forEach(item=>{const node=E("article","bm-year-node"),card=E("div","bm-year-card");card.append(E("h3","",item.year),E("p","",item.body));node.append(card);q("#bm-year-nodes").append(node);});
     const timeline=q("#bm-timeline-scroll");

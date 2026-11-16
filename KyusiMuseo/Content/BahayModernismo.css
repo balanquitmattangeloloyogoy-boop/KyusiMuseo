@@ -224,3 +224,39 @@
 .bm .bm-figure{width:clamp(116px,10vw,156px);height:clamp(77px,6.67vw,104px);flex:0 0 clamp(116px,10vw,156px)}
 .bm .bm-figure-strip{gap:12px;max-width:100%}
 @media(max-width:760px){.bm .bm-figure{width:104px;height:70px;flex-basis:104px}}
+
+/* Full ABOUT copy; the exhibit images are the only content in idle photo mode. */
+.bm .bm-about{align-items:start}
+.bm .bm-story>p:not(.bm-kicker):not(.bm-small-label){line-height:1.65}
+.bm .bm-exhibit-context{margin:0;display:grid;grid-template-columns:minmax(76px,116px) minmax(0,1fr);gap:10px 16px;align-content:start;font-size:14px;line-height:1.5}
+.bm .bm-exhibit-context[hidden]{display:none}
+.bm .bm-exhibit-context dt{margin:0;color:var(--bm-muted);font-weight:400}
+.bm .bm-exhibit-context dd{margin:0;color:var(--bm-cream);overflow-wrap:break-word}
+.bm .bm-exhibit-content,.bm .bm-exhibit-scrim{transition:opacity .5s ease}
+.bm .bm-exhibit-stage.is-photo-only .bm-exhibit-content,.bm .bm-exhibit-stage.is-photo-only .bm-exhibit-scrim{opacity:0;pointer-events:none}
+.bm .bm-photo-reveal{position:absolute;inset:0;width:100%;height:100%;z-index:5;background:transparent;border:0;padding:0;cursor:pointer}
+.bm .bm-photo-reveal[hidden]{display:none}
+.bm .bm-photo-reveal:focus-visible{outline:2px solid var(--bm-gold);outline-offset:-4px}
+.bm .bm-exhibit-stage{isolation:isolate}
+.bm .bm-exhibit-copy h2{overflow-wrap:break-word}
+.bm .bm-modal{width:min(1320px,94vw);max-width:94vw;max-height:90vh;max-height:90dvh;overflow:hidden}
+.bm .bm-modal-grid{grid-template-columns:minmax(0,42fr) minmax(0,58fr);height:min(760px,88vh);height:min(760px,88dvh);min-height:0;max-height:none}
+.bm .bm-modal-photo{min-width:0;min-height:0;overflow:hidden;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:24px 22px 28px}
+.bm .bm-modal-photo img{position:relative;inset:auto;display:block;width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;object-position:center bottom;padding:0;z-index:0}
+.bm .bm-modal-photo::after{z-index:0;inset:0;background:linear-gradient(90deg,transparent 82%,#0f0e0c 100%);pointer-events:none}
+.bm .bm-modal-callout{position:relative;z-index:1;align-self:end;padding:14px 4px 0;min-width:0}
+.bm .bm-modal-year{position:static;margin:0;color:var(--bm-gold);font:700 clamp(48px,6vw,86px)/1 "Playfair Display",Georgia,serif}
+.bm .bm-modal-caption{margin:10px 0 0;color:var(--bm-cream);font-size:clamp(11px,1vw,14px);letter-spacing:.1em;line-height:1.45;text-transform:uppercase;overflow-wrap:break-word}
+.bm .bm-modal-content{min-width:0;min-height:0;height:100%;overflow:hidden;padding:clamp(52px,6vh,76px) clamp(22px,3vw,48px) 28px}
+.bm .bm-modal h2{font-size:clamp(25px,2.6vw,40px);line-height:1.12;overflow-wrap:break-word;margin:0 0 13px;flex:none}
+.bm .bm-modal-content>.bm-kicker{font-size:11px;line-height:1.55;flex:none;margin:0 0 18px}
+.bm .bm-modal-body{flex:1;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;white-space:normal;padding-right:9px;font-size:clamp(14px,1.1vw,17px);line-height:1.6;overscroll-behavior:contain}
+.bm .bm-modal-lead{margin:0 0 20px}
+.bm .bm-modal-facts{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr);margin:0;gap:0 20px;border-top:1px solid var(--bm-border)}
+.bm .bm-modal-facts dt,.bm .bm-modal-facts dd{margin:0;padding:15px 0;border-bottom:1px solid var(--bm-border);overflow-wrap:break-word}
+.bm .bm-modal-facts dt{font-size:11px;line-height:1.5;text-transform:uppercase;letter-spacing:.09em;color:var(--bm-gold)}
+.bm .bm-modal-facts dd{font-size:clamp(13px,1vw,15px);line-height:1.6}
+.bm .bm-modal-controls{flex:none;margin-top:0;padding-top:18px}
+.bm .bm-modal-close{z-index:2}
+@media(max-width:760px){.bm .bm-exhibit-context:not([hidden]){display:grid;grid-template-columns:minmax(76px,100px) minmax(0,1fr);font-size:13px}.bm .bm-exhibit-description{grid-template-columns:1fr}.bm .bm-modal{max-height:92dvh;overflow-y:auto}.bm .bm-modal-grid{height:auto;display:flex;flex-direction:column}.bm .bm-modal-photo{height:clamp(290px,46vh,440px);padding:14px 20px 20px}.bm .bm-modal-content{height:auto;overflow:visible;padding:54px 22px 26px}.bm .bm-modal-body{overflow:visible;max-height:none}.bm .bm-modal-facts{grid-template-columns:minmax(76px,100px) minmax(0,1fr);gap:0 12px}.bm .bm-modal-year{font-size:52px}}
+@media(prefers-reduced-motion:reduce){.bm .bm-exhibit-content,.bm .bm-exhibit-scrim{transition:none}}
