@@ -702,3 +702,47 @@
 @media (min-width: 851px) {
   .pcmuseum #pc-cars #pc-car-heading { max-width: 100%; }
 }
+
+
+/* Interactive car gallery: smooth, directional transitions without layout shifts. */
+.pcmuseum #pc-cars .pc-car-stage .pc-car-image-pending,
+.pcmuseum #pc-cars .pc-car-stage .pc-car-year {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.pcmuseum #pc-cars .pc-car-stage.pc-car-entering .pc-car-image-pending {
+  animation: pcVehicleArrive .68s cubic-bezier(.19,1,.22,1) both;
+}
+.pcmuseum #pc-cars .pc-car-stage.pc-car-from-prev .pc-car-image-pending {
+  animation-name: pcVehicleArriveReverse;
+}
+.pcmuseum #pc-cars .pc-car-stage.pc-car-entering .pc-car-year {
+  animation: pcYearReveal .65s ease-out both;
+}
+@keyframes pcVehicleArrive {
+  from { opacity: .12; transform: translate3d(48px,12px,0) scale(.95); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+}
+@keyframes pcVehicleArriveReverse {
+  from { opacity: .12; transform: translate3d(-48px,12px,0) scale(.95); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+}
+@keyframes pcYearReveal {
+  from { opacity: .2; transform: translateX(-50%) scale(.94); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+.pcmuseum #pc-cars #pc-car-prev,
+.pcmuseum #pc-cars #pc-car-next {
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease, transform .22s ease;
+}
+.pcmuseum #pc-cars #pc-car-prev:hover,
+.pcmuseum #pc-cars #pc-car-next:hover { transform: scale(1.09); }
+.pcmuseum #pc-cars #pc-car-prev:active,
+.pcmuseum #pc-cars #pc-car-next:active { transform: scale(.94); }
+.pcmuseum #pc-cars:focus-visible { outline: 2px solid #e6c48d; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) {
+  .pcmuseum #pc-cars .pc-car-stage.pc-car-entering .pc-car-image-pending,
+  .pcmuseum #pc-cars .pc-car-stage.pc-car-entering .pc-car-year { animation: none !important; }
+  .pcmuseum #pc-cars #pc-car-prev,
+  .pcmuseum #pc-cars #pc-car-next { transition: none !important; }
+}
