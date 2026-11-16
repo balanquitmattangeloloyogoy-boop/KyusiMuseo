@@ -81,6 +81,8 @@ var indicesRoot=document.getElementById('pc-car-indices');
 if(indicesRoot){cars.forEach(function(item,i){var btn=document.createElement('button');btn.type='button';btn.className='pc-car-index'+(i===car?' is-active':'');btn.textContent=String(i+1).padStart(2,'0');btn.title=item[1];btn.setAttribute('aria-label','Show vehicle '+(i+1)+': '+item[1]);btn.setAttribute('aria-current',i===car?'true':'false');btn.addEventListener('click',function(){setCar(i);});indicesRoot.appendChild(btn);});}
 document.getElementById('pc-car-prev').addEventListener('click',function(){setCar(car-1);});
 document.getElementById('pc-car-next').addEventListener('click',function(){setCar(car+1);});
+// Initialize the first vehicle immediately, without requiring a Next click.
+if (cars.length) setCar(0);
 })();
 
 
