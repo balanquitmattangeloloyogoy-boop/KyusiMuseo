@@ -639,3 +639,15 @@
   .pcmuseum #pc-cars .pc-car-year { top: 2%; color: #635a4d; z-index: 3; }
   .pcmuseum #pc-cars .pc-car-image-pending { inset: 40% 2% 2%; z-index: 2; }
 }
+
+/* Stable gallery controls and headings across all 15 vehicles. */
+.pcmuseum #pc-cars .pc-container { min-width: 0; }
+.pcmuseum #pc-cars .pc-car-heading { min-height: 2.3em; display:flex; align-items:flex-end; max-width:100%; overflow-wrap:break-word; }
+.pcmuseum #pc-cars .pc-car-model-caption { min-height: 2.5em; margin: 6px 0 0; line-height: 1.45; }
+.pcmuseum #pc-cars .pc-car-stage { flex-shrink: 0; }
+.pcmuseum #pc-cars .pc-car-controls { min-height: 48px; flex-wrap: nowrap; width:100%; gap:10px; }
+.pcmuseum #pc-cars .pc-car-controls #pc-car-position { margin-left:auto; flex-shrink:0; white-space:nowrap; }
+@media(max-width:520px) {
+  .pcmuseum #pc-cars .pc-car-heading { min-height:2.5em; }
+  .pcmuseum #pc-cars .pc-car-model-caption { min-height:3em; }
+}
