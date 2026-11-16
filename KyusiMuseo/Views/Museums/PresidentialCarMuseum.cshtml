@@ -1,5 +1,5 @@
 @{ ViewBag.Title = Model.Name; }
-<div class="pcmuseum">
+<div class="pcmuseum" data-pc-image-base="@Url.Content("~/Content/images/")">
     <section class="pc-hero" id="pc-top">
         <img class="pc-hero-photo" src="@Url.Content("~/Content/images/presidential-hero.jpg")" onerror="this.onerror=null;this.src='@Url.Content(Model.ImageUrl)';" alt="Presidential cars inside the museum" />
         <div class="pc-hero-overlay"></div>
