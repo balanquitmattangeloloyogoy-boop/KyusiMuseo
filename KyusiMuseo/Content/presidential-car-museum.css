@@ -489,3 +489,12 @@
 @media (max-width: 900px) {
   .pcmuseum .pc-section { scroll-margin-top: 0; }
 }
+
+/* Balanced desktop sections and unobstructed car navigation */
+@media (min-width:901px){
+.pcmuseum #pc-impetus,.pcmuseum #pc-filipino{min-height:100svh;display:flex;align-items:center;padding-block:clamp(40px,6vh,80px)}
+.pcmuseum #pc-impetus>.pc-container.pc-impetus-layout,.pcmuseum #pc-filipino>.pc-container.pc-filipino-grid{margin-block:auto;align-items:center}
+.pcmuseum #pc-impetus #pc-romulo-portrait{height:min(70svh,700px);align-self:center}
+}
+.pc-passport-trigger{left:auto;right:22px;bottom:auto;top:90px}
+@media(max-width:520px){.pc-passport-trigger{left:auto;right:12px;bottom:auto;top:76px}}
