@@ -5,7 +5,7 @@
     var isUpper = floor == "upper";
 }
 <link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css")" />
-<script src="@Url.Content("~/Scripts/quezon-heritage-details.js")"></script>
+
 <main class="qh-detail-page">
     <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery" class="qh-floating-back" aria-label="Back to Heritage House">&larr; Back</a>
     @if (isUpper)
@@ -129,3 +129,7 @@
     }
 </main>
 
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/quezon-heritage-details.js")"></script>
+}
