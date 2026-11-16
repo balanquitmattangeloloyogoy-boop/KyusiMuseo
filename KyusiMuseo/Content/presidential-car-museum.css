@@ -561,3 +561,43 @@
     left: auto;
   }
 }
+
+
+/* Vehicle gallery: keep the year readable above the image on all 15 slides. */
+.pcmuseum #pc-cars .pc-car-stage {
+    height: clamp(410px, 47vw, 610px);
+    overflow: hidden;
+}
+.pcmuseum #pc-cars .pc-car-year {
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    font-size: clamp(120px, 19vw, 270px);
+    line-height: 1;
+    color: #665d50;
+    opacity: .85;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.pcmuseum #pc-cars .pc-car-image-pending {
+    inset: 27% 5% 2%;
+    width: 90%;
+    height: auto;
+    z-index: 2;
+}
+.pcmuseum #pc-cars .pc-car-image-pending img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+@media (max-width: 850px) {
+    .pcmuseum #pc-cars .pc-car-stage { height: clamp(300px, 64vw, 470px); }
+    .pcmuseum #pc-cars .pc-car-year { top: 7%; font-size: clamp(85px, 20vw, 160px); }
+    .pcmuseum #pc-cars .pc-car-image-pending { inset: 31% 2% 2%; width: 96%; }
+}
+@media (max-width: 520px) {
+    .pcmuseum #pc-cars .pc-car-stage { height: 310px; }
+    .pcmuseum #pc-cars .pc-car-year { top: 10%; font-size: clamp(75px, 22vw, 115px); }
+    .pcmuseum #pc-cars .pc-car-image-pending { inset: 36% 0 2%; width: 100%; }
+}
