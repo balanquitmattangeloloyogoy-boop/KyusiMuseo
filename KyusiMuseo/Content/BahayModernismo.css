@@ -446,3 +446,7 @@
 .bm .bm-era-detail h3.is-long-title{font-size:clamp(1.125rem,2.2vw,2.6rem);font-size:min(2.6rem,9.5cqi);white-space:nowrap;overflow-wrap:normal;word-break:normal;letter-spacing:-.025em}
 .bm .bm-era-detail h3{overflow-wrap:normal;word-break:normal}
 @media(max-width:760px){.bm .bm-modal-photo img{width:100%;height:100%;object-fit:contain;object-position:center;padding:.5rem}.bm .bm-modal-photo::after{inset:0;background:linear-gradient(0deg,#0f0e0c,transparent 45%)}}
+
+/* Circle-only timeline focus: no rectangular outline around the wide hit area. */
+.bm .bm-era-track button:focus,.bm .bm-era-track button:focus-visible{outline:none}
+.bm .bm-era-track button:focus-visible::before{outline:2px solid var(--bm-gold);outline-offset:4px}

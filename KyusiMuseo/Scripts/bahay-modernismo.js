@@ -222,17 +222,23 @@
         if(next<0||next>=data.eras.length)return;
         eraIndex=next;if(mode==="overview")mode="read";renderEra();
     }
-    all("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;renderEra();}));
+    all("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;renderEra();b.focus({preventScroll:true});}));
     q("#bm-era-prev").addEventListener("click",()=>stepEra(-1));
     q("#bm-era-next").addEventListener("click",()=>stepEra(1));
-    q("#bm-era").addEventListener("keydown",e=>{
-        if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,textarea,select,[contenteditable=true]"))return;
+    const eraSection=q("#bm-era");
+    document.addEventListener("keydown",e=>{
+        if(mode==="overview"||modal.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,textarea,select,[contenteditable=true]"))return;
         const direction=e.key==="ArrowLeft"||e.key==="<"?-1:e.key==="ArrowRight"||e.key===">"?1:0;
         if(!direction)return;
+        const bounds=eraSection.getBoundingClientRect();
+        const visible=Math.min(bounds.bottom,innerHeight)-Math.max(bounds.top,0);
+        if(visible<Math.min(bounds.height,innerHeight)*.4)return;
+        if(!eraSection.contains(e.target)&&e.target.closest("button,a,[tabindex]"))return;
         e.preventDefault();
         const fromTrack=e.target.closest("#bm-era-track");
+        const fromArrow=e.target===q("#bm-era-prev")||e.target===q("#bm-era-next");
         stepEra(direction);
-        if(fromTrack)q("#bm-era-track").children[eraIndex].focus({preventScroll:true});
+        if(fromTrack||fromArrow&&e.target.disabled)q("#bm-era-track").children[eraIndex].focus({preventScroll:true});
     });
     renderEra();
 })();
