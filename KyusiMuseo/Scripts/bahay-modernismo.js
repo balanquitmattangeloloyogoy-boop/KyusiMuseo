@@ -138,13 +138,13 @@
         const top=(contentEl||el).getBoundingClientRect().top+window.scrollY;
         const header=document.querySelector(".site-header");
         const headerHeight=header&&getComputedStyle(header).position==="fixed"?header.getBoundingClientRect().height:0;
-        window.scrollTo({top:Math.max(0,top-headerHeight-16),behavior:motion});
+        window.scrollTo({top:Math.max(0,top-headerHeight-(target==="#bm-exhibits"?0:16)),behavior:motion});
     }
     const overviewLink=q('a[href="#bm-about"]');
     if(overviewLink)overviewLink.addEventListener("click",e=>{e.preventDefault();scrollSection("#bm-about",".bm-story");});
     all("[data-exhibit]").forEach(b=>b.addEventListener("click",()=>{
         selectExhibit(Number(b.dataset.exhibit),Number(b.dataset.sub||0),true);
-        scrollSection("#bm-exhibit-stage");
+        scrollSection(window.matchMedia("(min-width: 761px) and (min-height: 480px)").matches?"#bm-exhibits":"#bm-exhibit-stage");
     }));
     thumbs.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();selectExhibit(groupIndex+(e.key==="ArrowRight"?1:-1),0,true);thumbs.children[groupIndex].focus({preventScroll:true});}});
     let touch=null;
