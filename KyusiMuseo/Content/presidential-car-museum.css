@@ -489,3 +489,75 @@
 @media (max-width: 900px) {
   .pcmuseum .pc-section { scroll-margin-top: 0; }
 }
+
+
+/* 2026-11-16: Stable full-screen section landing layout.
+   Center the actual section content instead of leaving it at the top of a tall panel. */
+@media (min-width: 901px) {
+  .pcmuseum #pc-impetus,
+  .pcmuseum #pc-filipino {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    scroll-margin-top: 0;
+  }
+  .pcmuseum #pc-impetus > .pc-container.pc-impetus-layout,
+  .pcmuseum #pc-impetus > .pc-container.pc-impetus-layout:has(#pc-romulo-portrait[hidden]),
+  .pcmuseum #pc-filipino > .pc-container.pc-filipino-grid {
+    flex: 0 0 auto;
+    min-height: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+    align-items: center;
+  }
+  .pcmuseum #pc-impetus .pc-impetus-copy {
+    align-self: center;
+  }
+  .pcmuseum #pc-impetus #pc-romulo-portrait {
+    align-self: center;
+    height: clamp(440px, 68svh, 650px);
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .pcmuseum #pc-impetus #pc-romulo-portrait img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    object-position: center center;
+  }
+  .pcmuseum #pc-filipino .pc-filipino-grid {
+    gap: clamp(30px, 4vw, 76px);
+  }
+  /* Passport stays visible at upper right, clear of bottom navigation. */
+  body:has(.pcmuseum) #pc-passport-open.pc-passport-trigger {
+    position: fixed;
+    top: 92px;
+    right: 24px;
+    bottom: auto;
+    left: auto;
+    z-index: 1100;
+  }
+}
+@media (max-width: 900px) {
+  .pcmuseum #pc-impetus,
+  .pcmuseum #pc-filipino {
+    height: auto;
+    min-height: 0;
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+  body:has(.pcmuseum) #pc-passport-open.pc-passport-trigger {
+    position: fixed;
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+    left: auto;
+  }
+}
