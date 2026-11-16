@@ -416,3 +416,44 @@
 .pc-passport-close{background:transparent;color:#f3e7d4;border:1px solid #c7b899;border-radius:28px;padding:11px 22px;cursor:pointer;font-weight:bold}
 .pc-passport-close:hover{background:#3a3026}
 @media(max-width:520px){.pc-passport-dialog{padding:23px 17px}.pc-passport-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc-passport-stamp{min-height:96px}.pc-passport-trigger{left:12px;bottom:12px;padding:10px 13px}}
+
+
+/* Presidential Cars: full-width photo-ready gallery */
+.pcmuseum #pc-cars{background:#0d0c0b;color:#f2e5d0}
+.pcmuseum #pc-cars .pc-cars-container{width:min(1380px,calc(100% - 96px));max-width:none}
+.pcmuseum #pc-cars .pc-car-stage{height:clamp(410px,59vw,720px);min-height:0;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden}
+.pcmuseum #pc-cars .pc-car-intro{position:absolute;z-index:4;top:clamp(22px,4vw,62px);left:0;max-width:min(370px,38%);text-align:left}
+.pcmuseum #pc-cars .pc-car-intro .pc-label{font-size:10px;letter-spacing:3px;margin-bottom:12px}
+.pcmuseum #pc-cars .pc-car-heading{font-size:clamp(24px,2.6vw,42px)!important;line-height:1.12;margin:0 0 10px;text-transform:uppercase}
+.pcmuseum #pc-cars .pc-car-subtitle{font-size:clamp(11px,1vw,14px);color:#c7bfb4;line-height:1.5}
+.pcmuseum #pc-cars .pc-car-year{position:absolute;z-index:0;top:8%;left:50%;transform:translateX(-50%);font-size:clamp(145px,24vw,350px);letter-spacing:-.07em;color:#37332d;line-height:1;pointer-events:none}
+.pcmuseum #pc-cars .pc-car-image-pending{position:absolute;inset:22% 0 2%;width:100%;height:auto;min-height:0;max-width:none;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center}
+.pcmuseum #pc-cars .pc-car-image-pending img{position:relative;inset:auto;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;z-index:2;filter:drop-shadow(0 20px 22px rgba(0,0,0,.4))}
+.pcmuseum #pc-cars .pc-car-controls{display:flex;align-items:center;gap:10px;margin:0 0 55px;flex-wrap:wrap}
+.pcmuseum #pc-cars .pc-car-controls button#pc-car-prev,.pcmuseum #pc-cars .pc-car-controls button#pc-car-next{width:42px!important;min-width:42px!important;height:42px!important}
+.pcmuseum #pc-cars .pc-car-indices{display:flex;align-items:center;justify-content:center;gap:3px;flex:1 1 350px;min-width:0;flex-wrap:wrap;padding:0 20px}
+.pcmuseum #pc-cars .pc-car-index{width:25px;min-width:25px;height:28px;padding:0;border:0;border-radius:0;background:transparent;color:#847c71;font-size:10px;letter-spacing:0;line-height:28px}
+.pcmuseum #pc-cars .pc-car-index.is-active{color:#f0d5a5;border-bottom:1px solid #e6c48d}
+.pcmuseum #pc-cars .pc-car-index:hover{color:#fff;background:transparent}
+.pcmuseum #pc-cars .pc-car-scroll-hint{font-size:10px;letter-spacing:3px;color:#a89d8c;white-space:nowrap}
+.pcmuseum #pc-cars .pc-car-position{font-size:11px;letter-spacing:2px;color:#bca98a;white-space:nowrap}
+.pcmuseum #pc-cars .pc-car-details{align-items:start;gap:24px}
+@media(max-width:800px){
+ .pcmuseum #pc-cars .pc-cars-container{width:calc(100% - 40px)}
+ .pcmuseum #pc-cars .pc-car-stage{height:clamp(390px,72vw,570px)}
+ .pcmuseum #pc-cars .pc-car-intro{max-width:75%;top:20px}
+ .pcmuseum #pc-cars .pc-car-image-pending{inset:28% 0 0}
+ .pcmuseum #pc-cars .pc-car-year{top:22%;font-size:clamp(100px,24vw,220px)}
+ .pcmuseum #pc-cars .pc-car-controls{margin-bottom:32px}
+ .pcmuseum #pc-cars .pc-car-indices{order:3;flex-basis:100%;padding:8px 0;justify-content:center}
+ .pcmuseum #pc-cars .pc-car-scroll-hint{display:none}
+}
+@media(max-width:480px){
+ .pcmuseum #pc-cars .pc-cars-container{width:calc(100% - 28px)}
+ .pcmuseum #pc-cars .pc-car-stage{height:370px}
+ .pcmuseum #pc-cars .pc-car-intro{max-width:95%;top:8px}
+ .pcmuseum #pc-cars .pc-car-heading{font-size:25px!important}
+ .pcmuseum #pc-cars .pc-car-year{top:33%;font-size:100px}
+ .pcmuseum #pc-cars .pc-car-image-pending{inset:38% 0 0}
+ .pcmuseum #pc-cars .pc-car-index{width:24px;min-width:24px}
+}
