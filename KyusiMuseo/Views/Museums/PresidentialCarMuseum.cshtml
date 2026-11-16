@@ -1,6 +1,6 @@
 @{ ViewBag.Title = Model.Name; }
-<link rel="stylesheet" href="@Url.Content("~/Content/pages/presidential-car-museum.css")" />
-<script src="@Url.Content("~/Scripts/pages/presidential-car-museum.js")"></script>
+<link rel="stylesheet" href="@Url.Content("~/Content/presidential-car-museum.css")" />
+<script src="@Url.Content("~/Scripts/presidential-car-museum.js")"></script>
 <div class="pcmuseum" data-pc-image-base="@Url.Content("~/Content/images/")">
     <section class="pc-hero" id="pc-top">
         <img class="pc-hero-photo" src="@Url.Content("~/Content/images/presidential-hero.jpg")" onerror="this.onerror=null;this.src='@Url.Content(Model.ImageUrl)';" alt="Presidential cars inside the museum" />
