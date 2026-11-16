@@ -20,9 +20,10 @@
     function clearPhotoTimer(){if(photoTimer!==null){window.clearTimeout(photoTimer);photoTimer=null;}}
     function schedulePhotoView(){clearPhotoTimer();if(!stageVisible||document.hidden||stage.classList.contains("is-photo-only"))return;photoTimer=window.setTimeout(()=>{if(!stageVisible||document.hidden)return;if(content.contains(document.activeElement)&&document.activeElement.matches(":focus-visible")){schedulePhotoView();return;}if(content.contains(document.activeElement))document.activeElement.blur();stage.classList.add("is-photo-only");content.inert=true;reveal.hidden=false;},60000);}
     function restorePhotoControls(){stage.classList.remove("is-photo-only");content.inert=false;reveal.hidden=true;schedulePhotoView();}
-    reveal.addEventListener("click",()=>{restorePhotoControls();});
+    reveal.addEventListener("click",e=>{restorePhotoControls();if(e.detail===0)thumbs.children[groupIndex].focus({preventScroll:true});});
     stage.addEventListener("click",()=>{if(!stage.classList.contains("is-photo-only"))schedulePhotoView();});
     stage.addEventListener("keydown",()=>{if(!stage.classList.contains("is-photo-only"))schedulePhotoView();});
+    q(".bm-exhibit-description").addEventListener("scroll",()=>{if(!stage.classList.contains("is-photo-only"))schedulePhotoView();},{passive:true});
     document.addEventListener("visibilitychange",()=>{if(document.hidden)clearPhotoTimer();else schedulePhotoView();});
     if("IntersectionObserver" in window){new IntersectionObserver(entries=>{stageVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.4;if(stageVisible){if(!stage.classList.contains("is-photo-only"))schedulePhotoView();}else clearPhotoTimer();},{threshold:[0,.4]}).observe(stage);}else{stageVisible=true;}
     const twoParts=body=>{
@@ -62,6 +63,7 @@
         q("#bm-exhibit-kicker").textContent="EXHIBIT "+String(groupIndex+1).padStart(2,"0")+(item.sub?" \u2022 "+item.sub:"");
         q("#bm-exhibit-text").textContent=item.lead||lead;
         appendFacts(q("#bm-exhibit-context"),rows);
+        q(".bm-exhibit-description").classList.toggle("has-facts",rows.length>0);
         copy.classList.remove("is-changing");
         schedulePhotoView();
     }

@@ -260,3 +260,16 @@
 .bm .bm-modal-close{z-index:2}
 @media(max-width:760px){.bm .bm-exhibit-context:not([hidden]){display:grid;grid-template-columns:minmax(76px,100px) minmax(0,1fr);font-size:13px}.bm .bm-exhibit-description{grid-template-columns:1fr}.bm .bm-modal{max-height:92dvh;overflow-y:auto}.bm .bm-modal-grid{height:auto;display:flex;flex-direction:column}.bm .bm-modal-photo{height:clamp(290px,46vh,440px);padding:14px 20px 20px}.bm .bm-modal-content{height:auto;overflow:visible;padding:54px 22px 26px}.bm .bm-modal-body{overflow:visible;max-height:none}.bm .bm-modal-facts{grid-template-columns:minmax(76px,100px) minmax(0,1fr);gap:0 12px}.bm .bm-modal-year{font-size:52px}}
 @media(prefers-reduced-motion:reduce){.bm .bm-exhibit-content,.bm .bm-exhibit-scrim{transition:none}}
+
+/* Keep exact exhibit copy accessible without an extra Read More button. */
+.bm .bm-exhibit-description{align-items:start;min-width:0;max-height:clamp(200px,34vh,380px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#847766 transparent;padding-right:10px}
+.bm .bm-exhibit-description:not(.has-facts){grid-template-columns:minmax(0,1fr)}
+.bm .bm-exhibit-description:not(.has-facts)>p{max-width:1100px}
+.bm .bm-exhibit-context{min-width:0}
+.bm .bm-exhibit-context dd{white-space:pre-line}
+.bm .bm-exhibit-stage.is-photo-only .bm-exhibit-content{visibility:hidden}
+.bm .bm-modal-grid{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+.bm .bm-modal-photo{grid-template-rows:minmax(0,1fr) auto;max-width:100%}
+.bm .bm-modal-photo img{max-width:100%;overflow:hidden;object-fit:contain}
+.bm .bm-modal-callout{background:#0f0e0c}
+@media(max-width:760px){.bm .bm-exhibit-description{max-height:38vh;grid-template-columns:minmax(0,1fr);padding-right:7px}.bm .bm-modal-grid{display:flex;flex-direction:column}.bm .bm-modal-photo{flex:none}}
