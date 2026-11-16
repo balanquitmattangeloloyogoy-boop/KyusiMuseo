@@ -1,29 +1,15 @@
 
 (function(){
 
-    // Align anchor navigation to visible section content rather than the
-    // section box (whose viewport-height layout can leave a large blank area).
-
+    // Align navigation with the start of each full-screen section.
     function pcAlignAnchor(hash, smooth) {
-        if (!hash || hash.charAt(0) !== '#') return;
-
-        var id;
-        try {
-            id = decodeURIComponent(hash.slice(1));
-        } catch (e) {
-            return;
-        }
-
-        var section = document.getElementById(id);
-        if (!section || !section.closest('.pcmuseum')) return;
-
-        var top = window.pageYOffset +
-            section.getBoundingClientRect().top;
-
-        window.scrollTo({
-            top: Math.max(0, top),
-            behavior: smooth ? 'smooth' : 'auto'
-        });
+      if (!hash || hash.charAt(0) !== '#') return;
+      var id;
+      try { id = decodeURIComponent(hash.slice(1)); } catch (e) { return; }
+      var section = document.getElementById(id);
+      if (!section || !section.closest('.pcmuseum')) return;
+      var top = window.pageYOffset + section.getBoundingClientRect().top;
+      window.scrollTo({top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto'});
     }
 
     document.querySelectorAll('.pcmuseum a[href^="#pc-"]').forEach(function(link) {
