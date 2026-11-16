@@ -63,12 +63,17 @@ var carStage=document.querySelector('#pc-cars .pc-car-stage');
 var carSection=document.getElementById('pc-cars');
 var carMotionReduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var carTransitionTimer=null;
+var carContentTimer=null;
 var carTransitionSequence=0;
 function animateCarChange(direction){
  if(!carStage || carMotionReduced)return;
  carTransitionSequence++;
  var sequence=carTransitionSequence;
  if(carTransitionTimer)window.clearTimeout(carTransitionTimer);
+ if(carContentTimer)window.clearTimeout(carContentTimer);
+ if(carSection){carSection.classList.remove('pc-content-changing');void carSection.offsetWidth;carSection.classList.add('pc-content-changing');
+ carContentTimer=window.setTimeout(function(){if(sequence===carTransitionSequence)carSection.classList.remove('pc-content-changing');},850);}
+
  carStage.classList.remove('pc-car-entering','pc-car-from-next','pc-car-from-prev');
  void carStage.offsetWidth;
  carStage.classList.add(direction<0?'pc-car-from-prev':'pc-car-from-next','pc-car-entering');
