@@ -1,6 +1,35 @@
 
 (function(){
 
+    // Align anchor navigation to visible section content rather than the
+    // section box (whose viewport-height layout can leave a large blank area).
+    function pcAlignAnchor(hash, smooth) {
+      if (!hash || hash.charAt(0) !== '#') return;
+      var id;
+      try { id = decodeURIComponent(hash.slice(1)); } catch (e) { return; }
+      var section = document.getElementById(id);
+      if (!section || !section.closest('.pcmuseum')) return;
+      var target = section.querySelector('.pc-container .pc-label, .pc-container h2, .pc-container h1') || section;
+      var header = document.querySelector('.site-header');
+      var headerHeight = header && getComputedStyle(header).position === 'fixed' ? header.getBoundingClientRect().height : 0;
+      var top = window.pageYOffset + target.getBoundingClientRect().top - Math.max(headerHeight + 20, 38);
+      window.scrollTo({top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto'});
+    }
+    document.querySelectorAll('.pcmuseum a[href^="#pc-"]').forEach(function(link) {
+      link.addEventListener('click', function(event) {
+        var hash = link.getAttribute('href');
+        if (!document.getElementById(hash.slice(1))) return;
+        event.preventDefault();
+        if (window.location.hash !== hash) history.pushState(null, '', hash);
+        pcAlignAnchor(hash, true);
+      });
+    });
+    window.addEventListener('hashchange', function() { pcAlignAnchor(window.location.hash, false); });
+    if (window.location.hash.indexOf('#pc-') === 0) {
+      window.addEventListener('load', function() { pcAlignAnchor(window.location.hash, false); });
+    }
+
+
     // Keep all sections readable even during fast scrolling or when scripts are delayed.
     var revealTargets=document.querySelectorAll('.pcmuseum .pc-section .pc-container > *');
     if('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
