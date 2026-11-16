@@ -1,4 +1,6 @@
 @{ ViewBag.Title = Model.Name; }
+<link rel="stylesheet" href="@Url.Content("~/Content/pages/presidential-car-museum.css")" />
+<script src="@Url.Content("~/Scripts/pages/presidential-car-museum.js")"></script>
 <div class="pcmuseum" data-pc-image-base="@Url.Content("~/Content/images/")">
     <section class="pc-hero" id="pc-top">
         <img class="pc-hero-photo" src="@Url.Content("~/Content/images/presidential-hero.jpg")" onerror="this.onerror=null;this.src='@Url.Content(Model.ImageUrl)';" alt="Presidential cars inside the museum" />
@@ -95,23 +97,25 @@
     </section>
 
     <section class="pc-section pc-cars" id="pc-cars">
-<div class="pc-container">
-<p class="pc-label">PRESIDENTIAL CARS &amp; HISTORICAL VEHICLES</p>
-<h2 class="pc-car-heading" id="pc-car-heading">Sasakyang Douglas MacArthur</h2>
-<div class="pc-car-stage"><span class="pc-car-year" id="pc-car-year">1934</span><div class="pc-car-image-pending"><img id="pc-car-photo" src="@Url.Content("~/Content/images/car-01.png")" alt="1934 Cadillac V16 Transformable Town Car Cabriolet" onerror="this.style.display='none'" /><span id="pc-car-photo-label" hidden></span></div></div>
-<div class="pc-car-controls"><button type="button" id="pc-car-prev" aria-label="Previous vehicle" title="Previous vehicle">&#8592;</button><button type="button" id="pc-car-next" aria-label="Next vehicle" title="Next vehicle">&#8594;</button><span id="pc-car-position">01 / 17</span></div>
-<div class="pc-car-details"><div class="pc-dark-card"><p class="pc-label" id="pc-car-category">Sasakyang Douglas MacArthur</p><h3 id="pc-car-title">1934 Cadillac V16 Transformable Town Car Cabriolet</h3><p id="pc-car-description">Cadillac V16 was used by both President Manuel Quezon and General Douglas MacArthur. It was Quezon&#8217;s first presidential car in 1935 until it was turned over to General MacArthur in 1937 to honor him with his new title as Field Marshal of the Philippine Army. This V16 has the body style of the transformable Town Cabriolet, a variant of the steel-roofed limousine. The grille-mounted Philippine flag at the front is the first of the fender-mounted flags in the Philippine presidential cars. The car was briefly used as a state car, and was subsequently replaced with a newer yet equally rare Chrysler Airflow.</p></div><div class="pc-dark-card"><p class="pc-label">TECHNICAL SPECIFICATIONS</p><h3 id="pc-spec-title">1934 Cadillac V16 Transformable Town Car Cabriolet</h3><p id="pc-car-status">01 / 17</p><div class="pc-car-specs" id="pc-car-specs"><div><small>SERVICE YEARS</small><b>1935&#8211;1936</b></div><div><small>BODY STYLE</small><b>Four-door limousine</b></div><div><small>ENGINE</small><b>7.4-liter V16-cylinder</b></div><div><small>POWER</small><b>167 PS</b></div><div><small>TORQUE</small><b>N/A</b></div><div><small>TRANSMISSION</small><b>3-speed manual</b></div><div><small>PASSENGERS</small><b>5</b></div><div><small>WHEELBASE</small><b>3,912 mm (154 in)</b></div><div><small>LENGTH</small><b>5,883 mm (240 in)</b></div><div><small>WIDTH</small><b>1,956 mm (77 in)</b></div><div><small>HEIGHT</small><b>1,765 mm (69.5 in)</b></div><div><small>WEIGHT</small><b>3,000 kg</b></div></div></div></div>
+        <div class="pc-container">
+            <p class="pc-label">PRESIDENTIAL CARS &amp; HISTORICAL VEHICLES</p>
+            <h2 class="pc-car-heading" id="pc-car-heading">Sasakyang Douglas MacArthur</h2>
+            <div class="pc-car-stage"><span class="pc-car-year" id="pc-car-year">1934</span><div class="pc-car-image-pending"><img id="pc-car-photo" src="@Url.Content("~/Content/images/car-01.png")" alt="1934 Cadillac V16 Transformable Town Car Cabriolet" onerror="this.style.display='none'" /><span id="pc-car-photo-label" hidden></span></div></div>
+            <div class="pc-car-controls"><button type="button" id="pc-car-prev" aria-label="Previous vehicle" title="Previous vehicle">&#8592;</button><button type="button" id="pc-car-next" aria-label="Next vehicle" title="Next vehicle">&#8594;</button><span id="pc-car-position">01 / 17</span></div>
+            <div class="pc-car-details"><div class="pc-dark-card"><p class="pc-label" id="pc-car-category">Sasakyang Douglas MacArthur</p><h3 id="pc-car-title">1934 Cadillac V16 Transformable Town Car Cabriolet</h3><p id="pc-car-description">Cadillac V16 was used by both President Manuel Quezon and General Douglas MacArthur. It was Quezon&#8217;s first presidential car in 1935 until it was turned over to General MacArthur in 1937 to honor him with his new title as Field Marshal of the Philippine Army. This V16 has the body style of the transformable Town Cabriolet, a variant of the steel-roofed limousine. The grille-mounted Philippine flag at the front is the first of the fender-mounted flags in the Philippine presidential cars. The car was briefly used as a state car, and was subsequently replaced with a newer yet equally rare Chrysler Airflow.</p></div><div class="pc-dark-card"><p class="pc-label">TECHNICAL SPECIFICATIONS</p><h3 id="pc-spec-title">1934 Cadillac V16 Transformable Town Car Cabriolet</h3><p id="pc-car-status">01 / 17</p><div class="pc-car-specs" id="pc-car-specs"><div><small>SERVICE YEARS</small><b>1935&#8211;1936</b></div><div><small>BODY STYLE</small><b>Four-door limousine</b></div><div><small>ENGINE</small><b>7.4-liter V16-cylinder</b></div><div><small>POWER</small><b>167 PS</b></div><div><small>TORQUE</small><b>N/A</b></div><div><small>TRANSMISSION</small><b>3-speed manual</b></div><div><small>PASSENGERS</small><b>5</b></div><div><small>WHEELBASE</small><b>3,912 mm (154 in)</b></div><div><small>LENGTH</small><b>5,883 mm (240 in)</b></div><div><small>WIDTH</small><b>1,956 mm (77 in)</b></div><div><small>HEIGHT</small><b>1,765 mm (69.5 in)</b></div><div><small>WEIGHT</small><b>3,000 kg</b></div></div></div></div>
 
-</div></section>
-<section class="pc-section pc-services" id="pc-services">
+        </div>
+    </section>
+    <section class="pc-section pc-services" id="pc-services">
         <div class="pc-container pc-services-grid">
-            <div class="pc-services-info"><p class="pc-label">05 &mdash; SERVICES</p><h2>Services</h2><div class="pc-service-cards">
-                <div class="pc-dark-card"><p class="pc-label">LOCATION</p><p>Quezon Memorial Circle, Elliptical Road, Quezon City, Philippines</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Presidential+Car+Museum+Quezon+Memorial+Circle" target="_blank" rel="noopener noreferrer">Get directions</a></div>
-                <div class="pc-dark-card"><p class="pc-label">OPERATING HOURS</p><p>Tuesday to Sunday<br />9:00 a.m. &ndash; 5:00 p.m.</p></div>
-                <div class="pc-dark-card"><p class="pc-label">CONTACT NUMBER</p><p>09194696987</p><a href="tel:09194696987">Call</a></div>
-                <div class="pc-dark-card"><p class="pc-label">ADMISSION FEE</p><p>Free</p></div>
-                <div class="pc-dark-card pc-service-wide"><p class="pc-label">EMAILS</p><p>presidentialcarmuseum@gmail.com<br />pcm@nhcp.gov.ph</p><a href="mailto:presidentialcarmuseum@gmail.com">Email</a></div>
-            </div>
+            <div class="pc-services-info">
+                <p class="pc-label">05 &mdash; SERVICES</p><h2>Services</h2><div class="pc-service-cards">
+                    <div class="pc-dark-card"><p class="pc-label">LOCATION</p><p>Quezon Memorial Circle, Elliptical Road, Quezon City, Philippines</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Presidential+Car+Museum+Quezon+Memorial+Circle" target="_blank" rel="noopener noreferrer">Get directions</a></div>
+                    <div class="pc-dark-card"><p class="pc-label">OPERATING HOURS</p><p>Tuesday to Sunday<br />9:00 a.m. &ndash; 5:00 p.m.</p></div>
+                    <div class="pc-dark-card"><p class="pc-label">CONTACT NUMBER</p><p>09194696987</p><a href="tel:09194696987">Call</a></div>
+                    <div class="pc-dark-card"><p class="pc-label">ADMISSION FEE</p><p>Free</p></div>
+                    <div class="pc-dark-card pc-service-wide"><p class="pc-label">EMAILS</p><p>presidentialcarmuseum@gmail.com<br />pcm@nhcp.gov.ph</p><a href="mailto:presidentialcarmuseum@gmail.com">Email</a></div>
+                </div>
             </div>
             <div class="pc-dark-card pc-mission"><p class="pc-label">NATIONAL HISTORICAL COMMISSION OF THE PHILIPPINES</p><h3>Mission</h3><p>The mission of National Historical Commission of the Philippines is the promotion of Philippine history and cultural heritage through research, dissemination, conservation, sites management and heraldry works.<br /><br />It aims to inculcate awareness and appreciation of the noble deeds and ideals of our heroes and other illustrious Filipinos, to instill pride in the Filipino race and to rekindle the Filipino spirit through lessons of history.</p><h3>Vision</h3><p>A Filipino society with citizens informed of their history, who love their country and are proud of their cultural heritage.</p></div>
         </div>
@@ -124,20 +128,18 @@
 
 <button type="button" class="pc-passport-trigger" id="pc-passport-open" aria-haspopup="dialog">&#x1F39F;&#xFE0F; Passport <span class="pc-passport-track"><span class="pc-passport-fill" id="pc-passport-fill"></span></span><span id="pc-passport-count">0/6</span></button>
 <div class="pc-passport-shade" id="pc-passport-shade">
- <div class="pc-passport-dialog" role="dialog" aria-modal="true" aria-labelledby="pc-passport-heading" tabindex="-1" id="pc-passport-dialog">
-  <h2 id="pc-passport-heading">Your visit passport</h2>
-  <p>Explore the museum to collect stamps. Progress is saved on this device.</p>
-  <div class="pc-passport-grid">
-   <div class="pc-passport-stamp" data-stamp="arrived"><span>&#x1F3DB;&#xFE0F;</span><strong>Arrived</strong></div>
-   <div class="pc-passport-stamp" data-stamp="romulo"><span>&#x1F3C5;</span><strong>Met Romulo</strong></div>
-   <div class="pc-passport-stamp" data-stamp="issue"><span>&#x1F4F0;</span><strong>Read the issue</strong></div>
-   <div class="pc-passport-stamp" data-stamp="cars"><span>&#x1F699;</span><strong>View 5 cars</strong></div>
-   <div class="pc-passport-stamp" data-stamp="showcases"><span>&#x1F3C5;</span><strong>View 3 showcases</strong></div>
-   <div class="pc-passport-stamp" data-stamp="services"><span>&#x1F9ED;</span><strong>Visit services</strong></div>
-  </div>
-  <p class="pc-passport-status" id="pc-passport-status">Keep exploring to collect all six stamps!</p>
-  <button type="button" class="pc-passport-close" id="pc-passport-close">Keep exploring</button>
- </div>
+    <div class="pc-passport-dialog" role="dialog" aria-modal="true" aria-labelledby="pc-passport-heading" tabindex="-1" id="pc-passport-dialog">
+        <h2 id="pc-passport-heading">Your visit passport</h2>
+        <p>Explore the museum to collect stamps. Progress is saved on this device.</p>
+        <div class="pc-passport-grid">
+            <div class="pc-passport-stamp" data-stamp="arrived"><span>&#x1F3DB;&#xFE0F;</span><strong>Arrived</strong></div>
+            <div class="pc-passport-stamp" data-stamp="romulo"><span>&#x1F3C5;</span><strong>Met Romulo</strong></div>
+            <div class="pc-passport-stamp" data-stamp="issue"><span>&#x1F4F0;</span><strong>Read the issue</strong></div>
+            <div class="pc-passport-stamp" data-stamp="cars"><span>&#x1F699;</span><strong>View 5 cars</strong></div>
+            <div class="pc-passport-stamp" data-stamp="showcases"><span>&#x1F3C5;</span><strong>View 3 showcases</strong></div>
+            <div class="pc-passport-stamp" data-stamp="services"><span>&#x1F9ED;</span><strong>Visit services</strong></div>
+        </div>
+        <p class="pc-passport-status" id="pc-passport-status">Keep exploring to collect all six stamps!</p>
+        <button type="button" class="pc-passport-close" id="pc-passport-close">Keep exploring</button>
+    </div>
 </div>
-<link rel="stylesheet" href="@Url.Content("~/Content/pages/presidential-car-museum.css")" />
-<script src="@Url.Content("~/Scripts/pages/presidential-car-museum.js")"></script>

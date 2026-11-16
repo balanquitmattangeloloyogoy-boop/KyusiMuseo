@@ -13,6 +13,13 @@ namespace KyusiMuseo.Controllers
         }
 
 
+        public ActionResult TahananNiManuelLQuezon()
+        {
+            return GetMuseum(
+                "tahanan-ni-manuel-l-quezon",
+                "TahananNiManuelLQuezon"
+            );
+        }
         public ActionResult QuezonHeritageHouseDetails()
         {
             return GetMuseum(
