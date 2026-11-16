@@ -33,6 +33,8 @@ function setCar(n){
  car=(n+cars.length)%cars.length;
  var d=cars[car],pos=String(car+1).padStart(2,'0');
  document.getElementById('pc-car-heading').textContent=d[0];
+ var subtitle=document.getElementById('pc-car-subtitle');if(subtitle)subtitle.textContent=d[1];
+ var vehicleLabel=document.getElementById('pc-car-vehicle-label');if(vehicleLabel)vehicleLabel.textContent='VEHICLE · '+pos+' / '+cars.length;
  document.getElementById('pc-car-category').textContent=d[0];
  document.getElementById('pc-car-title').textContent=d[1];
  document.getElementById('pc-spec-title').textContent=d[1];
@@ -43,7 +45,10 @@ function setCar(n){
  var specs=document.getElementById('pc-car-specs');specs.textContent='';
  d[4].forEach(function(pair){var p=pair.split('|'),cell=document.createElement('div'),label=document.createElement('small'),value=document.createElement('b');label.textContent=p[0].toUpperCase();value.textContent=p[1];cell.appendChild(label);cell.appendChild(value);specs.appendChild(cell);});
  var photo=document.getElementById('pc-car-photo');photo.style.display='block';photo.src=imageBase+'car-'+pos+'.png';photo.alt=d[1];document.getElementById('pc-car-photo-label').textContent='';
+ var indices=document.querySelectorAll('#pc-car-indices button');Array.prototype.forEach.call(indices,function(btn,i){btn.classList.toggle('is-active',i===car);btn.setAttribute('aria-current',i===car?'true':'false');});
 }
+var indicesRoot=document.getElementById('pc-car-indices');
+if(indicesRoot){cars.forEach(function(item,i){var btn=document.createElement('button');btn.type='button';btn.className='pc-car-index'+(i===car?' is-active':'');btn.textContent=String(i+1).padStart(2,'0');btn.title=item[1];btn.setAttribute('aria-label','Show vehicle '+(i+1)+': '+item[1]);btn.setAttribute('aria-current',i===car?'true':'false');btn.addEventListener('click',function(){setCar(i);});indicesRoot.appendChild(btn);});}
 document.getElementById('pc-car-prev').addEventListener('click',function(){setCar(car-1);});
 document.getElementById('pc-car-next').addEventListener('click',function(){setCar(car+1);});
 })();
