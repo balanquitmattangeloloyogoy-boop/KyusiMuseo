@@ -91,11 +91,6 @@
         copy.classList.remove("is-changing");
         schedulePhotoView();
     }
-    function fitExhibitPhoto(img){
-        if(img.naturalWidth>0&&img.naturalHeight>0){
-            stage.style.setProperty("--bm-exhibit-ratio",img.naturalWidth+" / "+img.naturalHeight);
-        }
-    }
     let exhibitAnimating=false,pendingExhibit=null;
     function selectExhibit(index,sub,scroll,instant){
         restorePhotoControls();
@@ -108,14 +103,7 @@
     }
     function renderExhibit(request){
         const {item,group,instant}=request;
-        if(instant){
-            const photo=activeImg;
-            const expected=asset(item.img);
-            photo.addEventListener("load",()=>{if(photo.src===new URL(expected,document.baseURI).href&&photo===activeImg)fitExhibitPhoto(photo);},{once:true});
-            setPhoto(photo,item.img);
-            if(photo.complete)fitExhibitPhoto(photo);
-            photo.alt=item.title;photo.style.opacity="1";nextImg.style.opacity="0";setText(item,group);return;
-        }
+        if(instant){setPhoto(activeImg,item.img);activeImg.alt=item.title;activeImg.style.opacity="1";nextImg.style.opacity="0";setText(item,group);return;}
         exhibitAnimating=true;
         const incoming=nextImg,outgoing=activeImg,probe=new Image();
         function complete(){
@@ -130,7 +118,6 @@
             incoming.style.transition="";
             copy.classList.add("is-changing");
             window.setTimeout(()=>{
-                fitExhibitPhoto(probe);
                 incoming.style.opacity="1";
                 setText(item,group);
                 window.setTimeout(()=>{
