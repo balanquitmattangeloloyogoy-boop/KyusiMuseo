@@ -18,7 +18,7 @@
     const thumbs=q("#bm-thumbnails"),title=q("#bm-exhibit-title"),copy=q("#bm-exhibit-copy"),stage=q("#bm-exhibit-stage"),reveal=q("#bm-photo-reveal");
     const content=q(".bm-exhibit-content");let photoTimer=null,stageVisible=false;
     function clearPhotoTimer(){if(photoTimer!==null){window.clearTimeout(photoTimer);photoTimer=null;}}
-    function schedulePhotoView(){clearPhotoTimer();if(!stageVisible||document.hidden||stage.classList.contains("is-photo-only"))return;photoTimer=window.setTimeout(()=>{if(!stageVisible||document.hidden)return;if(content.contains(document.activeElement)){schedulePhotoView();return;}stage.classList.add("is-photo-only");content.inert=true;reveal.hidden=false;},60000);}
+    function schedulePhotoView(){clearPhotoTimer();if(!stageVisible||document.hidden||stage.classList.contains("is-photo-only"))return;photoTimer=window.setTimeout(()=>{if(!stageVisible||document.hidden)return;if(content.contains(document.activeElement)&&document.activeElement.matches(":focus-visible")){schedulePhotoView();return;}if(content.contains(document.activeElement))document.activeElement.blur();stage.classList.add("is-photo-only");content.inert=true;reveal.hidden=false;},60000);}
     function restorePhotoControls(){stage.classList.remove("is-photo-only");content.inert=false;reveal.hidden=true;schedulePhotoView();}
     reveal.addEventListener("click",()=>{restorePhotoControls();});
     stage.addEventListener("click",()=>{if(!stage.classList.contains("is-photo-only"))schedulePhotoView();});
