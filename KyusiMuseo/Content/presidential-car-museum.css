@@ -623,3 +623,19 @@
   .pcmuseum #pc-cars .pc-car-year { z-index: 1; color: #38342f; opacity: 1; }
   .pcmuseum #pc-cars .pc-car-image-pending { z-index: 2; }
 }
+
+/* Improve year readability: show the entire date above the vehicle roof. */
+@media (min-width: 851px) {
+  .pcmuseum #pc-cars .pc-car-stage { height: clamp(380px, 39vw, 510px); }
+  .pcmuseum #pc-cars .pc-car-year {
+    top: 0; font-size: clamp(125px, 16vw, 205px);
+    color: #635a4d; opacity: 1; z-index: 3;
+  }
+  .pcmuseum #pc-cars .pc-car-image-pending {
+    inset: 43% 15% 3%; width: 70%; z-index: 2;
+  }
+}
+@media (max-width: 850px) {
+  .pcmuseum #pc-cars .pc-car-year { top: 2%; color: #635a4d; z-index: 3; }
+  .pcmuseum #pc-cars .pc-car-image-pending { inset: 40% 2% 2%; z-index: 2; }
+}
