@@ -1290,3 +1290,11 @@ button, input, select, textarea { max-width: 100%; }
     html, .museum-track { scroll-behavior: auto !important; }
     .kyusi-reveal { opacity: 1; transform: none; }
 }
+
+/* Keep the shared footer consistent when navigating museum galleries. */
+.site-footer { width:100%; min-width:0; box-sizing:border-box; flex-shrink:0; }
+.site-footer .footer-main { max-width:1120px; box-sizing:border-box; }
+.site-footer .footer-description, .site-footer .footer-brand, .site-footer .footer-contact { min-width:0; }
+.site-footer .footer-emblem { width:52px; height:52px; object-fit:contain; flex-shrink:0; }
+.site-footer .footer-wordmark { width:108px; height:18px; object-fit:contain; flex-shrink:0; }
+@media(min-width:851px) { .site-footer .footer-main { grid-template-columns:minmax(0,1fr) minmax(0,.72fr) minmax(0,1fr); } }
