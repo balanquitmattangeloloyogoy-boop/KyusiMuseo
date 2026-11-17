@@ -135,5 +135,57 @@
 
 
 @section scripts {
-    <script src="@Url.Content("~/Scripts/quezon-heritage-details.js")"></script>
+    <script src="@Url.Content("~/Scripts/quezon-heritage-details.js?v=20261117-5")"></script>
+    <script>
+    (function () {
+        function setupEthics() {
+            var section = document.querySelector('.qh-ethics-section');
+            if (!section || section.dataset.ethicsReady === 'yes') return;
+            var cards = Array.prototype.slice.call(section.querySelectorAll('.qh-ethics-item'));
+            var prev = section.querySelector('.qh-ethics-prev');
+            var next = section.querySelector('.qh-ethics-next');
+            var counter = section.querySelector('.qh-ethics-counter');
+            if (!cards.length || !prev || !next) return;
+            section.dataset.ethicsReady = 'yes';
+            var index = 0, lastWheel = 0, startY = 0;
+            function show(n) {
+                index = Math.max(0, Math.min(cards.length - 1, n));
+                cards.forEach(function (card, i) {
+                    var active = i === index;
+                    card.classList.toggle('qh-ethics-active', active);
+                    card.classList.toggle('qh-ethics-visible', active);
+                    card.setAttribute('aria-hidden', active ? 'false' : 'true');
+                    card.style.setProperty('display', active ? 'grid' : 'none', 'important');
+                    card.style.setProperty('opacity', active ? '1' : '0', 'important');
+                    card.style.setProperty('visibility', active ? 'visible' : 'hidden', 'important');
+                });
+                prev.disabled = index === 0;
+                next.disabled = index === cards.length - 1;
+                if (counter) counter.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
+            }
+            prev.addEventListener('click', function () { show(index - 1); });
+            next.addEventListener('click', function () { show(index + 1); });
+            section.addEventListener('wheel', function (event) {
+                if (Math.abs(event.deltaY) < 5) return;
+                var direction = event.deltaY > 0 ? 1 : -1;
+                if ((direction > 0 && index === cards.length - 1) || (direction < 0 && index === 0)) return;
+                event.preventDefault();
+                var now = Date.now();
+                if (now - lastWheel < 480) return;
+                lastWheel = now;
+                show(index + direction);
+            }, { passive: false });
+            section.addEventListener('touchstart', function (event) {
+                startY = event.touches[0].clientY;
+            }, { passive: true });
+            section.addEventListener('touchend', function (event) {
+                var dy = startY - event.changedTouches[0].clientY;
+                if (Math.abs(dy) > 55) show(index + (dy > 0 ? 1 : -1));
+            }, { passive: true });
+            show(0);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupEthics);
+        else setupEthics();
+    })();
+    </script>
 }
