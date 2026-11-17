@@ -935,3 +935,25 @@ html:has(.qh-detail-page) .qh-detail-stories{
    min-height:clamp(200px,25dvh,300px)!important;
  }
 }
+
+/* Main page: passport and quiz matching Quezon Memorial Shrine */
+.qh-page .qh-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.qh-page .qh-passport,.qh-page .qh-quiz-button{display:inline-flex;align-items:center;gap:10px;border:1px solid #d8b77d;border-radius:28px;padding:11px 16px;background:rgba(12,10,8,.65);color:#f7e9ce;font-size:12px;line-height:1.3}
+.qh-page .qh-passport-bar{display:inline-block;width:35px;height:4px;border-radius:4px;background:#77333c}
+.qh-page .qh-quiz-button{cursor:pointer;transition:background .25s,transform .25s,box-shadow .25s}
+.qh-page .qh-quiz-button:hover{background:#d9b981;color:#19130b;transform:translateY(-2px);box-shadow:0 8px 25px #d9b98133}
+.qh-page .qh-quiz-dialog{position:fixed;inset:0;z-index:2100;background:#000c;display:grid;place-items:center;padding:20px}
+.qh-page .qh-quiz-dialog[hidden]{display:none}
+.qh-page .qh-quiz-card{position:relative;max-width:500px;width:100%;padding:36px;background:#1a1713;border:1px solid #b99a66;border-radius:16px;color:#f5e7d0}
+.qh-page .qh-quiz-card h2{font:normal 32px Georgia,serif;margin:0 0 18px}
+.qh-page .qh-quiz-card p{line-height:1.7}
+.qh-page #qh-quiz-close{position:absolute;right:15px;top:10px;background:transparent;border:0;color:#e8c58b;font-size:28px;cursor:pointer}
+.qh-page .qh-gallery-slide{transition:opacity .8s ease,visibility .8s ease}
+.qh-page .qh-gallery-slide.is-active .qh-gallery-caption{animation:qh-floor-caption .65s both}
+@keyframes qh-floor-caption{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+.qh-page .qh-detail-button{transition:background .25s,transform .25s,box-shadow .25s}
+.qh-page .qh-detail-button:hover{transform:translateY(-3px);box-shadow:0 10px 30px #e9c68c55}
+.qh-detail-page .qh-floor-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:35px clamp(20px,6vw,100px);background:#15120f;border-top:1px solid #55462f}
+.qh-detail-page .qh-floor-footer a{border:1px solid #c9a871;border-radius:30px;padding:13px 22px;text-decoration:none;color:#f3dfb9;transition:background .2s,color .2s}
+.qh-detail-page .qh-floor-footer a:hover{background:#e8c78f;color:#17120d}
+@media(prefers-reduced-motion:reduce){.qh-page .qh-gallery-slide.is-active .qh-gallery-caption{animation:none}}
