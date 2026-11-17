@@ -9,7 +9,6 @@ tabs.forEach(function(el){el.addEventListener('click',function(){showRoom(Number
 var dialog=document.getElementById('qms-dialog'),title=document.getElementById('qms-dialog-title'),copy=document.getElementById('qms-dialog-copy'),previousFocus=null;
 function openDialog(heading,message){previousFocus=document.activeElement;title.textContent=heading;copy.textContent=message;dialog.hidden=false;document.getElementById('qms-close').focus();}
 function closeDialog(){dialog.hidden=true;if(previousFocus)previousFocus.focus();}
-root.querySelectorAll('[data-details]').forEach(function(button){button.addEventListener('click',function(){var number=button.getAttribute('data-details');openDialog('Room '+number,'More information about this exhibition room will be added when its verified exhibit details are available.');});});
 document.getElementById('qms-quiz').addEventListener('click',function(){openDialog('Museum Quiz','The quiz will be available once the questions and E-QC Passport feature are implemented.');});
 document.getElementById('qms-close').addEventListener('click',closeDialog);
 dialog.addEventListener('click',function(event){if(event.target===dialog)closeDialog();});
