@@ -54,3 +54,29 @@
   .qr2 .qr2-independence h2{font-size:29px}
   .qr2 .qr2-independence p:last-child{font-size:11px}
 }
+
+/* Room 2: premium entrance, scroll reveals, and soft gold card glow */
+.qr2 .qr2-tribute-card,.qr2 .qr2-group,.qr2 .qr2-monument-grid figure,.qr2 .qr2-legacy figure{
+ position:relative;isolation:isolate;
+ transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .4s ease,filter .35s ease;
+}
+.qr2 .qr2-group{border:1px solid rgba(230,196,137,.10);border-radius:12px}
+.qr2 .qr2-tribute-card:hover,.qr2 .qr2-group:hover,.qr2 .qr2-monument-grid figure:hover,.qr2 .qr2-legacy figure:hover{
+ transform:translateY(-5px);border-color:rgba(230,196,137,.58);
+ box-shadow:0 0 0 1px rgba(230,196,137,.12),0 12px 40px rgba(0,0,0,.35),0 0 30px rgba(230,196,137,.16);
+}
+.qr2 .qr2-group:hover h3{color:var(--gold)}
+.qr2 .qr2-group h3{transition:color .3s ease}
+.qr2 .qr2-tribute-card img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.qr2 .qr2-tribute-card:hover img{transform:scale(1.045)}
+.qr2 .qr2-tribute-card button,.qr2 .qr2-filled{transition:transform .25s ease,box-shadow .25s ease}
+.qr2 .qr2-tribute-card button:hover,.qr2 .qr2-filled:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(230,196,137,.18)}
+@media(prefers-reduced-motion:no-preference){
+.qr2 .qr2-hero-content{animation:qr2-hero-arrive 1s .12s both}
+.qr2 .qr2-hero{animation:qr2-hero-image 1.2s ease-out both}
+.qr2 .qr2-reveal{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.qr2 .qr2-reveal.qr2-in-view{opacity:1;transform:none}
+@keyframes qr2-hero-arrive{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes qr2-hero-image{from{filter:brightness(.7)}to{filter:brightness(1)}}
+}
+@media(prefers-reduced-motion:reduce){.qr2 .qr2-tribute-card,.qr2 .qr2-group,.qr2 .qr2-monument-grid figure,.qr2 .qr2-legacy figure,.qr2 .qr2-tribute-card img{transition:none!important}}
