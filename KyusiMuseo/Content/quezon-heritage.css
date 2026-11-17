@@ -1017,3 +1017,17 @@ html:has(.qh-detail-page) .qh-detail-stories{
 @keyframes qhEthicsEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:800px){.qh-detail-page .qh-ethics-layout{grid-template-columns:1fr!important;gap:30px!important}.qh-detail-page .qh-ethics-item{min-height:160px!important}.qh-detail-page .qh-ethics-controls button{padding:11px 14px}}
 @media(prefers-reduced-motion:reduce){.qh-detail-page .qh-ethics-item.qh-ethics-active{animation:none}}
+
+/* Fix ethics carousel hidden by legacy intersection-observer opacity rules. */
+.qh-detail-page .qh-ethics-section.qh-ethics-animate .qh-ethics-item.qh-ethics-active,
+.qh-detail-page .qh-ethics-section .qh-ethics-item.qh-ethics-active{
+ display:grid!important;visibility:visible!important;opacity:1!important;transform:none!important;
+}
+.qh-detail-page .qh-ethics-list{grid-column:2;grid-row:1;align-self:center!important}
+.qh-detail-page .qh-ethics-controls{grid-column:2;grid-row:2;align-self:start;margin-top:-12px}
+.qh-detail-page .qh-ethics-intro{grid-column:1;grid-row:1 / span 2}
+@media(max-width:800px){
+.qh-detail-page .qh-ethics-intro{grid-column:1;grid-row:1}
+.qh-detail-page .qh-ethics-list{grid-column:1;grid-row:2}
+.qh-detail-page .qh-ethics-controls{grid-column:1;grid-row:3;margin-top:0}
+}
