@@ -402,26 +402,6 @@
 
 
 
-<section class="pc-learning" id="pc-quiz" aria-labelledby="pc-quiz-title">
- <div class="pc-learning-inner">
-  <p class="pc-learning-eyebrow">05 &mdash; INTERACTIVE EXPERIENCE</p>
-  <h2 id="pc-quiz-title">Test Your Museum Knowledge</h2>
-  <p class="pc-learning-intro">You've explored the presidential cars and the stories behind them. Try this short four-question museum quiz.</p>
-  <div class="pc-quiz-panel" id="pc-quiz-panel">
-   <div class="pc-quiz-progress"><span id="pc-quiz-step">Question 1 of 4</span><span id="pc-quiz-score">0 points</span></div>
-   <div class="pc-quiz-progress-track"><span id="pc-quiz-progress-fill"></span></div>
-   <h3 id="pc-quiz-question"></h3>
-   <div class="pc-quiz-options" id="pc-quiz-options"></div>
-   <p id="pc-quiz-feedback" class="pc-quiz-feedback" aria-live="polite"></p>
-   <button type="button" class="pc-quiz-next" id="pc-quiz-next" hidden>Next question &rarr;</button>
-   <div class="pc-quiz-result" id="pc-quiz-result" hidden>
-    <h3 id="pc-quiz-result-title">Quiz complete!</h3>
-    <p id="pc-quiz-result-message"></p>
-    <button type="button" class="pc-quiz-next" id="pc-quiz-restart">Try again</button>
-   </div>
-  </div>
- </div>
-</section>
 
 <div class="km-floating-actions pc-floating-actions"><button type="button" class="pc-passport-trigger km-pill" id="pc-passport-open" aria-haspopup="dialog"><span class="km-pill-icon" aria-hidden="true">&#9783;</span>E-QC Passport <span class="km-pill-meter"><span id="pc-passport-fill"></span></span><span class="km-pill-count" id="pc-passport-count">0/5</span></button><a class="km-pill" href="#pc-quiz"><span class="km-pill-icon" aria-hidden="true">&#10022;</span>Take Quiz</a></div>
 <div class="pc-passport-shade" id="pc-passport-shade">
@@ -443,5 +423,5 @@
 
 <script>document.addEventListener('DOMContentLoaded',function(){var bar=document.querySelector('.pc-floating-actions');if(bar&&bar.parentElement!==document.body)document.body.appendChild(bar);});</script>
 @section scripts {
-    <script src="@Url.Content("~/Scripts/presidential-car-museum.js?v=20261117-interactive1")"></script>
+    <script src="@Url.Content("~/Scripts/presidential-car-museum.js?v=20261117-no-duplicate-quiz")"></script>
 }
