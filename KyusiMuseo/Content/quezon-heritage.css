@@ -1361,3 +1361,21 @@ html:has(.qh-detail-page) .qh-detail-stories{
   -webkit-mask-image: radial-gradient(ellipse 67% 62% at 50% 52%, #000 57%, rgba(0,0,0,.98) 72%, rgba(0,0,0,.6) 86%, transparent 100%) !important;
   mask-image: radial-gradient(ellipse 67% 62% at 50% 52%, #000 57%, rgba(0,0,0,.98) 72%, rgba(0,0,0,.6) 86%, transparent 100%) !important;
 }
+
+
+/* Transparent Aurora PNG: remove the dark photo box and obsolete blend/mask effects. */
+.qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art {
+  background-color:transparent!important;
+  background-image:url('../Content/images/qh-lower-aurora.png')!important;
+  background-repeat:no-repeat!important;
+  background-size:contain!important;
+  background-position:center bottom!important;
+  mix-blend-mode:normal!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  opacity:1!important;
+}
