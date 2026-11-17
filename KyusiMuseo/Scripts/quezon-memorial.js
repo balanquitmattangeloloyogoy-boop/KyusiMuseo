@@ -15,4 +15,11 @@ dialog.addEventListener('click',function(event){if(event.target===dialog)closeDi
 document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!dialog.hidden)closeDialog();});
 if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:.12});root.querySelectorAll('.qms-reveal').forEach(function(el){observer.observe(el);});}else{root.querySelectorAll('.qms-reveal').forEach(function(el){el.classList.add('is-visible');});}
 showRoom(0);
+// The browser may restore an outdated scroll offset before images/fonts finish loading.
+// Re-align the requested room section once the full page has settled.
+if(window.location.hash==='#qms-rooms'){
+  function alignRooms(){var el=document.getElementById('qms-rooms');if(el){var y=el.getBoundingClientRect().top+window.pageYOffset;window.scrollTo({top:y,behavior:'instant'});}}
+  if(document.readyState==='complete')alignRooms();
+  else window.addEventListener('load',function(){requestAnimationFrame(alignRooms);},{once:true});
+}
 })();
