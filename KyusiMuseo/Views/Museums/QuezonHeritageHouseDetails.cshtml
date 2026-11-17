@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css")" />
 
 <main class="qh-detail-page">
-    <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery" class="qh-floating-back" aria-label="Back to Heritage House">&larr; Back</a>
+    <a href="@Url.Action("TahananNiManuelLQuezon", "Museums", new { floor = floor })#qh-gallery" class="qh-floating-back" aria-label="Back to Heritage House">&larr; Back</a>
     @if (isUpper)
     {
         <div class="qh-detail-stories">
@@ -127,6 +127,10 @@
             <article class="qh-exhibit-split qh-exhibit-reveal"><div><span class="qh-exhibit-kicker">08</span><h2>THE GRACE OF REFUSAL: AURORA ARAGON QUEZON DECLINES GOVERNMENT AID</h2><span class="qh-gold-rule"></span><p>In September, 1944, President Sergio Osme&#241;a offered her a government allowance. Though she was grateful for the gesture, she declined in a personal letter.</p><p>Then, the Philippine Congress enacted Commonwealth Act 693, on October 15, 1945 granting her a lifetime pension. In December, 1945 President Roxas ordered that her pension be paid, but Mrs. Quezon declined to accept it.</p></div><blockquote>&ldquo;I feel that on account of ... countless war widows and orphans ... I should waive collection of a pension...I cannot, in good conscience, receive Government assistance when so many of my less fortunate sisters and their children are not yet taken care of... I know [if I accepted] I would not be keeping faith with the memory of my beloved husband....&rdquo;</blockquote></article>
         </section>
     }
+    <nav class="qh-floor-footer" aria-label="Heritage House floor navigation">
+      <a href="@Url.Action("TahananNiManuelLQuezon", "Museums", new { floor = floor })#qh-gallery">&larr; Back to Main Gallery</a>
+      <a href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = isUpper ? "lower" : "upper" })">Explore @(isUpper ? "Lower" : "Upper") Floor &rarr;</a>
+    </nav>
 </main>
 
 
