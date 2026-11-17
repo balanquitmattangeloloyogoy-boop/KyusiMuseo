@@ -1520,3 +1520,33 @@ html:has(.qh-detail-page) .qh-detail-stories{
 .km-floating-actions .km-pill-count{font-weight:700!important;color:#e5c58b!important}
 @media(max-width:650px){.km-floating-actions{gap:8px!important;left:10px!important;bottom:10px!important;max-width:calc(100vw - 20px)!important}.km-floating-actions .km-pill{min-height:44px!important;padding:9px 13px!important;gap:7px!important;font-size:12px!important}.km-floating-actions .km-pill-icon{font-size:19px!important}.km-floating-actions .km-pill-meter{width:30px!important;min-width:30px!important;height:5px!important}}
 @media(prefers-reduced-motion:reduce){.km-floating-actions .km-pill,.km-floating-actions .km-pill-meter>span{transition:none!important}}
+
+
+/* Compact, consistent floating controls: unobtrusive on museum imagery. */
+body .km-floating-actions{position:fixed!important;top:auto!important;right:auto!important;left:18px!important;bottom:16px!important;z-index:1150!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;width:max-content!important;max-width:calc(100vw - 36px)!important;padding:0!important;margin:0!important;transform:none!important}
+body .km-floating-actions .km-pill,
+body .km-floating-actions #pc-passport-open.km-pill,
+body .km-floating-actions #qms-passport-open.km-pill,
+body .km-floating-actions #qh-passport-open.km-pill{
+ position:static!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ min-height:38px!important;height:38px!important;width:auto!important;max-width:none!important;
+ padding:7px 12px!important;margin:0!important;border:1px solid rgba(220,184,120,.78)!important;
+ border-radius:999px!important;background:rgba(22,19,16,.93)!important;
+ color:#f1e8dc!important;font:600 12px/1.1 Arial,sans-serif!important;
+ letter-spacing:0!important;white-space:nowrap!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.35)!important;
+ transform:none!important;
+}
+body .km-floating-actions .km-pill:hover{background:#34291e!important;transform:translateY(-2px)!important;box-shadow:0 8px 20px #0008!important}
+body .km-floating-actions .km-pill-icon{font-size:15px!important;line-height:1!important}
+body .km-floating-actions .km-pill-meter{width:33px!important;min-width:33px!important;height:4px!important;margin:0 2px!important}
+body .km-floating-actions .km-pill-count{font-size:12px!important}
+@media(max-width:480px){
+ body .km-floating-actions{left:9px!important;bottom:9px!important;gap:5px!important;max-width:calc(100vw - 18px)!important}
+ body .km-floating-actions .km-pill,
+ body .km-floating-actions #pc-passport-open.km-pill,
+ body .km-floating-actions #qms-passport-open.km-pill,
+ body .km-floating-actions #qh-passport-open.km-pill{height:34px!important;min-height:34px!important;padding:6px 9px!important;font-size:11px!important;gap:5px!important}
+ body .km-floating-actions .km-pill-meter{width:22px!important;min-width:22px!important}
+}
