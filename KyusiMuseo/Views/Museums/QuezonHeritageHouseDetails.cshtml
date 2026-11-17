@@ -4,14 +4,14 @@
     var floor = (Request.QueryString["floor"] ?? "upper").ToLowerInvariant() == "lower" ? "lower" : "upper";
     var isUpper = floor == "upper";
 }
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-6")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-7")" />
 
 <main class="qh-detail-page">
     @if (isUpper)
     {
         <div class="qh-detail-stories">
             <article class="qh-story-slide qh-figma-intro qh-scroll-story" id="story-1" data-steps="3">
-                <div class="qh-intro-photo" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div><div class="qh-intro-shade"></div>
+                <div class="qh-intro-photo" style="background-image:url('@Url.Content("~/Content/images/qh-house.png")')"></div><div class="qh-intro-shade"></div>
                 <div class="qh-figma-inner qh-scroll-stage">
                     <div class="qh-intro-label">01 THE QUEZON HERITAGE HOUSE</div>
                     <div class="qh-figma-heading">
@@ -27,7 +27,7 @@
                 </div>
             </article>
             <article class="qh-story-slide qh-staircase-story qh-scroll-story">
-                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
+                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-staircase.png")')"></div>
                 <div class="qh-story-overlay"></div>
                 <div class="qh-story-content qh-scroll-stage">
                     <div class="qh-story-top"><h2>THE STAIRCASE</h2><h3>The Curve of Life</h3><h3></h3></div>
@@ -35,7 +35,7 @@
                 </div>
             </article>
             <article class="qh-story-slide qh-scroll-story" id="story-2">
-                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
+                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-family-time.png")')"></div>
                 <div class="qh-story-overlay"></div>
                 <div class="qh-story-content qh-scroll-stage">
                     <div class="qh-story-top"><h2>02 FAMILY TIME</h2><h3>Family Time</h3><h3 class="qh-story-muted">Ilong, Ilong, Ilong</h3></div>
@@ -43,7 +43,7 @@
                 </div>
             </article>
             <article class="qh-story-slide qh-scroll-story" id="story-3">
-                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
+                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-dona-aurora.png")')"></div>
                 <div class="qh-story-overlay"></div>
                 <div class="qh-story-content qh-scroll-stage">
                     <div class="qh-story-top"><h2>03 DO&#209;A AURORA</h2><h3>Do&#241;a Aurora</h3><h3 class="qh-story-muted"></h3></div>
@@ -51,7 +51,7 @@
                 </div>
             </article>
             <article class="qh-story-slide qh-scroll-story" id="story-4">
-                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
+                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-new-manila.png")')"></div>
                 <div class="qh-story-overlay"></div>
                 <div class="qh-story-content qh-scroll-stage">
                     <div class="qh-story-top"><h2>04 NEW MANILA: THEN &amp; NOW</h2><h3>New Manila: Then &amp; Now</h3><h3 class="qh-story-muted">The Commonwealth</h3></div>
@@ -59,7 +59,7 @@
                 </div>
             </article>
             <article class="qh-story-slide qh-scroll-story" id="story-5">
-                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
+                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-kitchen.png")')"></div>
                 <div class="qh-story-overlay"></div>
                 <div class="qh-story-content qh-scroll-stage">
                     <div class="qh-story-top"><h2>05 KITCHEN &amp; FOOD TRADITION</h2><h3>Kitchen &amp; Food Tradition</h3><h3 class="qh-story-muted">Cocido Espa&#241;ol</h3></div>
@@ -67,7 +67,7 @@
                 </div>
             </article>
             <article class="qh-story-slide qh-scroll-story" id="story-6">
-                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
+                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-tuberculosis.png")')"></div>
                 <div class="qh-story-overlay"></div>
                 <div class="qh-story-content qh-scroll-stage">
                     <div class="qh-story-top"><h2>06 TUBERCULOSIS AND ITS AGE</h2><h3>Tuberculosis and Its Age</h3><h3 class="qh-story-muted">MLQ and His Sickness</h3></div>
