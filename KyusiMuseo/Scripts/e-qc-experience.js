@@ -49,8 +49,21 @@ function passport(){
  museums.forEach(function(m){var card=add(grid,'div','eqc-stamp'+(stamps[m.id]?' is-unlocked':''));add(card,'span','eqc-stamp-icon',m.icon);add(card,'span','eqc-stamp-name',m.name);add(card,'span','eqc-lock',stamps[m.id]?'✓':'♙')});
  var foot=add(content,'div','eqc-foot');add(foot,'span','',museums.filter(function(m){return stamps[m.id]}).length+' of 5 stamps collected');var btn=add(foot,'button','eqc-gold','Keep exploring');btn.type='button';btn.addEventListener('click',close);open()
 }
+function alreadyEarned(){
+ content.replaceChildren();
+ add(content,'p','eqc-eyebrow','E-QC PASSPORT · STAMP COLLECTED');
+ add(content,'h2','eqc-heading','You already earned this stamp!');
+ add(content,'p','eqc-sub','Congratulations! You have already completed the '+museum.name+' quiz and collected its E-QC Passport stamp.');
+ add(content,'p','eqc-sub','Your stamp is safely saved. You can explore another museum to collect more stamps, or retake this quiz just for fun. Retaking will not remove your stamp.');
+ var actions=add(content,'div','eqc-foot');
+ var view=add(actions,'button','eqc-gold','View Passport →');view.type='button';view.addEventListener('click',passport);
+ var retake=add(actions,'button','eqc-gold','Retake Quiz');retake.type='button';retake.addEventListener('click',function(){startQuiz()});
+ open();
+}
+function startQuiz(){index=0;score=0;drawQuiz();open()}
 function quiz(){
- index=0;score=0;drawQuiz();open()
+ if(stamps[museum.id]){alreadyEarned();return;}
+ startQuiz();
 }
 function drawQuiz(){
  selected=-1;content.replaceChildren();add(content,'p','eqc-eyebrow','QUICK QUIZ · EARN AN E-QC STAMP');add(content,'h2','eqc-question',museum.questions[index][0]);var choices=add(content,'div','eqc-choices');
@@ -69,10 +82,10 @@ function finish(){
   claim.type='button';
   claim.addEventListener('click',function(){stamps[museum.id]=true;save();passport()});
  }else{
-  add(content,'p','eqc-sub','You need at least 4 out of 5 correct answers to collect this museum stamp. No stamp has been awarded yet. Review the exhibits and give it another try!');
+  add(content,'p','eqc-sub',stamps[museum.id]?'Your previously earned stamp is still saved. You can try again to improve your score!':'You need at least 4 out of 5 correct answers to collect this museum stamp. Review the exhibits and give it another try!');
   var retry=add(content,'button','eqc-gold','Try Again →');
   retry.type='button';
-  retry.addEventListener('click',function(){quiz()});
+  retry.addEventListener('click',function(){startQuiz()});
  }
 }
 overlay.querySelector('.eqc-x').addEventListener('click',close);overlay.addEventListener('click',function(e){if(e.target===overlay)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)close()});
