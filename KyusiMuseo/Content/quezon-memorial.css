@@ -72,3 +72,14 @@
  .qms-page .qms-hero:before{background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.35) 72%,rgba(0,0,0,.1)),linear-gradient(0deg,rgba(0,0,0,.72),transparent 75%)}
 }
 @media(prefers-reduced-motion:reduce){.qms-page .qms-hero-inner{animation:none!important}}
+
+/* Hero composition v3 — force visible difference from earlier full-width crop.
+   Move the monument to the right without exposing empty image edges. */
+@media(min-width:801px){
+ .qms-page .qms-hero{align-items:flex-end!important;padding-bottom:clamp(95px,13vh,145px)!important}
+ .qms-page .qms-hero-image{inset:0!important;background-size:cover!important;background-position:center center!important;transform:translateX(11%) scale(1.23)!important;transform-origin:center center!important;animation:none!important}
+ .qms-page .qms-hero-inner{max-width:690px!important;width:min(100%,690px)!important;transform:none!important}
+ .qms-page .qms-hero h1{font-size:clamp(39px,3.25vw,58px)!important;line-height:1.08!important;max-width:690px!important}
+ .qms-page .qms-hero:before{background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.76) 24%,rgba(0,0,0,.32) 48%,transparent 76%),linear-gradient(0deg,rgba(0,0,0,.7),transparent 65%)!important}
+}
+@media(max-width:800px){.qms-page .qms-hero-image{transform:none!important}}
