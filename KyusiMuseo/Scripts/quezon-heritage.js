@@ -16,11 +16,21 @@
     window.addEventListener('load',alignGallery);
     requestAnimationFrame(alignGallery);
     var counter=document.getElementById('qh-slide-count'),modal=document.getElementById('qh-modal');
-    function show(index){current=(index+slides.length)%slides.length;for(var i=0;i<slides.length;i++){slides[i].classList.toggle('is-active',i===current);}counter.textContent=('0'+(current+1)).slice(-2)+' / 02';}
+    var dots=Array.prototype.slice.call(document.querySelectorAll('.qh-floor-dot'));
+    function show(index){
+      if(!slides.length)return;
+      current=(index+slides.length)%slides.length;
+      for(var i=0;i<slides.length;i++)slides[i].classList.toggle('is-active',i===current);
+      dots.forEach(function(dot,i){
+        var active=i===current;
+        dot.classList.toggle('is-active',active);
+        dot.setAttribute('aria-pressed',active?'true':'false');
+      });
+      if(counter)counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+    }
+    dots.forEach(function(dot){dot.addEventListener('click',function(){show(Number(dot.getAttribute('data-go')));});});
     var query=new URLSearchParams(window.location.search);
     if(query.get('floor')==='lower')show(1);
-    document.getElementById('qh-prev').addEventListener('click',function(){show(current-1);});
-    document.getElementById('qh-next').addEventListener('click',function(){show(current+1);});
 
     var quiz=document.getElementById('qh-quiz-dialog');
     var quizButton=document.getElementById('qh-quiz');

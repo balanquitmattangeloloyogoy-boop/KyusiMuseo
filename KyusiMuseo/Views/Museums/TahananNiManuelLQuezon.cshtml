@@ -52,7 +52,7 @@
         <div class="qh-gallery-slide" data-floor="lower" style="background-image:linear-gradient(0deg,rgba(0,0,0,.68),transparent 58%),url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')">
             <div class="qh-gallery-caption"><p class="qh-kicker">02 &mdash; EXPLORE THE HOUSE</p><h2>LOWER FLOOR</h2><a class="qh-detail-button" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "lower" })">View details <span aria-hidden="true">&rarr;</span></a></div>
         </div>
-        <div class="qh-gallery-controls"><button type="button" id="qh-prev" aria-label="Previous floor">&#8592;</button><span id="qh-slide-count">01 / 02</span><button type="button" id="qh-next" aria-label="Next floor">&#8594;</button></div>
+        <div class="qh-gallery-controls" aria-label="Choose a floor"><button type="button" class="qh-floor-dot is-active" data-go="0" aria-label="Show upper floor" aria-pressed="true"></button><button type="button" class="qh-floor-dot" data-go="1" aria-label="Show lower floor" aria-pressed="false"></button><span id="qh-slide-count" aria-live="polite">01 / 02</span></div>
     </section>
 
 
@@ -67,7 +67,7 @@
         </div>
     </div>
 </div>
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-2")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-8")" />
 @section scripts {
-<script src="@Url.Content("~/Scripts/quezon-heritage.js")"></script>
+<script src="@Url.Content("~/Scripts/quezon-heritage.js?v=20261117-2")"></script>
 }
