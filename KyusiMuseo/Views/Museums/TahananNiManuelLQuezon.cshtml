@@ -4,7 +4,7 @@
 }
 <div class="qh-page">
     <section class="qh-hero" id="qh-home">
-        <div class="qh-hero-bg" role="img" aria-label="Quezon Heritage House interior"></div>
+        <div class="qh-hero-bg" role="img" aria-label="Quezon Heritage House interior" style="background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.2) 76%),linear-gradient(0deg,rgba(0,0,0,.72),transparent 55%),url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
         <div class="qh-hero-content">
             <p class="qh-kicker">HERITAGE HOUSE &bull; QUEZON MEMORIAL CIRCLE</p>
             <h1>THE QUEZON<br />HERITAGE HOUSE</h1>
@@ -14,7 +14,7 @@
                 <div><small>ADMISSION FEE</small><p>Admission is FREE for its visitors.</p></div>
                 <div><small>CONTACT / INQUIRIES</small><p>(02) 8988-4242, local 8841-8846</p></div>
             </div>
-            <a class="qh-scroll-cue" href="#qh-overview">Explore the house <span aria-hidden="true">&darr;</span></a>
+            <div class="qh-actions"><span class="qh-passport">&#9826; &nbsp; E-QC Passport <span class="qh-passport-bar"></span> 0/5</span><button type="button" class="qh-quiz-button" id="qh-quiz">&#10022; &nbsp; Take Quiz</button></div>
         </div>
     </section>
 
@@ -56,6 +56,7 @@
     </section>
 
 
+    <div class="qh-quiz-dialog" id="qh-quiz-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="qh-quiz-title"><div class="qh-quiz-card"><button type="button" id="qh-quiz-close" aria-label="Close quiz">&times;</button><h2 id="qh-quiz-title">Museum Quiz</h2><p>The quiz will be available once the questions and E-QC Passport feature are implemented.</p></div></div>
     <div class="qh-modal-backdrop" id="qh-modal" hidden>
         <div class="qh-modal" role="dialog" aria-modal="true" aria-labelledby="qh-modal-title" tabindex="-1">
             <button type="button" class="qh-modal-close" id="qh-modal-close" aria-label="Close details">&times;</button>
