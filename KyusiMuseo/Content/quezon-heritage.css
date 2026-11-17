@@ -1056,3 +1056,10 @@ html:has(.qh-detail-page) .qh-detail-stories{
 .qh-detail-page .qh-ethics-layout>.qh-ethics-controls{grid-column:2!important;grid-row:2!important;max-width:none!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
 .qh-detail-page .qh-ethics-controls button{min-width:110px!important}
 @media(max-width:800px){.qh-detail-page .qh-ethics-layout{grid-template-columns:minmax(0,1fr)!important;gap:25px!important}.qh-detail-page .qh-ethics-layout>.qh-ethics-intro{grid-column:1!important;grid-row:1!important}.qh-detail-page .qh-ethics-layout>.qh-ethics-list{grid-column:1!important;grid-row:2!important}.qh-detail-page .qh-ethics-layout>.qh-ethics-controls{grid-column:1!important;grid-row:3!important}.qh-detail-page .qh-ethics-layout>.qh-ethics-list>.qh-ethics-item{grid-template-columns:54px minmax(0,1fr)!important;min-height:180px!important;padding:22px!important}}
+
+/* Stable ethics carousel footprint: content length must never resize the section. */
+.qh-detail-page .qh-ethics-section{min-height:0!important;height:auto!important}
+.qh-detail-page .qh-ethics-layout{grid-template-rows:minmax(300px,auto) auto!important;align-items:center!important}
+.qh-detail-page .qh-ethics-layout>.qh-ethics-list{height:300px!important;min-height:300px!important;max-height:300px!important;display:flex!important;align-items:center!important;overflow:hidden!important}
+.qh-detail-page .qh-ethics-layout>.qh-ethics-list>.qh-ethics-item.qh-ethics-active{box-sizing:border-box!important;width:100%!important;height:300px!important;min-height:300px!important;max-height:300px!important;overflow-y:auto!important;align-content:center!important}
+@media(max-width:800px){.qh-detail-page .qh-ethics-layout{grid-template-rows:auto 330px auto!important}.qh-detail-page .qh-ethics-layout>.qh-ethics-list{height:330px!important;min-height:330px!important;max-height:330px!important}.qh-detail-page .qh-ethics-layout>.qh-ethics-list>.qh-ethics-item.qh-ethics-active{height:330px!important;min-height:330px!important;max-height:330px!important}}
