@@ -45,3 +45,7 @@
 .qms-page a.qms-room-details,.qms-page a.qms-room-details:hover{transform:none!important;position:relative;z-index:3}
 .qms-page .qms-room-caption{pointer-events:none}
 .qms-page .qms-room-caption a{pointer-events:auto}
+
+/* Returning from a detail page should display the complete room carousel. */
+.qms-page #qms-rooms{height:calc(100svh - 105px);min-height:460px;scroll-margin-top:0}
+.qms-page #qms-rooms .qms-room-caption{bottom:80px}
