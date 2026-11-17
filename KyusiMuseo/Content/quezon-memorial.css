@@ -35,3 +35,13 @@
 .qms-page a.qms-room-details:hover{transform:translateY(-2px)}
 .qms-detail-page{min-height:calc(100svh - 90px);background:#100e0c;color:#f0e4ca;padding:clamp(130px,15vw,190px) clamp(22px,8vw,120px) 90px}
 .qms-detail-content{max-width:950px;margin:auto}.qms-detail-eyebrow{font-size:12px;letter-spacing:2px;color:#e7c78c}.qms-detail-page h1{font:normal clamp(46px,6vw,86px)/1.1 Georgia,serif;margin:20px 0}.qms-detail-page p{max-width:650px;font-size:16px;line-height:1.8}.qms-detail-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:35px}.qms-detail-links a{display:inline-block;color:#f0e4ca;border:1px solid #e7c78c;padding:12px 20px;border-radius:30px;text-decoration:none}.qms-detail-links a:hover{background:#e7c78c;color:#16110c}
+
+/* Room carousel controls: keep buttons inside carousel and prevent flicker */
+.qms-page .qms-rooms{position:relative;isolation:isolate;overflow:hidden}
+.qms-page .qms-room-nav{pointer-events:none;bottom:38px}
+.qms-page .qms-room-nav button{pointer-events:auto;appearance:none;display:block;flex:0 0 28px;width:28px;min-width:28px;max-width:28px;height:4px;min-height:4px;max-height:4px;padding:0;margin:0;border:0;border-radius:2px;transform:none!important;box-shadow:none;outline-offset:5px;transition:background-color .2s ease,opacity .2s ease}
+.qms-page .qms-room-nav button:hover{opacity:1;transform:none!important}
+.qms-page .qms-room-nav span{line-height:1;white-space:nowrap}
+.qms-page a.qms-room-details,.qms-page a.qms-room-details:hover{transform:none!important;position:relative;z-index:3}
+.qms-page .qms-room-caption{pointer-events:none}
+.qms-page .qms-room-caption a{pointer-events:auto}
