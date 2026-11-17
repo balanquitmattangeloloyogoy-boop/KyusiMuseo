@@ -1,4 +1,4 @@
-﻿
+
 document.addEventListener("DOMContentLoaded", function () {
     // Homepage slideshow: auto-change, previous/next and pause
     const hero = document.getElementById("heroSlideshow");
@@ -69,18 +69,25 @@ document.addEventListener("DOMContentLoaded", function () {
                 totalSlides.textContent = String(cards.length).padStart(2, "0");
             }
 
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            let positioningFrame = null;
+            function centerCurrentCard(behavior) {
+                const card = cards[currentIndex];
+                track.scrollTo({
+                    left: card.offsetLeft - track.offsetLeft - (track.clientWidth - card.offsetWidth) / 2,
+                    behavior: reducedMotion.matches ? "auto" : behavior
+                });
+            }
+            // Card widths animate; align again once their final geometry is available.
+            track.addEventListener("transitionend", function (event) {
+                if (event.propertyName === "flex-basis") centerCurrentCard("smooth");
+            });
             function updateCarousel() {
                 currentIndex = Math.max(
                     0,
                     Math.min(currentIndex, cards.length - 1)
                 );
 
-                const card = cards[currentIndex];
-
-                track.scrollTo({
-                    left: card.offsetLeft - track.offsetLeft,
-                    behavior: "smooth"
-                });
 
                 if (slideNumber) {
                     slideNumber.textContent =
@@ -97,7 +104,10 @@ document.addEventListener("DOMContentLoaded", function () {
                         "is-featured",
                         index === currentIndex
                     );
+                    item.setAttribute("aria-current", index === currentIndex ? "true" : "false");
                 });
+                if (positioningFrame) cancelAnimationFrame(positioningFrame);
+                positioningFrame = requestAnimationFrame(function () { centerCurrentCard("smooth"); });
             }
 
             if (previousButton) {
@@ -179,3 +189,4 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+

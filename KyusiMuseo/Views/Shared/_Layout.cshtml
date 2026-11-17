@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +8,7 @@
     <title>@ViewBag.Title - Kyusi Museo</title>
 
     <link rel="stylesheet"
-          href="@Url.Content("~/Content/site.css")" />
+          href="@Url.Content("~/Content/Site.css")" />
 </head>
 <body>
     <header class="site-header">
@@ -77,14 +77,14 @@
             </div>
 
             <div class="footer-brand">
-                <div class="footer-logo" aria-label="Kyusi Museo emblem">K</div>
-                <p>KYUSI MUSEO.</p>
+                <img class="footer-emblem" src="@Url.Content("~/Content/images/landing/emblem.png")" alt="Kyusi Museo emblem" width="72" height="72" />
+                <img class="footer-wordmark" src="@Url.Content("~/Content/images/landing/wordmark.png")" alt="Kyusi Museo" width="114" height="21" />
             </div>
 
             <div class="footer-contact">
-                <p><span class="footer-contact-icon" aria-hidden="true">☎</span> <a href="tel:+6398726454863">+63 987 264 54863</a></p>
-                <p><span class="footer-contact-icon" aria-hidden="true">✉</span> <a href="mailto:kyusiMuseo@gmail.com">kyusiMuseo@gmail.com</a></p>
-                <p><span class="footer-contact-icon" aria-hidden="true">⌖</span> Located in Quezon City, Philippines</p>
+                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/phone.svg")" alt="" width="20" height="20" /> <a href="tel:+6398726454863">+63 987 264 54863</a></p>
+                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/email.svg")" alt="" width="20" height="20" /> <a href="mailto:kyusiMuseo@gmail.com">kyusiMuseo@gmail.com</a></p>
+                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/location.svg")" alt="" width="20" height="20" /> Located in Quezon City, Philippines</p>
             </div>
         </div>
 
@@ -98,3 +98,4 @@
     @RenderSection("scripts", required: false)
 </body>
 </html>
+

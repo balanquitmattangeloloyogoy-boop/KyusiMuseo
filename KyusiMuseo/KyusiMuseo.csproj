@@ -1,7 +1,30 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <ItemGroup>
+    <Content Include="Content\fonts\Inter-OFL.txt" />
+    <Content Include="Content\fonts\Playfair-Display-OFL.txt" />
+    <Content Include="Content\images\landing\card-arrow.svg" />
+    <Content Include="Content\images\landing\email.svg" />
+    <Content Include="Content\images\landing\emblem.png" />
+    <Content Include="Content\images\landing\heritage-house.png" />
+    <Content Include="Content\images\landing\hero.jpg" />
+    <Content Include="Content\images\landing\location.svg" />
+    <Content Include="Content\images\landing\modernismo.png" />
+    <Content Include="Content\images\landing\next.svg" />
+    <Content Include="Content\images\landing\phone.svg" />
+    <Content Include="Content\images\landing\presidential-cars.jpg" />
+    <Content Include="Content\images\landing\previous.svg" />
+    <Content Include="Content\images\landing\shrine.png" />
+    <Content Include="Content\images\landing\womens-museum.png" />
+    <Content Include="Content\images\landing\wordmark.png" />
+    <Content Include="Content\fonts\inter-medium.ttf" />
+    <Content Include="Content\fonts\inter-regular.ttf" />
+    <Content Include="Content\fonts\inter-semibold.ttf" />
+    <Content Include="Content\fonts\playfair-bold.ttf" />
+    <Content Include="Content\fonts\playfair-regular.ttf" />
+  </ItemGroup>
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
