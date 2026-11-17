@@ -4,7 +4,7 @@
     var floor = (Request.QueryString["floor"] ?? "upper").ToLowerInvariant() == "lower" ? "lower" : "upper";
     var isUpper = floor == "upper";
 }
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-9")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-10")" />
 
 <main class="qh-detail-page">
     @if (isUpper)
@@ -135,7 +135,7 @@
 
 
 @section scripts {
-    <script src="@Url.Content("~/Scripts/quezon-heritage-details.js?v=20261117-5")"></script>
+    <script src="@Url.Content("~/Scripts/quezon-heritage-details.js?v=20261117-6")"></script>
     <script>
     (function () {
         function setupEthics() {
