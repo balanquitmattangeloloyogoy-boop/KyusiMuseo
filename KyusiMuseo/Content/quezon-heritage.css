@@ -1236,3 +1236,37 @@ html:has(.qh-detail-page) .qh-detail-stories{
 @media(prefers-reduced-motion:reduce){
  .qh-detail-page .qh-lower-exhibits :is(.qh-house-photo,.qh-aurora-art,.qh-exhibit-photo){transition:none!important}
 }
+
+
+/* Aurora lower-floor portrait: larger, frameless and blended into the gallery. */
+.qh-detail-page .qh-lower-exhibits .qh-aurora-feature{
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)!important;
+  gap:clamp(24px,4vw,78px)!important;
+  align-items:center!important;
+  background:#000!important;
+}
+.qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art{
+  display:block!important;
+  width:100%!important;
+  height:clamp(580px,85vh,900px)!important;
+  min-height:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  background-color:transparent!important;
+  background-size:135% auto!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  mix-blend-mode:screen!important;
+}
+@media(max-width:760px){
+  .qh-detail-page .qh-lower-exhibits .qh-aurora-feature{
+    grid-template-columns:1fr!important;
+    gap:20px!important;
+  }
+  .qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art{
+    height:clamp(380px,60vh,600px)!important;
+    background-size:120% auto!important;
+  }
+}
