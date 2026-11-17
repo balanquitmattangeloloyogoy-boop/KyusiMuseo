@@ -141,6 +141,7 @@
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="Content\quezon-heritage.css" />
+    <Content Include="Content\quezon-memorial.css" />
     <Content Include="Content\presidential-car-museum.css" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
@@ -161,6 +162,7 @@
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Scripts\site.js" />
     <Content Include="Scripts\quezon-heritage.js" />
+    <Content Include="Scripts\quezon-memorial.js" />
     <Content Include="Scripts\quezon-heritage-details.js" />
     <Content Include="Scripts\presidential-car-museum.js" />
     <Content Include="Web.config" />

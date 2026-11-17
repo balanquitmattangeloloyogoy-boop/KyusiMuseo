@@ -1,12 +1,64 @@
 @model KyusiMuseo.Models.Museum
 @{
-    ViewBag.Title = Model.Name;
+    ViewBag.Title = "Quezon Memorial Shrine";
 }
-<section class="placeholder-page">
-    <p class="eyebrow">@Model.Category</p>
-    <h1>@Model.Name</h1>
-    <p>@Model.Location</p>
-    <img class="museum-placeholder-image" src="@Url.Content(Model.ImageUrl)" alt="@Model.Name" />
-    <p>Content for Quezon Memorial Shrine will be added here soon.</p>
-    <a class="back-home" href="@Url.Action("Index", "Home")#featured">Back to Museums</a>
-</section>
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-memorial.css")" />
+<div class="qms-page">
+    <section class="qms-hero" aria-labelledby="qms-title">
+        <div class="qms-hero-image" style="background-image:url('@Url.Content("~/Content/images/Memorial.jpg")')"></div>
+        <div class="qms-hero-inner">
+            <h1 id="qms-title">Quezon Memorial Shrine /<br /> Museo ni Manuel L. Quezon</h1>
+            <div class="qms-facts">
+                <div><span>OPERATING HOURS:</span><p>Tuesday to Sunday, 8:00 AM – 4:00 PM<br />(Closed on Mondays and national holidays.)</p></div>
+                <div><span>ADMISSION FEE:</span><p>Free (Public entrance is free of charge).</p></div>
+                <div><span>CONTACT:</span><p>0949 568 5918</p></div>
+            </div>
+            <div class="qms-actions"><span class="qms-passport">♧ &nbsp; E-QC Passport <span class="qms-progress"></span> 0/5</span><button type="button" class="qms-quiz" id="qms-quiz">✧ &nbsp; Take Quiz</button></div>
+        </div>
+    </section>
+    <section class="qms-overview" id="qms-overview">
+        <div class="qms-overview-grid">
+            <div class="qms-left qms-reveal">
+                <img class="qms-overview-photo" src="@Url.Content("~/Content/images/Memorial.jpg")" alt="Quezon Memorial Shrine monument" />
+                <p class="qms-eyebrow">01 — MUSEUM OVERVIEW</p>
+                <h2>The most recognizable features include:</h2>
+                <div class="qms-features">
+                    <article><h3>66-Meter Tower Height</h3><p>The three vertical pylons stand 66 meters tall, symbolizing the age of President Manuel L. Quezon when he passed away.</p></article>
+                    <article><h3>Three Mourning Angels</h3><p>Statues holding sampaguita wreaths stand atop the monument, representing the three major island groups of the Philippines: Luzon, Visayas, and Mindanao.</p></article>
+                    <article><h3>The Mausoleum</h3><p>Located deep inside the shrine base, housing the marble tombs of President Manuel L. Quezon and First Lady Doña Aurora Aragon Quezon.</p></article>
+                </div>
+                <div class="qms-stats"><div><strong>66m</strong><span>Tower Height</span></div><div><strong>3</strong><span>Vertical Pylons</span></div><div><strong>3</strong><span>Mourning Angels</span></div></div>
+                <div class="qms-guidelines"><span>VISITOR GUIDELINES</span><p>Flash photography is prohibited; visitors must maintain proper decorum and quiet behavior inside the mausoleum area.</p></div>
+            </div>
+            <div class="qms-right qms-reveal">
+                <div class="qms-info-card">
+                    <span class="qms-card-eyebrow">MUSEUM OVERVIEW</span><h2>Quezon Memorial Shrine</h2><p class="qms-subtitle">Museo ni Manuel L. Quezon</p>
+                    <div class="qms-info-rows">
+                        <div><span>Location</span><p>Quezon Memorial Circle, Brgy. Central, Elliptical Road, Diliman, Quezon City.</p></div>
+                        <div><span>Contact</span><p>0949 568 5918</p></div>
+                        <div><span>Institutional email</span><p>mmq@nhcp.gov.ph</p></div>
+                        <div><span>Facebook Page</span><p>facebook.com/museonimanuelquezon/</p></div>
+                        <div><span>Operating Hours</span><p>Tuesday to Sunday, 8:00 AM – 4:00 PM (Closed on Mondays and national holidays.)</p></div>
+                        <div><span>Admission Fee</span><p>Free (Public entrance is free of charge).</p></div>
+                    </div>
+                    <a class="qms-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Quezon+Memorial+Shrine+Quezon+City" target="_blank" rel="noopener noreferrer">↗ &nbsp; Get directions</a>
+                    <div class="qms-symbolism"><h3>Architectural Symbolism</h3><p>The shrine was designed by Architect Federico Ilustre and follows an equilateral triangular plan. Its Art Deco design uses geometric forms and clean architectural lines (Quezon City Government, 2021).</p></div>
+                </div>
+                <div class="qms-guidelines qms-guidelines-right"><span>VISITOR GUIDELINES</span><p>Flash photography is prohibited; visitors must maintain proper decorum and quiet behavior inside the mausoleum area.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="qms-rooms" id="qms-rooms" aria-label="Museum rooms">
+        <div class="qms-room is-active" data-room="0" style="background-image:url('@Url.Content("~/Content/images/quezon-room-1.jpg")'),url('@Url.Content("~/Content/images/Memorial.jpg")')">
+            <div class="qms-room-caption"><h2>ROOM 1</h2><button type="button" class="qms-room-details" data-details="1">View details &nbsp; →</button></div>
+        </div>
+        <div class="qms-room" data-room="1" style="background-image:url('@Url.Content("~/Content/images/quezon-room-2.jpg")'),url('@Url.Content("~/Content/images/Memorial.jpg")')">
+            <div class="qms-room-caption"><h2>ROOM 2</h2><button type="button" class="qms-room-details" data-details="2">View details &nbsp; →</button></div>
+        </div>
+        <div class="qms-room-nav"><button type="button" data-go="0" class="is-active" aria-label="Show Room 1"></button><button type="button" data-go="1" aria-label="Show Room 2"></button><span id="qms-room-counter">01 / 02</span></div>
+    </section>
+    <div class="qms-dialog" id="qms-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="qms-dialog-title"><div class="qms-dialog-card"><button type="button" id="qms-close" aria-label="Close">×</button><h2 id="qms-dialog-title"></h2><p id="qms-dialog-copy"></p></div></div>
+</div>
+@section scripts {
+<script src="@Url.Content("~/Scripts/quezon-memorial.js")"></script>
+}
