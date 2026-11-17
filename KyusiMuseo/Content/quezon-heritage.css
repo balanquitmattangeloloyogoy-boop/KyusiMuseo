@@ -1213,3 +1213,26 @@ html:has(.qh-detail-page) .qh-detail-stories{
 .qh-page .qh-gallery-controls button.qh-floor-dot:hover{opacity:1!important;transform:none!important}
 .qh-page .qh-gallery-controls button.qh-floor-dot:focus-visible{outline:2px solid #e8c78f;outline-offset:6px}
 .qh-page .qh-gallery-controls #qh-slide-count{font-size:11px!important;letter-spacing:2px!important;line-height:1!important;margin-left:8px!important;color:#d8b77d!important;white-space:nowrap!important}
+
+
+/* Lower floor: dedicated Figma exhibit photographs. */
+.qh-detail-page .qh-lower-exhibits .qh-house-photo{
+ background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+.qh-detail-page .qh-lower-exhibits .qh-aurora-art{
+ background-color:#080706!important;background-size:contain!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+.qh-detail-page .qh-lower-exhibits .qh-exhibit-photo{
+ background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+.qh-detail-page .qh-lower-exhibits :is(.qh-house-photo,.qh-aurora-art,.qh-exhibit-photo){
+ transition:filter .4s ease,transform .4s ease!important;
+}
+@media(hover:hover) and (pointer:fine){
+ .qh-detail-page .qh-lower-exhibits :is(.qh-house-photo,.qh-aurora-art,.qh-exhibit-photo):hover{
+  filter:brightness(1.08)!important;transform:scale(1.012)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .qh-detail-page .qh-lower-exhibits :is(.qh-house-photo,.qh-aurora-art,.qh-exhibit-photo){transition:none!important}
+}
