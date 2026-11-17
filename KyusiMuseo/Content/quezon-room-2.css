@@ -15,3 +15,42 @@
 @media(max-width:760px){.qr2-hero{height:calc(85svh - 52px);min-height:460px}.qr2-tributes,.qr2-info-row{grid-template-columns:1fr}.qr2-tribute-grid{gap:15px}.qr2-tribute-card{min-height:250px}.qr2-card-overlay{padding:50px 12px 12px}.qr2-card-overlay p{font-size:13px}.qr2-info-row>div{padding-left:18px}.qr2-groups{grid-template-columns:1fr}.qr2-section{padding-top:50px}.qr2-monument-grid,.qr2-legacy{gap:12px}}
 @media(max-width:470px){.qr2-tribute-grid,.qr2-monument-grid,.qr2-legacy{grid-template-columns:1fr}.qr2-tribute-card{max-width:380px;margin:auto;width:100%}.qr2-footer{flex-direction:column}.qr2-tabs{gap:22px}}
 @media(prefers-reduced-motion:reduce){.qr2 *, .qr2 *:before,.qr2 *:after{animation:none!important;transition:none!important}}
+
+/* Room 2 — Figma-aligned independence image and readable copy */
+.qr2 .qr2-independence{
+  min-height:clamp(360px,39vw,510px);
+  margin:48px 0 56px;
+  padding:clamp(30px,5vw,72px);
+  background-position:center center;
+  background-size:cover;
+  position:relative;
+  isolation:isolate;
+}
+.qr2 .qr2-independence>div{max-width:465px;position:relative;z-index:1}
+.qr2 .qr2-independence .qr2-eyebrow{font-size:10px;letter-spacing:.16em;color:var(--gold)}
+.qr2 .qr2-independence h2{
+  font-size:clamp(30px,3.15vw,46px);
+  line-height:1.12;
+  letter-spacing:-.025em;
+  font-weight:500;
+  max-width:440px;
+  margin:12px 0 18px;
+  overflow-wrap:normal;
+}
+.qr2 .qr2-independence p:last-child{
+  max-width:435px;
+  font-size:clamp(11px,1vw,13px);
+  line-height:1.65;
+  border-top:1px solid rgba(232,214,178,.35);
+  padding-top:14px;
+}
+@media(max-width:760px){
+  .qr2 .qr2-independence{min-height:390px;padding:28px;background-position:58% center}
+  .qr2 .qr2-independence>div{max-width:360px}
+  .qr2 .qr2-independence h2{font-size:clamp(28px,6vw,38px)}
+}
+@media(max-width:440px){
+  .qr2 .qr2-independence{min-height:380px;padding:22px;background-position:62% center}
+  .qr2 .qr2-independence h2{font-size:29px}
+  .qr2 .qr2-independence p:last-child{font-size:11px}
+}
