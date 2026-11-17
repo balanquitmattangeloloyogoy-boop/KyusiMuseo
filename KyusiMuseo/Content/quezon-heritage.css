@@ -1483,3 +1483,27 @@ html:has(.qh-detail-page) .qh-detail-stories{
   object-fit:contain!important;object-position:center bottom!important;
  }
 }
+
+
+/* Aurora Lower Floor: match the portrait proportions and balanced spacing in Figma reference. */
+@media(min-width:761px){
+ .qh-detail-page .qh-lower-exhibits .qh-aurora-feature{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:clamp(32px,4vw,72px)!important;
+  align-items:center!important;
+ }
+ .qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art{
+  height:clamp(430px,66vh,660px)!important;
+  min-height:0!important;
+  width:100%!important;
+  background:none!important;
+ }
+ .qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art .qh-aurora-portrait{
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+ }
+}
