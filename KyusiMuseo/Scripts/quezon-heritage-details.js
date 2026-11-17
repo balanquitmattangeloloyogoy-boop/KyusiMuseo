@@ -63,3 +63,29 @@
  });
  container.classList.add('qh-exhibits-animate');
 })();
+
+/* Ethics carousel: one principle per view, with regular page scrolling elsewhere. */
+(function(){
+ var section=document.querySelector('.qh-ethics-section');
+ if(!section)return;
+ var cards=Array.prototype.slice.call(section.querySelectorAll('.qh-ethics-item'));
+ var prev=section.querySelector('.qh-ethics-prev');
+ var next=section.querySelector('.qh-ethics-next');
+ var counter=section.querySelector('.qh-ethics-counter');
+ if(!cards.length||!prev||!next)return;
+ var index=0;
+ function show(n){
+  index=Math.max(0,Math.min(cards.length-1,n));
+  cards.forEach(function(card,i){
+   var active=i===index;
+   card.classList.toggle('qh-ethics-active',active);
+   card.setAttribute('aria-hidden',active?'false':'true');
+  });
+  prev.disabled=index===0;
+  next.disabled=index===cards.length-1;
+  if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+ }
+ prev.addEventListener('click',function(){show(index-1)});
+ next.addEventListener('click',function(){show(index+1)});
+ show(0);
+})();
