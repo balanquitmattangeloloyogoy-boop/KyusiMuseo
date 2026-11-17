@@ -22,3 +22,10 @@
 @media(max-width:800px){.qms-hero{padding:120px 24px 45px}.qms-hero h1{font-size:clamp(34px,7vw,56px)}.qms-facts{grid-template-columns:1fr 1fr}.qms-overview-grid{grid-template-columns:1fr}.qms-overview-photo{height:260px}.qms-guidelines-right{display:none}}
 @media(max-width:520px){.qms-hero{padding:100px 18px 32px}.qms-hero h1{font-size:clamp(32px,9vw,43px)}.qms-facts{grid-template-columns:1fr;gap:3px}.qms-facts p{font-size:12px;margin:4px 0 9px}.qms-overview{padding:50px 18px}.qms-features{grid-template-columns:1fr;gap:15px}.qms-features p{font-size:12px}.qms-info-rows>div{grid-template-columns:1fr;gap:3px}.qms-rooms{min-height:480px}.qms-room-caption{bottom:100px}}
 @media(prefers-reduced-motion:reduce){.qms-page *{animation:none!important;transition:none!important}.qms-reveal:not(.is-visible){opacity:1;transform:none}}
+
+/* Hero alignment refinement: raise heading and details together, without affecting other pages. */
+@media(min-width:801px){.qms-page .qms-hero{align-items:center;padding-top:120px;padding-bottom:20px}.qms-page .qms-hero-inner{transform:translateY(48px);animation:none}.qms-page .qms-hero h1{font-size:clamp(40px,4.1vw,64px);margin-bottom:22px}}
+@media(max-width:800px){.qms-page .qms-hero{align-items:center;padding-top:110px;padding-bottom:30px}.qms-page .qms-hero-inner{animation:none}}
+
+/* Final hero positioning: Figma composition at desktop widths */
+@media(min-width:801px){.qms-page .qms-hero{align-items:center;min-height:100svh;padding-top:95px;padding-bottom:0}.qms-page .qms-hero-inner{transform:translateY(5px);animation:none}.qms-page .qms-hero h1{font-size:clamp(40px,4.1vw,64px)}}
