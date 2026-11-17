@@ -4,7 +4,7 @@
     var floor = (Request.QueryString["floor"] ?? "upper").ToLowerInvariant() == "lower" ? "lower" : "upper";
     var isUpper = floor == "upper";
 }
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-4")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-6")" />
 
 <main class="qh-detail-page">
     @if (isUpper)
@@ -165,16 +165,6 @@
             }
             prev.addEventListener('click', function () { show(index - 1); });
             next.addEventListener('click', function () { show(index + 1); });
-            section.addEventListener('wheel', function (event) {
-                if (Math.abs(event.deltaY) < 5) return;
-                var direction = event.deltaY > 0 ? 1 : -1;
-                if ((direction > 0 && index === cards.length - 1) || (direction < 0 && index === 0)) return;
-                event.preventDefault();
-                var now = Date.now();
-                if (now - lastWheel < 480) return;
-                lastWheel = now;
-                show(index + direction);
-            }, { passive: false });
             section.addEventListener('touchstart', function (event) {
                 startY = event.touches[0].clientY;
             }, { passive: true });
