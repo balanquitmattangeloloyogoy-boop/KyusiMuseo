@@ -1,5 +1,5 @@
 @{ ViewBag.Title = Model.Name; }
-<link rel="stylesheet" href="@Url.Content("~/Content/presidential-car-museum.css?v=20261117-polish1")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/presidential-car-museum.css?v=20261117-interactive1")" />
 
 <div class="pcmuseum" data-pc-image-base="@Url.Content("~/Content/images/")">
     <section class="pc-hero" id="pc-top">
@@ -400,11 +400,32 @@
 
 
 
+<section class="pc-learning" id="pc-quiz" aria-labelledby="pc-quiz-title">
+ <div class="pc-learning-inner">
+  <p class="pc-learning-eyebrow">05 &mdash; INTERACTIVE EXPERIENCE</p>
+  <h2 id="pc-quiz-title">Test Your Museum Knowledge</h2>
+  <p class="pc-learning-intro">You've explored the presidential cars and the stories behind them. Try this short four-question museum quiz.</p>
+  <div class="pc-quiz-panel" id="pc-quiz-panel">
+   <div class="pc-quiz-progress"><span id="pc-quiz-step">Question 1 of 4</span><span id="pc-quiz-score">0 points</span></div>
+   <div class="pc-quiz-progress-track"><span id="pc-quiz-progress-fill"></span></div>
+   <h3 id="pc-quiz-question"></h3>
+   <div class="pc-quiz-options" id="pc-quiz-options"></div>
+   <p id="pc-quiz-feedback" class="pc-quiz-feedback" aria-live="polite"></p>
+   <button type="button" class="pc-quiz-next" id="pc-quiz-next" hidden>Next question &rarr;</button>
+   <div class="pc-quiz-result" id="pc-quiz-result" hidden>
+    <h3 id="pc-quiz-result-title">Quiz complete!</h3>
+    <p id="pc-quiz-result-message"></p>
+    <button type="button" class="pc-quiz-next" id="pc-quiz-restart">Try again</button>
+   </div>
+  </div>
+ </div>
+</section>
+
 <button type="button" class="pc-passport-trigger" id="pc-passport-open" aria-haspopup="dialog">&#x1F39F;&#xFE0F; Passport <span class="pc-passport-track"><span class="pc-passport-fill" id="pc-passport-fill"></span></span><span id="pc-passport-count">0/5</span></button>
 <div class="pc-passport-shade" id="pc-passport-shade">
     <div class="pc-passport-dialog" role="dialog" aria-modal="true" aria-labelledby="pc-passport-heading" tabindex="-1" id="pc-passport-dialog">
         <h2 id="pc-passport-heading">Your visit passport</h2>
-        <p>Explore the museum to collect stamps. Progress is saved on this device.</p>
+        <p>Explore the museum to collect five stamps. Track your discoveries and complete the museum quiz below. Your passport progress is saved on this device.</p><div class="pc-passport-summary"><span class="pc-passport-summary-label">YOUR JOURNEY</span><strong id="pc-passport-summary-count">0 of 5 stamps collected</strong><div class="pc-passport-summary-track"><span id="pc-passport-summary-fill"></span></div></div>
         <div class="pc-passport-grid">
             <div class="pc-passport-stamp" data-stamp="arrived"><span>&#x1F3DB;&#xFE0F;</span><strong>Arrived</strong></div>
             <div class="pc-passport-stamp" data-stamp="romulo"><span>&#x1F3C5;</span><strong>Met Romulo</strong></div>
@@ -414,10 +435,10 @@
             
         </div>
         <p class="pc-passport-status" id="pc-passport-status">Keep exploring to collect all five stamps!</p>
-        <button type="button" class="pc-passport-close" id="pc-passport-close">Keep exploring</button>
+        <div class="pc-passport-actions"><button type="button" class="pc-passport-close" id="pc-passport-close">Keep exploring</button><a class="pc-passport-quiz-link" href="#pc-quiz" id="pc-passport-quiz-link">Take the museum quiz &rarr;</a></div>
     </div>
 </div>
 
 @section scripts {
-    <script src="@Url.Content("~/Scripts/presidential-car-museum.js")"></script>
+    <script src="@Url.Content("~/Scripts/presidential-car-museum.js?v=20261117-interactive1")"></script>
 }

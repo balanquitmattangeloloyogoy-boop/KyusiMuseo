@@ -130,14 +130,14 @@ if(carSection){
  if(!root||!shade)return;
  var key='kyusimuseo-presidential-passport-v1',data={earned:{},cars:[],showcases:[]};
  try{var saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object'){data.earned=saved.earned||{};data.cars=Array.isArray(saved.cars)?saved.cars:[];data.showcases=Array.isArray(saved.showcases)?saved.showcases:[];}}catch(e){}
- function render(){var count=0;document.querySelectorAll('[data-stamp]').forEach(function(el){var ok=!!data.earned[el.getAttribute('data-stamp')];el.classList.toggle('is-earned',ok);if(ok)count++;});document.getElementById('pc-passport-count').textContent=count+'/5';document.getElementById('pc-passport-fill').style.width=(count/5*100)+'%';document.getElementById('pc-passport-status').textContent=count===5?"You're a Museum Curator. Come visit in person - it's free!":'You have '+count+' of 5 stamps. Keep exploring!';}
+ function render(){var count=0;document.querySelectorAll('[data-stamp]').forEach(function(el){var ok=!!data.earned[el.getAttribute('data-stamp')];el.classList.toggle('is-earned',ok);if(ok)count++;});document.getElementById('pc-passport-count').textContent=count+'/5';document.getElementById('pc-passport-fill').style.width=(count/5*100)+'%';var summaryCount=document.getElementById('pc-passport-summary-count'),summaryFill=document.getElementById('pc-passport-summary-fill');if(summaryCount)summaryCount.textContent=count+' of 5 stamps collected';if(summaryFill)summaryFill.style.width=(count/5*100)+'%';document.getElementById('pc-passport-status').textContent=count===5?"You're a Museum Curator. Come visit in person - it's free!":'You have '+count+' of 5 stamps. Keep exploring!';}
  function save(){try{localStorage.setItem(key,JSON.stringify(data));}catch(e){}render();}
  function earn(name){if(!data.earned[name]){data.earned[name]=true;save();}}
  function track(list,name,value,needed){if(value===null||value===undefined)return;value=String(value);if(data[list].indexOf(value)===-1){data[list].push(value);if(data[list].length>=needed)data.earned[name]=true;save();}}
  var open=document.getElementById('pc-passport-open'),close=document.getElementById('pc-passport-close');
  function show(){shade.classList.add('is-open');dialog.focus();document.body.style.overflow='hidden';}
  function hide(){shade.classList.remove('is-open');document.body.style.overflow='';open.focus();}
- open.addEventListener('click',show);close.addEventListener('click',hide);
+ open.addEventListener('click',show);close.addEventListener('click',hide);var quizLink=document.getElementById('pc-passport-quiz-link');if(quizLink)quizLink.addEventListener('click',hide);
  shade.addEventListener('click',function(e){if(e.target===shade)hide();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&shade.classList.contains('is-open'))hide();});
  var targets=[['pc-overview','arrived'],['pc-impetus','romulo'],['pc-filipino','issue']];
@@ -151,4 +151,43 @@ if(carSection){
  var showcaseSection=document.getElementById('pc-showcases');
  if(showcaseSection){showcaseSection.addEventListener('click',function(){setTimeout(recordShowcase,0);});if('IntersectionObserver' in window){var showcaseObserver=new IntersectionObserver(function(entries){if(entries[0].isIntersecting){recordShowcase();showcaseObserver.disconnect();}},{threshold:0.15});showcaseObserver.observe(showcaseSection);}}
  render();
+})();
+
+/* Self-contained, accessible Presidential Car Museum knowledge quiz. */
+(function(){
+ var root=document.getElementById('pc-quiz');if(!root)return;
+ var questions=[
+  {q:'Where is the Presidential Car Museum located?',a:['Quezon Memorial Circle, Quezon City','Intramuros, Manila','Rizal Park, Manila','Clark Freeport Zone, Pampanga'],correct:0,why:'The museum is located at Quezon Memorial Circle in Quezon City.'},
+  {q:'When did the Presidential Car Museum open to the public?',a:['August 19, 2018','June 12, 1998','February 25, 1986','August 21, 2010'],correct:0,why:'The museum opened on August 19, 2018.'},
+  {q:'Who was known as the "Voice of Freedom"?',a:['Manuel L. Quezon','Carlos P. Romulo','Douglas MacArthur','Manuel Roxas'],correct:1,why:'Carlos P. Romulo was known as the "Voice of Freedom".'},
+  {q:'Which 1937 car model is featured in the museum collection?',a:['Ford Model T','Cadillac Escalade','Chrysler Airflow Custom Imperial CW','Toyota Land Cruiser'],correct:2,why:'The collection features the 1937 Chrysler Airflow Custom Imperial CW.'}
+ ];
+ var index=0,score=0,answered=false;
+ var step=document.getElementById('pc-quiz-step'),scoreEl=document.getElementById('pc-quiz-score'),bar=document.getElementById('pc-quiz-progress-fill'),question=document.getElementById('pc-quiz-question'),options=document.getElementById('pc-quiz-options'),feedback=document.getElementById('pc-quiz-feedback'),next=document.getElementById('pc-quiz-next'),result=document.getElementById('pc-quiz-result');
+ function draw(){
+  answered=false;result.hidden=true;question.hidden=false;options.hidden=false;next.hidden=true;feedback.textContent='';feedback.className='pc-quiz-feedback';
+  step.textContent='Question '+(index+1)+' of '+questions.length;scoreEl.textContent=score+' point'+(score===1?'':'s');bar.style.width=(index/questions.length*100)+'%';
+  question.textContent=questions[index].q;options.replaceChildren();
+  questions[index].a.forEach(function(answer,i){
+   var btn=document.createElement('button');btn.type='button';btn.className='pc-quiz-option';btn.textContent=String.fromCharCode(65+i)+'.  '+answer;
+   btn.addEventListener('click',function(){choose(i);});options.appendChild(btn);
+  });
+ }
+ function choose(selected){
+  if(answered)return;answered=true;var item=questions[index],correct=selected===item.correct;
+  if(correct)score++;
+  Array.prototype.forEach.call(options.children,function(btn,i){btn.disabled=true;if(i===item.correct)btn.classList.add('is-correct');else if(i===selected)btn.classList.add('is-wrong');});
+  feedback.textContent=(correct?'Correct! ':'Not quite. ')+item.why;feedback.classList.add(correct?'is-correct':'is-wrong');
+  scoreEl.textContent=score+' point'+(score===1?'':'s');bar.style.width=((index+1)/questions.length*100)+'%';
+  next.textContent=index===questions.length-1?'See your results →':'Next question →';next.hidden=false;
+ }
+ next.addEventListener('click',function(){
+  if(!answered)return;
+  if(index<questions.length-1){index++;draw();return;}
+  step.textContent='Quiz completed';question.hidden=true;options.hidden=true;next.hidden=true;feedback.textContent='';result.hidden=false;
+  document.getElementById('pc-quiz-result-title').textContent=score===questions.length?'Excellent! Museum expert!':'Great exploring!';
+  document.getElementById('pc-quiz-result-message').textContent='You answered '+score+' out of '+questions.length+' questions correctly. '+(score===questions.length?'You know your museum history!':'Explore the exhibits again and try for a perfect score.');
+ });
+ document.getElementById('pc-quiz-restart').addEventListener('click',function(){index=0;score=0;draw();});
+ draw();
 })();

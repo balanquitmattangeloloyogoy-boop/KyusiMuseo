@@ -859,3 +859,38 @@
 @media(prefers-reduced-motion:reduce){
  .pcmuseum .pc-section .pc-reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+
+/* Presidential museum: collectible passport and accessible gallery quiz. */
+.pcmuseum ~ .pc-learning,.pc-learning{background:linear-gradient(150deg,#15120f,#211a15 58%,#100e0c);color:#f3e4ca;padding:clamp(68px,8vw,128px) 24px;position:relative}
+.pc-learning-inner{width:min(980px,100%);margin:auto}
+.pc-learning-eyebrow{color:#d4ae73;letter-spacing:.24em;font:700 11px Arial,sans-serif;margin:0 0 15px}
+.pc-learning h2{font:normal clamp(34px,5vw,64px) Georgia,serif;margin:0 0 15px;line-height:1.12}
+.pc-learning-intro{color:#c8b9a5;max-width:650px;font:16px/1.8 Arial,sans-serif;margin:0 0 34px}
+.pc-quiz-panel{background:rgba(8,7,6,.7);border:1px solid rgba(211,173,112,.4);border-radius:22px;padding:clamp(22px,4vw,45px);box-shadow:0 24px 65px #0005}
+.pc-quiz-progress{display:flex;justify-content:space-between;gap:15px;font:700 12px Arial,sans-serif;letter-spacing:.07em;color:#e0c391}
+.pc-quiz-progress-track,.pc-passport-summary-track{height:5px;border-radius:10px;background:#44372b;overflow:hidden;margin:17px 0 30px}
+.pc-quiz-progress-track span,.pc-passport-summary-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#b28a50,#f2d49d);transition:width .45s ease}
+.pc-quiz-panel h3{font:normal clamp(23px,3vw,34px)/1.35 Georgia,serif;margin:0 0 24px;color:#f4e7d2}
+.pc-quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.pc-quiz-option{padding:19px 20px;text-align:left;background:#231e19;border:1px solid #5c4b37;border-radius:12px;color:#e7dac6;font:15px/1.45 Arial,sans-serif;cursor:pointer;transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.pc-quiz-option:not(:disabled):hover{transform:translateY(-4px);border-color:#e0bc80;background:#30271d;box-shadow:0 12px 25px #0005}
+.pc-quiz-option.is-correct{border-color:#a5cf9c;background:#213222;color:#e5f4de}
+.pc-quiz-option.is-wrong{border-color:#d58d80;background:#3a2421;color:#f6ddd8}
+.pc-quiz-option:disabled{cursor:default}
+.pc-quiz-feedback{min-height:25px;font:15px/1.6 Arial,sans-serif;margin:20px 0;color:#e5d3b5}
+.pc-quiz-feedback.is-correct{color:#b9e2ae}.pc-quiz-feedback.is-wrong{color:#f1b4a8}
+.pc-quiz-next,.pc-passport-quiz-link{display:inline-flex;align-items:center;justify-content:center;background:#dfbb83;border:1px solid #dfbb83;border-radius:30px;color:#21170e;padding:12px 23px;font:700 13px Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s ease,background .25s ease}
+.pc-quiz-next:hover,.pc-passport-quiz-link:hover{background:#f2d5a7;transform:translateY(-3px)}
+.pc-quiz-next[hidden],.pc-quiz-result[hidden]{display:none!important}
+.pc-quiz-option:focus-visible,.pc-quiz-next:focus-visible,.pc-passport-quiz-link:focus-visible{outline:2px solid #f4d49b;outline-offset:4px}
+.pc-passport-summary{background:#29231d;border:1px solid #6b563b;border-radius:14px;padding:16px 18px;margin:12px 0 22px}
+.pc-passport-summary-label{display:block;font:700 10px Arial,sans-serif;letter-spacing:.2em;color:#d6b47e;margin-bottom:8px}
+.pc-passport-summary strong{font:normal 22px Georgia,serif;color:#f1dfc0}
+.pc-passport-summary-track{margin:13px 0 0}
+.pc-passport-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pc-passport-stamp{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.pc-passport-stamp.is-earned{box-shadow:inset 0 0 25px rgba(219,176,99,.13),0 8px 24px #0004}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.pc-passport-stamp:hover{transform:translateY(-6px) rotate(0)!important;border-color:#edca8e;box-shadow:0 14px 30px #0006}}
+@media(max-width:650px){.pc-quiz-options{grid-template-columns:1fr}.pc-passport-actions{flex-direction:column;align-items:stretch}.pc-passport-quiz-link{text-align:center}}
+@media(prefers-reduced-motion:reduce){.pc-quiz-option,.pc-quiz-next,.pc-passport-stamp,.pc-passport-quiz-link{transition:none!important}}
