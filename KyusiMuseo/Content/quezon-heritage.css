@@ -1092,3 +1092,116 @@ html:has(.qh-detail-page) .qh-detail-stories{
  }
 }
 @media(prefers-reduced-motion:reduce){.qh-detail-page .qh-detail-stories .qh-scroll-story :is(.qh-story-top h2,.qh-story-top h3,.qh-figma-heading h2,.qh-story-main,.qh-story-secondary,.qh-figma-panel){transition:none!important;will-change:auto}}
+
+
+/* Figma-specific Doña Aurora composition: portrait left, readable black copy right. */
+@media (min-width: 761px) {
+  .qh-detail-page .qh-detail-stories > article#story-3.qh-scroll-story {
+    position:relative!important;
+    isolation:isolate!important;
+    background:#050505!important;
+    min-height:100svh!important;
+    overflow:hidden!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-background {
+    position:absolute!important;
+    inset:0 auto 0 0!important;
+    top:0!important;
+    left:0!important;
+    width:35%!important;
+    height:100%!important;
+    margin:0!important;
+    z-index:0!important;
+    background-size:cover!important;
+    background-position:center center!important;
+    background-repeat:no-repeat!important;
+    filter:none!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-overlay {
+    display:none!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-content {
+    position:relative!important;
+    z-index:1!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    min-height:100svh!important;
+    height:auto!important;
+    padding:clamp(45px,6vh,85px) clamp(28px,5vw,85px)!important;
+    background:transparent!important;
+    display:block!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-top,
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-body {
+    display:grid!important;
+    grid-template-columns:35% minmax(0,1fr)!important;
+    column-gap:clamp(25px,3.5vw,65px)!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-top {
+    padding-bottom:clamp(28px,3vw,48px)!important;
+    border-bottom:1px solid rgba(225,205,172,.45)!important;
+    align-items:center!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-top h2 {
+    grid-column:1!important;
+    font-size:clamp(23px,2vw,34px)!important;
+    color:#f2dfb9!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-top h3:nth-child(2) {
+    grid-column:2!important;
+    display:block!important;
+    font-size:clamp(23px,1.9vw,32px)!important;
+    color:#f5e6cd!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-top h3:empty,
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-body > div:first-child,
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-secondary {
+    display:none!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-body {
+    padding-top:clamp(34px,3vw,56px)!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-main {
+    grid-column:2!important;
+    max-width:610px!important;
+    opacity:1!important;
+    visibility:visible!important;
+    transform:none;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-main p {
+    color:#e9e3dc!important;
+    font-size:clamp(15px,1.15vw,19px)!important;
+    line-height:1.7!important;
+    hyphens:none!important;
+    overflow-wrap:normal!important;
+  }
+}
+@media (max-width:760px) {
+  .qh-detail-page .qh-detail-stories > article#story-3 {
+    background:#050505!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-background {
+    position:relative!important;
+    display:block!important;
+    inset:auto!important;
+    width:100%!important;
+    height:48svh!important;
+    margin:0!important;
+    background-size:contain!important;
+    background-position:center!important;
+    background-repeat:no-repeat!important;
+    background-color:#100b08!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-overlay {display:none!important}
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-content {
+    position:relative!important;
+    padding:30px 24px 55px!important;
+    min-height:0!important;
+    background:#050505!important;
+  }
+  .qh-detail-page .qh-detail-stories > article#story-3 .qh-story-main {
+    display:block!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+}
