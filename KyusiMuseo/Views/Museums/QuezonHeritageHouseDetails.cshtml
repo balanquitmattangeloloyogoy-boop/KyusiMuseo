@@ -4,7 +4,7 @@
     var floor = (Request.QueryString["floor"] ?? "upper").ToLowerInvariant() == "lower" ? "lower" : "upper";
     var isUpper = floor == "upper";
 }
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-3")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-4")" />
 
 <main class="qh-detail-page">
     @if (isUpper)
@@ -82,7 +82,7 @@
             <div class="qh-ethics-layout">
                 <header class="qh-ethics-intro"><span class="qh-ethics-eyebrow">LOWER FLOOR</span><h1 id="qh-ethics-title">MANUEL L. QUEZON<br />CODE OF ETHICS</h1><span class="qh-ethics-accent"></span></header>
                 <ol class="qh-ethics-list">
-                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">01</span><p>Have faith in Divine Providence that guides the destinies of men and nations.</p></li>
+                    <li class="qh-ethics-item qh-ethics-active qh-ethics-visible" aria-hidden="false"><span class="qh-ethics-number" aria-hidden="true">01</span><p>Have faith in Divine Providence that guides the destinies of men and nations.</p></li>
                     <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">02</span><p>Love your country for it is the home of your people, the seat of your affections, and the source of your happiness and well-being. Its defense is your primary duty. Be ready at all times to sacrifice and die for it if necessary.</p></li>
                     <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">03</span><p>Respect the Constitution which is the expression of your sovereign will. The government is your government. It has been established for your safety and welfare. Obey the laws and see that they are observed by all and that public officials comply with their duties.</p></li>
                     <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">04</span><p>Pay your taxes willingly and promptly. Citizenship implies not only rights but also obligations.</p></li>
