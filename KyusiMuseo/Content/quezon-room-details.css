@@ -60,3 +60,16 @@ html:has(.qr1){scroll-padding-top:92px}
 .qr1 #gallery-2 .qr1-card-text{font:13px/1.65 Arial,sans-serif;color:#ddd7d0;margin:0 0 8px}
 .qr1 #gallery-2 .qr1-card-text:last-child{margin-bottom:0}
 @media(max-width:760px){.qr1 #gallery-2 .qr1-flashcard-scroll{height:65svh;min-height:300px;padding-right:8px}.qr1 #gallery-2 .qr1-flashcard{padding:20px}.qr1 #gallery-2 .qr1-flashcard-heading{align-items:flex-start}.qr1 #gallery-2 .qr1-flashcard-heading p{font-size:12px}}
+
+/* Gallery 2: show exactly one historical card at a time */
+.qr1 #gallery-2 .qr1-flashcard-scroll{height:auto;min-height:0;overflow:visible;display:block;padding:4px 2px 18px;scroll-snap-type:none}
+.qr1 #gallery-2 .qr1-flashcard{display:none;min-height:230px;margin:0;animation:qr1-card-in .24s ease both}
+.qr1 #gallery-2 .qr1-flashcard.qr1-card-active{display:block}
+.qr1 #gallery-2 .qr1-flashcard-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:10px 0 14px}
+.qr1 #gallery-2 .qr1-flashcard-controls button{background:#29241e;border:1px solid #796b55;border-radius:8px;color:var(--cream);padding:11px 17px;cursor:pointer;font:12px Arial,sans-serif}
+.qr1 #gallery-2 .qr1-flashcard-controls button:hover:not(:disabled){background:#3c3327;border-color:var(--gold)}
+.qr1 #gallery-2 .qr1-flashcard-controls button:disabled{opacity:.35;cursor:default}
+.qr1 #gallery-2 .qr1-card-counter{font:12px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}
+@keyframes qr1-card-in{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.qr1 #gallery-2 .qr1-flashcard{animation:none}}
+@media(max-width:500px){.qr1 #gallery-2 .qr1-flashcard-controls{gap:7px}.qr1 #gallery-2 .qr1-flashcard-controls button{padding:10px 9px;font-size:11px}}
