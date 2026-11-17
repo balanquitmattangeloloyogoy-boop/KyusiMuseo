@@ -1379,3 +1379,34 @@ html:has(.qh-detail-page) .qh-detail-stories{
   filter:none!important;
   opacity:1!important;
 }
+
+
+/* Aurora: actual transparent image, not a CSS background with a framed gradient. */
+.qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art {
+ background:none!important;
+ background-image:none!important;
+ background-color:transparent!important;
+ display:flex!important;
+ justify-content:center!important;
+ align-items:center!important;
+ overflow:visible!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ mix-blend-mode:normal!important;
+ mask-image:none!important;
+ -webkit-mask-image:none!important;
+}
+.qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art .qh-aurora-portrait {
+ display:block!important;
+ width:auto!important;
+ max-width:100%!important;
+ height:100%!important;
+ max-height:820px!important;
+ object-fit:contain!important;
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ filter:none!important;
+}
