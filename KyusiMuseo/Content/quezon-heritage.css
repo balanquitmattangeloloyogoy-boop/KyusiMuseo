@@ -969,3 +969,35 @@ html:has(.qh-detail-page) .qh-detail-stories{
 .qh-detail-page nav.qh-floor-footer a{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;width:auto!important;margin:0!important;padding:12px 22px!important;border:1px solid #c9a871!important;border-radius:28px!important;background:transparent!important;color:#f3dfb9!important;font:500 13px/1.4 Arial,Helvetica,sans-serif!important;text-decoration:none!important;white-space:normal!important;transition:background .2s,color .2s!important}
 .qh-detail-page nav.qh-floor-footer a:hover{background:#e8c78f!important;color:#17120d!important}
 @media(max-width:520px){.qh-detail-page nav.qh-floor-footer{flex-direction:column!important;align-items:stretch!important}.qh-detail-page nav.qh-floor-footer a{width:100%!important}.qh-page .qh-hero .qh-actions{gap:8px!important}}
+
+/* Lower floor ethics: remove the nested scroll trap.
+   The browser's main page scrollbar handles all 16 items and following exhibits. */
+@media (min-width:801px) {
+ .qh-detail-page .qh-ethics-section{
+   height:auto!important;
+   min-height:100dvh!important;
+   overflow:visible!important;
+ }
+ .qh-detail-page .qh-ethics-layout{
+   height:auto!important;
+   align-items:start!important;
+ }
+ .qh-detail-page .qh-ethics-list{
+   height:auto!important;
+   max-height:none!important;
+   overflow:visible!important;
+   overscroll-behavior:auto!important;
+   scrollbar-width:auto!important;
+   scroll-behavior:auto!important;
+   align-self:start!important;
+ }
+ .qh-detail-page .qh-ethics-item{
+   min-height:0!important;
+   padding:clamp(20px,3vh,36px) 0!important;
+ }
+ .qh-detail-page .qh-ethics-intro{
+   position:sticky!important;
+   top:clamp(30px,9vh,100px)!important;
+   align-self:start!important;
+ }
+}
