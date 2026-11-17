@@ -202,7 +202,7 @@ img {
     align-items: center;
     padding: 140px 6.4% 95px;
     background-color: #33291D;
-    background-image: url("/Content/images/hero-shrine.jpg");
+    background-image: url("images/granf.jpg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -1242,7 +1242,7 @@ body { font-family: "Inter", Arial, sans-serif; }
 .site-header .brand { font-family: "Playfair Display", Georgia, serif; font-size: 20px; color: #F4E8C1; }
 .main-nav { gap: 8px; flex-wrap: nowrap; }
 .main-nav > a, .main-nav .nav-dropdown-toggle { font: 500 15px/18px "Inter", Arial, sans-serif; letter-spacing: .5px; padding: 8px 12px; white-space: nowrap; }
-.hero { min-height: 832px; height: 100svh; max-height: 1000px; padding: 80px 6.25%; background-image: url("images/landing/hero.jpg"); overflow: hidden; }
+.hero { min-height: 832px; height: 100svh; max-height: 1000px; padding: 80px 6.25%; background-image: url("images/granf.jpg"); overflow: hidden; }
 .hero .hero-overlay { background: linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.5) 48%,rgba(0,0,0,.1)); }
 .hero .hero-content { max-width: 680px; margin: 0; padding: 0 0 80px; }
 .hero .hero-content h1 { font-family: "Playfair Display", Georgia, serif; font-size: 64px; font-weight: 700; line-height: 1.1; letter-spacing: normal; color: #F3E5C8; margin: 0 0 24px; }

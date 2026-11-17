@@ -5,21 +5,21 @@
     ViewBag.Title = "Home";
     var landingImages = new System.Collections.Generic.Dictionary<string, string>
     {
-        { "quezon-memorial-shrine", "shrine.png" },
-        { "tahanan-ni-manuel-l-quezon", "heritage-house.png" },
-        { "presidential-car-museum", "presidential-cars.jpg" },
-        { "bahay-modernismo", "modernismo.png" },
-        { "tandang-sora-womens-museum", "womens-museum.png" }
+        { "quezon-memorial-shrine", "Memorial.jpg" },
+        { "tahanan-ni-manuel-l-quezon", "circle.jpg" },
+        { "presidential-car-museum", "CAr.jpg" },
+        { "bahay-modernismo", "modernismo.jpg" },
+        { "tandang-sora-womens-museum", "Tandang.jpg" }
     };
 }
 
 <!-- HERO SECTION -->
 <section class="hero">
     <div class="hero-slideshow" id="heroSlideshow" aria-label="Quezon City museum photo slideshow">
-        <img class="hero-slide is-active" src="@Url.Content("~/Content/images/landing/hero.jpg")" alt="Quezon City heritage" />
-        <img class="hero-slide" src="@Url.Content("~/Content/images/landing/shrine.png")" alt="Quezon Memorial Shrine" />
-        <img class="hero-slide" src="@Url.Content("~/Content/images/landing/presidential-cars.jpg")" alt="Presidential Car Museum" />
-        <img class="hero-slide" src="@Url.Content("~/Content/images/landing/modernismo.png")" alt="Bahay Modernismo" />
+        <img class="hero-slide is-active" src="@Url.Content("~/Content/images/granf.jpg")" alt="Quezon City heritage" />
+        <img class="hero-slide" src="@Url.Content("~/Content/images/Memorial.jpg")" alt="Quezon Memorial Shrine" />
+        <img class="hero-slide" src="@Url.Content("~/Content/images/CAr.jpg")" alt="Presidential Car Museum" />
+        <img class="hero-slide" src="@Url.Content("~/Content/images/modernismo.jpg")" alt="Bahay Modernismo" />
     </div>
     <div class="hero-overlay"></div>
 
@@ -73,7 +73,7 @@
                        aria-label="View @museum.Name">
 
                         <img class="museum-image"
-                             src="@Url.Content(landingImages.ContainsKey(museum.Slug) ? "~/Content/images/landing/" + landingImages[museum.Slug] : museum.ImageUrl)"
+                             src="@Url.Content(landingImages.ContainsKey(museum.Slug) ? "~/Content/images/" + landingImages[museum.Slug] : museum.ImageUrl)"
                              alt="@museum.Name"
                              loading="lazy" />
 
@@ -176,7 +176,7 @@
     </div>
 
     <div class="goal-card">
-        <img class="home-about-image" src="@Url.Content("~/Content/images/about-heritage.jpg")" alt="Quezon City cultural heritage" loading="lazy" />
+        <img class="home-about-image" src="@Url.Content("~/Content/images/circle.jpg")" alt="Quezon City cultural heritage" loading="lazy" />
         <p class="eyebrow">OUR PURPOSE</p>
 
         <h2>Our Goal</h2>
