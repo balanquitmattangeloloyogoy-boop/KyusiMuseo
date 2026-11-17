@@ -105,3 +105,16 @@ html:has(.qr1){scroll-padding-top:92px}
  .qr1 .qr1-bottom a,.qr1 #gallery-2 .qr1-flashcard,.qr1 #gallery-2 .qr1-flashcard-controls button{transition:none!important}
  .qr1 .qr1-bottom a:hover,.qr1 #gallery-2 .qr1-flashcard-controls button:hover{transform:none!important}
 }
+
+/* Room 1 Figma: only three photographs — hero, Ortigas portrait, and Manila plan */
+.qr1 .qr1-ortigas-exhibit{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;min-height:clamp(390px,53vw,620px);margin:36px 0 60px;padding:0;overflow:hidden;border:0;border-radius:0;background:radial-gradient(ellipse at center,#251b12 0%,#100f0d 76%)}
+.qr1 .qr1-ortigas-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top;z-index:-2}
+.qr1 .qr1-ortigas-exhibit:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#100f0d 0%,rgba(16,15,13,.94) 13%,rgba(16,15,13,.15) 55%,transparent 85%);pointer-events:none}
+.qr1 .qr1-ortigas-caption{width:100%;padding:clamp(26px,5vw,56px) 20px 24px;text-align:center}
+.qr1 .qr1-ortigas-caption h3{font:700 clamp(21px,3vw,36px)/1.25 Georgia,serif;color:var(--cream);margin:0 auto 12px}
+.qr1 .qr1-caption-line{display:block;width:45px;height:1px;background:var(--gold);margin:0 auto 14px}
+.qr1 .qr1-ortigas-caption p{max-width:520px;margin:0 auto;color:#e5dfd6;font-size:clamp(13px,1.5vw,16px);line-height:1.65}
+.qr1 .qr1-beautification-figure{margin:0;overflow:hidden;border-radius:12px}
+.qr1 .qr1-beautification-figure img{display:block;width:100%;height:auto;max-height:720px;object-fit:contain;object-position:center;border-radius:12px}
+.qr1 .qr1-beautification-figure figcaption{color:#b7aa97;font:12px/1.6 Arial,sans-serif;padding:12px 3px}
+@media(max-width:760px){.qr1 .qr1-ortigas-exhibit{min-height:390px}.qr1 .qr1-ortigas-caption{padding:22px 14px}.qr1 .qr1-beautification-figure{border-radius:8px}}
