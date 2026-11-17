@@ -57,7 +57,24 @@ function drawQuiz(){
  museum.questions[index][1].forEach(function(t,i){var btn=add(choices,'button','eqc-choice',t);btn.type='button';btn.addEventListener('click',function(){if(selected!==-1)return;selected=i;if(i===museum.questions[index][2])score++;Array.prototype.forEach.call(choices.children,function(b,j){b.disabled=true;if(j===museum.questions[index][2])b.classList.add('is-right');else if(j===i)b.classList.add('is-wrong')});next.disabled=false;next.classList.add('is-ready')})});
  var foot=add(content,'div','eqc-foot');add(foot,'span','', 'QUESTION '+(index+1)+' OF 5');var next=add(foot,'button','eqc-gold','Next →');next.type='button';next.disabled=true;next.addEventListener('click',function(){if(selected<0)return;if(index===4){finish()}else{index++;drawQuiz()}})
 }
-function finish(){content.replaceChildren();add(content,'p','eqc-eyebrow','QUIZ COMPLETE');add(content,'h2','eqc-heading','Claim your E-QC stamp');add(content,'p','eqc-sub','You answered '+score+' out of 5 correctly. Thank you for exploring '+museum.name+'.');var btn=add(content,'button','eqc-gold','Claim E-QC Stamp →');btn.type='button';btn.addEventListener('click',function(){stamps[museum.id]=true;save();passport()})}
+function finish(){
+ content.replaceChildren();
+ add(content,'p','eqc-eyebrow','QUIZ COMPLETE · '+museum.name.toUpperCase());
+ var passed=score>=4;
+ add(content,'h2','eqc-heading',passed?'Congratulations! You passed!':'Not quite there — try again!');
+ add(content,'p','eqc-sub','Your score: '+score+' out of 5 correct answers.');
+ if(passed){
+  add(content,'p','eqc-sub',score===5?'Perfect score! You earned your museum stamp.':'Great work! You need at least 4 correct answers to earn a stamp, and you made it.');
+  var claim=add(content,'button','eqc-gold',stamps[museum.id]?'View E-QC Passport →':'Claim E-QC Stamp →');
+  claim.type='button';
+  claim.addEventListener('click',function(){stamps[museum.id]=true;save();passport()});
+ }else{
+  add(content,'p','eqc-sub','You need at least 4 out of 5 correct answers to collect this museum stamp. No stamp has been awarded yet. Review the exhibits and give it another try!');
+  var retry=add(content,'button','eqc-gold','Try Again →');
+  retry.type='button';
+  retry.addEventListener('click',function(){quiz()});
+ }
+}
 overlay.querySelector('.eqc-x').addEventListener('click',close);overlay.addEventListener('click',function(e){if(e.target===overlay)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)close()});
 document.addEventListener('click',function(e){var target=e.target.closest('#pc-passport-open,#qms-passport-open,#qh-passport-open,#qms-quiz,#qh-quiz,.pc-floating-actions a[href="#pc-quiz"]');if(!target)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(target.id.indexOf('passport')>=0)passport();else quiz()},true);
 updatePill();
