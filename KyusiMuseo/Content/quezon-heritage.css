@@ -1454,3 +1454,32 @@ html:has(.qh-detail-page) .qh-detail-stories{
   max-height:55svh!important;
  }
 }
+
+
+/* Larger Aurora portrait on Lower Floor, keeping its transparent edges and two-column layout. */
+@media(min-width:761px){
+ .qh-detail-page .qh-lower-exhibits .qh-aurora-feature{
+  grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)!important;
+  gap:clamp(18px,2.5vw,46px)!important;
+ }
+ .qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art{
+  height:clamp(680px,95vh,1040px)!important;
+ }
+ .qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art .qh-aurora-portrait{
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+ }
+}
+@media(max-width:760px){
+ .qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art{
+  height:clamp(470px,70vh,720px)!important;
+ }
+ .qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art .qh-aurora-portrait{
+  width:100%!important;height:100%!important;max-height:none!important;
+  object-fit:contain!important;object-position:center bottom!important;
+ }
+}
