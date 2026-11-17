@@ -14,7 +14,7 @@
                 <div><small>ADMISSION FEE</small><p>Admission is FREE for its visitors.</p></div>
                 <div><small>CONTACT / INQUIRIES</small><p>(02) 8988-4242, local 8841-8846</p></div>
             </div>
-            <div class="qh-actions"><span class="qh-passport">&#9826; &nbsp; E-QC Passport <span class="qh-passport-bar"></span> 0/5</span><button type="button" class="qh-quiz-button" id="qh-quiz">&#10022; &nbsp; Take Quiz</button></div>
+            <div class="qh-actions km-floating-actions"><button type="button" class="qh-passport km-pill" id="qh-passport-open" aria-label="E-QC Passport"><span class="km-pill-icon" aria-hidden="true">&#9783;</span><span>E-QC Passport</span><span class="km-pill-meter"><span></span></span><span class="km-pill-count">0/5</span></button><button type="button" class="qh-quiz-button km-pill" id="qh-quiz"><span class="km-pill-icon" aria-hidden="true">&#10022;</span>Take Quiz</button></div>
         </div>
     </section>
 
@@ -67,7 +67,17 @@
         </div>
     </div>
 </div>
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-8")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-floating1")" />
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var bar=document.querySelector('.km-floating-actions');if(bar&&bar.parentElement!==document.body)document.body.appendChild(bar);
+ var passport=bar&&bar.querySelector('[id$="passport-open"]');
+ if(passport&&passport.id!=='pc-passport-open')passport.addEventListener('click',function(){
+  var target=document.getElementById(passport.id==='qms-passport-open'?'qms-dialog':'qh-modal');
+  if(target){target.hidden=false;var title=target.querySelector('h2'),copy=target.querySelector('p');if(title)title.textContent='E-QC Passport';if(copy)copy.textContent='Explore this museum to discover its exhibits. Passport stamp collection is coming soon.';}
+ });
+});
+</script>
 @section scripts {
 <script src="@Url.Content("~/Scripts/quezon-heritage.js?v=20261117-2")"></script>
 }

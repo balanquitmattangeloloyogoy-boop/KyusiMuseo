@@ -1507,3 +1507,16 @@ html:has(.qh-detail-page) .qh-detail-stories{
   object-position:center center!important;
  }
 }
+
+
+/* Shared floating E-QC Passport / Take Quiz pills (three museums). */
+.km-floating-actions{position:fixed!important;left:clamp(12px,2.2vw,36px)!important;bottom:clamp(12px,2.5vh,26px)!important;z-index:1150!important;display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;width:auto!important;max-width:calc(100vw - 24px)!important;margin:0!important;padding:0!important;pointer-events:auto}
+.km-floating-actions .km-pill{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;min-height:54px!important;padding:11px 23px!important;border:1.5px solid #e6c68c!important;border-radius:999px!important;background:#1c1916!important;color:#f4eee7!important;font:600 clamp(14px,1.4vw,19px)/1.2 Arial,sans-serif!important;letter-spacing:.015em!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer!important;box-shadow:0 10px 28px #0008!important;transition:transform .25s ease,background .25s ease,box-shadow .25s ease!important}
+.km-floating-actions .km-pill:hover{transform:translateY(-3px)!important;background:#33291f!important;box-shadow:0 14px 34px #000b!important}
+.km-floating-actions .km-pill:focus-visible{outline:3px solid #f3d59c!important;outline-offset:3px!important}
+.km-floating-actions .km-pill-icon{font-size:25px!important;line-height:1!important;color:#e4c48a!important}
+.km-floating-actions .km-pill-meter{display:block!important;width:65px!important;min-width:45px!important;height:7px!important;background:#54252c!important;border-radius:99px!important;overflow:hidden!important;margin:0 3px!important}
+.km-floating-actions .km-pill-meter>span{display:block!important;width:0;height:100%;background:#e5c58b;border-radius:99px;transition:width .4s ease}
+.km-floating-actions .km-pill-count{font-weight:700!important;color:#e5c58b!important}
+@media(max-width:650px){.km-floating-actions{gap:8px!important;left:10px!important;bottom:10px!important;max-width:calc(100vw - 20px)!important}.km-floating-actions .km-pill{min-height:44px!important;padding:9px 13px!important;gap:7px!important;font-size:12px!important}.km-floating-actions .km-pill-icon{font-size:19px!important}.km-floating-actions .km-pill-meter{width:30px!important;min-width:30px!important;height:5px!important}}
+@media(prefers-reduced-motion:reduce){.km-floating-actions .km-pill,.km-floating-actions .km-pill-meter>span{transition:none!important}}

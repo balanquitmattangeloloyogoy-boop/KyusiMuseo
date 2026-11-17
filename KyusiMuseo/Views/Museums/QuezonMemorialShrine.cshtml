@@ -2,7 +2,7 @@
 @{
     ViewBag.Title = "Quezon Memorial Shrine";
 }
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-memorial.css?v=hero-figma-6")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-memorial.css?v=20261117-floating1")" />
 <div class="qms-page">
     <section class="qms-hero" aria-labelledby="qms-title">
         <div class="qms-hero-image" style="background-image:url('@Url.Content("~/Content/images/quezon-memorial.png")')"></div> L
@@ -13,7 +13,7 @@
                 <div><span>ADMISSION FEE:</span><p>Free (Public entrance is free of charge).</p></div>
                 <div><span>CONTACT:</span><p>0949 568 5918</p></div>
             </div>
-            <div class="qms-actions"><span class="qms-passport">&#9826; &nbsp; E-QC Passport <span class="qms-progress"></span> 0/5</span><button type="button" class="qms-quiz" id="qms-quiz">&#10022; &nbsp; Take Quiz</button></div>
+            <div class="qms-actions km-floating-actions"><button type="button" class="qms-passport km-pill" id="qms-passport-open" aria-label="E-QC Passport"><span class="km-pill-icon" aria-hidden="true">&#9783;</span><span>E-QC Passport</span><span class="km-pill-meter"><span></span></span><span class="km-pill-count">0/5</span></button><button type="button" class="qms-quiz km-pill" id="qms-quiz"><span class="km-pill-icon" aria-hidden="true">&#10022;</span>Take Quiz</button></div>
         </div>
     </section>
     <section class="qms-overview" id="qms-overview">
@@ -59,6 +59,16 @@
     </section>
     <div class="qms-dialog" id="qms-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="qms-dialog-title"><div class="qms-dialog-card"><button type="button" id="qms-close" aria-label="Close">&times;</button><h2 id="qms-dialog-title"></h2><p id="qms-dialog-copy"></p></div></div>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var bar=document.querySelector('.km-floating-actions');if(bar&&bar.parentElement!==document.body)document.body.appendChild(bar);
+ var passport=bar&&bar.querySelector('[id$="passport-open"]');
+ if(passport&&passport.id!=='pc-passport-open')passport.addEventListener('click',function(){
+  var target=document.getElementById(passport.id==='qms-passport-open'?'qms-dialog':'qh-modal');
+  if(target){target.hidden=false;var title=target.querySelector('h2'),copy=target.querySelector('p');if(title)title.textContent='E-QC Passport';if(copy)copy.textContent='Explore this museum to discover its exhibits. Passport stamp collection is coming soon.';}
+ });
+});
+</script>
 @section scripts {
 <script src="@Url.Content("~/Scripts/quezon-memorial.js?v=2")"></script>
 }
