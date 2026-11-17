@@ -1243,7 +1243,7 @@ html:has(.qh-detail-page) .qh-detail-stories{
   grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)!important;
   gap:clamp(24px,4vw,78px)!important;
   align-items:center!important;
-  background:#000!important;
+  background:transparent!important;
 }
 .qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art{
   display:block!important;
@@ -1410,3 +1410,6 @@ html:has(.qh-detail-page) .qh-detail-stories{
  box-shadow:none!important;
  filter:none!important;
 }
+
+/* Aurora: no separate black panel; inherit the Lower Floor section background. */
+.qh-detail-page .qh-lower-exhibits article.qh-aurora-feature {background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important}
