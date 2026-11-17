@@ -23,3 +23,11 @@ if(window.location.hash==='#qms-rooms'){
   else window.addEventListener('load',function(){requestAnimationFrame(alignRooms);},{once:true});
 }
 })();
+// Reveal sections as visitors explore the museum landing page.
+(function(){
+ if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var root=document.querySelector('.qms-page');if(!root)return;
+ var nodes=Array.prototype.slice.call(root.querySelectorAll('.qms-room-caption, .qms-hero-inner, .qms-overview, .qms-section, .qms-info-card'));
+ var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('qms-in-view');observer.unobserve(entry.target);}})},{threshold:.08,rootMargin:'0px 0px -25px 0px'});
+ nodes.forEach(function(node){if(node.getBoundingClientRect().top<window.innerHeight*.9)return;node.classList.add('qms-reveal');observer.observe(node);});
+})();
