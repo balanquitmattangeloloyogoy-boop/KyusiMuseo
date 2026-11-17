@@ -42,22 +42,6 @@
 
 
 (function(){
- var ethics=document.querySelector('.qh-ethics-section');
- var list=ethics && ethics.querySelector('.qh-ethics-list');
- var desktop=window.matchMedia('(min-width: 801px)');
- if(ethics && list){
-  ethics.addEventListener('wheel',function(e){
-   if(!desktop.matches || e.ctrlKey || !e.deltaY)return;
-   var max=list.scrollHeight-list.clientHeight;
-   if(max<2)return;
-   var delta=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?window.innerHeight:1);
-   var canMove=delta>0?list.scrollTop<max-1:list.scrollTop>1;
-   if(canMove){
-    e.preventDefault();
-    list.scrollTop=Math.max(0,Math.min(max,list.scrollTop+delta));
-   }
-  },{passive:false});
- }
  var container=document.querySelector('.qh-lower-exhibits');
  if(!container)return;
  var items=Array.prototype.slice.call(container.querySelectorAll('.qh-exhibit-reveal,.qh-stamp-grid>div,.qh-aurora-timeline>li'));
