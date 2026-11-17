@@ -11,4 +11,6 @@ tabs.forEach(function(a,i){a.addEventListener('click',function(){activate(i);});
 window.addEventListener('scroll',requestSync,{passive:true});window.addEventListener('resize',requestSync,{passive:true});window.addEventListener('hashchange',function(){var i=tabs.findIndex(function(a){return a.getAttribute('href')===window.location.hash;});if(i>=0)activate(i);});
 var initial=tabs.findIndex(function(a){return a.getAttribute('href')===window.location.hash;});activate(initial>=0?initial:0);
 requestSync();
+// Fresh visits without a section hash always begin at the hero.
+if(!window.location.hash){window.addEventListener('load',function(){window.scrollTo({top:0,behavior:'instant'});},{once:true});}
 })();
