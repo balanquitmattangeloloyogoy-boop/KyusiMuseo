@@ -1,0 +1,16 @@
+@model KyusiMuseo.Models.Museum
+@{
+    ViewBag.Title = "Quezon Memorial Shrine - Room 2";
+}
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-memorial.css")" />
+<section class="qms-detail-page" aria-labelledby="room-title">
+    <div class="qms-detail-content">
+        <p class="qms-detail-eyebrow">QUEZON MEMORIAL SHRINE / MUSEO NI MANUEL L. QUEZON</p>
+        <h1 id="room-title">Room 2</h1>
+        <p>This is the dedicated page for Room 2. Exhibition photos and verified room information will be added here as we continue the design.</p>
+        <nav class="qms-detail-links" aria-label="Room navigation">
+            <a href="@Url.Action("QuezonMemorialShrine", "Museums")#qms-rooms">&#8592; Back to Rooms</a>
+            <a href="@Url.Action("QuezonMemorialRoom1", "Museums")">View Room 1 &#8594;</a>
+        </nav>
+    </div>
+</section>
