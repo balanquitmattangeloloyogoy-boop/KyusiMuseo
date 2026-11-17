@@ -1350,3 +1350,14 @@ html:has(.qh-detail-page) .qh-detail-stories{
  -webkit-mask-image:radial-gradient(ellipse 57% 53% at 50% 52%,#000 62%,rgba(0,0,0,.94) 72%,rgba(0,0,0,.42) 87%,transparent 100%)!important;
  mask-image:radial-gradient(ellipse 57% 53% at 50% 52%,#000 62%,rgba(0,0,0,.94) 72%,rgba(0,0,0,.42) 87%,transparent 100%)!important;
 }
+
+
+/* Aurora portrait: soften embedded rectangular photo edges */
+.qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art {
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-mask-image: radial-gradient(ellipse 67% 62% at 50% 52%, #000 57%, rgba(0,0,0,.98) 72%, rgba(0,0,0,.6) 86%, transparent 100%) !important;
+  mask-image: radial-gradient(ellipse 67% 62% at 50% 52%, #000 57%, rgba(0,0,0,.98) 72%, rgba(0,0,0,.6) 86%, transparent 100%) !important;
+}
