@@ -70,3 +70,17 @@
  .qms-page .qms-hero:before{background:linear-gradient(90deg,rgba(0,0,0,.83),rgba(0,0,0,.25)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 75%)}
 }
 @media(prefers-reduced-motion:reduce){.qms-page .qms-hero-inner{animation:none}}
+
+/* Cinematic, restrained interactions for museum overview */
+@media(prefers-reduced-motion:no-preference){
+.qms-page .qms-room{transition:opacity .65s ease,transform .85s cubic-bezier(.2,.7,.2,1),filter .6s ease!important}
+.qms-page .qms-room.is-active{animation:qms-room-enter .85s cubic-bezier(.2,.7,.2,1) both}
+.qms-page .qms-room-caption{transition:transform .45s ease,opacity .45s ease}
+.qms-page .qms-room.is-active .qms-room-caption{animation:qms-caption-in .7s .15s both}
+.qms-page .qms-room-details{transition:background .25s ease,color .25s ease,transform .3s ease,box-shadow .3s ease}
+.qms-page .qms-room-details:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(231,199,140,.22)}
+.qms-page .qms-reveal{opacity:0;transform:translateY(25px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.qms-page .qms-reveal.qms-in-view{opacity:1;transform:none}
+@keyframes qms-room-enter{from{opacity:.35;filter:brightness(.7);transform:scale(1.035)}to{opacity:1;filter:brightness(1);transform:scale(1)}}
+@keyframes qms-caption-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
