@@ -1340,3 +1340,13 @@ html:has(.qh-detail-page) .qh-detail-stories{
   opacity:1!important;transform:none!important;transition:none!important;
  }
 }
+
+
+/* Aurora portrait: fade the embedded dark rectangular photo edges into the gallery. */
+.qh-detail-page .qh-lower-exhibits .qh-aurora-feature .qh-aurora-art{
+ background-color:transparent!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ -webkit-mask-image:radial-gradient(ellipse 57% 53% at 50% 52%,#000 62%,rgba(0,0,0,.94) 72%,rgba(0,0,0,.42) 87%,transparent 100%)!important;
+ mask-image:radial-gradient(ellipse 57% 53% at 50% 52%,#000 62%,rgba(0,0,0,.94) 72%,rgba(0,0,0,.42) 87%,transparent 100%)!important;
+}
