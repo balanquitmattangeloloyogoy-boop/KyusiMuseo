@@ -1,5 +1,5 @@
 @{ ViewBag.Title = Model.Name; }
-<link rel="stylesheet" href="@Url.Content("~/Content/presidential-car-museum.css?v=20261117-interactive1")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/presidential-car-museum.css?v=20261117-floating1")" />
 
 <div class="pcmuseum" data-pc-image-base="@Url.Content("~/Content/images/")">
     <section class="pc-hero" id="pc-top">
@@ -421,7 +421,7 @@
  </div>
 </section>
 
-<button type="button" class="pc-passport-trigger" id="pc-passport-open" aria-haspopup="dialog">&#x1F39F;&#xFE0F; Passport <span class="pc-passport-track"><span class="pc-passport-fill" id="pc-passport-fill"></span></span><span id="pc-passport-count">0/5</span></button>
+<div class="km-floating-actions pc-floating-actions"><button type="button" class="pc-passport-trigger km-pill" id="pc-passport-open" aria-haspopup="dialog"><span class="km-pill-icon" aria-hidden="true">&#9783;</span>E-QC Passport <span class="km-pill-meter"><span id="pc-passport-fill"></span></span><span class="km-pill-count" id="pc-passport-count">0/5</span></button><a class="km-pill" href="#pc-quiz"><span class="km-pill-icon" aria-hidden="true">&#10022;</span>Take Quiz</a></div>
 <div class="pc-passport-shade" id="pc-passport-shade">
     <div class="pc-passport-dialog" role="dialog" aria-modal="true" aria-labelledby="pc-passport-heading" tabindex="-1" id="pc-passport-dialog">
         <h2 id="pc-passport-heading">Your visit passport</h2>
@@ -439,6 +439,7 @@
     </div>
 </div>
 
+<script>document.addEventListener('DOMContentLoaded',function(){var bar=document.querySelector('.pc-floating-actions');if(bar&&bar.parentElement!==document.body)document.body.appendChild(bar);});</script>
 @section scripts {
     <script src="@Url.Content("~/Scripts/presidential-car-museum.js?v=20261117-interactive1")"></script>
 }
