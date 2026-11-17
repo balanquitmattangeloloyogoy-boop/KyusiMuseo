@@ -4,7 +4,7 @@
     var floor = (Request.QueryString["floor"] ?? "upper").ToLowerInvariant() == "lower" ? "lower" : "upper";
     var isUpper = floor == "upper";
 }
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-11")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-12")" />
 
 <main class="qh-detail-page">
     @if (isUpper)
@@ -43,7 +43,7 @@
                 </div>
             </article>
             <article class="qh-story-slide qh-scroll-story" id="story-3">
-                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-dona-aurora.png")')"></div>
+                <div class="qh-story-background qh-aurora-upper-art"><img class="qh-aurora-upper-portrait" src="@Url.Content("~/Content/images/qh-lower-aurora.png?v=20261117-upper1")" alt="Portrait of Doña Aurora Quezon" /></div>
                 <div class="qh-story-overlay"></div>
                 <div class="qh-story-content qh-scroll-stage">
                     <div class="qh-story-top"><h2>03 DO&#209;A AURORA</h2><h3>Do&#241;a Aurora</h3><h3 class="qh-story-muted"></h3></div>
