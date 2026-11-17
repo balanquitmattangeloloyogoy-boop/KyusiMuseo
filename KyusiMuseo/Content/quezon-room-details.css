@@ -33,3 +33,11 @@ html:has(.qr1){scroll-padding-top:92px}
 /* Full viewport Room 1 hero, including the fixed/overlay site navigation. */
 .qr1 .qr1-hero{height:100svh!important;min-height:100svh!important;box-sizing:border-box;padding-bottom:clamp(56px,8vh,100px)}
 @supports not (height:100svh){.qr1 .qr1-hero{height:100vh!important;min-height:100vh!important}}
+
+/* Reference layout: hero image plus room tabs fill exactly one screen. */
+.qr1 .qr1-hero{height:calc(100svh - 52px)!important;min-height:0!important;padding:0 clamp(25px,6.2vw,105px) clamp(50px,10.5vh,95px)!important;background-size:cover;background-position:center center!important}
+.qr1 .qr1-hero h1{font-size:clamp(54px,6vw,84px);line-height:1.08}
+.qr1 .qr1-kicker{font-size:10px;letter-spacing:1.5px;margin-bottom:13px!important}
+.qr1 .qr1-tabs{height:52px;min-height:52px;align-items:stretch;padding:0 clamp(25px,6.2vw,105px);gap:38px}
+.qr1 .qr1-tabs a{display:flex;align-items:center;padding:0;border-bottom-width:2px;font-size:10px;letter-spacing:1.5px}
+@media(max-width:760px){.qr1 .qr1-hero{height:calc(100svh - 52px)!important;padding-bottom:55px!important}.qr1 .qr1-tabs{gap:22px}.qr1 .qr1-tabs a{font-size:10px}}
