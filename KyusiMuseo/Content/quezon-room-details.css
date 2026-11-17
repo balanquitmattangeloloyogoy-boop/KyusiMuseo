@@ -14,3 +14,13 @@
 .qr1-bottom{display:flex;justify-content:space-between;gap:20px;padding:30px max(25px,calc((100vw - 1060px)/2));background:#181512;border-top:1px solid #29251f}.qr1-bottom a{display:inline-block;border:1px solid #c4b8a8;border-radius:30px;padding:12px 24px;text-decoration:none;color:var(--cream);font-size:13px}.qr1-bottom .qr1-next{background:var(--gold);color:#17120d;border-color:var(--gold)}.qr1-bottom a:hover{filter:brightness(1.14)}
 @media(max-width:760px){.qr1-hero{height:75svh;min-height:450px;padding-bottom:55px}.qr1-tabs{gap:26px}.qr1-split{grid-template-columns:1fr;gap:18px}.qr1-split>div:empty{display:none}.qr1-row{padding:30px 0}.qr1-section{padding-top:55px}.qr1-prose p{font-size:16px}.qr1-three{grid-template-columns:1fr;gap:8px}.qr1-exhibit{min-height:320px}.qr1-bottom{flex-direction:column}.qr1-bottom a{text-align:center}}
 @media(prefers-reduced-motion:reduce){.qr1 *{scroll-behavior:auto!important}}
+
+/* Room 1 viewport fit and stable sticky navigation */
+.qr1{width:100%;max-width:none;min-height:100vh;overflow:clip}
+.qr1 .qr1-hero{height:clamp(520px,82svh,820px);min-height:520px;background-position:center;background-repeat:no-repeat}
+.qr1 .qr1-tabs{position:sticky;top:0;width:100%;max-width:none;z-index:100;scroll-behavior:auto}
+.qr1 .qr1-tabs a,.qr1 .qr1-tabs a:hover{transform:none!important;animation:none!important;transition:color .15s ease,border-color .15s ease}
+.qr1 .qr1-tabs a.active,.qr1 .qr1-tabs a[aria-current=location]{border-bottom-color:var(--gold);color:var(--gold)}
+.qr1 .qr1-section{scroll-margin-top:92px}
+html:has(.qr1){scroll-padding-top:92px}
+@media(max-width:760px){.qr1 .qr1-hero{height:70svh;min-height:420px}.qr1 .qr1-tabs{gap:20px}.qr1 .qr1-tabs a{font-size:11px}}
