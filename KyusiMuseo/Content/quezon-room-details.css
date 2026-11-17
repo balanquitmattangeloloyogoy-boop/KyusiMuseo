@@ -29,3 +29,7 @@ html:has(.qr1){scroll-padding-top:92px}
 .qr1 .qr1-hero{height:clamp(470px,76svh,720px);min-height:470px;padding-bottom:64px}
 .qr1 .qr1-hero-copy{width:100%}
 @media(max-width:760px){.qr1 .qr1-hero{height:68svh;min-height:410px}}
+
+/* Full viewport Room 1 hero, including the fixed/overlay site navigation. */
+.qr1 .qr1-hero{height:100svh!important;min-height:100svh!important;box-sizing:border-box;padding-bottom:clamp(56px,8vh,100px)}
+@supports not (height:100svh){.qr1 .qr1-hero{height:100vh!important;min-height:100vh!important}}
