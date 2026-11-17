@@ -2,7 +2,7 @@
 @{
     ViewBag.Title = "Quezon Memorial Shrine";
 }
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-memorial.css?v=hero-figma-5")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-memorial.css?v=hero-figma-6")" />
 <div class="qms-page">
     <section class="qms-hero" aria-labelledby="qms-title">
         <div class="qms-hero-image" style="background-image:url('@Url.Content("~/Content/images/quezon-memorial.png")')"></div> L
@@ -60,5 +60,5 @@
     <div class="qms-dialog" id="qms-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="qms-dialog-title"><div class="qms-dialog-card"><button type="button" id="qms-close" aria-label="Close">&times;</button><h2 id="qms-dialog-title"></h2><p id="qms-dialog-copy"></p></div></div>
 </div>
 @section scripts {
-<script src="@Url.Content("~/Scripts/quezon-memorial.js")"></script>
+<script src="@Url.Content("~/Scripts/quezon-memorial.js?v=2")"></script>
 }
