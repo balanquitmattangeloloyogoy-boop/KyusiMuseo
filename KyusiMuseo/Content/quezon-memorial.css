@@ -84,3 +84,9 @@
 @keyframes qms-room-enter{from{opacity:.35;filter:brightness(.7);transform:scale(1.035)}to{opacity:1;filter:brightness(1);transform:scale(1)}}
 @keyframes qms-caption-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 }
+
+/* Fix: the original reveal script uses is-visible; honor both reveal states. */
+.qms-page .qms-reveal.is-visible,.qms-page .qms-reveal.qms-in-view{opacity:1!important;transform:none!important}
+/* Never hide the entire overview section or a room caption during scroll. */
+.qms-page .qms-overview,.qms-page .qms-room-caption{opacity:1}
+@media(prefers-reduced-motion:reduce){.qms-page .qms-reveal{opacity:1!important;transform:none!important}}
