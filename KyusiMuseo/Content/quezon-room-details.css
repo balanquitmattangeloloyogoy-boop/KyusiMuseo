@@ -24,3 +24,8 @@
 .qr1 .qr1-section{scroll-margin-top:92px}
 html:has(.qr1){scroll-padding-top:92px}
 @media(max-width:760px){.qr1 .qr1-hero{height:70svh;min-height:420px}.qr1 .qr1-tabs{gap:20px}.qr1 .qr1-tabs a{font-size:11px}}
+
+/* Room detail hero: keep the title visible and the page close to the Figma proportions. */
+.qr1 .qr1-hero{height:clamp(470px,76svh,720px);min-height:470px;padding-bottom:64px}
+.qr1 .qr1-hero-copy{width:100%}
+@media(max-width:760px){.qr1 .qr1-hero{height:68svh;min-height:410px}}
