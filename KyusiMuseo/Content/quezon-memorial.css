@@ -29,3 +29,9 @@
 
 /* Final hero positioning: Figma composition at desktop widths */
 @media(min-width:801px){.qms-page .qms-hero{align-items:center;min-height:100svh;padding-top:95px;padding-bottom:0}.qms-page .qms-hero-inner{transform:translateY(5px);animation:none}.qms-page .qms-hero h1{font-size:clamp(40px,4.1vw,64px)}}
+
+/* Room detail navigation links */
+.qms-page a.qms-room-details{display:inline-block;text-decoration:none;color:#17120b;line-height:1.2;transition:background .2s,transform .2s}
+.qms-page a.qms-room-details:hover{transform:translateY(-2px)}
+.qms-detail-page{min-height:calc(100svh - 90px);background:#100e0c;color:#f0e4ca;padding:clamp(130px,15vw,190px) clamp(22px,8vw,120px) 90px}
+.qms-detail-content{max-width:950px;margin:auto}.qms-detail-eyebrow{font-size:12px;letter-spacing:2px;color:#e7c78c}.qms-detail-page h1{font:normal clamp(46px,6vw,86px)/1.1 Georgia,serif;margin:20px 0}.qms-detail-page p{max-width:650px;font-size:16px;line-height:1.8}.qms-detail-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:35px}.qms-detail-links a{display:inline-block;color:#f0e4ca;border:1px solid #e7c78c;padding:12px 20px;border-radius:30px;text-decoration:none}.qms-detail-links a:hover{background:#e7c78c;color:#16110c}
