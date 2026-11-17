@@ -1413,3 +1413,44 @@ html:has(.qh-detail-page) .qh-detail-stories{
 
 /* Aurora: no separate black panel; inherit the Lower Floor section background. */
 .qh-detail-page .qh-lower-exhibits article.qh-aurora-feature {background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important}
+
+
+/* Upper Floor Doña Aurora: use the verified transparent cutout, no separate black photo panel. */
+.qh-detail-page .qh-detail-stories > article#story-3 {background:#050505!important}
+.qh-detail-page .qh-detail-stories > article#story-3 .qh-aurora-upper-art{
+ background:none!important;
+ background-image:none!important;
+ background-color:transparent!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ border:0!important;
+ box-shadow:none!important;
+ filter:none!important;
+ mix-blend-mode:normal!important;
+ mask-image:none!important;
+ -webkit-mask-image:none!important;
+ overflow:visible!important;
+}
+.qh-detail-page .qh-detail-stories > article#story-3 .qh-aurora-upper-portrait{
+ display:block!important;
+ width:auto!important;
+ max-width:100%!important;
+ height:auto!important;
+ max-height:min(80svh,850px)!important;
+ object-fit:contain!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ filter:none!important;
+}
+@media(max-width:760px){
+ .qh-detail-page .qh-detail-stories > article#story-3 .qh-aurora-upper-art{
+  background:none!important;background-color:transparent!important;
+  height:auto!important;min-height:38svh!important;
+  padding:22px 20px 0!important;
+ }
+ .qh-detail-page .qh-detail-stories > article#story-3 .qh-aurora-upper-portrait{
+  max-height:55svh!important;
+ }
+}
