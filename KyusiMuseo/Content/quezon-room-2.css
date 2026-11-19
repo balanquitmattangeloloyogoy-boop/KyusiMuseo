@@ -80,3 +80,27 @@
 @keyframes qr2-hero-image{from{filter:brightness(.7)}to{filter:brightness(1)}}
 }
 @media(prefers-reduced-motion:reduce){.qr2 .qr2-tribute-card,.qr2 .qr2-group,.qr2 .qr2-monument-grid figure,.qr2 .qr2-legacy figure,.qr2 .qr2-tribute-card img{transition:none!important}}
+
+
+/* Room 2: remove the fixed-width gallery frame and make photos fill the canvas. */
+@media (min-width: 900px) {
+ .qr2 .qr2-main {width:100%;max-width:none;padding-inline:clamp(30px,4vw,80px);}
+ .qr2 .qr2-tabs {padding-inline:clamp(30px,4vw,80px);}
+ .qr2 #gallery-5 .qr2-legacy {
+   width:100%;max-width:none;margin:clamp(25px,3vw,48px) 0 0;
+   grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,55px);
+   align-items:start;
+ }
+ .qr2 #gallery-5 .qr2-legacy figure {min-width:0;width:100%;}
+ .qr2 #gallery-5 .qr2-legacy img {
+   width:100%;height:clamp(320px,31vw,650px);aspect-ratio:auto!important;
+   object-fit:cover;object-position:center;
+ }
+ .qr2 #gallery-5 .qr2-legacy figcaption {font-size:clamp(11px,.85vw,14px);line-height:1.6;}
+}
+@media (min-width: 600px) and (max-width: 899px) {
+ .qr2 #gallery-5 .qr2-legacy {max-width:none;width:100%;margin-inline:0;gap:18px;}
+}
+@media (max-width: 599px) {
+ .qr2 #gallery-5 .qr2-legacy {max-width:none;width:100%;margin-inline:0;grid-template-columns:1fr;}
+}
