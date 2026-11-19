@@ -37,3 +37,19 @@
  :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-glow,
  :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-ux-exhibit{transition:none!important;transform:none!important}
 }
+
+/* Gallery photo glow: apply to both left and right exhibit images, not only portraits.
+   Use the image itself so the right-hand image receives the same hover treatment. */
+:where(.qr1,.qr2,.pcmuseum,.qms-page,.qh-page,.qh-detail-page) :where(img:not(.pc-hero-photo):not(.qh-hero-photo):not(.qh-aurora-upper-portrait):not(.km-ux-viewer img)){
+ transition:filter .35s ease,box-shadow .35s ease;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ :where(.qr1,.qr2) :where(.qr1-section,.qr2-section) img:hover,
+ :where(.qr1,.qr2) :where(.qr1-section,.qr2-section) figure:hover img,
+ :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page) :where(figure,.pc-showcase-card,.qh-aurora-feature,.qms-gallery-card) img:hover{
+  filter:drop-shadow(0 0 12px rgba(242,194,112,.78)) drop-shadow(0 0 26px rgba(230,174,78,.4)) brightness(1.1)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ :where(.qr1,.qr2,.pcmuseum,.qms-page,.qh-page,.qh-detail-page) img{transition:none!important}
+}
