@@ -1290,3 +1290,20 @@ button, input, select, textarea { max-width: 100%; }
     html, .museum-track { scroll-behavior: auto !important; }
     .kyusi-reveal { opacity: 1; transform: none; }
 }
+
+/* Shared Kyusi Museo responsive shell. Keeps navigation and footer usable
+   on narrow screens without changing individual museum artwork. */
+.site-header,.site-footer,.site-footer .footer-main{box-sizing:border-box}
+.site-footer .footer-main>*{min-width:0}
+@media(max-width:650px){
+    .site-header{width:100%;max-width:100%;gap:12px}
+    .site-header .mobile-menu-toggle{min-width:42px;min-height:42px}
+    .site-header .main-nav.mobile-open{
+        max-width:100%;max-height:calc(100dvh - 80px);
+        overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+        -webkit-overflow-scrolling:touch
+    }
+    .site-header .dropdown-menu{max-width:100%;overflow-wrap:anywhere}
+    .site-footer .footer-main{max-width:100%;grid-template-columns:minmax(0,1fr)}
+    .site-footer .footer-contact p{overflow-wrap:anywhere;min-width:0}
+}

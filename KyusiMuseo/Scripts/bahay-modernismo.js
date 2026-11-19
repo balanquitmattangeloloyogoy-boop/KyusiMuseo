@@ -4,7 +4,45 @@
     const root=document.getElementById("bm");
     if(!root)return;
     document.body.classList.add("bm-page");
+    document.documentElement.classList.add("bm-scroll-stable");
     const q=s=>root.querySelector(s), all=s=>Array.from(root.querySelectorAll(s));
+    // Keep the page behind native dialogs completely stationary, even when the
+    // browser hides its scrollbar. Shared by landmark, quiz, and passport dialogs.
+    let pageLock=null;
+    function lockBackground(){
+        if(pageLock)return;
+        const html=document.documentElement,body=document.body;
+        pageLock={
+            x:window.scrollX,y:window.scrollY,
+            position:body.style.position,top:body.style.top,left:body.style.left,
+            right:body.style.right,width:body.style.width,overflow:body.style.overflow,
+            scrollbarGutter:html.style.scrollbarGutter
+        };
+        if(window.matchMedia("(min-width: 761px)").matches)html.style.scrollbarGutter="stable";
+        const pageWidth=html.clientWidth;
+        body.style.position="fixed";
+        body.style.top=-pageLock.y+"px";
+        body.style.left="0";
+        body.style.right="auto";
+        body.style.width=pageWidth+"px";
+        body.style.overflow="hidden";
+    }
+    function unlockBackground(){
+        if(!pageLock||root.querySelector("dialog[open]"))return;
+        const saved=pageLock,html=document.documentElement,body=document.body;
+        pageLock=null;
+        body.style.position=saved.position;
+        body.style.top=saved.top;
+        body.style.left=saved.left;
+        body.style.right=saved.right;
+        body.style.width=saved.width;
+        body.style.overflow=saved.overflow;
+        html.style.scrollbarGutter=saved.scrollbarGutter;
+        const priorBehavior=html.style.scrollBehavior;
+        html.style.scrollBehavior="auto";
+        window.scrollTo(saved.x,saved.y);
+        html.style.scrollBehavior=priorBehavior;
+    }
     const data=JSON.parse(q("#bm-data").textContent);
     const asset=name=>root.dataset.images+encodeURIComponent(name);
     const fallback=root.dataset.fallback;
@@ -262,7 +300,7 @@
     const cityParts=data.cityIntro.split(/(?<=\.)\s+(?=[A-Z])/);
     q("#bm-city-lead").textContent=cityParts[0]||cityLead;
     q("#bm-city-copy").textContent=cityParts.length>1?cityParts.slice(1).join("\n\n"):cityRest;
-    const modal=q("#bm-modal");let cityIndex=0,modalKind="",lastFocus=null,modalAnimation=null,closing=false,previousOverflow="";
+    const modal=q("#bm-modal");let cityIndex=0,modalKind="",lastFocus=null,modalAnimation=null,closing=false;
     function modalTransform(origin){
         if(!origin||!origin.isConnected)return "translateY(16px) scale(.96)";
         const a=origin.getBoundingClientRect(),b=modal.getBoundingClientRect();
@@ -283,7 +321,7 @@
         body.scrollTop=0;
         q("#bm-modal-controls").hidden=kind!=="city";
         if(!modal.open){
-            previousOverflow=document.body.style.overflow;modal.showModal();document.body.style.overflow="hidden";
+            lockBackground();modal.showModal();
             if(!reduced&&typeof modal.animate==="function"){
                 modalAnimation=modal.animate([{transform:modalTransform(lastFocus),opacity:.45},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.2,.75,.25,1)"});
                 modalAnimation.finished.catch(()=>{});
@@ -302,7 +340,7 @@
         modalAnimation.finished.then(()=>{if(modal.open)modal.close();},()=>{if(modal.open)modal.close();});
     }
     modal.addEventListener("cancel",e=>{e.preventDefault();closeModal();});
-    modal.addEventListener("close",()=>{if(modalAnimation)modalAnimation.cancel();modalAnimation=null;closing=false;modal.classList.remove("is-closing");document.body.style.overflow=previousOverflow;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});lastFocus=null;scheduleAutoIdle();});
+    modal.addEventListener("close",()=>{if(modalAnimation)modalAnimation.cancel();modalAnimation=null;closing=false;modal.classList.remove("is-closing");unlockBackground();if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});lastFocus=null;scheduleAutoIdle();});
     q("#bm-modal-close").addEventListener("click",closeModal);
     modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
     function selectCity(i,open){cityIndex=(i+data.city.length)%data.city.length;all(".bm-city-cards button,.bm-city-dots button").forEach(b=>{b.classList.toggle("is-active",Number(b.dataset.city)===cityIndex);b.setAttribute("aria-pressed",String(Number(b.dataset.city)===cityIndex));});if(open){openModal("city",data.city[cityIndex]);}}
@@ -449,7 +487,7 @@
             // The Claim button opens the earned passport, as on the Figma screens.
             quizDialog.close();
             showStamp();
-            passportDialog.showModal();
+            lockBackground();passportDialog.showModal();
         }
     });
     q("#bm-quiz-retake").addEventListener("click",()=>{
@@ -457,14 +495,14 @@
         // Earned stamps remain earned; only this quiz attempt is reset.
         saveQuiz();renderQuiz();
     });
-    q("#bm-quiz-open").addEventListener("click",()=>{renderQuiz();quizDialog.showModal();});
-    q("#bm-passport-open").addEventListener("click",()=>{showStamp();passportDialog.showModal();});
+    q("#bm-quiz-open").addEventListener("click",()=>{renderQuiz();lockBackground();quizDialog.showModal();});
+    q("#bm-passport-open").addEventListener("click",()=>{showStamp();lockBackground();passportDialog.showModal();});
     q("#bm-passport-to-quiz").addEventListener("click",()=>passportDialog.close());
     q("#bm-quiz-close").addEventListener("click",()=>quizDialog.close());
     q("#bm-passport-close").addEventListener("click",()=>passportDialog.close());
     [quizDialog,passportDialog].forEach(dialog=>{
         dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
-        dialog.addEventListener("close",scheduleAutoIdle);
+        dialog.addEventListener("close",()=>{unlockBackground();scheduleAutoIdle();});
     });
     renderQuiz();
     // Activate the footer's existing contact details only on this museum page.
