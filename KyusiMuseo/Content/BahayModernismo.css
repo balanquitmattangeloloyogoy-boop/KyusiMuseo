@@ -530,3 +530,22 @@ body.bm-page .site-footer .bm-footer-link:hover,body.bm-page .site-footer .bm-fo
     .bm .bm-hero-actions{gap:.5rem}
 }
 @media(prefers-reduced-motion:reduce){.bm button,.bm a.bm-underlink,.bm a.bm-outline,body.bm-page .site-header a{transition:none!important}.bm button:hover:not(:disabled){transform:none}}
+
+/* Figma reference: compact floating passport pill, one question at a time. */
+.bm .bm-hero-actions{position:fixed;left:clamp(18px,4vw,80px);bottom:clamp(18px,3vh,30px);z-index:35;margin:0;gap:10px}
+.bm .bm-passport-button,.bm .bm-quiz-button{box-shadow:0 8px 26px #0009;backdrop-filter:blur(8px)}
+.bm .bm-quiz-dialog,.bm .bm-passport-dialog{width:min(540px,calc(100vw - 2rem));max-width:calc(100vw - 2rem);max-height:90dvh}
+.bm .bm-passport-dialog{width:min(520px,calc(100vw - 2rem))}
+.bm .bm-quiz-progress{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--bm-gold);margin:18px 0 6px}
+.bm .bm-quiz-question{border:0;padding:.5rem 0 0}
+.bm .bm-quiz-question legend{font-size:22px;font-weight:650;margin-bottom:18px;padding:0}
+.bm .bm-quiz-option{margin-bottom:9px;padding:13px 15px;background:#24201b;border:1px solid #4f463a;border-radius:10px;font-size:15px}
+.bm .bm-quiz-option:has(input:checked){border-color:var(--bm-gold);background:#473826}
+.bm .bm-quiz-actions{justify-content:flex-end}
+.bm .bm-stamp-grid{display:grid;grid-template-columns:1fr;gap:8px;max-height:47vh;overflow-y:auto}
+.bm .bm-stamp-slot{display:flex;flex-direction:row;justify-content:flex-start;gap:12px;text-align:left;padding:10px 14px;min-height:65px}
+.bm .bm-stamp-slot strong{flex:1}
+.bm .bm-stamp-slot .bm-stamp-seal{width:52px;flex:none}
+.bm .bm-stamp-placeholder>span{font-size:28px;min-width:52px}
+.bm .bm-stamp-slot .bm-stamp-state{margin-left:auto}
+@media(max-width:760px){.bm .bm-hero-actions{left:12px;bottom:12px;gap:6px}.bm .bm-passport-button,.bm .bm-quiz-button{min-height:42px;padding:7px 10px;font-size:12px}.bm .bm-passport-meter{width:20px}.bm .bm-quiz-question legend{font-size:19px}}

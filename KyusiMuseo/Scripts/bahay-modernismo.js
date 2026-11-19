@@ -302,24 +302,29 @@
     renderEra();
 
     // This page intentionally uses no login. The saved quiz belongs to the active browser profile.
+
+    // Five questions and copy reproduce the Bahay Modernismo Figma quiz screens.
     const quizQuestions=[
-        {q:"Where is Bahay Modernismo located?",opts:["Quezon Memorial Circle","Intramuros","Fort Santiago"],a:0},
-        {q:"Which decades are highlighted in Bahay Modernismo's postwar exhibition?",opts:["1880s to 1890s","1950s to 1960s","1990s to 2000s"],a:1},
-        {q:"Which car is featured in Garage Dreams?",opts:["1964 Ford Falcon","1945 Willys Jeep","1978 Toyota Corolla"],a:0},
-        {q:"What does the kitchen exhibition highlight?",opts:["Medieval castles","Postwar modernity and domestic life","The Industrial Revolution in Europe"],a:1},
-        {q:"Whose reconstructed home at 25 Times Street is featured in the museum?",opts:["The Aquinos","The Rizals","The Aranetas"],a:0}
+        {q:"What does Bahay Modernismo showcase?",opts:["Ancient dinosaurs","Modern homes and lifestyle","Sea animals","Space vehicles"],a:1},
+        {q:"During what period does the museum focus on modern living?",opts:["1500s–1600s","1700s–1800s","1950s–1960s","2000s–2020s"],a:2},
+        {q:"What type of house is the museum built in?",opts:["Bungalow","Castle","Treehouse","Apartment building"],a:0},
+        {q:"What appliance changed how Filipino families enjoyed entertainment?",opts:["Refrigerator","Television","Washing machine","Electric fan"],a:1},
+        {q:"What city does the museum mainly talk about?",opts:["Cebu City","Davao City","Quezon City","Baguio City"],a:2}
     ];
-    const quizKey="kyusi-museo/bahay-modernismo/quiz-v1";
+    const quizKey="kyusi-museo/bahay-modernismo/figma-quiz-v2",oldQuizKey="kyusi-museo/bahay-modernismo/quiz-v1";
     const blankAnswers=()=>quizQuestions.map(()=>null);
-    let quizState={answers:blankAnswers(),submitted:false,score:null,stamp:false};
+    let quizState={answers:blankAnswers(),submitted:false,score:null,stamp:false,current:0};
     try{
         const saved=JSON.parse(localStorage.getItem(quizKey)||"null");
+        const old=JSON.parse(localStorage.getItem(oldQuizKey)||"null");
         if(saved&&Array.isArray(saved.answers)&&saved.answers.length===quizQuestions.length){
-            quizState.answers=saved.answers.map(v=>Number.isInteger(v)&&v>=0&&v<=2?v:null);
+            quizState.answers=saved.answers.map(v=>Number.isInteger(v)&&v>=0&&v<4?v:null);
             quizState.submitted=saved.submitted===true&&Number.isInteger(saved.score);
             quizState.score=quizState.submitted?saved.score:null;
+            quizState.current=Math.max(0,Math.min(4,Number(saved.current)||0));
             quizState.stamp=saved.stamp===true||quizState.submitted&&quizState.score>=4;
         }
+        if(old&&old.stamp===true)quizState.stamp=true;
     }catch(_){}
     function saveQuiz(){try{localStorage.setItem(quizKey,JSON.stringify(quizState));}catch(_){}}
     const quizDialog=q("#bm-quiz-dialog"),passportDialog=q("#bm-passport-dialog"),questionsArea=q("#bm-quiz-questions"),quizResult=q("#bm-quiz-result");
@@ -327,51 +332,60 @@
         const earned=quizState.stamp;
         q("#bm-passport-count").textContent=(earned?"1":"0")+"/5";
         q("#bm-passport-fill").style.width=earned?"20%":"0%";
-        q("#bm-passport-summary").textContent=(earned?"1":"0")+" of 5 museum stamps collected";
+        q("#bm-passport-summary").textContent=(earned?"1":"0")+" of 5 stamps collected";
         const slot=q("#bm-modernismo-stamp");
         slot.classList.toggle("is-earned",earned);
-        slot.querySelector(".bm-stamp-state").textContent=earned?"Stamp earned":"Score at least 4/5 to earn";
-        q("#bm-passport-to-quiz").textContent=earned?"View Quiz":"Take Quiz";
+        slot.querySelector(".bm-stamp-state").textContent=earned?"Stamp earned":"Not collected";
+        q("#bm-passport-to-quiz").textContent="Keep exploring";
     }
     function renderQuiz(){
         questionsArea.replaceChildren();
-        quizQuestions.forEach((question,i)=>{
-            const field=E("fieldset","bm-quiz-question");
-            const legend=E("legend","",String(i+1)+". "+question.q);field.append(legend);
+        const complete=quizState.submitted, i=quizState.current, question=quizQuestions[i];
+        q("#bm-quiz-progress").textContent=complete?"YOUR RESULT":"QUESTION "+(i+1)+" OF 5";
+        if(!complete){
+            const field=E("fieldset","bm-quiz-question"),legend=E("legend","",question.q);field.append(legend);
             question.opts.forEach((option,choice)=>{
                 const label=E("label","bm-quiz-option"),radio=E("input");
-                radio.type="radio";radio.name="bm-answer-"+i;radio.value=String(choice);
-                radio.checked=quizState.answers[i]===choice;radio.disabled=quizState.submitted;
-                radio.addEventListener("change",()=>{quizState.answers[i]=choice;saveQuiz();});
+                radio.type="radio";radio.name="bm-answer";radio.value=String(choice);
+                radio.checked=quizState.answers[i]===choice;
+                radio.addEventListener("change",()=>{quizState.answers[i]=choice;quizResult.textContent="";saveQuiz();});
                 label.append(radio,E("span","",option));
-                if(quizState.submitted&&choice===question.a)label.classList.add("is-correct");
                 field.append(label);
             });
             questionsArea.append(field);
-        });
-        const complete=quizState.submitted;
-        quizResult.textContent=complete?"Your score: "+quizState.score+"/5. "+(quizState.score>=4?"Passed! Your stamp is saved.":"You need at least 4 correct answers to earn the stamp. You can retake the quiz."):"";
+        }
+        quizResult.textContent=complete?"Your score: "+quizState.score+"/5. "+(quizState.score>=4?"You've earned your E-QC Stamp!":"You need 4 or 5 correct answers to earn the stamp."):"";
         quizResult.classList.toggle("is-pass",complete&&quizState.score>=4);
         q("#bm-quiz-submit").hidden=complete;
+        q("#bm-quiz-submit").textContent=i===4?"Claim E-QC Stamp →":"Next →";
+        q("#bm-quiz-back").hidden=complete||i===0;
         q("#bm-quiz-retake").hidden=!complete;
         showStamp();
     }
     q("#bm-quiz-form").addEventListener("submit",e=>{
         e.preventDefault();
-        if(quizState.answers.some(a=>a===null)){quizResult.textContent="Please answer all five questions before checking your score.";return;}
-        quizState.score=quizQuestions.reduce((sum,q,i)=>sum+(quizState.answers[i]===q.a?1:0),0);
+        if(quizState.submitted)return;
+        const i=quizState.current;
+        if(quizState.answers[i]===null){quizResult.textContent="Select one answer to continue.";return;}
+        if(i<4){quizState.current=i+1;saveQuiz();renderQuiz();return;}
+        quizState.score=quizQuestions.reduce((sum,question,index)=>sum+(quizState.answers[index]===question.a?1:0),0);
         quizState.submitted=true;
         if(quizState.score>=4)quizState.stamp=true;
         saveQuiz();renderQuiz();
     });
+    q("#bm-quiz-back").addEventListener("click",()=>{
+        if(quizState.submitted)return;
+        quizState.current=Math.max(0,quizState.current-1);
+        saveQuiz();renderQuiz();
+    });
     q("#bm-quiz-retake").addEventListener("click",()=>{
-        quizState.answers=blankAnswers();quizState.submitted=false;quizState.score=null;
-        // The earned passport stamp stays collected even if the user practises again.
+        quizState.answers=blankAnswers();quizState.submitted=false;quizState.score=null;quizState.current=0;
+        // Retake resets the attempt, but a previously earned stamp remains in the passport.
         saveQuiz();renderQuiz();
     });
     q("#bm-quiz-open").addEventListener("click",()=>{renderQuiz();quizDialog.showModal();});
     q("#bm-passport-open").addEventListener("click",()=>{showStamp();passportDialog.showModal();});
-    q("#bm-passport-to-quiz").addEventListener("click",()=>{passportDialog.close();renderQuiz();quizDialog.showModal();});
+    q("#bm-passport-to-quiz").addEventListener("click",()=>{passportDialog.close();});
     q("#bm-quiz-close").addEventListener("click",()=>quizDialog.close());
     q("#bm-passport-close").addEventListener("click",()=>passportDialog.close());
     [quizDialog,passportDialog].forEach(dialog=>dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();}));
