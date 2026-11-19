@@ -104,28 +104,50 @@
         }
     },{passive:true});
     stage.addEventListener("scroll",markExhibitActivity,{passive:true});
+    // Move carousel forward with a deliberate, gentle easing instead of browser's fast smooth-scroll.
+    let thumbAnimationFrame=null;
+    function syncActiveThumbnail(){
+        const matching=Array.from(thumbs.children).filter(b=>Number(b.dataset.index)===groupIndex);
+        const active=matching.reduce((best,b)=>!best||Math.abs(thumbnailCenter(b)-thumbs.scrollLeft)<Math.abs(thumbnailCenter(best)-thumbs.scrollLeft)?b:best,null);
+        Array.from(thumbs.children).forEach(b=>{
+            const selected=b===active;
+            b.classList.toggle("is-active",selected);
+            b.setAttribute("aria-pressed",String(selected));
+        });
+    }
     function centerThumbnailForward(index){
         if(thumbSnap!==null)clearTimeout(thumbSnap);
-        const options=Array.from(thumbs.children).filter(el=>Number(el.dataset.index)===index);
-        const choose=()=>options.map(el=>({el,pos:thumbnailCenter(el)})).filter(x=>x.pos>thumbs.scrollLeft+2).sort((a,b)=>a.pos-b.pos)[0];
+        if(thumbAnimationFrame!==null){cancelAnimationFrame(thumbAnimationFrame);thumbAnimationFrame=null;}
+        const choices=Array.from(thumbs.children).filter(b=>Number(b.dataset.index)===index);
+        const choose=()=>choices.map(b=>({b,left:thumbnailCenter(b)})).filter(x=>x.left>thumbs.scrollLeft+2).sort((a,b)=>a.left-b.left)[0];
         let target=choose();
         if(!target){thumbs.scrollLeft-=cycleLength();target=choose();}
-        if(!target)return;
-        thumbs.scrollTo({left:target.pos,behavior:motion});
-        thumbSnap=window.setTimeout(()=>{
-            // Reset to the identical middle copy without animation or visible reversed movement.
-            const firstThird=thumbnailCenter(thumbs.children[totalExhibits*2]);
-            if(thumbs.scrollLeft>=firstThird-2)thumbs.scrollLeft-=cycleLength();
-            thumbSnap=null;
-        },1600);
+        if(!target){syncActiveThumbnail();return;}
+        const start=thumbs.scrollLeft,end=target.left,duration=reduced?0:2600;
+        if(duration===0){thumbs.scrollLeft=end;syncActiveThumbnail();return;}
+        let begin=null;
+        function tick(now){
+            if(begin===null)begin=now;
+            const t=Math.min(1,(now-begin)/duration);
+            const eased=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+            thumbs.scrollLeft=start+(end-start)*eased;
+            syncActiveThumbnail();
+            if(t<1){thumbAnimationFrame=requestAnimationFrame(tick);return;}
+            thumbAnimationFrame=null;
+            // The identical loop copy can be reset invisibly; no backwards movement on-screen.
+            const third=thumbnailCenter(thumbs.children[totalExhibits*2]);
+            if(thumbs.scrollLeft>=third-2)thumbs.scrollLeft-=cycleLength();
+            syncActiveThumbnail();
+        }
+        thumbAnimationFrame=requestAnimationFrame(tick);
     }
-    requestAnimationFrame(()=>{thumbs.scrollLeft=thumbnailCenter(thumbs.children[totalExhibits]);});
+    requestAnimationFrame(()=>{thumbs.scrollLeft=thumbnailCenter(thumbs.children[totalExhibits]);syncActiveThumbnail();});
     function updateSelected(scroll){
-
-        Array.from(thumbs.children).forEach(b=>{
-            const active=Number(b.dataset.index)===groupIndex;
-            b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));
-        });
+        // A clicked thumbnail may keep keyboard focus even after the selection moves.
+        // Remove that old focus so a previous exhibit doesn't retain a second gold frame.
+        const focused=document.activeElement;
+        if(focused&&thumbs.contains(focused)&&Number(focused.dataset.index)!==groupIndex)focused.blur();
+        syncActiveThumbnail();
         if(scroll&&groupIndex!==previousExhibit)centerThumbnailForward(groupIndex);
         previousExhibit=groupIndex;
         const nav=q("#bm-subnav"),group=data.groups[groupIndex],figures=[group].concat(group.more);
@@ -194,8 +216,8 @@
                     outgoing.style.transition="none";outgoing.style.opacity="0";outgoing.style.zIndex="0";
                     incoming.style.zIndex="0";void outgoing.offsetWidth;outgoing.style.transition="";
                     activeImg=incoming;nextImg=outgoing;complete();
-                },1650);
-            },330);
+                },3400);
+            },480);
         }
         probe.onload=()=>{if(probe.decode){probe.decode().then(ready,ready);}else ready();};
         probe.onerror=()=>{complete();};
@@ -217,7 +239,7 @@
         scrollSection(window.matchMedia("(min-width: 761px) and (min-height: 480px)").matches?"#bm-exhibits":"#bm-exhibit-stage");
     }));
 
-    thumbs.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();selectExhibit(groupIndex+(e.key==="ArrowRight"?1:-1),0,true);}});
+    thumbs.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();if(thumbs.contains(document.activeElement))document.activeElement.blur();selectExhibit(groupIndex+(e.key==="ArrowRight"?1:-1),0,true);}});
     document.addEventListener("keydown",e=>{
         if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||document.querySelector("dialog[open]")||e.target.closest("input,textarea,select,[contenteditable=true]"))return;
         const direction=e.key==="ArrowLeft"||e.key==="<"?-1:e.key==="ArrowRight"||e.key===">"?1:0;

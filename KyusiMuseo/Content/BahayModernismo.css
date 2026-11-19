@@ -595,3 +595,12 @@ body.bm-page .site-footer .bm-footer-link:hover,body.bm-page .site-footer .bm-fo
 .bm .bm-quiz-dialog.is-complete #bm-quiz-questions{min-height:0;margin:0}
 .bm .bm-quiz-dialog.is-complete .bm-quiz-shell{min-height:210px}
 .bm .bm-quiz-dialog.is-complete .bm-quiz-result{margin-top:28px;font-size:16px;line-height:1.5}
+
+/* Keep the selected exhibit as the ONLY highlighted thumbnail, even when
+   the pointer remains on an earlier clicked thumbnail. */
+.bm .bm-thumbnails button:not(.is-active):hover{border-color:transparent!important;box-shadow:none!important}
+.bm .bm-thumbnails button:not(.is-active):focus:not(:focus-visible){outline:none!important;border-color:transparent!important;box-shadow:none!important}
+.bm .bm-thumbnails button.is-active{border-top-color:var(--bm-gold)!important}
+.bm .bm-exhibit-stage .bm-exhibit-image{transition:opacity 3.15s cubic-bezier(.45,0,.25,1)}
+.bm .bm-exhibit-copy{transition:opacity 1.05s ease,transform 1.05s ease}
+@media(prefers-reduced-motion:reduce){.bm .bm-exhibit-stage .bm-exhibit-image,.bm .bm-exhibit-copy{transition:none!important}}
