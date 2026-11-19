@@ -3,6 +3,7 @@
     ViewBag.Title = "Room 1 - Quezon Memorial Shrine";
 }
 <link rel="stylesheet" href="@Url.Content("~/Content/quezon-room-details.css?v=20261119-wide")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/kyusi-room-experience.css?v=20261119-ux1")" />
 <div class="qr1">
   <section class="qr1-hero" id="top" style="background-image:linear-gradient(0deg,#100e0c 0%,rgba(16,14,12,.16) 85%),url('@Url.Content("~/Content/images/quezon-room-1.png")')">
     <div class="qr1-hero-copy"><p class="qr1-kicker">QUEZON MEMORIAL SHRINE / MUSEO NI MANUEL L. QUEZON</p><h1>ROOM 1</h1></div>
@@ -86,4 +87,4 @@
   </div>
   <nav class="qr1-bottom"><a href="@Url.Action("QuezonMemorialShrine","Museums")#qms-rooms">&#8592; Back to Quezon Memorial Shrine</a><a class="qr1-next" href="@Url.Action("QuezonMemorialRoom2","Museums")">Explore Room 2 &#8594;</a></nav>
 </div>
-@section scripts { <script src="@Url.Content("~/Scripts/quezon-room-details.js")"></script> }
+@section scripts { <script src="@Url.Content("~/Scripts/quezon-room-details.js")"></script><script src="@Url.Content("~/Scripts/kyusi-room-experience.js?v=20261119-ux1")"></script> }
