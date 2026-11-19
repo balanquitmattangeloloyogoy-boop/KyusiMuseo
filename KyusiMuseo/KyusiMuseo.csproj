@@ -167,6 +167,14 @@
     <Content Include="Scripts\quezon-room-details.js" />
     <Content Include="Scripts\quezon-heritage-details.js" />
     <Content Include="Scripts\presidential-car-museum.js" />
+    <Content Include="Content\e-qc-experience.css" />
+    <Content Include="Content\kyusi-responsive.css" />
+    <Content Include="Content\quezon-room-2.css" />
+    <Content Include="Content\kyusi-room-experience.css" />
+    <Content Include="Content\kyusi-museum-ux.css" />
+    <Content Include="Scripts\e-qc-experience.js" />
+    <Content Include="Scripts\kyusi-room-experience.js" />
+    <Content Include="Scripts\kyusi-museum-ux.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
