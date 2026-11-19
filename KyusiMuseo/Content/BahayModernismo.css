@@ -450,3 +450,83 @@
 /* Circle-only timeline focus: no rectangular outline around the wide hit area. */
 .bm .bm-era-track button:focus,.bm .bm-era-track button:focus-visible{outline:none}
 .bm .bm-era-track button:focus-visible::before{outline:2px solid var(--bm-gold);outline-offset:4px}
+
+/* November interaction pass: only Bahay Modernismo page-specific styles. */
+body.bm-page .site-header .brand{color:#e6c587;text-shadow:0 1px 5px rgba(0,0,0,.55)}
+body.bm-page .site-footer .bm-footer-link{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+body.bm-page .site-footer .bm-footer-link:hover,body.bm-page .site-footer .bm-footer-link:focus-visible{color:#e6c587;border-color:#e6c587}
+.bm .bm-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:clamp(1rem,3vh,2.2rem)}
+.bm .bm-passport-button,.bm .bm-quiz-button{min-height:3.1rem;display:inline-flex;align-items:center;justify-content:center;gap:.75rem;padding:.6rem 1.15rem;border:1px solid #e6c587a0;border-radius:999px;background:#15120dcc;color:#f4e6c9;letter-spacing:.01em;font-size:clamp(.875rem,1vw,1.1rem);font-weight:600}
+.bm .bm-passport-button{border-color:var(--bm-gold)}
+.bm .bm-passport-button>span:first-child,.bm .bm-quiz-button>span:first-child{color:var(--bm-gold);font-size:1.3em}
+.bm .bm-passport-meter{display:block;width:3rem;height:.35rem;background:#41252e;border-radius:20px;overflow:hidden}
+.bm #bm-passport-fill{display:block;height:100%;width:0;background:var(--bm-gold);transition:width .3s}
+.bm .bm-residence-toggle svg{height:1rem;width:1rem;stroke-width:2;flex:none;transition:transform .2s ease}
+.bm .bm-residence-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.bm .bm-residence-toggle:hover svg{transform:translateY(3px)}
+.bm .bm-residence-toggle[aria-expanded="true"]:hover svg{transform:rotate(180deg) translateY(3px)}
+/* Exhibit thumbnails: a fixed-size, scrolling selection row, rather than squeezing twelve. */
+.bm .bm-carousel-wrap{display:block;width:100%;overflow:hidden;position:relative;margin-top:clamp(.5rem,2vh,1.25rem)}
+.bm .bm-thumbnails{display:flex;gap:.625rem;max-width:100%;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;scroll-snap-type:none;padding:.25rem 0 .85rem;min-height:5rem}
+.bm .bm-thumbnails::-webkit-scrollbar,.bm .bm-figure-strip::-webkit-scrollbar,.bm .bm-timeline-scroll::-webkit-scrollbar,.bm .bm-era-body::-webkit-scrollbar{display:none;width:0;height:0}
+.bm .bm-thumbnails button,.bm .bm-thumbnails button[aria-hidden="true"]{flex:0 0 clamp(7rem,16%,12rem);max-width:none;min-width:0;scroll-snap-align:none}
+.bm .bm-thumbnails button:focus:not(:focus-visible){outline:none}
+.bm .bm-thumbnails button:not(.is-active):focus{border-top-color:transparent}
+.bm .bm-thumbnails button.is-active{border-top-color:var(--bm-gold)}
+.bm .bm-thumbnails img{height:clamp(2.4rem,6.3vh,4.25rem)}
+.bm .bm-figure-strip{scrollbar-width:none;-ms-overflow-style:none;padding-bottom:.7rem}
+.bm .bm-timeline-scroll{scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1.25rem}
+.bm .bm-era-body{scrollbar-width:none;-ms-overflow-style:none;scrollbar-gutter:auto;padding-right:.75rem}
+.bm .bm-era-overview{scrollbar-width:none;-ms-overflow-style:none;scrollbar-gutter:auto}
+.bm .bm-era-overview::-webkit-scrollbar{display:none}
+.bm .bm-exhibit-description{scrollbar-width:none;-ms-overflow-style:none;scrollbar-gutter:auto}
+.bm .bm-exhibit-description::-webkit-scrollbar{display:none}
+.bm .bm-city-cards button:not(.is-active):hover{border-color:var(--bm-border);box-shadow:none;background:#29241e}
+.bm .bm-city-cards button:not(.is-active):focus:not(:focus-visible){outline:none;box-shadow:none;border-color:var(--bm-border)}
+/* Align the dividing rules across both columns of landmark details. */
+.bm .bm-modal-facts{column-gap:0}
+.bm .bm-modal-facts dt{padding-right:.9rem}
+.bm .bm-modal-facts dd{padding-left:.9rem}
+.bm .bm-modal-facts dt,.bm .bm-modal-facts dd{border-bottom:1px solid #776b584e;box-sizing:border-box}
+/* A subtle directional response on clickable controls, without changing document flow. */
+.bm button,.bm a.bm-underlink,.bm a.bm-outline,body.bm-page .site-header a,body.bm-page .site-header button{transition-property:transform,background,border-color,color,opacity,box-shadow;transition-duration:.2s;transition-timing-function:ease}
+.bm button:hover:not(:disabled),.bm a.bm-underlink:hover,.bm a.bm-outline:hover{transform:translateY(-2px)}
+.bm #bm-timeline-next:hover:not(:disabled),.bm #bm-era-next:hover:not(:disabled),.bm #bm-modal-next:hover:not(:disabled){transform:translateX(4px)}
+.bm #bm-timeline-prev:hover:not(:disabled),.bm #bm-era-prev:hover:not(:disabled),.bm #bm-modal-prev:hover:not(:disabled){transform:translateX(-4px)}
+.bm .bm-residence-toggle:hover{transform:translateY(0)}
+/* Quiz & passport overlays; real state is persisted by the page JavaScript. */
+.bm .bm-quiz-dialog,.bm .bm-passport-dialog{position:fixed;inset:0;margin:auto;padding:0;border:1px solid #9d8151;border-radius:18px;width:min(760px,calc(100vw - 2rem));max-width:calc(100vw - 2rem);max-height:min(90dvh,900px);overflow-y:auto;background:#13110f;color:#eee4d5;box-shadow:0 30px 100px #000c}
+.bm .bm-passport-dialog{width:min(820px,calc(100vw - 2rem))}
+.bm .bm-quiz-dialog::backdrop,.bm .bm-passport-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
+.bm .bm-quiz-shell,.bm .bm-passport-shell{position:relative;padding:clamp(1.25rem,4vw,2.5rem)}
+.bm .bm-quiz-shell h2,.bm .bm-passport-shell h2{font-size:clamp(1.8rem,3vw,2.75rem);margin-bottom:1rem}
+.bm .bm-quiz-note,.bm .bm-passport-summary{font-size:.9rem;line-height:1.65;color:#cfc4b6}
+.bm .bm-quiz-close{position:absolute;right:1rem;top:1rem;border:1px solid #82755d;border-radius:50%;width:2.4rem;height:2.4rem;background:#1d1915;color:#fff;font-size:1.6rem;line-height:1}
+.bm #bm-quiz-questions{display:grid;gap:1rem;margin:1.2rem 0}
+.bm .bm-quiz-question{border:1px solid #4b4032;border-radius:12px;padding:1rem 1.1rem;min-width:0}
+.bm .bm-quiz-question legend{font-weight:600;padding:0 .5rem;max-width:100%;line-height:1.5}
+.bm .bm-quiz-option{display:flex;align-items:start;gap:.75rem;padding:.5rem .25rem;border-radius:7px;cursor:pointer;color:#ddd2c6}
+.bm .bm-quiz-option input{accent-color:var(--bm-gold);margin:.35rem 0 0}
+.bm .bm-quiz-option.is-correct{color:#f5d79a}
+.bm .bm-quiz-result{min-height:1.5em;font-weight:600;line-height:1.5}
+.bm .bm-quiz-result.is-pass{color:#f3d28e}
+.bm .bm-quiz-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+.bm .bm-quiz-primary,.bm .bm-quiz-secondary{padding:.75rem 1.2rem;border:1px solid var(--bm-gold);border-radius:999px;background:var(--bm-gold);color:#19150e;font-weight:700}
+.bm .bm-quiz-secondary{background:transparent;color:var(--bm-gold)}
+.bm .bm-stamp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;margin:1.5rem 0}
+.bm .bm-stamp-slot{min-width:0;border:1px solid #514638;background:#1b1713;border-radius:12px;padding:.8rem .55rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:.45rem}
+.bm .bm-stamp-slot strong{font-size:.8rem;line-height:1.2}
+.bm .bm-stamp-slot small,.bm .bm-stamp-state{font-size:.7rem;color:#aa9f90;line-height:1.3}
+.bm .bm-stamp-seal{width:clamp(3.6rem,8vw,6rem);aspect-ratio:1;border:3px double #5f523d;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);color:#685a44;font-size:.55rem;font-weight:700;line-height:1.3;letter-spacing:.04em}
+.bm .bm-stamp-seal .bm-stamp-star{font-size:1.6rem;line-height:1}
+.bm .bm-stamp-seal small{font-size:.48rem}
+.bm .bm-stamp-slot.is-earned .bm-stamp-seal{border-color:var(--bm-gold);color:var(--bm-gold);box-shadow:0 0 12px #e6c5872b}
+.bm .bm-stamp-placeholder>span{font-size:2.5rem;color:#4b4032}
+@media(max-width:760px){
+    .bm .bm-thumbnails button{flex-basis:clamp(5.3rem,31%,8rem)}
+    .bm .bm-thumbnails img{height:3.25rem}
+    .bm .bm-stamp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bm .bm-quiz-shell,.bm .bm-passport-shell{padding:1.5rem}
+    .bm .bm-hero-actions{gap:.5rem}
+}
+@media(prefers-reduced-motion:reduce){.bm button,.bm a.bm-underlink,.bm a.bm-outline,body.bm-page .site-header a{transition:none!important}.bm button:hover:not(:disabled){transform:none}}

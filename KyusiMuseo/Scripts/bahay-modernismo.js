@@ -3,6 +3,7 @@
     "use strict";
     const root=document.getElementById("bm");
     if(!root)return;
+    document.body.classList.add("bm-page");
     const q=s=>root.querySelector(s), all=s=>Array.from(root.querySelectorAll(s));
     const data=JSON.parse(q("#bm-data").textContent);
     const asset=name=>root.dataset.images+encodeURIComponent(name);
@@ -26,7 +27,7 @@
     const thumbs=q("#bm-thumbnails"),title=q("#bm-exhibit-title"),copy=q("#bm-exhibit-copy"),stage=q("#bm-exhibit-stage"),reveal=q("#bm-photo-reveal");
     const content=q(".bm-exhibit-content"),photoToggle=q("#bm-photo-toggle");let photoTimer=null,stageVisible=false;
     function clearPhotoTimer(){if(photoTimer!==null){window.clearTimeout(photoTimer);photoTimer=null;}}
-    function hidePhotoControls(){clearPhotoTimer();stopFigureHover();if(content.contains(document.activeElement))document.activeElement.blur();stage.classList.add("is-photo-only");content.inert=true;reveal.hidden=false;photoToggle.setAttribute("aria-label","Show exhibit text");photoToggle.title="Show exhibit text";photoToggle.setAttribute("aria-pressed","true");}
+    function hidePhotoControls(){clearPhotoTimer();stopFigureHover();if(content.contains(document.activeElement))document.activeElement.blur();stopExhibitHover();stage.classList.add("is-photo-only");content.inert=true;reveal.hidden=false;photoToggle.setAttribute("aria-label","Show exhibit text");photoToggle.title="Show exhibit text";photoToggle.setAttribute("aria-pressed","true");}
     function schedulePhotoView(){clearPhotoTimer();if(!stageVisible||document.hidden||stage.classList.contains("is-photo-only"))return;photoTimer=window.setTimeout(()=>{if(!stageVisible||document.hidden)return;if(content.contains(document.activeElement)&&document.activeElement.matches(":focus-visible")){schedulePhotoView();return;}hidePhotoControls();},60000);}
     function restorePhotoControls(){stage.classList.remove("is-photo-only");content.inert=false;reveal.hidden=true;photoToggle.setAttribute("aria-label","Hide exhibit text");photoToggle.title="Hide exhibit text";photoToggle.setAttribute("aria-pressed","false");schedulePhotoView();}
     photoToggle.addEventListener("click",()=>{if(stage.classList.contains("is-photo-only"))restorePhotoControls();else hidePhotoControls();});
@@ -47,6 +48,25 @@
         const b=button("",group.title);b.dataset.index=i;b.setAttribute("aria-pressed","false");
         const img=E("img");img.alt="";img.loading="lazy";setPhoto(img,group.img);b.append(img,E("span","",String(i+1).padStart(2,"0")));b.addEventListener("click",()=>selectExhibit(i,0,true));thumbs.append(b);
     });
+
+    // Duplicate a few thumbnail items on each end for a seamless, fixed-height loop.
+    const thumbClones=6,totalExhibits=data.groups.length,originalThumbs=Array.from(thumbs.children);
+    const cloneThumb=(src)=>{const b=src.cloneNode(true);b.tabIndex=-1;b.setAttribute("aria-hidden","true");b.addEventListener("click",()=>selectExhibit(Number(b.dataset.index),0,true));return b;};
+    for(let i=thumbClones-1;i>=0;i--)thumbs.prepend(cloneThumb(originalThumbs[totalExhibits-thumbClones+i]));
+    for(let i=0;i<thumbClones;i++)thumbs.append(cloneThumb(originalThumbs[i]));
+    const thumbnailCenter=b=>thumbs.scrollLeft+b.getBoundingClientRect().left-thumbs.getBoundingClientRect().left-(thumbs.clientWidth-b.clientWidth)/2;
+    let previousExhibit=0,thumbSnap=null,exhibitHoverTimer=null,exhibitHoverDirection=0;
+    requestAnimationFrame(()=>{thumbs.scrollLeft=thumbnailCenter(thumbs.children[thumbClones]);});
+    function stopExhibitHover(){if(exhibitHoverTimer)clearInterval(exhibitHoverTimer);exhibitHoverTimer=null;exhibitHoverDirection=0;}
+    thumbs.addEventListener("pointermove",e=>{
+        if(reduced||e.pointerType!=="mouse")return;
+        const rect=thumbs.getBoundingClientRect(),x=e.clientX-rect.left,zone=Math.min(125,rect.width*.18);
+        const dir=x<zone?-1:x>rect.width-zone?1:0;
+        if(dir===exhibitHoverDirection)return;
+        stopExhibitHover();
+        if(dir){exhibitHoverDirection=dir;exhibitHoverTimer=setInterval(()=>{if(!document.hidden&&!stage.classList.contains("is-photo-only"))selectExhibit(groupIndex+dir,0,true);},1450);}
+    });
+    ["pointerleave","pointerdown","touchstart"].forEach(evt=>thumbs.addEventListener(evt,stopExhibitHover,{passive:true}));
     let renderedFigureGroup=-1,hoverFrame=0;
     function stopFigureHover(){if(hoverFrame)cancelAnimationFrame(hoverFrame);hoverFrame=0;}
     function bindFigureHover(strip){
@@ -56,8 +76,17 @@
         ["pointerleave","pointerdown","pointercancel","wheel","focusin"].forEach(event=>strip.addEventListener(event,stopFigureHover,{passive:true}));
     }
     function updateSelected(scroll){
-        Array.from(thumbs.children).forEach((b,i)=>{b.classList.toggle("is-active",i===groupIndex);b.setAttribute("aria-pressed",String(i===groupIndex));});
-        if(scroll){const b=thumbs.children[groupIndex];const offset=b.getBoundingClientRect().left-thumbs.getBoundingClientRect().left;thumbs.scrollTo({left:thumbs.scrollLeft+offset-(thumbs.clientWidth-b.clientWidth)/2,behavior:motion});}
+
+        Array.from(thumbs.children).forEach(b=>{const active=Number(b.dataset.index)===groupIndex;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});
+        if(scroll){
+            if(thumbSnap)clearTimeout(thumbSnap);
+            const isForwardWrap=previousExhibit===totalExhibits-1&&groupIndex===0;
+            const isBackwardWrap=previousExhibit===0&&groupIndex===totalExhibits-1;
+            const target=isForwardWrap?thumbs.children[thumbClones+totalExhibits]:isBackwardWrap?thumbs.children[thumbClones-1]:thumbs.children[thumbClones+groupIndex];
+            thumbs.scrollTo({left:thumbnailCenter(target),behavior:motion});
+            if(isForwardWrap||isBackwardWrap)thumbSnap=setTimeout(()=>{thumbs.scrollLeft=thumbnailCenter(thumbs.children[thumbClones+groupIndex]);},800);
+        }
+        previousExhibit=groupIndex;
         const nav=q("#bm-subnav"),group=data.groups[groupIndex],figures=[group].concat(group.more);
         if(renderedFigureGroup!==groupIndex){
             stopFigureHover();nav.replaceChildren();renderedFigureGroup=groupIndex;
@@ -146,7 +175,18 @@
         selectExhibit(Number(b.dataset.exhibit),Number(b.dataset.sub||0),true);
         scrollSection(window.matchMedia("(min-width: 761px) and (min-height: 480px)").matches?"#bm-exhibits":"#bm-exhibit-stage");
     }));
-    thumbs.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();selectExhibit(groupIndex+(e.key==="ArrowRight"?1:-1),0,true);thumbs.children[groupIndex].focus({preventScroll:true});}});
+
+    thumbs.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();selectExhibit(groupIndex+(e.key==="ArrowRight"?1:-1),0,true);}});
+    document.addEventListener("keydown",e=>{
+        if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||document.querySelector("dialog[open]")||e.target.closest("input,textarea,select,[contenteditable=true]"))return;
+        const direction=e.key==="ArrowLeft"||e.key==="<"?-1:e.key==="ArrowRight"||e.key===">"?1:0;
+        if(!direction)return;
+        const rect=stage.getBoundingClientRect();
+        const visible=Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top);
+        if(visible<Math.min(innerHeight,rect.height)*.45||e.target.closest("#bm-era"))return;
+        if(e.target.closest("a,button")&&!stage.contains(e.target))return;
+        e.preventDefault();selectExhibit(groupIndex+direction,0,true);
+    });
     let touch=null;
     stage.addEventListener("touchstart",e=>{if(e.target.closest("button,.bm-thumbnails"))return;touch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY];},{passive:true});
     stage.addEventListener("touchend",e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];touch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)selectExhibit(groupIndex+(dx<0?1:-1),0,true);},{passive:true});
@@ -181,6 +221,7 @@
                 modalAnimation=modal.animate([{transform:modalTransform(lastFocus),opacity:.45},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.2,.75,.25,1)"});
                 modalAnimation.finished.catch(()=>{});
             }
+            if(lastFocus&&typeof lastFocus.blur==="function")lastFocus.blur();
             q("#bm-modal-close").focus({preventScroll:true});
         }
     }
@@ -204,7 +245,25 @@
     modal.addEventListener("keydown",e=>{if(modalKind==="city"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();selectCity(cityIndex+(e.key==="ArrowRight"?1:-1),true);}});
     q("#bm-timeline-intro").textContent=data.timelineIntro;
     data.years.forEach(item=>{const node=E("article","bm-year-node"),card=E("div","bm-year-card");card.append(E("h3","",item.year),E("p","",item.body));node.append(card);q("#bm-year-nodes").append(node);});
+
     const timeline=q("#bm-timeline-scroll");
+    let timelineHoverFrame=0,timelineHoverDir=0,timelineHoverLast=0;
+    function stopTimelineHover(){if(timelineHoverFrame)cancelAnimationFrame(timelineHoverFrame);timelineHoverFrame=0;timelineHoverDir=0;timelineHoverLast=0;}
+    function scrollTimelineFrame(now){
+        const elapsed=timelineHoverLast?Math.min(45,now-timelineHoverLast):16;timelineHoverLast=now;
+        timeline.scrollLeft+=timelineHoverDir*elapsed*.11;
+        if(!timelineHoverDir||timeline.scrollLeft<=0&&timelineHoverDir<0||timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-1&&timelineHoverDir>0){stopTimelineHover();return;}
+        timelineHoverFrame=requestAnimationFrame(scrollTimelineFrame);
+    }
+    timeline.addEventListener("pointermove",e=>{
+        if(reduced||e.pointerType!=="mouse")return;
+        const r=timeline.getBoundingClientRect(),x=e.clientX-r.left,edge=Math.min(170,r.width*.18);
+        const dir=x<edge?-1:x>r.width-edge?1:0;
+        if(dir===timelineHoverDir)return;
+        stopTimelineHover();timelineHoverDir=dir;
+        if(dir)timelineHoverFrame=requestAnimationFrame(scrollTimelineFrame);
+    });
+    ["pointerleave","pointerdown","touchstart","wheel"].forEach(evt=>timeline.addEventListener(evt,stopTimelineHover,{passive:true}));
     function timelineBy(dir){timeline.scrollBy({left:dir*Math.max(360,timeline.clientWidth*.72),behavior:motion});}
     q("#bm-timeline-prev").addEventListener("click",()=>timelineBy(-1));q("#bm-timeline-next").addEventListener("click",()=>timelineBy(1));
     const updateTimeline=()=>{q("#bm-timeline-prev").disabled=timeline.scrollLeft<3;q("#bm-timeline-next").disabled=timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-3;};
@@ -241,4 +300,92 @@
         if(fromTrack||fromArrow&&e.target.disabled)q("#bm-era-track").children[eraIndex].focus({preventScroll:true});
     });
     renderEra();
+
+    // This page intentionally uses no login. The saved quiz belongs to the active browser profile.
+    const quizQuestions=[
+        {q:"Where is Bahay Modernismo located?",opts:["Quezon Memorial Circle","Intramuros","Fort Santiago"],a:0},
+        {q:"Which decades are highlighted in Bahay Modernismo's postwar exhibition?",opts:["1880s to 1890s","1950s to 1960s","1990s to 2000s"],a:1},
+        {q:"Which car is featured in Garage Dreams?",opts:["1964 Ford Falcon","1945 Willys Jeep","1978 Toyota Corolla"],a:0},
+        {q:"What does the kitchen exhibition highlight?",opts:["Medieval castles","Postwar modernity and domestic life","The Industrial Revolution in Europe"],a:1},
+        {q:"Whose reconstructed home at 25 Times Street is featured in the museum?",opts:["The Aquinos","The Rizals","The Aranetas"],a:0}
+    ];
+    const quizKey="kyusi-museo/bahay-modernismo/quiz-v1";
+    const blankAnswers=()=>quizQuestions.map(()=>null);
+    let quizState={answers:blankAnswers(),submitted:false,score:null,stamp:false};
+    try{
+        const saved=JSON.parse(localStorage.getItem(quizKey)||"null");
+        if(saved&&Array.isArray(saved.answers)&&saved.answers.length===quizQuestions.length){
+            quizState.answers=saved.answers.map(v=>Number.isInteger(v)&&v>=0&&v<=2?v:null);
+            quizState.submitted=saved.submitted===true&&Number.isInteger(saved.score);
+            quizState.score=quizState.submitted?saved.score:null;
+            quizState.stamp=saved.stamp===true||quizState.submitted&&quizState.score>=4;
+        }
+    }catch(_){}
+    function saveQuiz(){try{localStorage.setItem(quizKey,JSON.stringify(quizState));}catch(_){}}
+    const quizDialog=q("#bm-quiz-dialog"),passportDialog=q("#bm-passport-dialog"),questionsArea=q("#bm-quiz-questions"),quizResult=q("#bm-quiz-result");
+    function showStamp(){
+        const earned=quizState.stamp;
+        q("#bm-passport-count").textContent=(earned?"1":"0")+"/5";
+        q("#bm-passport-fill").style.width=earned?"20%":"0%";
+        q("#bm-passport-summary").textContent=(earned?"1":"0")+" of 5 museum stamps collected";
+        const slot=q("#bm-modernismo-stamp");
+        slot.classList.toggle("is-earned",earned);
+        slot.querySelector(".bm-stamp-state").textContent=earned?"Stamp earned":"Score at least 4/5 to earn";
+        q("#bm-passport-to-quiz").textContent=earned?"View Quiz":"Take Quiz";
+    }
+    function renderQuiz(){
+        questionsArea.replaceChildren();
+        quizQuestions.forEach((question,i)=>{
+            const field=E("fieldset","bm-quiz-question");
+            const legend=E("legend","",String(i+1)+". "+question.q);field.append(legend);
+            question.opts.forEach((option,choice)=>{
+                const label=E("label","bm-quiz-option"),radio=E("input");
+                radio.type="radio";radio.name="bm-answer-"+i;radio.value=String(choice);
+                radio.checked=quizState.answers[i]===choice;radio.disabled=quizState.submitted;
+                radio.addEventListener("change",()=>{quizState.answers[i]=choice;saveQuiz();});
+                label.append(radio,E("span","",option));
+                if(quizState.submitted&&choice===question.a)label.classList.add("is-correct");
+                field.append(label);
+            });
+            questionsArea.append(field);
+        });
+        const complete=quizState.submitted;
+        quizResult.textContent=complete?"Your score: "+quizState.score+"/5. "+(quizState.score>=4?"Passed! Your stamp is saved.":"You need at least 4 correct answers to earn the stamp. You can retake the quiz."):"";
+        quizResult.classList.toggle("is-pass",complete&&quizState.score>=4);
+        q("#bm-quiz-submit").hidden=complete;
+        q("#bm-quiz-retake").hidden=!complete;
+        showStamp();
+    }
+    q("#bm-quiz-form").addEventListener("submit",e=>{
+        e.preventDefault();
+        if(quizState.answers.some(a=>a===null)){quizResult.textContent="Please answer all five questions before checking your score.";return;}
+        quizState.score=quizQuestions.reduce((sum,q,i)=>sum+(quizState.answers[i]===q.a?1:0),0);
+        quizState.submitted=true;
+        if(quizState.score>=4)quizState.stamp=true;
+        saveQuiz();renderQuiz();
+    });
+    q("#bm-quiz-retake").addEventListener("click",()=>{
+        quizState.answers=blankAnswers();quizState.submitted=false;quizState.score=null;
+        // The earned passport stamp stays collected even if the user practises again.
+        saveQuiz();renderQuiz();
+    });
+    q("#bm-quiz-open").addEventListener("click",()=>{renderQuiz();quizDialog.showModal();});
+    q("#bm-passport-open").addEventListener("click",()=>{showStamp();passportDialog.showModal();});
+    q("#bm-passport-to-quiz").addEventListener("click",()=>{passportDialog.close();renderQuiz();quizDialog.showModal();});
+    q("#bm-quiz-close").addEventListener("click",()=>quizDialog.close());
+    q("#bm-passport-close").addEventListener("click",()=>passportDialog.close());
+    [quizDialog,passportDialog].forEach(dialog=>dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();}));
+    renderQuiz();
+    // Activate the footer's existing contact details only on this museum page.
+    const footer=document.querySelector(".site-footer .footer-contact");
+    if(footer){
+        footer.querySelectorAll("p").forEach(p=>{
+            const span=p.querySelector("span:last-child");if(!span)return;
+            const value=span.textContent.trim(),isEmail=value.includes("@"),isPhone=value.startsWith("+");
+            if(!isEmail&&!isPhone)return;
+            const a=document.createElement("a");a.textContent=value;
+            a.href=isEmail?"mailto:"+value:"tel:"+value.replace(/[^+0-9]/g,"");
+            a.className="bm-footer-link";span.replaceWith(a);
+        });
+    }
 })();
