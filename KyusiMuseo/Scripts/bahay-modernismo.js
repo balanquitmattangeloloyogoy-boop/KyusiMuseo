@@ -123,7 +123,7 @@
         let target=choose();
         if(!target){thumbs.scrollLeft-=cycleLength();target=choose();}
         if(!target){syncActiveThumbnail();return;}
-        const start=thumbs.scrollLeft,end=target.left,duration=reduced?0:2600;
+        const start=thumbs.scrollLeft,end=target.left,duration=reduced?0:580;
         if(duration===0){thumbs.scrollLeft=end;syncActiveThumbnail();return;}
         let begin=null;
         function tick(now){
@@ -189,12 +189,15 @@
         groupIndex=(index+data.groups.length)%data.groups.length;
         topicIndex=Math.min(Math.max(sub||0,0),data.groups[groupIndex].more.length);
         updateSelected(scroll);
-        const request={item:getTopic(),group:groupIndex,instant:reduced||instant===true};
+        const request={item:getTopic(),group:groupIndex,instant:reduced||instant===true,automatic};
         if(exhibitAnimating){pendingExhibit=request;return;}
         renderExhibit(request);
     }
     function renderExhibit(request){
-        const {item,group,instant}=request;
+        const {item,group,instant,automatic}=request;
+        const fadeMs=automatic?1500:420;
+        stage.style.setProperty("--bm-exhibit-fade",fadeMs+"ms");
+        stage.style.setProperty("--bm-exhibit-text-fade",(automatic?650:250)+"ms");
         if(instant){setPhoto(activeImg,item.img);activeImg.alt=item.title;activeImg.style.opacity="1";nextImg.style.opacity="0";setText(item,group);return;}
         exhibitAnimating=true;
         const incoming=nextImg,outgoing=activeImg,probe=new Image();
@@ -216,8 +219,8 @@
                     outgoing.style.transition="none";outgoing.style.opacity="0";outgoing.style.zIndex="0";
                     incoming.style.zIndex="0";void outgoing.offsetWidth;outgoing.style.transition="";
                     activeImg=incoming;nextImg=outgoing;complete();
-                },3400);
-            },480);
+                },fadeMs+60);
+            },automatic?140:40);
         }
         probe.onload=()=>{if(probe.decode){probe.decode().then(ready,ready);}else ready();};
         probe.onerror=()=>{complete();};
