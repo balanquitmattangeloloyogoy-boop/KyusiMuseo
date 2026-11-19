@@ -549,3 +549,49 @@ body.bm-page .site-footer .bm-footer-link:hover,body.bm-page .site-footer .bm-fo
 .bm .bm-stamp-placeholder>span{font-size:28px;min-width:52px}
 .bm .bm-stamp-slot .bm-stamp-state{margin-left:auto}
 @media(max-width:760px){.bm .bm-hero-actions{left:12px;bottom:12px;gap:6px}.bm .bm-passport-button,.bm .bm-quiz-button{min-height:42px;padding:7px 10px;font-size:12px}.bm .bm-passport-meter{width:20px}.bm .bm-quiz-question legend{font-size:19px}}
+
+/* Source Figma quiz: compact question card, no extra introduction or Back control. */
+.bm .bm-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.bm .bm-quiz-dialog{width:min(540px,calc(100vw - 2rem));max-height:min(90dvh,700px)}
+.bm .bm-quiz-shell{padding:33px;min-height:400px}
+.bm .bm-quiz-shell>.bm-kicker{font-size:11px;line-height:32px;letter-spacing:.11em;margin:0;padding-right:40px}
+.bm .bm-quiz-question{margin:0;padding:0;border:0;min-width:0}
+.bm .bm-quiz-question legend{font-size:22px;font-weight:600;line-height:1.32;margin:19px 0 22px;padding:0;max-width:100%}
+.bm #bm-quiz-questions{display:block;margin:0;min-height:255px}
+.bm .bm-quiz-option{display:flex;align-items:center;min-height:48px;margin:0 0 10px;padding:10px 17px;gap:8px;border:1px solid #514637;border-radius:9px;background:#201d19;line-height:1.35;font-size:15px;cursor:pointer;transition:background .2s,border-color .2s}
+.bm .bm-quiz-option input{position:absolute;opacity:0;width:1px;height:1px}
+.bm .bm-quiz-option:has(input:checked){border-color:#e8bd7b;background:#3f3220}
+.bm .bm-quiz-option:has(input:focus-visible){outline:2px solid #e8bd7b;outline-offset:2px}
+.bm .bm-quiz-result{min-height:0;margin:0;color:#e8c68d;font-size:14px}
+.bm .bm-quiz-result:not(:empty){margin-bottom:10px}
+.bm .bm-quiz-actions{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:10px 0 0;gap:14px}
+.bm .bm-quiz-progress{font-size:12px;letter-spacing:.09em;color:#b8aa90;margin:0;white-space:nowrap}
+.bm .bm-quiz-primary,.bm .bm-quiz-secondary{min-height:44px;white-space:nowrap}
+.bm .bm-passport-shell{padding:33px}
+.bm .bm-passport-shell h2{font-size:28px;margin:0 40px 14px 0}
+.bm .bm-passport-shell .bm-quiz-note{font-size:15px;line-height:1.5;margin:0}
+.bm .bm-stamp-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:24px 0;max-height:none;overflow:visible}
+.bm .bm-stamp-slot{grid-column:span 2;min-width:0;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 6px;text-align:center}
+.bm .bm-stamp-slot:nth-child(4){grid-column:2/span 2}
+.bm .bm-stamp-slot:nth-child(5){grid-column:4/span 2}
+.bm .bm-stamp-slot strong{font-size:12px;line-height:1.2;flex:0 1 auto}
+.bm .bm-stamp-placeholder>span{font-size:33px;line-height:1}
+.bm .bm-stamp-slot .bm-stamp-seal{width:65px;max-width:100%;flex:none}
+.bm .bm-stamp-state,.bm .bm-stamp-slot small{font-size:10px}
+.bm .bm-passport-footer{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.bm .bm-passport-summary{font-size:14px;margin:0}
+@media(max-width:600px){.bm .bm-quiz-shell,.bm .bm-passport-shell{padding:24px}.bm .bm-stamp-grid{gap:6px}.bm .bm-stamp-slot{min-height:142px}.bm .bm-stamp-slot strong{font-size:10px}.bm .bm-quiz-question legend{font-size:20px}}
+
+/* Exhibit slideshow: slower, subtle image and text crossfade, no layout resizing. */
+.bm .bm-exhibit-stage .bm-exhibit-image{transition:opacity 1.55s cubic-bezier(.42,0,.25,1);object-fit:cover}
+.bm .bm-exhibit-copy{transition:opacity .36s ease-in-out,transform .36s ease-in-out}
+.bm .bm-exhibit-copy.is-changing{opacity:0;transform:translateY(5px)}
+/* Thumbnails only respond to clicks/taps or the inactivity slideshow; never hover-scroll. */
+.bm .bm-thumbnails{scrollbar-width:none;scroll-behavior:auto;overscroll-behavior-x:contain}
+.bm .bm-figure-strip{scrollbar-width:none}
+@media(prefers-reduced-motion:reduce){.bm .bm-exhibit-stage .bm-exhibit-image,.bm .bm-exhibit-copy{transition:none!important}}
+
+/* The failure/retry state uses the same compact Figma card without blank question space. */
+.bm .bm-quiz-dialog.is-complete #bm-quiz-questions{min-height:0;margin:0}
+.bm .bm-quiz-dialog.is-complete .bm-quiz-shell{min-height:210px}
+.bm .bm-quiz-dialog.is-complete .bm-quiz-result{margin-top:28px;font-size:16px;line-height:1.5}

@@ -35,8 +35,12 @@
     stage.addEventListener("click",()=>{if(!stage.classList.contains("is-photo-only"))schedulePhotoView();});
     stage.addEventListener("keydown",()=>{if(!stage.classList.contains("is-photo-only"))schedulePhotoView();});
     q(".bm-exhibit-description").addEventListener("scroll",()=>{if(!stage.classList.contains("is-photo-only"))schedulePhotoView();},{passive:true});
-    document.addEventListener("visibilitychange",()=>{if(document.hidden)clearPhotoTimer();else schedulePhotoView();});
-    if("IntersectionObserver" in window){new IntersectionObserver(entries=>{stageVisible=entries[0].isIntersecting&&entries[0].intersectionRect.height>=Math.min(entries[0].boundingClientRect.height,window.innerHeight)*.4;if(stageVisible){if(!stage.classList.contains("is-photo-only"))schedulePhotoView();}else clearPhotoTimer();},{threshold:[0,.05,.1,.15,.2,.25,.3,.35,.4]}).observe(stage);}else{stageVisible=true;}
+    document.addEventListener("visibilitychange",()=>{
+        if(document.hidden){clearPhotoTimer();stopAutoSlideshow();}
+        else{schedulePhotoView();scheduleAutoIdle();}
+    });
+    if("IntersectionObserver" in window){new IntersectionObserver(entries=>{stageVisible=entries[0].isIntersecting&&entries[0].intersectionRect.height>=Math.min(entries[0].boundingClientRect.height,window.innerHeight)*.4;if(stageVisible){if(!stage.classList.contains("is-photo-only"))schedulePhotoView();scheduleAutoIdle();}
+        else{clearPhotoTimer();stopAutoSlideshow();}},{threshold:[0,.05,.1,.15,.2,.25,.3,.35,.4]}).observe(stage);}else{stageVisible=true;}
     const twoParts=body=>{
         const boundaries=Array.from(body.matchAll(/[.!?](?=\s+[A-Z])/g),m=>m.index+1);
         if(boundaries.length<2)return [body,""];
@@ -49,43 +53,80 @@
         const img=E("img");img.alt="";img.loading="lazy";setPhoto(img,group.img);b.append(img,E("span","",String(i+1).padStart(2,"0")));b.addEventListener("click",()=>selectExhibit(i,0,true));thumbs.append(b);
     });
 
-    // Duplicate a few thumbnail items on each end for a seamless, fixed-height loop.
-    const thumbClones=6,totalExhibits=data.groups.length,originalThumbs=Array.from(thumbs.children);
-    const cloneThumb=(src)=>{const b=src.cloneNode(true);b.tabIndex=-1;b.setAttribute("aria-hidden","true");b.addEventListener("click",()=>selectExhibit(Number(b.dataset.index),0,true));return b;};
-    for(let i=thumbClones-1;i>=0;i--)thumbs.prepend(cloneThumb(originalThumbs[totalExhibits-thumbClones+i]));
-    for(let i=0;i<thumbClones;i++)thumbs.append(cloneThumb(originalThumbs[i]));
+
+    // Three identical cycles: centering always moves the thumbnails from right to left.
+    const totalExhibits=data.groups.length,originalThumbs=Array.from(thumbs.children);
+    const cloneThumb=src=>{
+        const b=src.cloneNode(true);b.tabIndex=-1;b.setAttribute("aria-hidden","true");
+        b.addEventListener("click",()=>selectExhibit(Number(b.dataset.index),0,true));
+        return b;
+    };
+    for(let i=totalExhibits-1;i>=0;i--)thumbs.prepend(cloneThumb(originalThumbs[i]));
+    for(let i=0;i<totalExhibits;i++)thumbs.append(cloneThumb(originalThumbs[i]));
     const thumbnailCenter=b=>thumbs.scrollLeft+b.getBoundingClientRect().left-thumbs.getBoundingClientRect().left-(thumbs.clientWidth-b.clientWidth)/2;
-    let previousExhibit=0,thumbSnap=null,exhibitHoverTimer=null,exhibitHoverDirection=0;
-    requestAnimationFrame(()=>{thumbs.scrollLeft=thumbnailCenter(thumbs.children[thumbClones]);});
-    function stopExhibitHover(){if(exhibitHoverTimer)clearInterval(exhibitHoverTimer);exhibitHoverTimer=null;exhibitHoverDirection=0;}
-    thumbs.addEventListener("pointermove",e=>{
-        if(reduced||e.pointerType!=="mouse")return;
-        const rect=thumbs.getBoundingClientRect(),x=e.clientX-rect.left,zone=Math.min(125,rect.width*.18);
-        const dir=x<zone?-1:x>rect.width-zone?1:0;
-        if(dir===exhibitHoverDirection)return;
-        stopExhibitHover();
-        if(dir){exhibitHoverDirection=dir;exhibitHoverTimer=setInterval(()=>{if(!document.hidden&&!stage.classList.contains("is-photo-only"))selectExhibit(groupIndex+dir,0,true);},1450);}
-    });
-    ["pointerleave","pointerdown","touchstart"].forEach(evt=>thumbs.addEventListener(evt,stopExhibitHover,{passive:true}));
-    let renderedFigureGroup=-1,hoverFrame=0;
-    function stopFigureHover(){if(hoverFrame)cancelAnimationFrame(hoverFrame);hoverFrame=0;}
-    function bindFigureHover(strip){
-        let speed=0,last=0,fraction=0;
-        function tick(now){const dt=last?Math.min(now-last,40):16;last=now;fraction+=speed*dt/1000;const step=Math.trunc(fraction);if(step){strip.scrollLeft+=step;fraction-=step;}if((speed<0&&strip.scrollLeft<=0)||(speed>0&&strip.scrollLeft>=strip.scrollWidth-strip.clientWidth-1)){stopFigureHover();return;}hoverFrame=requestAnimationFrame(tick);}
-        strip.addEventListener("pointermove",e=>{if(reduced||e.pointerType!=="mouse")return;const rect=strip.getBoundingClientRect(),x=e.clientX-rect.left,edge=Math.min(110,rect.width*.25);speed=x<edge?-65*(1-x/edge):x>rect.width-edge?65*(1-(rect.width-x)/edge):0;if(!speed||strip.scrollWidth<=strip.clientWidth){stopFigureHover();return;}if(!hoverFrame){last=0;fraction=0;hoverFrame=requestAnimationFrame(tick);}});
-        ["pointerleave","pointerdown","pointercancel","wheel","focusin"].forEach(event=>strip.addEventListener(event,stopFigureHover,{passive:true}));
+    const cycleLength=()=>thumbs.children[totalExhibits*2].offsetLeft-thumbs.children[totalExhibits].offsetLeft;
+    let previousExhibit=0,thumbSnap=null,renderedFigureGroup=-1;
+    let idleTimer=null,autoStepTimer=null,autoPlaying=false,lastPointerMove=0;
+    const slides=data.groups.flatMap((group,g)=>[group,...group.more].map((item,topic)=>({g,topic})));
+    const autoInterval=8500;
+    function stopFigureHover(){} // Figure buttons are manually scrollable; never auto-scroll on hover.
+    function stopExhibitHover(){} // Kept as a no-op for the existing photo-only toggle.
+    function stopAutoSlideshow(){
+        autoPlaying=false;
+        if(idleTimer!==null)clearTimeout(idleTimer);
+        if(autoStepTimer!==null)clearTimeout(autoStepTimer);
+        idleTimer=null;autoStepTimer=null;
     }
+    function scheduleAutoIdle(){
+        stopAutoSlideshow();
+        if(!stageVisible||document.hidden||document.querySelector("dialog[open]"))return;
+        idleTimer=window.setTimeout(()=>{
+            idleTimer=null;
+            if(!stageVisible||document.hidden||document.querySelector("dialog[open]"))return;
+            autoPlaying=true;advanceAutoSlide();
+        },60000);
+    }
+    function advanceAutoSlide(){
+        if(!autoPlaying||!stageVisible||document.hidden||document.querySelector("dialog[open]")){stopAutoSlideshow();return;}
+        const current=slides.findIndex(x=>x.g===groupIndex&&x.topic===topicIndex);
+        const next=slides[(current+1)%slides.length];
+        selectExhibit(next.g,next.topic,next.g!==groupIndex,false,true);
+        autoStepTimer=window.setTimeout(advanceAutoSlide,autoInterval);
+    }
+    function markExhibitActivity(){
+        if(!stageVisible)return;
+        scheduleAutoIdle();
+    }
+    ["pointerdown","keydown","touchstart","wheel"].forEach(type=>document.addEventListener(type,markExhibitActivity,{passive:true}));
+    stage.addEventListener("pointermove",e=>{
+        if(e.pointerType==="mouse"&&Date.now()-lastPointerMove>2200){
+            lastPointerMove=Date.now();markExhibitActivity();
+        }
+    },{passive:true});
+    stage.addEventListener("scroll",markExhibitActivity,{passive:true});
+    function centerThumbnailForward(index){
+        if(thumbSnap!==null)clearTimeout(thumbSnap);
+        const options=Array.from(thumbs.children).filter(el=>Number(el.dataset.index)===index);
+        const choose=()=>options.map(el=>({el,pos:thumbnailCenter(el)})).filter(x=>x.pos>thumbs.scrollLeft+2).sort((a,b)=>a.pos-b.pos)[0];
+        let target=choose();
+        if(!target){thumbs.scrollLeft-=cycleLength();target=choose();}
+        if(!target)return;
+        thumbs.scrollTo({left:target.pos,behavior:motion});
+        thumbSnap=window.setTimeout(()=>{
+            // Reset to the identical middle copy without animation or visible reversed movement.
+            const firstThird=thumbnailCenter(thumbs.children[totalExhibits*2]);
+            if(thumbs.scrollLeft>=firstThird-2)thumbs.scrollLeft-=cycleLength();
+            thumbSnap=null;
+        },1600);
+    }
+    requestAnimationFrame(()=>{thumbs.scrollLeft=thumbnailCenter(thumbs.children[totalExhibits]);});
     function updateSelected(scroll){
 
-        Array.from(thumbs.children).forEach(b=>{const active=Number(b.dataset.index)===groupIndex;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});
-        if(scroll){
-            if(thumbSnap)clearTimeout(thumbSnap);
-            const isForwardWrap=previousExhibit===totalExhibits-1&&groupIndex===0;
-            const isBackwardWrap=previousExhibit===0&&groupIndex===totalExhibits-1;
-            const target=isForwardWrap?thumbs.children[thumbClones+totalExhibits]:isBackwardWrap?thumbs.children[thumbClones-1]:thumbs.children[thumbClones+groupIndex];
-            thumbs.scrollTo({left:thumbnailCenter(target),behavior:motion});
-            if(isForwardWrap||isBackwardWrap)thumbSnap=setTimeout(()=>{thumbs.scrollLeft=thumbnailCenter(thumbs.children[thumbClones+groupIndex]);},800);
-        }
+        Array.from(thumbs.children).forEach(b=>{
+            const active=Number(b.dataset.index)===groupIndex;
+            b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));
+        });
+        if(scroll&&groupIndex!==previousExhibit)centerThumbnailForward(groupIndex);
         previousExhibit=groupIndex;
         const nav=q("#bm-subnav"),group=data.groups[groupIndex],figures=[group].concat(group.more);
         if(renderedFigureGroup!==groupIndex){
@@ -99,7 +140,7 @@
                     b.addEventListener("click",()=>{stopFigureHover();selectExhibit(groupIndex,i,false);});
                     strip.append(b);
                 });
-                nav.append(counter,strip);bindFigureHover(strip);
+                nav.append(counter,strip);
             }
         }
         if(figures.length>1){
@@ -121,12 +162,12 @@
         schedulePhotoView();
     }
     let exhibitAnimating=false,pendingExhibit=null;
-    function selectExhibit(index,sub,scroll,instant){
-        restorePhotoControls();
+    function selectExhibit(index,sub,scroll,instant,automatic=false){
+        if(!automatic){restorePhotoControls();scheduleAutoIdle();}
         groupIndex=(index+data.groups.length)%data.groups.length;
         topicIndex=Math.min(Math.max(sub||0,0),data.groups[groupIndex].more.length);
         updateSelected(scroll);
-        const request={item:getTopic(),group:groupIndex,instant:instant||reduced};
+        const request={item:getTopic(),group:groupIndex,instant:reduced||instant===true};
         if(exhibitAnimating){pendingExhibit=request;return;}
         renderExhibit(request);
     }
@@ -153,8 +194,8 @@
                     outgoing.style.transition="none";outgoing.style.opacity="0";outgoing.style.zIndex="0";
                     incoming.style.zIndex="0";void outgoing.offsetWidth;outgoing.style.transition="";
                     activeImg=incoming;nextImg=outgoing;complete();
-                },600);
-            },180);
+                },1650);
+            },330);
         }
         probe.onload=()=>{if(probe.decode){probe.decode().then(ready,ready);}else ready();};
         probe.onerror=()=>{complete();};
@@ -191,6 +232,7 @@
     stage.addEventListener("touchstart",e=>{if(e.target.closest("button,.bm-thumbnails"))return;touch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY];},{passive:true});
     stage.addEventListener("touchend",e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];touch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)selectExhibit(groupIndex+(dx<0?1:-1),0,true);},{passive:true});
     selectExhibit(0,0,false,true);
+    if(!("IntersectionObserver" in window))scheduleAutoIdle();
     const [cityLead,cityRest]=twoParts(data.cityIntro);
     const cityParts=data.cityIntro.split(/(?<=\.)\s+(?=[A-Z])/);
     q("#bm-city-lead").textContent=cityParts[0]||cityLead;
@@ -235,7 +277,7 @@
         modalAnimation.finished.then(()=>{if(modal.open)modal.close();},()=>{if(modal.open)modal.close();});
     }
     modal.addEventListener("cancel",e=>{e.preventDefault();closeModal();});
-    modal.addEventListener("close",()=>{if(modalAnimation)modalAnimation.cancel();modalAnimation=null;closing=false;modal.classList.remove("is-closing");document.body.style.overflow=previousOverflow;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});lastFocus=null;});
+    modal.addEventListener("close",()=>{if(modalAnimation)modalAnimation.cancel();modalAnimation=null;closing=false;modal.classList.remove("is-closing");document.body.style.overflow=previousOverflow;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});lastFocus=null;scheduleAutoIdle();});
     q("#bm-modal-close").addEventListener("click",closeModal);
     modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
     function selectCity(i,open){cityIndex=(i+data.city.length)%data.city.length;all(".bm-city-cards button,.bm-city-dots button").forEach(b=>{b.classList.toggle("is-active",Number(b.dataset.city)===cityIndex);b.setAttribute("aria-pressed",String(Number(b.dataset.city)===cityIndex));});if(open){openModal("city",data.city[cityIndex]);}}
@@ -303,7 +345,8 @@
 
     // This page intentionally uses no login. The saved quiz belongs to the active browser profile.
 
-    // Five questions and copy reproduce the Bahay Modernismo Figma quiz screens.
+
+    // The Figma flow is one compact card at a time: choose, Next, Claim E-QC Stamp.
     const quizQuestions=[
         {q:"What does Bahay Modernismo showcase?",opts:["Ancient dinosaurs","Modern homes and lifestyle","Sea animals","Space vehicles"],a:1},
         {q:"During what period does the museum focus on modern living?",opts:["1500s–1600s","1700s–1800s","1950s–1960s","2000s–2020s"],a:2},
@@ -336,59 +379,68 @@
         const slot=q("#bm-modernismo-stamp");
         slot.classList.toggle("is-earned",earned);
         slot.querySelector(".bm-stamp-state").textContent=earned?"Stamp earned":"Not collected";
-        q("#bm-passport-to-quiz").textContent="Keep exploring";
     }
     function renderQuiz(){
         questionsArea.replaceChildren();
-        const complete=quizState.submitted, i=quizState.current, question=quizQuestions[i];
-        q("#bm-quiz-progress").textContent=complete?"YOUR RESULT":"QUESTION "+(i+1)+" OF 5";
-        if(!complete){
-            const field=E("fieldset","bm-quiz-question"),legend=E("legend","",question.q);field.append(legend);
+        const done=quizState.submitted,i=quizState.current,question=quizQuestions[i];
+        quizDialog.classList.toggle("is-complete",done);
+        q("#bm-quiz-progress").textContent=done?"YOUR RESULT":"QUESTION "+(i+1)+" OF 5";
+        if(!done){
+            const field=E("fieldset","bm-quiz-question"),legend=E("legend","",question.q);
+            field.append(legend);
             question.opts.forEach((option,choice)=>{
                 const label=E("label","bm-quiz-option"),radio=E("input");
                 radio.type="radio";radio.name="bm-answer";radio.value=String(choice);
                 radio.checked=quizState.answers[i]===choice;
-                radio.addEventListener("change",()=>{quizState.answers[i]=choice;quizResult.textContent="";saveQuiz();});
+                radio.addEventListener("change",()=>{
+                    quizState.answers[i]=choice;quizResult.textContent="";saveQuiz();
+                });
                 label.append(radio,E("span","",option));
                 field.append(label);
             });
             questionsArea.append(field);
         }
-        quizResult.textContent=complete?"Your score: "+quizState.score+"/5. "+(quizState.score>=4?"You've earned your E-QC Stamp!":"You need 4 or 5 correct answers to earn the stamp."):"";
-        quizResult.classList.toggle("is-pass",complete&&quizState.score>=4);
-        q("#bm-quiz-submit").hidden=complete;
+        quizResult.textContent=done?"Your score: "+quizState.score+"/5. "+(quizState.score>=4?"You earned your E-QC Stamp.":"Get at least 4 correct answers to earn a stamp. You can retake the quiz."):"";
+        quizResult.classList.toggle("is-pass",done&&quizState.score>=4);
+        q("#bm-quiz-submit").hidden=done;
         q("#bm-quiz-submit").textContent=i===4?"Claim E-QC Stamp →":"Next →";
-        q("#bm-quiz-back").hidden=complete||i===0;
-        q("#bm-quiz-retake").hidden=!complete;
+        q("#bm-quiz-retake").hidden=!done;
         showStamp();
     }
     q("#bm-quiz-form").addEventListener("submit",e=>{
         e.preventDefault();
         if(quizState.submitted)return;
         const i=quizState.current;
-        if(quizState.answers[i]===null){quizResult.textContent="Select one answer to continue.";return;}
-        if(i<4){quizState.current=i+1;saveQuiz();renderQuiz();return;}
+        if(quizState.answers[i]===null){quizResult.textContent="Choose one answer to continue.";return;}
+        if(i<quizQuestions.length-1){
+            quizState.current=i+1;saveQuiz();renderQuiz();
+            return;
+        }
         quizState.score=quizQuestions.reduce((sum,question,index)=>sum+(quizState.answers[index]===question.a?1:0),0);
         quizState.submitted=true;
         if(quizState.score>=4)quizState.stamp=true;
         saveQuiz();renderQuiz();
-    });
-    q("#bm-quiz-back").addEventListener("click",()=>{
-        if(quizState.submitted)return;
-        quizState.current=Math.max(0,quizState.current-1);
-        saveQuiz();renderQuiz();
+        if(quizState.score>=4){
+            // The Claim button opens the earned passport, as on the Figma screens.
+            quizDialog.close();
+            showStamp();
+            passportDialog.showModal();
+        }
     });
     q("#bm-quiz-retake").addEventListener("click",()=>{
         quizState.answers=blankAnswers();quizState.submitted=false;quizState.score=null;quizState.current=0;
-        // Retake resets the attempt, but a previously earned stamp remains in the passport.
+        // Earned stamps remain earned; only this quiz attempt is reset.
         saveQuiz();renderQuiz();
     });
     q("#bm-quiz-open").addEventListener("click",()=>{renderQuiz();quizDialog.showModal();});
     q("#bm-passport-open").addEventListener("click",()=>{showStamp();passportDialog.showModal();});
-    q("#bm-passport-to-quiz").addEventListener("click",()=>{passportDialog.close();});
+    q("#bm-passport-to-quiz").addEventListener("click",()=>passportDialog.close());
     q("#bm-quiz-close").addEventListener("click",()=>quizDialog.close());
     q("#bm-passport-close").addEventListener("click",()=>passportDialog.close());
-    [quizDialog,passportDialog].forEach(dialog=>dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();}));
+    [quizDialog,passportDialog].forEach(dialog=>{
+        dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+        dialog.addEventListener("close",scheduleAutoIdle);
+    });
     renderQuiz();
     // Activate the footer's existing contact details only on this museum page.
     const footer=document.querySelector(".site-footer .footer-contact");
