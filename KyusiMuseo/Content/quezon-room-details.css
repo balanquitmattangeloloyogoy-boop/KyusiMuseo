@@ -118,3 +118,23 @@ html:has(.qr1){scroll-padding-top:92px}
 .qr1 .qr1-beautification-figure img{display:block;width:100%;height:auto;max-height:720px;object-fit:contain;object-position:center;border-radius:12px}
 .qr1 .qr1-beautification-figure figcaption{color:#b7aa97;font:12px/1.6 Arial,sans-serif;padding:12px 3px}
 @media(max-width:760px){.qr1 .qr1-ortigas-exhibit{min-height:390px}.qr1 .qr1-ortigas-caption{padding:22px 14px}.qr1 .qr1-beautification-figure{border-radius:8px}}
+
+
+/* Room 1: full-width editorial layout instead of a narrow centered canvas. */
+@media (min-width: 900px) {
+ .qr1 .qr1-main {max-width:none;width:100%;padding-inline:clamp(30px,4vw,80px);}
+ .qr1 .qr1-tabs {padding-inline:clamp(30px,4vw,80px);}
+ .qr1 #audio-visual .qr1-spacious {display:block;padding-top:clamp(18px,2.5vw,38px);}
+ .qr1 #audio-visual .qr1-spacious > div:first-child:empty {display:none;}
+ .qr1 #audio-visual .qr1-prose {width:100%;max-width:none;column-count:2;column-gap:clamp(36px,5vw,100px);}
+ .qr1 #audio-visual .qr1-prose p {break-inside:avoid;line-height:1.8;}
+ .qr1 #gallery-1 .qr1-split,.qr1 #gallery-2 .qr1-split {grid-template-columns:minmax(220px,25%) minmax(0,1fr);gap:clamp(26px,3vw,60px);}
+}
+@media (min-width: 900px) and (max-width: 1200px) {
+ .qr1 #audio-visual .qr1-prose {column-gap:38px;}
+}
+@media (max-width: 899px) {
+ .qr1 #audio-visual .qr1-spacious {display:block;}
+ .qr1 #audio-visual .qr1-spacious > div:first-child:empty {display:none;}
+ .qr1 #audio-visual .qr1-prose {width:100%;}
+}
