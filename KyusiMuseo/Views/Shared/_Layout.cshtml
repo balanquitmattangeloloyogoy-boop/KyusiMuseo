@@ -9,6 +9,9 @@
 
     <link rel="stylesheet"
           href="@Url.Content("~/Content/Site.css")?v=kyusi-footer-20261120" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap" />
 </head>
 <body>
     <header class="site-header">
@@ -88,8 +91,8 @@
                 }
             </div>
             <div class="footer-brand">
-                <img class="footer-emblem" src="@Url.Content("~/Content/images/kyusi-footer-emblem.png")" alt="Kyusi Museo circular emblem" />
-                <img class="footer-wordmark" src="@Url.Content("~/Content/images/kyusi-footer-wordmark.png")" alt="Kyusi Museo wordmark" />
+                <img class="footer-emblem" src="@Url.Content(featureMuseumFooter ? "~/Content/images/kyusi-footer-figma-emblem.png" : "~/Content/images/kyusi-footer-emblem.png")" alt="Kyusi Museo circular emblem" />
+                <img class="footer-wordmark" src="@Url.Content(featureMuseumFooter ? "~/Content/images/kyusi-footer-figma-wordmark.png" : "~/Content/images/kyusi-footer-wordmark.png")" alt="Kyusi Museo wordmark" />
             </div>
             <div class="footer-contact">
                 <p><span class="footer-contact-icon" aria-hidden="true">&#9742;</span><a href="tel:+6398726454863" aria-label="Call Kyusi Museo at +63 987 264 54863">+63 987 264 54863</a></p>
