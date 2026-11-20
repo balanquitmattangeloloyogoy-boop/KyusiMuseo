@@ -338,3 +338,52 @@
     color: inherit;
   }
 }
+
+/* Final hover cleanup: preserve the natural document layout. */
+@media (hover: hover) and (pointer: fine) {
+  /* Museum Details explanatory note is part of the LOCATION text, not a card. */
+  .qh-page .qh-detail-note,
+  .qh-page .qh-detail-note:hover,
+  .qh-page .qh-detail-row .qh-detail-note,
+  .qh-page .qh-detail-row .qh-detail-note:hover {
+    display: block;
+    width: auto;
+    margin-left: 0;
+    padding-left: 0;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transform: none !important;
+    translate: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  /* Numeric stats: fixed dividers and stable numbers, no per-cell movement. */
+  .pcmuseum .pc-stats > div,
+  .pcmuseum .pc-stats > div:hover,
+  .qms-page .qms-stats > *,
+  .qms-page .qms-stats > *:hover {
+    transform: none !important;
+    translate: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding-left: 12px;
+    transition: none !important;
+  }
+  .pcmuseum .pc-stats > div:first-child,
+  .pcmuseum .pc-stats > div:first-child:hover {
+    padding-left: 0;
+  }
+  .pcmuseum .pc-stats > div:hover :is(strong,small,span),
+  .qms-page .qms-stats > *:hover :is(strong,small,span) {
+    color: inherit !important;
+    text-shadow: none !important;
+  }
+  .pcmuseum .pc-stats > div:hover strong,
+  .qms-page .qms-stats > *:hover strong {
+    color: #f1dfbd !important;
+  }
+}
