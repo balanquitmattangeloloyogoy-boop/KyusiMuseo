@@ -1288,7 +1288,7 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
 .bm .bm-quiz-dialog .bm-quiz-answer-mark{
     display:grid;place-items:center;flex:0 0 24px;
     min-width:24px;font-size:19px;font-weight:800;line-height:1;
-    margin-right:3px;
+    order:2;margin-left:auto;margin-right:3px;
 }
 .bm .bm-quiz-dialog .bm-quiz-option.is-right .bm-quiz-answer-mark{color:#4ade80}
 .bm .bm-quiz-dialog .bm-quiz-option.is-wrong .bm-quiz-answer-mark{color:#f87171}
