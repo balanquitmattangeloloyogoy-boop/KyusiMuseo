@@ -109,6 +109,7 @@ function contentLines(item){
  }
  return out;
 }
+
 function timeline(main){
  main.append(E("h2","ts-article-heading","HERSTORICAL PHILIPPINE TIMELINE"));
  const tabs=E("div","ts-era-tabs"),section=E("section","ts-era-body");
@@ -116,16 +117,18 @@ function timeline(main){
  section.setAttribute("aria-live","polite");main.append(tabs,section);
  const eras=Array.isArray(data.timeline)?data.timeline:[];
  function select(i){
-  const era=eras[i];section.replaceChildren();section.append(E("h3","",era.title));
-  const list=E("ol","ts-era-events");
-  (era.content||[]).forEach(row=>{if(row.text?.trim())list.append(E("li","",row.text.trim()));});
-  section.append(list);
-  [...tabs.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
+  const era=eras[i],track=E("div","ts-dated-timeline");
+  section.replaceChildren(E("h3","ts-era-title",era.title));
+  (era.content||[]).forEach(row=>{
+   if(!row.text?.trim())return;
+   const event=E("div","ts-dated-milestone");
+   event.append(E("strong","ts-dated-year",row.year||era.title),E("p","ts-dated-description",row.text.trim()));
+   track.append(event);
+  });
+  section.append(track);
+  [...tabs.children].forEach((b,j)=>{b.classList.toggle("is-active",j===i);b.setAttribute("aria-pressed",String(j===i));});
  }
- eras.forEach((era,i)=>{
-  const button=E("button","",era.title);button.type="button";
-  button.addEventListener("click",()=>select(i));tabs.append(button);
- });
+ eras.forEach((era,i)=>{const b=E("button","",era.title);b.type="button";b.addEventListener("click",()=>select(i));tabs.append(b);});
  if(eras.length)select(0);
 }
 // Figma chapter 01-12: numbered pills, centered editorial text and a real photo panel.
@@ -181,45 +184,91 @@ function renderChapterShowcase(parent,rows){
  next.addEventListener("click",()=>select(current+1));
  section.append(top,pills,plate);parent.append(section);select(0);
 }
+
+function secondHeading(row){
+ const n=row.name,t=row.t;
+ return ["Heading","Sub-heading","Title","Chapter Title","Name","Date / Org Header","HONORS & LEGACY","Caption Title","Year","Section Title","T’boli Babaylan","Iraya Mangyan Ritual"].includes(n)
+ || (t.length<95&&n===t&&t===t.toUpperCase());
+}
+function figure(item){
+ if(!hasPhoto(item))return null;
+ const figure=E("figure","ts-exhibit-figure"),photo=E("img","ts-exhibit-inline-photo");
+ photo.loading="lazy";photo.src=img(item);photo.alt=item.title;
+ photo.onerror=()=>figure.remove();
+ figure.append(photo);return figure;
+}
+function narrative(main,rows,item){
+ const wrapper=E("div","ts-second-story"),lead=E("div","ts-exhibit-lead");
+ const intro=E("div","ts-second-story-text"),pic=figure(item);lead.append(intro);if(pic)lead.append(pic);
+ wrapper.append(lead);let current=intro,poem=null;
+ const poetry=new Set(["I doubt and do not understand","What is the intent of the One","Who created this earth doomed to destruction?","There will be changes on this land;","Some people will take possession of it,","Others will inherit it.","This town shall be destroyed,","This province, this kingdom, this island."]);
+ for(const row of rows){
+  const n=row.name,t=row.t;
+  if(n==="Byline"||n==="Pill Label"||/^Read more/.test(t))continue;
+  if(poetry.has(t)){
+   if(!poem){poem=E("blockquote","ts-exhibit-poem");current.append(poem);}
+   poem.append(E("p","",t));continue;
+  }
+  if(["Date Label","Section Label","Eyebrow"].includes(n)||secondHeading(row)){
+   const section=E("section","ts-story-block"),kicker=["Date Label","Section Label","Eyebrow"].includes(n);
+   section.append(E(kicker?"p":"h3",kicker?"ts-content-kicker":"ts-content-heading",t));
+   wrapper.append(section);current=section;continue;
+  }
+  current.append(E("p",/^Photo Credit|Caption/i.test(n)?"ts-source-note":"ts-article-paragraph",t));
+ }
+ main.append(wrapper);
+}
+function melchora(main,rows,item){
+ const feature=E("div","ts-melchora-feature"),chapters=E("div","ts-melchora-chapters");
+ const top=[];let current=null,isHistory=false;
+ const period=new Set(["1896 REVOLUTION","1903–1919","HONORS & LEGACY"]);
+ for(const row of rows){
+  const n=row.name,t=row.t;
+  if(n==="Byline"||n==="Pill Label")continue;
+  if(n==="Section Label"||t==="# Historical Chapters"){isHistory=true;chapters.append(E("p","ts-content-kicker","# Historical Chapters"));current=null;continue;}
+  if(period.has(t)){
+   isHistory=true;current=E("section","ts-melchora-chapter");
+   current.append(E("p","ts-chapter-label",t));chapters.append(current);continue;
+  }
+  if(secondHeading(row)){
+   if(isHistory){
+    if(!current){current=E("section","ts-melchora-chapter");chapters.append(current);}
+   }else{current=E("section","ts-melchora-intro");top.push(current);}
+   current.append(E("h3","ts-content-heading",t));continue;
+  }
+  if(!current){current=E("section","ts-melchora-intro");top.push(current);}
+  current.append(E("p","ts-article-paragraph",t));
+ }
+ if(top[0])feature.append(top[0]);
+ const photo=figure(item);if(photo)feature.append(photo);
+ if(top[1])feature.append(top[1]);
+ top.slice(2).forEach(x=>feature.append(x));
+ main.append(feature,chapters);
+}
 function renderContent(item){
  const body=$("#ts-detail-content");body.replaceChildren();
  const grid=E("div","ts-editorial-grid"),main=E("div","ts-editorial-main");
  grid.append(main);body.append(grid);
  const rows=contentLines(item);
- if(item.floor==="second"&&item.num===1){
-  grid.classList.add("ts-editorial-solo");timeline(main);return;
- }
+ if(item.floor==="second"&&item.num===1){grid.classList.add("ts-editorial-solo");timeline(main);return;}
  if(item.floor==="ground"){
   const chips=E("div","ts-detail-pills");
   rows.filter(x=>x.name==="Pill Label"&&!/GROUND FLOOR|EXHIBIT/i.test(x.t)).forEach(x=>chips.append(E("span","",x.t)));
   if(chips.children.length)main.append(chips);
   const heading=rows.find(x=>x.name==="Sub-heading");
-  main.append(E("h2","ts-article-heading",heading?.t||String(item.num).padStart(2,"0")+" \u2014 Exhibit Overview"));
+  main.append(E("h2","ts-article-heading",heading?.t||String(item.num).padStart(2,"0")+" — Exhibit Overview"));
   rows.filter(x=>/^Paragraph \d+$/.test(x.name)).forEach(x=>main.append(E("p","ts-article-paragraph",x.t)));
-  // Exhibit 04's complete chapter feature is inserted after the two-column overview.
   const values=rows.filter(x=>x.name==="Value");
   if(values.length){
    const aside=E("aside","ts-editorial-facts");aside.setAttribute("aria-label","Exhibit facts");
-   values.forEach((x,i)=>{
-    const part=E("div","ts-fact-row");
-    part.append(E("h4","",groundLabels[item.num-1]?.[i]||""),E("p","",x.t));aside.append(part);
-   });
+   values.forEach((x,i)=>{const part=E("div","ts-fact-row");part.append(E("h4","",groundLabels[item.num-1]?.[i]||""),E("p","",x.t));aside.append(part);});
    grid.append(aside);
   }else grid.classList.add("ts-editorial-solo");
   if(item.num===4)renderChapterShowcase(body,rows);
- }else{
-  grid.classList.add("ts-editorial-solo");
-  for(const row of rows){
-   const n=row.name,t=row.t;
-   if(n==="Byline"||n==="Pill Label"||/^Read more/.test(t))continue;
-   if(["Date Label","Section Label","Eyebrow"].includes(n)){
-    main.append(E("p","ts-content-kicker",t));continue;
-   }
-   const heading=["Heading","Sub-heading","Title","Chapter Title","Name","Date / Org Header","HONORS & LEGACY","Caption Title","Year","Section Title"].includes(n)||
-      (t.length<90&&n===t&&t===t.toUpperCase());
-   main.append(E(heading?"h3":"p",heading?"ts-content-heading":/^Photo Credit|Caption/.test(n)?"ts-source-note":"ts-article-paragraph",t));
-  }
+  return;
  }
+ grid.classList.add("ts-editorial-solo","ts-second-editorial");
+ if(item.num===2)melchora(main,rows,item);else narrative(main,rows,item);
 }
 function render(item){
  active=item;
@@ -241,38 +290,22 @@ function render(item){
  });
  requestAnimationFrame(()=>{
   const b=tabs.querySelector(".is-active");
-  if(b){
-   const rect=b.getBoundingClientRect(),parent=tabs.getBoundingClientRect();
-   if(rect.left<parent.left)tabs.scrollLeft+=rect.left-parent.left-16;
-   else if(rect.right>parent.right)tabs.scrollLeft+=rect.right-parent.right+16;
-  }
+  if(b)tabs.scrollTo({
+   left:Math.max(0,b.offsetLeft-tabs.offsetLeft),
+   behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"
+  });
  });
  renderContent(item);
  $("#ts-detail-back").textContent="\u2190 Back to "+(item.floor==="ground"?"Ground Floor":"Second Floor");
  $("#ts-detail-next").textContent=item.num===floors[item.floor].length?"Back to Museum Overview \u2192":"Next exhibit \u2192";
 }
+
 function open(item,push){
- const isSwitch=!!active;
- const previousY=window.scrollY;
- if(!isSwitch)previousHash=location.hash;
- // The browser clamps scroll as soon as the old article disappears.
- // Preserve enough document height before replacing it so tab/Next
- // navigation keeps the reader at the same position.
- if(isSwitch){
-  detail.style.minHeight=Math.max(window.innerHeight,previousY+window.innerHeight+80)+"px";
- }
- render(item);main.hidden=true;detail.hidden=false;
+ if(!active)previousHash=location.hash;
+ render(item);main.hidden=true;detail.hidden=false;detail.style.minHeight="";
  if(push)history.pushState({ts:true},"","#ts-"+item.floor+"-"+String(item.num).padStart(2,"0"));
- if(isSwitch){
-  // The hero and index are already in the page: preserve the reader's
-  // position when switching tabs, pressing Next, or using arrow keys.
-  requestAnimationFrame(()=>{
-   const limit=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-   window.scrollTo({top:Math.min(previousY,limit),behavior:"instant"});
-  });
- }else{
-  window.scrollTo({top:0,behavior:"instant"});
- }
+ // Never keep previous article height, which made a large blank gap above footer.
+ window.scrollTo({top:0,behavior:"instant"});
 }
 function back(push){
  if(!active)return;
