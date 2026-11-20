@@ -180,6 +180,10 @@
     <Content Include="Scripts\bahay-modernismo.js" />
     <Content Include="Content\images\bahay-modernismo\**\*.*" />
     <Content Include="Views\Museums\TandangSoraWomensMuseum.cshtml" />
+    <Content Include="Content\TandangSora.css" />
+    <Content Include="Scripts\tandang-sora-data.js" />
+    <Content Include="Scripts\tandang-sora.js" />
+    <Content Include="Content\images\tandang-sora\**\*.*" />
     <Content Include="Views\Home\Bibliography.cshtml" />
   </ItemGroup>
   <ItemGroup>

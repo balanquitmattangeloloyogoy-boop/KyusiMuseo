@@ -1,12 +1,142 @@
 @model KyusiMuseo.Models.Museum
 @{
-    ViewBag.Title = Model.Name;
+    ViewBag.Title = "Tandang Sora Women's Museum";
+    var assetRoot = Url.Content("~/Content/images/tandang-sora/");
 }
-<section class="placeholder-page">
-    <p class="eyebrow">@Model.Category</p>
-    <h1>@Model.Name</h1>
-    <p>@Model.Location</p>
-    <img class="museum-placeholder-image" src="@Url.Content(Model.ImageUrl)" alt="@Model.Name" />
-    <p>Content for Tandang Sora Women's Museum will be added here soon.</p>
-    <a class="back-home" href="@Url.Action("Index", "Home")#featured">Back to Museums</a>
-</section>
+<div id="tsw" class="tsw" data-assets="@assetRoot" data-directions="Tandang Sora Women's Museum, Banlat Road, Quezon City, Philippines">
+    <div id="tsw-overview">
+        <section class="tsw-hero" id="tsw-top" aria-labelledby="tsw-page-title">
+            <img class="tsw-hero-photo" src="@Url.Content("~/Content/images/tandang-sora/hero.png")" alt="Exterior of Tandang Sora Women's Museum" />
+            <div class="tsw-hero-shade"></div>
+            <div class="tsw-hero-content tsw-width">
+                <p class="tsw-eyebrow">“The Mother of Revolution”</p>
+                <h1 id="tsw-page-title">TANDANG SORA<br />WOMEN'S MUSEUM</h1>
+                <div class="tsw-hero-facts">
+                    <div><small>LOCATION</small><p>Tandang Sora Women's Museum, Banlat Rd, Quezon City, Metro Manila</p></div>
+                    <div><small>MUSEUM’S OPERATING HOURS</small><p>9:00AM – 5:00PM, Tuesdays to Sundays. Closed every Monday for maintenance and on national holidays.</p></div>
+                    <div><small>ADMISSION FEE/S</small><p>Admission fee is FREE for its visitors.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tsw-intro tsw-width" id="tsw-about" aria-labelledby="tsw-history-heading">
+            <div class="tsw-story">
+                <p class="tsw-eyebrow">01 — MUSEUM OVERVIEW</p>
+                <h2 id="tsw-history-heading">Women as Major Participants in History</h2>
+                <div class="tsw-story-copy" id="tsw-intro-copy"></div>
+            </div>
+            <aside class="tsw-information">
+                <p class="tsw-eyebrow">MUSEUM OVERVIEW</p>
+                <h2>Tandang Sora Women's Museum</h2>
+                <p class="tsw-subtitle">Melchora Aquino-Ramos (January 6, 1812–February 19, 1919)</p>
+                <dl class="tsw-visit-facts">
+                    <dt>Location</dt><dd>Tandang Sora Women's Museum, Banlat Rd, Quezon City, Metro Manila</dd>
+                    <dt>Operating Hours</dt><dd>9:00AM – 5:00PM, Tuesdays to Sundays. Closed every Monday for maintenance and on national holidays.</dd>
+                    <dt>Admission Fee</dt><dd>Free (Public entrance is free of charge).</dd>
+                </dl>
+                <a class="tsw-directions tsw-button" target="_blank" rel="noopener noreferrer"
+                   href="https://www.google.com/maps/search/?api=1&amp;query=Tandang+Sora+Women%27s+Museum+Banlat+Road+Quezon+City">↗ Get directions</a>
+                <div class="tsw-vision"><h3>Vision &amp; Legacy</h3><p id="tsw-vision-text"></p></div>
+            </aside>
+            <aside class="tsw-mother-card">
+                <p class="tsw-eyebrow">THE MOTHER OF THE REVOLUTION</p>
+                <p id="tsw-legacy-text"></p>
+            </aside>
+        </section>
+
+        <section class="tsw-floor" id="tsw-ground" aria-labelledby="tsw-ground-heading">
+            <div class="tsw-width">
+                <div class="tsw-floor-heading">
+                    <div><p class="tsw-eyebrow">01</p><h2 id="tsw-ground-heading">GROUND FLOOR</h2></div>
+                    <div class="tsw-floor-controls">
+                        <output id="tsw-ground-position" aria-live="polite">01 / 04</output>
+                        <button type="button" class="tsw-circle-arrow" data-floor="ground" data-direction="-1" aria-label="Scroll ground-floor exhibits left">‹</button>
+                        <button type="button" class="tsw-circle-arrow" data-floor="ground" data-direction="1" aria-label="Scroll ground-floor exhibits right">›</button>
+                    </div>
+                </div>
+                <div class="tsw-card-track" id="tsw-ground-track" aria-label="Ground-floor exhibits" tabindex="0"></div>
+            </div>
+        </section>
+
+        <section class="tsw-floor" id="tsw-second" aria-labelledby="tsw-second-heading">
+            <div class="tsw-width">
+                <div class="tsw-floor-heading">
+                    <div><p class="tsw-eyebrow">02</p><h2 id="tsw-second-heading">SECOND FLOOR</h2></div>
+                    <div class="tsw-floor-controls">
+                        <output id="tsw-second-position" aria-live="polite">01 / 24</output>
+                        <button type="button" class="tsw-circle-arrow" data-floor="second" data-direction="-1" aria-label="Scroll second-floor exhibits left">‹</button>
+                        <button type="button" class="tsw-circle-arrow" data-floor="second" data-direction="1" aria-label="Scroll second-floor exhibits right">›</button>
+                    </div>
+                </div>
+                <div class="tsw-card-track" id="tsw-second-track" aria-label="Second-floor exhibits" tabindex="0"></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tsw-detail" id="tsw-detail" hidden>
+        <section class="tsw-detail-hero" aria-labelledby="tsw-detail-title">
+            <img id="tsw-detail-image" alt="" hidden />
+            <div class="tsw-detail-scrim"></div>
+            <div class="tsw-detail-hero-content tsw-width">
+                <p class="tsw-eyebrow" id="tsw-detail-counter"></p>
+                <h1 id="tsw-detail-title"></h1>
+                <p id="tsw-detail-subtitle" class="tsw-detail-subtitle"></p>
+            </div>
+        </section>
+        <nav class="tsw-room-tabs" aria-label="Exhibits on the selected floor">
+            <div class="tsw-width tsw-room-tabs-inner" id="tsw-room-tabs"></div>
+        </nav>
+        <div class="tsw-width tsw-detail-content">
+            <div class="tsw-detail-layout">
+                <div class="tsw-article" id="tsw-detail-article"></div>
+                <aside class="tsw-detail-aside">
+                    <p class="tsw-eyebrow">EXPLORE THE MUSEUM</p>
+                    <h3 id="tsw-detail-aside-heading"></h3>
+                    <p id="tsw-detail-aside-copy"></p>
+                    <button id="tsw-back-side" type="button" class="tsw-outline">← Back to floor</button>
+                </aside>
+            </div>
+        </div>
+        <div class="tsw-detail-navigation"><div class="tsw-width tsw-detail-navigation-inner">
+            <button type="button" id="tsw-detail-back" class="tsw-outline">← Back to floor</button>
+            <button type="button" id="tsw-detail-prev" class="tsw-outline">← Previous exhibit</button>
+            <button type="button" id="tsw-detail-next" class="tsw-button">Next exhibit →</button>
+        </div></div>
+    </div>
+
+    <div class="tsw-passport-controls" aria-label="Museum quiz and passport">
+        <button id="tsw-passport-open" type="button" class="tsw-passport-pill">▣ <span>E-QC Passport</span><span class="tsw-passport-bar" aria-hidden="true"><i id="tsw-passport-bar-fill"></i></span><strong id="tsw-passport-count">0/5</strong></button>
+        <button id="tsw-quiz-open" type="button" class="tsw-passport-pill">✧ <span>Take Quiz</span></button>
+    </div>
+
+    <dialog id="tsw-quiz-dialog" class="tsw-dialog tsw-quiz-dialog" aria-labelledby="tsw-quiz-heading">
+        <div class="tsw-dialog-inner">
+            <button type="button" class="tsw-close" data-close-dialog aria-label="Close quiz">×</button>
+            <p class="tsw-eyebrow">QUICK QUIZ · EARN AN E-QC STAMP</p>
+            <h2 id="tsw-quiz-heading" class="tsw-sr-only">Tandang Sora Women's Museum Quiz</h2>
+            <form id="tsw-quiz-form">
+                <div id="tsw-question"></div>
+                <p id="tsw-quiz-message" role="status" aria-live="polite"></p>
+                <div class="tsw-quiz-actions"><span id="tsw-quiz-progress">QUESTION 1 OF 5</span>
+                    <button type="submit" id="tsw-quiz-next" class="tsw-button">Next →</button>
+                    <button type="button" id="tsw-quiz-retake" class="tsw-outline" hidden>Retake Quiz</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="tsw-passport-dialog" class="tsw-dialog tsw-passport-dialog" aria-labelledby="tsw-passport-heading">
+        <div class="tsw-dialog-inner">
+            <button type="button" class="tsw-close" data-close-dialog aria-label="Close passport">×</button>
+            <h2 id="tsw-passport-heading">Your E-QC Passport</h2>
+            <p>Complete each museum's quick quiz to collect all 5 Quezon City heritage stamps.</p>
+            <div class="tsw-stamp-grid" id="tsw-stamp-grid" role="list" aria-label="Museum stamps"></div>
+            <div class="tsw-passport-bottom"><strong id="tsw-passport-total">0 of 5 stamps collected</strong><button type="button" id="tsw-passport-explore" class="tsw-button">Keep exploring</button></div>
+        </div>
+    </dialog>
+</div>
+<link rel="stylesheet" href="@Url.Content("~/Content/TandangSora.css")?v=tsw-20261120-1" />
+@section scripts {
+    <script src="@Url.Content("~/Scripts/tandang-sora-data.js")?v=tsw-20261120-1"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora.js")?v=tsw-20261120-1"></script>
+}
