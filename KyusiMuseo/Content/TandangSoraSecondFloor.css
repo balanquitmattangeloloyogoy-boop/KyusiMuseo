@@ -129,3 +129,139 @@
  .ts.ts-second-page .ts-f2-portrait-name{font-size:16px}
  .ts.ts-second-page .ts-f2-portrait-card{aspect-ratio:3/5}
 }
+
+
+/* Exhibit 02 · MELCHORA AQUINO
+   Exact editorial layout from Figma 279:537 (1280px canvas):
+   text starts at x=80; columns 296/296 with an unused 464px right slot;
+   divider at x=80; 3 full-width 1120px cards with 16px radius. */
+.ts.ts-second-page .ts-editorial-grid.ts-editorial-solo:has(.ts-melchora-feature) {
+    display:block;
+    box-sizing:border-box;
+    width:min(1120px,100%);
+    max-width:none;
+    margin-inline:0;
+    text-align:left;
+}
+.ts.ts-second-page .ts-melchora-feature {
+    display:grid;
+    grid-template-columns:minmax(0,296fr) minmax(0,296fr) minmax(0,464fr);
+    align-items:start;
+    gap:32px;
+    width:100%;
+    min-height:348px;
+    margin:0 0 56px;
+}
+.ts.ts-second-page .ts-melchora-intro {
+    min-width:0;
+    padding:0;
+    margin:0;
+}
+.ts.ts-second-page .ts-melchora-feature .ts-melchora-intro .ts-content-heading {
+    font:700 28px/1.28 "Playfair Display",Georgia,serif;
+    color:#f3e5c8;
+    margin:0 0 16px;
+    text-align:left;
+}
+.ts.ts-second-page .ts-melchora-feature .ts-article-paragraph {
+    font:700 15px/1.65 "Inter",Arial,sans-serif;
+    color:#e2dad1;
+    margin:0;
+    text-align:left;
+    white-space:normal;
+}
+.ts.ts-second-page .ts-melchora-divider {
+    display:flex;
+    align-items:center;
+    gap:20px;
+    width:100%;
+    margin:0 0 56px;
+    text-align:left;
+}
+.ts.ts-second-page .ts-melchora-divider-label {
+    flex:0 0 auto;
+    font:600 12px/16px "Inter",Arial,sans-serif;
+    letter-spacing:.12em;
+    color:#e6c587;
+}
+.ts.ts-second-page .ts-melchora-divider-rule {
+    flex:1 1 auto;
+    height:1px;
+    background:#2a251e;
+}
+.ts.ts-second-page .ts-melchora-chapters {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:24px;
+    width:100%;
+    margin:0;
+    padding:0;
+    border:0;
+}
+.ts.ts-second-page .ts-melchora-chapters .ts-melchora-chapter,
+.ts.ts-second-page .ts-melchora-chapters .ts-melchora-chapter:last-child {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+    box-sizing:border-box;
+    grid-column:auto;
+    width:100%;
+    min-width:0;
+    margin:0;
+    padding:20px;
+    border:1px solid #2a251e;
+    border-radius:16px;
+    background:#181614;
+    text-align:left;
+}
+.ts.ts-second-page .ts-melchora-chapters .ts-chapter-label {
+    display:inline-flex;
+    align-items:center;
+    min-height:32px;
+    box-sizing:border-box;
+    padding:7px 14px;
+    margin:0;
+    border:1px solid #2a251e;
+    border-radius:999px;
+    color:#e6c587;
+    font:600 11px/16px "Inter",Arial,sans-serif;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+}
+.ts.ts-second-page .ts-melchora-chapters .ts-content-heading {
+    width:100%;
+    margin:0;
+    font:700 24px/32px "Playfair Display",Georgia,serif;
+    color:#f3e5c8;
+    text-align:left;
+}
+.ts.ts-second-page .ts-melchora-chapters .ts-article-paragraph {
+    width:100%;
+    margin:0;
+    color:#e2dad1;
+    font:700 15px/1.65 "Inter",Arial,sans-serif;
+    text-align:left;
+    white-space:normal;
+}
+@media(max-width:980px) {
+    .ts.ts-second-page .ts-melchora-feature {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        min-height:0;
+        gap:clamp(22px,4vw,36px);
+        margin-bottom:44px;
+    }
+    .ts.ts-second-page .ts-melchora-divider {margin-bottom:36px}
+}
+@media(max-width:700px) {
+    .ts.ts-second-page .ts-melchora-feature {
+        grid-template-columns:minmax(0,1fr);
+        gap:28px;
+        margin-bottom:36px;
+    }
+    .ts.ts-second-page .ts-melchora-feature .ts-melchora-intro .ts-content-heading {font-size:25px}
+    .ts.ts-second-page .ts-melchora-chapters .ts-melchora-chapter {padding:18px;border-radius:13px}
+    .ts.ts-second-page .ts-melchora-chapters .ts-content-heading {font-size:22px;line-height:1.3}
+    .ts.ts-second-page .ts-melchora-chapters .ts-article-paragraph {font-size:14px;line-height:1.65}
+}
