@@ -784,3 +784,12 @@ body.ts-page{max-width:100%;overflow-x:clip}
  .ts .ts-figma-picture img{max-height:430px}
  .ts .ts-figma-gallery-grid{gap:25px}
 }
+
+
+/* Figma source typography: Playfair headings / Inter exhibit body. */
+.ts .ts-article-heading,.ts .ts-era-title,.ts .ts-content-heading,
+.ts .ts-chapter-heading h2,.ts .ts-chapter-title,
+.ts .ts-melchora-chapter h3,.ts .ts-exhibit-poem{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+.ts .ts-editorial-main .ts-article-paragraph,.ts .ts-dated-description,
+.ts .ts-editorial-facts .ts-fact-row p,.ts .ts-figma-picture figcaption,
+.ts .ts-content-kicker{font-family:"Inter",Arial,Helvetica,sans-serif}
