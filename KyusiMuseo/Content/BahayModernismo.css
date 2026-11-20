@@ -1263,3 +1263,66 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
     object-position: center top;
   }
 }
+
+
+/* 2026-11-21 — Master-branch quiz behavior in Bahay Modernismo.
+   Only the quiz dialog is affected; museum exhibits and passport keep
+   their existing distinct visual design. */
+.bm .bm-quiz-dialog [hidden]{display:none!important}
+.bm .bm-quiz-dialog .bm-quiz-option{position:relative}
+.bm .bm-quiz-dialog .bm-quiz-option-text{display:block;min-width:0;flex:1}
+.bm .bm-quiz-dialog .bm-quiz-option.is-right,
+.bm .bm-quiz-dialog .bm-quiz-option.is-right:has(input:checked){
+    background:#1f4e3d;border-color:#4ade80;color:#f8f9f3;
+    cursor:default;opacity:1;
+}
+.bm .bm-quiz-dialog .bm-quiz-option.is-wrong,
+.bm .bm-quiz-dialog .bm-quiz-option.is-wrong:has(input:checked){
+    background:#4c1d24;border-color:#f87171;color:#fff0f0;
+    cursor:default;opacity:1;
+}
+.bm .bm-quiz-dialog .bm-quiz-option.is-muted,
+.bm .bm-quiz-dialog .bm-quiz-option.is-muted:has(input:checked){
+    background:#201d19;opacity:.55;cursor:default;
+}
+.bm .bm-quiz-dialog .bm-quiz-answer-mark{
+    display:grid;place-items:center;flex:0 0 24px;
+    min-width:24px;font-size:19px;font-weight:800;line-height:1;
+    margin-right:3px;
+}
+.bm .bm-quiz-dialog .bm-quiz-option.is-right .bm-quiz-answer-mark{color:#4ade80}
+.bm .bm-quiz-dialog .bm-quiz-option.is-wrong .bm-quiz-answer-mark{color:#f87171}
+.bm .bm-quiz-dialog .bm-quiz-result.is-right{color:#4ade80}
+.bm .bm-quiz-dialog .bm-quiz-result.is-wrong{color:#fca5a5}
+.bm .bm-quiz-dialog .bm-quiz-primary:disabled{
+    background:transparent;color:var(--bm-gold);opacity:.36;
+    cursor:not-allowed;
+}
+.bm .bm-quiz-dialog .bm-quiz-earned{padding-top:14px}
+.bm .bm-quiz-dialog .bm-quiz-earned-title,
+.bm .bm-quiz-dialog .bm-quiz-finished-title{
+    color:#f4e6c9;font:700 clamp(24px,3vw,30px)/1.3 Georgia,serif;
+    margin:0 36px 18px 0;
+}
+.bm .bm-quiz-dialog .bm-quiz-earned-description,
+.bm .bm-quiz-dialog .bm-quiz-finished-description{
+    color:#e3d7c6;font-size:15px;font-weight:400;
+    line-height:1.65;margin:0 0 16px;
+}
+.bm .bm-quiz-dialog .bm-quiz-earned-actions{
+    display:flex;align-items:center;justify-content:flex-start;
+    flex-wrap:wrap;gap:12px;margin-top:24px;
+}
+.bm .bm-quiz-dialog .bm-quiz-finished{padding:12px 0}
+.bm .bm-quiz-dialog .bm-quiz-score{
+    color:var(--bm-gold);font-size:20px;line-height:1.5;
+    font-weight:700;margin:0 0 18px;
+}
+.bm .bm-quiz-dialog.is-complete .bm-quiz-shell,
+.bm .bm-quiz-dialog.is-earned .bm-quiz-shell{min-height:0}
+.bm .bm-quiz-dialog.is-complete .bm-quiz-result{margin:0}
+@media(max-width:600px){
+    .bm .bm-quiz-dialog .bm-quiz-earned-actions{flex-direction:column;align-items:stretch}
+    .bm .bm-quiz-dialog .bm-quiz-earned-actions button{width:100%;white-space:normal}
+    .bm .bm-quiz-dialog .bm-quiz-earned-description{font-size:14px}
+}
