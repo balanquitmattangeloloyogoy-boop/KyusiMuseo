@@ -354,3 +354,86 @@ body.ts-page{max-width:100%;overflow-x:clip}
  .ts .ts-art-label{font-size:9px}
  .ts .ts-exhibit-card .ts-card-title{font-size:18px}
 }
+
+/* Women’s Museum desktop layout: use available space without modifying Site.css. */
+.ts{
+  --ts-page-width:1680px;
+  --ts-page-gutter:clamp(22px,6.4vw,130px);
+  width:100%;max-width:none;overflow-x:clip;
+}
+.ts .ts-inner{
+  width:min(var(--ts-page-width),calc(100% - (2 * var(--ts-page-gutter))));
+  max-width:none;margin-inline:auto;
+}
+.ts .ts-hero-copy,.ts .ts-story,.ts .ts-overview-aside,
+.ts .ts-floor>.ts-inner,.ts .ts-detail-body{text-align:left}
+.ts .ts-hero-copy{padding-bottom:clamp(44px,7vh,84px)}
+.ts .ts-hero h1{max-width:1100px}
+.ts .ts-hero-facts{max-width:1200px}
+.ts .ts-overview{
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  align-items:start;gap:clamp(32px,4vw,78px);
+  padding-top:clamp(42px,5.5vw,78px);
+  padding-bottom:clamp(46px,5.3vw,76px);
+}
+.ts .ts-story h2{padding:14px 0 20px}
+.ts .ts-story-list p{padding-top:18px;padding-bottom:18px}
+.ts .ts-story-list p::before{top:29px}
+.ts .ts-overview-aside{gap:16px}
+.ts .ts-overview-card{padding:clamp(24px,2.2vw,35px)}
+.ts .ts-overview-card h2{margin:11px 0 5px}
+.ts .ts-details{gap:13px;margin:18px 0 17px;padding-top:16px}
+.ts .ts-details div{grid-template-columns:130px minmax(0,1fr)}
+.ts .ts-vision{margin-top:18px;padding-top:15px}
+.ts .ts-vision h3{margin-bottom:8px}
+.ts .ts-legacy-card{padding:18px 24px}
+.ts .ts-floor{padding:clamp(46px,5vw,76px) 0 clamp(55px,5vw,83px)}
+.ts .ts-floor-head{margin-bottom:26px}
+.ts .ts-card-scroll{gap:18px;scroll-padding-inline:1px}
+.ts .ts-exhibit-card{
+  flex:0 0 max(270px,calc((100% - 54px) / 4));
+  height:clamp(215px,15vw,255px);
+  min-width:0;cursor:pointer;
+}
+.ts .ts-exhibit-card img,.ts .ts-exhibit-card .ts-exhibit-art,
+.ts .ts-exhibit-card .ts-card-shade{pointer-events:none}
+.ts .ts-exhibit-card.is-selected{border-color:#e7c48c}
+.ts .ts-exhibit-card.is-selected .ts-card-arrow{background:#e7c48c;color:#24170c}
+.ts .ts-exhibit-card:focus-visible{outline:2px solid #e7c48c;outline-offset:3px}
+.ts .ts-floor-controls button:not(:disabled){cursor:pointer;pointer-events:auto}
+.ts .ts-floating-actions{z-index:1000;pointer-events:none}
+.ts .ts-floating-actions .ts-float-button{pointer-events:auto;position:relative;z-index:1;cursor:pointer}
+.ts .ts-detail-title{width:min(var(--ts-page-width),calc(100% - (2 * var(--ts-page-gutter))))}
+.ts .ts-detail-index{
+  padding-left:max(var(--ts-page-gutter),calc((100vw - var(--ts-page-width))/2));
+  padding-right:max(var(--ts-page-gutter),calc((100vw - var(--ts-page-width))/2));
+}
+.ts .ts-detail-body{width:min(var(--ts-page-width),calc(100% - (2 * var(--ts-page-gutter))))}
+.ts .ts-editorial-grid{grid-template-columns:minmax(0,1.4fr) minmax(265px,.85fr)}
+.ts .ts-editorial-main{max-width:900px}
+.ts .ts-editorial-solo .ts-editorial-main{max-width:1040px}
+.ts .ts-dialog[open]{z-index:1500}
+@media(max-width:1000px){
+ .ts{--ts-page-gutter:clamp(22px,4vw,50px)}
+ .ts .ts-overview{grid-template-columns:minmax(0,1fr);gap:30px}
+ .ts .ts-overview-card{max-width:none}
+ .ts .ts-hero-facts{max-width:100%}
+ .ts .ts-exhibit-card{flex-basis:clamp(285px,40vw,390px)}
+ .ts .ts-editorial-grid{grid-template-columns:minmax(0,1fr)}
+ .ts .ts-editorial-main,.ts .ts-editorial-solo .ts-editorial-main{max-width:none}
+}
+@media(max-width:600px){
+ .ts{--ts-page-gutter:18px}
+ .ts .ts-inner,.ts .ts-detail-title,.ts .ts-detail-body{width:calc(100% - 36px)}
+ .ts .ts-overview{padding-top:35px;padding-bottom:48px}
+ .ts .ts-story-list p{padding-top:17px;padding-bottom:17px}
+ .ts .ts-story-list p::before{top:25px}
+ .ts .ts-floor{padding-top:44px;padding-bottom:54px}
+ .ts .ts-exhibit-card{flex:0 0 min(82vw,340px);height:213px}
+ .ts .ts-floor-controls{gap:6px}
+ .ts .ts-floor-head{gap:12px}
+ .ts .ts-floor-head h2{font-size:clamp(26px,7vw,34px)}
+ .ts .ts-floor-controls button{min-width:35px;min-height:35px}
+ .ts .ts-floating-actions{z-index:1000}
+ .ts .ts-dialog[open]{max-height:calc(100dvh - 20px)}
+}
