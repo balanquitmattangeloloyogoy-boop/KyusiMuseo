@@ -127,6 +127,71 @@ function timeline(main){
  });
  if(eras.length)select(0);
 }
+// The Figma file's imported content contains chapter 01 of 12. Keep that
+// copy exact. The other 11 designs have not been imported as text/images;
+// show numbered slots rather than fabricating titles or artwork.
+function renderChapterShowcase(parent,rows){
+ const chapter=rows.find(x=>x.name==="Chapter Title");
+ if(!chapter)return;
+ const description=rows.find(x=>x.name==="Chapter Paragraph");
+ const section=E("section","ts-chapter-showcase");
+ section.id="ts-chapter-showcase";
+ section.setAttribute("aria-label","Alma Karlin's world journey chapter showcase");
+ const top=E("div","ts-chapter-head");
+ const heading=E("div","ts-chapter-heading");
+ heading.append(
+  E("p","ts-kicker",rows.find(x=>x.name==="Eyebrow")?.t||"ALMA KARLIN'S WORLD JOURNEY"),
+  E("h2","",rows.find(x=>x.name==="Heading")?.t||"Chapters of Her Odyssey")
+ );
+ const ctrls=E("div","ts-chapter-controls");
+ const count=E("span","ts-chapter-count","01 / 12");
+ const previous=E("button","ts-chapter-arrow","\u2190"),next=E("button","ts-chapter-arrow","\u2192");
+ previous.type="button";next.type="button";
+ previous.setAttribute("aria-label","Previous chapter");
+ next.setAttribute("aria-label","Next chapter");
+ ctrls.append(count,previous,next);top.append(heading,ctrls);
+ const spotlight=E("article","ts-chapter-spotlight");
+ const index=E("p","ts-chapter-index","CHAPTER 01 / 12");
+ const title=E("h3","ts-chapter-title",chapter.t);
+ const content=E("p","ts-chapter-copy",description?.t||"");
+ spotlight.append(index,title,content);
+ const rail=E("div","ts-chapter-rail");
+ rail.setAttribute("aria-label","Chapter thumbnails");
+ rail.setAttribute("role","group");
+ const cards=[];
+ let current=0;
+ for(let n=0;n<12;n++){
+  const button=E("button","ts-chapter-thumb");
+  button.type="button";
+  button.append(E("span","ts-chapter-thumb-index",String(n+1).padStart(2,"0")+" / 12"),
+                E("span","ts-chapter-thumb-title",n===0?chapter.t:"Chapter "+String(n+1).padStart(2,"0")));
+  button.setAttribute("aria-label","Show chapter "+(n+1)+" of 12");
+  button.addEventListener("click",()=>select(n));
+  rail.append(button);cards.push(button);
+ }
+ function select(n){
+  current=Math.max(0,Math.min(11,n));
+  count.textContent=String(current+1).padStart(2,"0")+" / 12";
+  index.textContent="CHAPTER "+String(current+1).padStart(2,"0")+" / 12";
+  title.textContent=current===0?chapter.t:"Chapter "+String(current+1).padStart(2,"0");
+  content.textContent=current===0?(description?.t||""):
+    "This chapter's original Figma text and image have not been included in the imported exhibit files.";
+  spotlight.classList.toggle("ts-chapter-unavailable",current!==0);
+  previous.disabled=current===0;next.disabled=current===11;
+  cards.forEach((button,i)=>{
+   button.classList.toggle("is-active",i===current);
+   button.setAttribute("aria-pressed",String(i===current));
+  });
+  // Keep the selected thumbnail visible without moving the whole page.
+  const button=cards[current];
+  if(button&&rail.scrollTo){
+   rail.scrollTo({left:Math.max(0,button.offsetLeft-cards[0].offsetLeft-rail.clientWidth/3),behavior:"smooth"});
+  }
+ }
+ previous.addEventListener("click",()=>select(current-1));
+ next.addEventListener("click",()=>select(current+1));
+ section.append(top,spotlight,rail);parent.append(section);select(0);
+}
 function renderContent(item){
  const body=$("#ts-detail-content");body.replaceChildren();
  const grid=E("div","ts-editorial-grid"),main=E("div","ts-editorial-main");
@@ -142,13 +207,7 @@ function renderContent(item){
   const heading=rows.find(x=>x.name==="Sub-heading");
   main.append(E("h2","ts-article-heading",heading?.t||String(item.num).padStart(2,"0")+" \u2014 Exhibit Overview"));
   rows.filter(x=>/^Paragraph \d+$/.test(x.name)).forEach(x=>main.append(E("p","ts-article-paragraph",x.t)));
-  const chapter=rows.find(x=>x.name==="Chapter Title");
-  if(chapter){
-    const section=E("section","ts-chapter");
-    section.append(E("p","ts-kicker","CHAPTER SHOWCASE"),E("h3","",chapter.t));
-    const copy=rows.find(x=>x.name==="Chapter Paragraph");
-    if(copy)section.append(E("p","",copy.t));main.append(section);
-  }
+  // Exhibit 04's complete chapter feature is inserted after the two-column overview.
   const values=rows.filter(x=>x.name==="Value");
   if(values.length){
    const aside=E("aside","ts-editorial-facts");aside.setAttribute("aria-label","Exhibit facts");
@@ -158,6 +217,7 @@ function renderContent(item){
    });
    grid.append(aside);
   }else grid.classList.add("ts-editorial-solo");
+  if(item.num===4)renderChapterShowcase(body,rows);
  }else{
   grid.classList.add("ts-editorial-solo");
   for(const row of rows){
@@ -203,13 +263,26 @@ function render(item){
  $("#ts-detail-next").textContent=item.num===floors[item.floor].length?"Back to Museum Overview \u2192":"Next exhibit \u2192";
 }
 function open(item,push){
- if(!active)previousHash=location.hash;
+ const isSwitch=!!active;
+ const previousY=window.scrollY;
+ if(!isSwitch)previousHash=location.hash;
  render(item);main.hidden=true;detail.hidden=false;
  if(push)history.pushState({ts:true},"","#ts-"+item.floor+"-"+String(item.num).padStart(2,"0"));
- window.scrollTo(0,0);
+ if(isSwitch){
+  // The hero and index are already in the page: preserve the reader's
+  // position when switching tabs, pressing Next, or using arrow keys.
+  requestAnimationFrame(()=>{
+   const limit=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+   window.scrollTo({top:Math.min(previousY,limit),behavior:"instant"});
+  });
+ }else{
+  window.scrollTo({top:0,behavior:"instant"});
+ }
 }
 function back(push){
- if(!active)return;const floor=active.floor;active=null;detail.hidden=true;main.hidden=false;
+ if(!active)return;
+ const floor=active.floor;
+ active=null;detail.hidden=true;main.hidden=false;
  if(push)history.pushState({tsMain:true},"",previousHash||"#ts-"+floor);
  requestAnimationFrame(()=>$("#ts-"+floor).scrollIntoView({block:"start"}));
 }
