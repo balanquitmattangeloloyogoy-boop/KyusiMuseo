@@ -363,7 +363,7 @@ document.addEventListener("keydown",e=>{
  if(!active){
   if(direction&&(!e.target.closest("a,button")||e.target.closest("[data-floor-nav]"))){
    e.preventDefault();moveFloor(currentFloor,direction);
-  }else if(e.key==="Enter"&&!e.target.closest("a,button,summary")){
+  }else if(e.key==="Enter"&&(!e.target.closest("a,button,summary")||e.target.closest("[data-floor-nav]"))){
    e.preventDefault();open(floors[currentFloor][floorIndex[currentFloor]],true);
   }
   return;
