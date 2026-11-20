@@ -266,6 +266,12 @@ function open(item,push){
  const isSwitch=!!active;
  const previousY=window.scrollY;
  if(!isSwitch)previousHash=location.hash;
+ // The browser clamps scroll as soon as the old article disappears.
+ // Preserve enough document height before replacing it so tab/Next
+ // navigation keeps the reader at the same position.
+ if(isSwitch){
+  detail.style.minHeight=Math.max(window.innerHeight,previousY+window.innerHeight+80)+"px";
+ }
  render(item);main.hidden=true;detail.hidden=false;
  if(push)history.pushState({ts:true},"","#ts-"+item.floor+"-"+String(item.num).padStart(2,"0"));
  if(isSwitch){
@@ -282,7 +288,7 @@ function open(item,push){
 function back(push){
  if(!active)return;
  const floor=active.floor;
- active=null;detail.hidden=true;main.hidden=false;
+ active=null;detail.hidden=true;detail.style.minHeight="";main.hidden=false;
  if(push)history.pushState({tsMain:true},"",previousHash||"#ts-"+floor);
  requestAnimationFrame(()=>$("#ts-"+floor).scrollIntoView({block:"start"}));
 }
