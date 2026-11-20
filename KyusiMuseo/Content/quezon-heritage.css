@@ -1617,3 +1617,55 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
     animation: qhEthicsSlideDown .52s cubic-bezier(.22,.7,.2,1) both !important;
   }
 }
+
+/* Lower-floor museum interactions: restrained gold accents without boxed halos. */
+@media (hover: hover) and (pointer: fine) {
+  .qh-detail-page .qh-lower-exhibits .qh-exhibit-reveal h2,
+  .qh-detail-page .qh-lower-exhibits .qh-exhibit-reveal .qh-gold-rule {
+    transition: color .28s ease, border-color .28s ease, background-color .28s ease;
+  }
+  .qh-detail-page .qh-lower-exhibits .qh-exhibit-reveal:hover h2 {
+    color: #f0d19c;
+  }
+  .qh-detail-page .qh-lower-exhibits .qh-exhibit-reveal:hover .qh-gold-rule {
+    background-color: #f4d9a9;
+  }
+  .qh-detail-page .qh-lower-exhibits .qh-exhibit-reveal {
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  .qh-detail-page .qh-aurora-feature .qh-aurora-art {
+    overflow: hidden;
+    border-radius: 14px;
+    isolation: isolate;
+  }
+  .qh-detail-page .qh-aurora-feature .qh-aurora-portrait {
+    display: block;
+    transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .55s ease !important;
+    transform-origin: center;
+  }
+  .qh-detail-page .qh-aurora-feature .qh-aurora-art:hover .qh-aurora-portrait,
+  .qh-detail-page .qh-aurora-feature:hover .qh-aurora-portrait {
+    transform: scale(1.045) !important;
+    filter: brightness(1.08) contrast(1.04) !important;
+  }
+  .qh-detail-page .qh-lower-exhibits .qh-house-photo,
+  .qh-detail-page .qh-lower-exhibits .qh-exhibit-photo {
+    transition: filter .35s ease !important;
+  }
+  .qh-detail-page .qh-lower-exhibits .qh-house-photo:hover,
+  .qh-detail-page .qh-lower-exhibits .qh-exhibit-photo:hover {
+    filter: brightness(1.12) !important;
+  }
+  .qh-detail-page .qh-ethics-section .qh-ethics-item.qh-ethics-active:hover {
+    box-shadow: none !important;
+    border-color: #c4a06b;
+    background-color: #251e17;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qh-detail-page .qh-aurora-feature .qh-aurora-portrait {
+    transform: none !important;
+    transition: none !important;
+  }
+}
