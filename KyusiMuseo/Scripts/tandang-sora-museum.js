@@ -8,10 +8,11 @@ const E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=
 const images=root.dataset.images,ground=data.exhibits.filter(x=>x.floor==="ground"),second=data.exhibits.filter(x=>x.floor==="second"),floors={ground,second};
 const main=$("#ts-main"),detail=$("#ts-detail");
 let active=null,previousHash="",pageY=null;
-// Image files numbered 05-09 were imported without leading zeros. The
-// 01 timeline thumbnail and 10-24 files in this branch are placeholder
-// images, so they must never be presented as exhibit photographs.
-const hasPhoto=x=>x.floor==="ground"||(x.floor==="second"&&x.num>=2&&x.num<=9);
+// Some second-floor images use unpadded names (05-09). The Figma source
+// has no real photo for 01, 10, 16, 18 or 21, so keep an intentional art
+// treatment instead of rendering placeholder files or fabricated images.
+const secondWithFigmaPhotos=new Set([2,3,4,5,6,7,8,9,11,12,13,14,15,17,19,20,22,23,24]);
+const hasPhoto=x=>x.floor==="ground"||(x.floor==="second"&&secondWithFigmaPhotos.has(x.num));
 const img=x=>images+(x.floor==="second"&&x.num>=5&&x.num<=9?"second-"+x.num+".png":x.image);
 function exhibitArt(item){
  const art=E("span","ts-exhibit-art");
