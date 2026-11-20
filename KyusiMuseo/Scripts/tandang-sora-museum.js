@@ -297,7 +297,7 @@ function render(item){
  });
  renderContent(item);
  $("#ts-detail-back").textContent="\u2190 Back to "+(item.floor==="ground"?"Ground Floor":"Second Floor");
- $("#ts-detail-next").textContent=item.num===floors[item.floor].length?"Back to Museum Overview \u2192":"Next exhibit \u2192";
+ $("#ts-detail-next").textContent=item.num===floors[item.floor].length?"Back to "+(item.floor==="ground"?"Ground Floor":"Second Floor")+" →":"Next exhibit →";
 }
 
 function open(item,push){
