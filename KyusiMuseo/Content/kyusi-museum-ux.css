@@ -81,18 +81,18 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   /* Exhibit and information cards on museum landing pages */
   :where(.pcmuseum,.qms-page,.qh-page) :where(
-    .pc-paper-card,.pc-dark-card,.pc-stats > div,
-    .qms-facts > div,.qms-gallery-card,
-    .qh-hero-facts > div,.qh-aurora-feature
+    .pc-paper-card,.pc-dark-card,
+    .qms-gallery-card,
+    .qh-aurora-feature
   ) {
     transition: transform .35s cubic-bezier(.2,.8,.2,1),
                 box-shadow .35s ease, border-color .35s ease,
                 filter .35s ease;
   }
   :where(.pcmuseum,.qms-page,.qh-page) :where(
-    .pc-paper-card,.pc-dark-card,.pc-stats > div,
-    .qms-facts > div,.qms-gallery-card,
-    .qh-hero-facts > div,.qh-aurora-feature
+    .pc-paper-card,.pc-dark-card,
+    .qms-gallery-card,
+    .qh-aurora-feature
   ):hover {
     transform: translateY(-5px);
     box-shadow: 0 12px 30px rgba(0,0,0,.2), 0 0 18px rgba(218,176,105,.14);
@@ -228,14 +228,14 @@
 
 /* Museum-wide editorial hover treatment: main-page cards, details and gallery. */
 @media (hover: hover) and (pointer: fine) {
-  .qms-page :is(.qms-info-card,.qms-room,.qms-features > *, .qms-stats > *,.qms-guidelines > *),
-  .qh-page :is(.qh-story,.qh-guidelines,.qh-details,.qh-detail-row,.qh-gallery-slide,.qh-detail-note) {
+  .qms-page :is(.qms-info-card,.qms-room,.qms-guidelines > *),
+  .qh-page :is(.qh-story,.qh-guidelines,.qh-details,.qh-gallery-slide) {
     transition: transform .35s cubic-bezier(.2,.8,.2,1),
                 box-shadow .35s ease, border-color .35s ease,
                 background-color .35s ease, filter .35s ease;
   }
-  .qms-page :is(.qms-info-card,.qms-room,.qms-features > *, .qms-stats > *,.qms-guidelines > *):hover,
-  .qh-page :is(.qh-story,.qh-guidelines,.qh-details,.qh-detail-row,.qh-detail-note):hover {
+  .qms-page :is(.qms-info-card,.qms-room,.qms-guidelines > *):hover,
+  .qh-page :is(.qh-story,.qh-guidelines,.qh-details):hover {
     transform: translateY(-4px);
     box-shadow: 0 14px 35px rgba(0,0,0,.24), 0 0 20px rgba(218,176,105,.14);
     border-color: rgba(232,191,119,.48);
@@ -283,141 +283,46 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .qms-page :is(.qms-info-card,.qms-room,.qms-features > *, .qms-stats > *,.qms-guidelines > *),
-  .qh-page :is(.qh-story,.qh-guidelines,.qh-details,.qh-detail-row,.qh-gallery-slide,.qh-detail-note) {
+  .qms-page :is(.qms-info-card,.qms-room,.qms-guidelines > *),
+  .qh-page :is(.qh-story,.qh-guidelines,.qh-details,.qh-gallery-slide) {
     transition: none !important;
   }
 }
 
-/* Fix nested-box hover artifacts: use a minimal underline/text accent for rows
-   and numbers instead of a raised rectangular shadow. */
-@media (hover: hover) and (pointer: fine) {
-  .pcmuseum #pc-overview .pc-stats > div,
-  .pcmuseum #pc-overview .pc-feature-highlights > div,
-  .qms-page .qms-features > *,
-  .qms-page .qms-stats > *,
-  .qms-page .qms-info-rows > div,
-  .qh-page .qh-detail-row,
-  .qh-page .qh-hero-facts > div {
-    box-shadow: none !important;
-    background: transparent !important;
-    border-color: inherit;
-    filter: none !important;
-    transition: color .25s ease, opacity .25s ease !important;
-  }
-  .pcmuseum #pc-overview .pc-stats > div:hover,
-  .pcmuseum #pc-overview .pc-feature-highlights > div:hover,
-  .qms-page .qms-features > *:hover,
-  .qms-page .qms-stats > *:hover,
-  .qms-page .qms-info-rows > div:hover,
-  .qh-page .qh-detail-row:hover,
-  .qh-page .qh-hero-facts > div:hover {
-    transform: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-    filter: none !important;
-    padding-left: initial;
-  }
-  .pcmuseum #pc-overview .pc-stats > div:hover :is(strong,span),
-  .qms-page .qms-stats > *:hover :is(strong,span),
-  .qms-page .qms-features > *:hover :is(strong,h3),
-  .qh-page .qh-hero-facts > div:hover :is(strong,span) {
-    color: #eac88f;
-    transition: color .25s ease;
-  }
-  /* The light information panels stay intact; no inset floating boxes. */
-  .qh-page .qh-details .qh-detail-row:hover,
-  .qms-page .qms-info-card .qms-info-rows > div:hover {
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-    padding-left: 0;
-  }
-  .qh-page .qh-details .qh-detail-row:hover :is(strong,span),
-  .qms-page .qms-info-card .qms-info-rows > div:hover :is(strong,span) {
-    color: inherit;
-  }
-}
 
-/* Final hover cleanup: preserve the natural document layout. */
-@media (hover: hover) and (pointer: fine) {
-  /* Museum Details explanatory note is part of the LOCATION text, not a card. */
-  .qh-page .qh-detail-note,
-  .qh-page .qh-detail-note:hover,
-  .qh-page .qh-detail-row .qh-detail-note,
-  .qh-page .qh-detail-row .qh-detail-note:hover {
-    display: block;
-    width: auto;
-    margin-left: 0;
-    padding-left: 0;
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    outline: none !important;
-    transform: none !important;
-    translate: none !important;
-    filter: none !important;
-    transition: none !important;
-  }
-  /* Numeric stats: fixed dividers and stable numbers, no per-cell movement. */
-  .pcmuseum .pc-stats > div,
-  .pcmuseum .pc-stats > div:hover,
-  .qms-page .qms-stats > *,
-  .qms-page .qms-stats > *:hover {
-    transform: none !important;
-    translate: none !important;
-    filter: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-    padding-left: 12px;
-    transition: none !important;
-  }
-  .pcmuseum .pc-stats > div:first-child,
-  .pcmuseum .pc-stats > div:first-child:hover {
-    padding-left: 0;
-  }
-  .pcmuseum .pc-stats > div:hover :is(strong,small,span),
-  .qms-page .qms-stats > *:hover :is(strong,small,span) {
-    color: inherit !important;
-    text-shadow: none !important;
-  }
-  .pcmuseum .pc-stats > div:hover strong,
-  .qms-page .qms-stats > *:hover strong {
-    color: #f1dfbd !important;
-  }
-}
-
-/* Consistent static statistic counters across every museum landing page.
-   Do not animate individual counter cells: their dividers are part of the grid. */
+/* Stable museum statistics and information rows.
+   Keep the original padding and divider geometry on hover. */
 @media (hover: hover) and (pointer: fine) {
   :is(.pcmuseum .pc-stats, .pcmuseum .pc-hero-facts,
       .qms-page .qms-stats, .qms-page .qms-facts,
-      .qh-page .qh-hero-facts) > * {
-    transform: none !important;
-    translate: none !important;
-    scale: none !important;
-    filter: none !important;
-    box-shadow: none !important;
-    background-color: transparent !important;
-    transition: none !important;
-  }
+      .qh-page .qh-hero-facts) > *,
   :is(.pcmuseum .pc-stats, .pcmuseum .pc-hero-facts,
       .qms-page .qms-stats, .qms-page .qms-facts,
       .qh-page .qh-hero-facts) > *:hover {
     transform: none !important;
     translate: none !important;
-    scale: none !important;
     filter: none !important;
     box-shadow: none !important;
-    background-color: transparent !important;
+    background: transparent !important;
     transition: none !important;
   }
-  /* Avoid row padding shifts and colored mini-cards inside fact strips. */
-  .pcmuseum .pc-stats > div:hover,
-  .qms-page .qms-stats > div:hover,
-  .qms-page .qms-facts > div:hover,
-  .qh-page .qh-hero-facts > div:hover {
-    border-radius: 0;
+  .qms-page .qms-features article,
+  .qms-page .qms-features article:hover,
+  .pcmuseum #pc-overview .pc-feature-highlights > div,
+  .pcmuseum #pc-overview .pc-feature-highlights > div:hover {
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  .qms-page .qms-info-rows > div,
+  .qms-page .qms-info-rows > div:hover,
+  .qh-page .qh-detail-row,
+  .qh-page .qh-detail-row:hover,
+  .qh-page .qh-detail-note,
+  .qh-page .qh-detail-note:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    filter: none !important;
+    transition: none !important;
   }
 }
