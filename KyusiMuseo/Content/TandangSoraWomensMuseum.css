@@ -765,3 +765,22 @@ body.ts-page{max-width:100%;overflow-x:clip}
  .ts .ts-detail-index{height:60px}
  .ts .ts-chapter-editorial{padding:28px 22px}
 }
+
+
+/* Figma source photography paired with each second-floor story panel. */
+.ts .ts-exhibit-lead:has(> .ts-second-story-text:only-child){display:block}
+.ts .ts-exhibit-lead:has(> .ts-second-story-text:only-child) .ts-second-story-text{max-width:1080px}
+.ts .ts-story-block-spread{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(200px,.7fr);gap:clamp(20px,4vw,50px);align-items:start}
+.ts .ts-story-block-copy{min-width:0}
+.ts .ts-story-copy{min-width:0}
+.ts .ts-figma-picture{min-width:0;max-width:100%;margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ts .ts-figma-picture img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;object-position:center top;background:transparent}
+.ts .ts-figma-picture figcaption{align-self:stretch;text-align:left;color:#d8c8ae;font:600 12px/1.6 Arial,Helvetica,sans-serif}
+.ts .ts-figma-gallery{padding-top:24px;border-top:1px solid rgba(219,185,139,.18)}
+.ts .ts-figma-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.ts .ts-story-block .ts-source-note,.ts .ts-story-block .ts-article-paragraph{overflow-wrap:break-word}
+@media(max-width:760px){
+ .ts .ts-story-block-spread,.ts .ts-figma-gallery-grid{grid-template-columns:minmax(0,1fr)}
+ .ts .ts-figma-picture img{max-height:430px}
+ .ts .ts-figma-gallery-grid{gap:25px}
+}
