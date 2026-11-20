@@ -165,8 +165,9 @@ body.ts-page{max-width:100%;overflow-x:clip}
 .ts .ts-hero-copy{z-index:2}
 .ts .ts-hero h1,.ts .ts-detail-title h1{max-width:960px;text-align:left}
 .ts .ts-exhibit-card{isolation:isolate}
-.ts .ts-exhibit-card img{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.ts .ts-card-shade{z-index:-1}
+.ts .ts-exhibit-card img{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.ts .ts-card-shade{z-index:1;pointer-events:none}
+.ts .ts-card-info,.ts .ts-card-arrow{z-index:2}
 .ts .ts-floor-controls button{display:grid;place-items:center;line-height:1}
 .ts .ts-floor-controls button svg{width:18px;height:18px;display:block}
 .ts .ts-floating-actions svg{display:block;flex:0 0 auto}
@@ -309,4 +310,47 @@ body.ts-page{max-width:100%;overflow-x:clip}
     .ts .ts-era-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:7px}
     .ts .ts-era-tabs button{flex:0 0 auto;max-width:230px}
     .ts .ts-stamp-circle svg{width:23px;height:23px}
+}
+
+/* Women's Museum only: photo and text treatments for the exhibit sequence.
+   No styles here target Bahay Modernismo or the shared site header/footer. */
+.ts .ts-exhibit-card{isolation:isolate;text-align:left;vertical-align:top}
+.ts .ts-exhibit-card .ts-card-info{display:flex;text-align:left}
+.ts .ts-exhibit-card .ts-card-title,.ts .ts-exhibit-card .ts-card-meta{text-align:left}
+.ts .ts-exhibit-art{
+    position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;
+    align-items:flex-start;justify-content:space-between;
+    background:radial-gradient(ellipse at 75% 15%,#694b2b 0%,transparent 60%),
+               linear-gradient(145deg,#322820,#16120f 70%);
+    border:1px solid #6c5638;overflow:hidden;padding:19px 22px 13px;
+    color:#cda875;text-align:left;pointer-events:none
+}
+.ts .ts-exhibit-art::before{
+    content:"";position:absolute;left:42%;top:-40%;width:90%;aspect-ratio:1;
+    border:1px solid #cfae7742;border-radius:50%;box-shadow:0 0 0 26px #cfae7710,0 0 0 75px #cfae7708;
+    transform:rotate(-22deg)
+}
+.ts .ts-art-label{font-size:10px;letter-spacing:.16em;font-weight:700;position:relative;z-index:1}
+.ts .ts-art-number{
+    font:normal clamp(88px,11vw,145px)/1 Georgia,"Times New Roman",serif;
+    letter-spacing:-.09em;color:#bd955c48;
+    transform:translate(6%,-9%);align-self:flex-end
+}
+.ts .ts-detail-art{position:absolute;inset:0;z-index:0}
+.ts .ts-detail-art>.ts-exhibit-art{width:100%;height:100%;padding:35px max(24px,calc((100vw - 1120px)/2))}
+.ts .ts-detail-art .ts-art-label{font-size:13px}
+.ts .ts-detail-art .ts-art-number{font-size:clamp(180px,24vw,360px);color:#bd955c42}
+.ts .ts-detail-hero .ts-detail-shade{z-index:0;pointer-events:none}
+.ts .ts-detail-hero .ts-detail-title{z-index:1}
+.ts .ts-overview,.ts .ts-overview-card,.ts .ts-legacy-card,
+.ts .ts-floor-head,.ts .ts-detail-body,.ts .ts-detail-index,
+.ts .ts-editorial-grid,.ts .ts-editorial-main,.ts .ts-era-body{text-align:left}
+.ts .ts-story-list,.ts .ts-story-list p,.ts .ts-overview-card p,
+.ts .ts-editorial-main p,.ts .ts-editorial-main h2,.ts .ts-editorial-main h3{text-align:left}
+.ts .ts-detail-actions{width:100%;align-items:center}
+@media(max-width:700px){
+ .ts .ts-detail-art>.ts-exhibit-art{padding:25px 18px}
+ .ts .ts-detail-art .ts-art-number{font-size:clamp(130px,36vw,220px)}
+ .ts .ts-art-label{font-size:9px}
+ .ts .ts-exhibit-card .ts-card-title{font-size:18px}
 }
