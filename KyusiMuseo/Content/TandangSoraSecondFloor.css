@@ -16,3 +16,116 @@
 .ts.ts-floor-page .ts-detail{min-height:0}
 @media(max-width:700px){.ts.ts-floor-page .ts-floor-entry{padding-top:125px;min-height:560px}.ts.ts-floor-page .ts-floor-breadcrumb{margin-bottom:28px}.ts.ts-floor-page .ts-floor-head{align-items:flex-start}}
 .ts.ts-second-page .ts-floor-controls span{font-variant-numeric:tabular-nums}.ts.ts-second-page .ts-second-story,.ts.ts-second-page .ts-figma-gallery{max-width:100%}
+
+
+/* Second floor exhibits 01-08: Figma editorial layouts. Scoped to second-floor
+   detail page so ground floor and Bahay Modernismo remain unchanged. */
+.ts.ts-second-page .ts-detail-body{padding-bottom:clamp(50px,7vw,95px)}
+.ts.ts-second-page .ts-detail-index{scrollbar-width:none}
+.ts.ts-second-page .ts-detail-index::-webkit-scrollbar{display:none}
+.ts.ts-second-page .ts-detail-index button{min-width:34px;justify-content:center;text-align:center;padding-left:8px;padding-right:8px}
+.ts.ts-second-page .ts-editorial-grid.ts-editorial-solo{display:block;max-width:1120px;margin:0 auto}
+.ts.ts-second-page .ts-editorial-grid.ts-editorial-solo .ts-editorial-main{width:100%;max-width:none;min-width:0}
+.ts.ts-second-page .ts-article-paragraph{max-width:none;font-weight:400;font-size:clamp(14px,1.15vw,16px);line-height:1.78;color:#e2dad1;white-space:pre-line}
+.ts.ts-second-page .ts-source-note{color:#bdb1a2;font:400 12px/1.6 "Inter",Arial,sans-serif}
+.ts.ts-second-page .ts-content-heading{font-family:"Playfair Display",Georgia,serif;color:#f3e5c8;font-size:clamp(22px,2.8vw,32px);line-height:1.22;overflow-wrap:anywhere}
+.ts.ts-second-page .ts-content-kicker,.ts.ts-second-page .ts-f2-date{font:600 11px/1.55 "Inter",Arial,sans-serif;letter-spacing:.09em;color:#e6c587;text-transform:uppercase}
+.ts.ts-second-page .ts-era-tabs{gap:10px;margin:22px 0 28px;align-items:center}
+.ts.ts-second-page .ts-era-tabs button{cursor:pointer}
+.ts.ts-second-page .ts-dated-milestone{padding-bottom:22px}
+.ts.ts-second-page .ts-dated-description{font-weight:400}
+.ts.ts-second-page .ts-melchora-feature{grid-template-columns:minmax(0,28fr) minmax(0,44fr) minmax(0,28fr);gap:clamp(20px,3vw,36px);align-items:start}
+.ts.ts-second-page .ts-melchora-feature .ts-exhibit-figure{grid-column:2;grid-row:1;align-self:center;max-height:370px}
+.ts.ts-second-page .ts-melchora-feature .ts-exhibit-inline-photo{max-height:370px;object-fit:contain}
+.ts.ts-second-page .ts-melchora-chapters{grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:clamp(22px,4vw,48px)}
+.ts.ts-second-page .ts-melchora-chapters .ts-melchora-chapter:last-child{grid-column:auto}
+.ts.ts-second-page .ts-f2-babaylan,.ts.ts-second-page .ts-f2-faith,.ts.ts-second-page .ts-f2-freedom,.ts.ts-second-page .ts-f2-peace{display:grid;gap:clamp(36px,5vw,66px)}
+.ts.ts-second-page .ts-f2-babaylan-spread{border-top:1px solid rgba(230,197,135,.24);padding-top:28px;display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:clamp(24px,4vw,48px);align-items:start}
+.ts.ts-second-page .ts-f2-babaylan-copy{min-width:0}
+.ts.ts-second-page .ts-f2-poem{border-left:2px solid #e6c587;padding:0 0 0 22px;margin:22px 0 22px 8px;color:#f3e5c8}
+.ts.ts-second-page .ts-f2-poem p{font:400 clamp(15px,1.4vw,19px)/1.6 "Playfair Display",Georgia,serif;margin:0 0 4px}
+.ts.ts-second-page .ts-f2-babaylan-portrait{position:relative;align-self:start;min-height:440px;display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
+.ts.ts-second-page .ts-f2-babaylan-portrait:before{content:"";position:absolute;inset:5% -10% 4%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#d6ac6e49 0%,#98703c29 43%,transparent 72%);filter:blur(20px)}
+.ts.ts-second-page .ts-f2-babaylan-portrait img{display:block;width:100%;max-height:520px;object-fit:contain;object-position:center bottom}
+.ts.ts-second-page .ts-f2-block{padding-top:30px;border-top:1px solid #514332}
+.ts.ts-second-page .ts-f2-faith-spread{display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);align-items:start;gap:clamp(28px,5vw,65px);border-top:1px solid #443624;padding-top:28px}
+.ts.ts-second-page .ts-f2-faith-spread .ts-f2-faith-photo{display:grid;justify-items:center;margin:0;min-width:0}
+.ts.ts-second-page .ts-f2-faith-photo img{width:auto;max-width:100%;max-height:420px;object-fit:contain}
+.ts.ts-second-page .ts-f2-faith-photo figcaption{margin-top:12px;max-width:340px}
+.ts.ts-second-page .ts-f2-faith-small-portrait{display:flex;justify-content:center;border-top:1px solid #443624;padding-top:32px}
+.ts.ts-second-page .ts-f2-faith-small-portrait figure{margin:0;max-width:480px;text-align:center}
+.ts.ts-second-page .ts-f2-faith-small-portrait img{display:block;width:auto;max-width:100%;height:350px;max-height:40vw;object-fit:contain;margin:0 auto 12px}
+.ts.ts-second-page .ts-f2-faith-banner{position:relative;min-height:clamp(340px,40vw,505px);overflow:hidden;display:flex;align-items:flex-end;background:#16120e;isolation:isolate}
+.ts.ts-second-page .ts-f2-faith-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.ts.ts-second-page .ts-f2-faith-banner:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,10,9,.97) 0%,rgba(12,10,9,.75) 45%,rgba(12,10,9,.08) 100%),linear-gradient(0deg,rgba(12,10,9,.7),transparent 55%)}
+.ts.ts-second-page .ts-f2-faith-banner-copy{padding:clamp(24px,4vw,48px);max-width:660px}
+.ts.ts-second-page .ts-f2-faith-banner .ts-content-heading{font-size:clamp(28px,3.4vw,44px)}
+.ts.ts-second-page .ts-f2-freedom{gap:18px}
+.ts.ts-second-page .ts-f2-freedom-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,52px);row-gap:clamp(36px,5vw,65px);padding-top:28px}
+.ts.ts-second-page .ts-f2-freedom-item{margin:0;min-width:0;text-align:left}
+.ts.ts-second-page .ts-f2-freedom-item .ts-f2-freedom-image{width:100%;height:clamp(210px,27vw,315px);display:flex;align-items:center;justify-content:center;background:#171310;overflow:hidden}
+.ts.ts-second-page .ts-f2-freedom-item:nth-child(n+5) .ts-f2-freedom-image{height:clamp(310px,40vw,480px)}
+.ts.ts-second-page .ts-f2-freedom-image img{width:100%;height:100%;object-fit:contain}
+.ts.ts-second-page .ts-f2-freedom-item .ts-content-heading{font-size:clamp(21px,2.3vw,27px);margin:17px 0 10px}
+.ts.ts-second-page .ts-f2-portrait-section{padding-bottom:clamp(28px,4vw,55px)}
+.ts.ts-second-page .ts-f2-portrait-group-title{font:700 clamp(23px,2.7vw,32px)/1.25 "Playfair Display",Georgia,serif;color:#f3e5c8;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid #4d3e2b}
+.ts.ts-second-page .ts-f2-portrait-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,22px)}
+.ts.ts-second-page:has(#ts-detail:not([hidden])) .ts-f2-portrait-section:has(.ts-f2-portrait-grid>.ts-f2-portrait-card:nth-child(4):last-child) .ts-f2-portrait-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ts.ts-second-page .ts-f2-portrait-card{position:relative;min-width:0;aspect-ratio:350/470;isolation:isolate;overflow:hidden;border:1px solid rgba(224,187,131,.47);border-radius:8px;padding:0;background:#2c2017;text-align:left;color:#f3e5c8;cursor:pointer;transition:transform .2s,border-color .2s}
+.ts.ts-second-page .ts-f2-portrait-card:hover{transform:translateY(-4px);border-color:#e6c587}
+.ts.ts-second-page .ts-f2-portrait-card:focus-visible{outline:3px solid #e6c587;outline-offset:3px}
+.ts.ts-second-page .ts-f2-portrait-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:-2}
+.ts.ts-second-page .ts-f2-portrait-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100d0aeF 0%,rgba(17,14,11,.65) 28%,transparent 67%);z-index:-1}
+.ts.ts-second-page .ts-f2-portrait-label{position:absolute;left:clamp(13px,1.6vw,24px);right:12px;bottom:clamp(14px,2vw,28px);display:flex;flex-direction:column;gap:8px}
+.ts.ts-second-page .ts-f2-portrait-name{font:700 clamp(18px,2.1vw,26px)/1.1 "Playfair Display",Georgia,serif;overflow-wrap:anywhere}
+.ts.ts-second-page .ts-f2-readmore{font:500 12px/1.4 "Inter",Arial,sans-serif;color:#e6c587}
+.ts.ts-second-page .ts-f2-peace{gap:24px}
+.ts.ts-second-page .ts-f2-peace-spread{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center;gap:clamp(24px,4vw,48px);padding:32px 0 44px;border-top:1px solid rgba(230,197,135,.28)}
+.ts.ts-second-page .ts-f2-peace-spread.is-reversed{grid-template-columns:minmax(0,58fr) minmax(0,42fr)}
+.ts.ts-second-page .ts-f2-peace-spread.is-reversed .ts-f2-peace-art{order:2}
+.ts.ts-second-page .ts-f2-peace-art{position:relative;display:grid;place-items:center;min-height:360px;isolation:isolate}
+.ts.ts-second-page .ts-f2-peace-art:before{content:"";position:absolute;z-index:-1;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e6c58755 0%,#b88e5045 44%,transparent 75%);filter:blur(20px)}
+.ts.ts-second-page .ts-f2-peace-art img{display:block;width:auto;max-width:100%;max-height:490px;object-fit:contain}
+.ts.ts-second-page .ts-f2-peace-copy{min-width:0}
+.ts.ts-second-page .ts-f2-peace-copy .ts-content-heading{margin-bottom:13px}
+.ts.ts-second-page .ts-f2-peace-copy .ts-f2-date{margin:0 0 20px}
+.ts.ts-second-page .ts-f2-peace-copy .ts-source-note{margin-top:22px}
+.ts.ts-second-page .ts-f2-profile-dialog{position:fixed;inset:0;margin:auto;padding:0;border:1px solid #a68b62;border-radius:12px;color:#f3e5c8;background:#15110e;width:min(880px,calc(100vw - 32px));max-height:min(88dvh,780px);overflow:auto;box-shadow:0 25px 100px #000b}
+.ts.ts-second-page .ts-f2-profile-dialog::backdrop{background:rgba(0,0,0,.78)}
+.ts.ts-second-page .ts-f2-profile-shell{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:28px;padding:clamp(24px,3vw,40px);position:relative}
+.ts.ts-second-page .ts-f2-profile-photo{display:block;width:100%;max-height:430px;object-fit:contain;background:#221a14;border-radius:6px}
+.ts.ts-second-page .ts-f2-profile-text{padding:20px 0 0;min-width:0}
+.ts.ts-second-page .ts-f2-profile-name{font:700 clamp(26px,3vw,38px)/1.2 "Playfair Display",Georgia,serif;margin:12px 0 20px;overflow-wrap:anywhere}
+.ts.ts-second-page .ts-f2-profile-body{font:400 15px/1.78 "Inter",Arial,sans-serif;color:#e2dad1}
+.ts.ts-second-page .ts-f2-profile-close{position:absolute;top:9px;right:12px;z-index:2;border:0;background:transparent;color:#f3e5c8;font:400 32px/1 Arial,sans-serif;cursor:pointer}
+@media(max-width:980px){
+ .ts.ts-second-page .ts-melchora-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .ts.ts-second-page .ts-melchora-feature .ts-exhibit-figure{grid-row:1/span 2;grid-column:2}
+ .ts.ts-second-page .ts-f2-portrait-name{font-size:clamp(16px,2vw,23px)}
+ .ts.ts-second-page .ts-f2-portrait-grid{gap:12px}
+}
+@media(max-width:700px){
+ .ts.ts-second-page .ts-melchora-feature,.ts.ts-second-page .ts-melchora-chapters,
+ .ts.ts-second-page .ts-f2-babaylan-spread,.ts.ts-second-page .ts-f2-faith-spread,
+ .ts.ts-second-page .ts-f2-peace-spread,.ts.ts-second-page .ts-f2-peace-spread.is-reversed{grid-template-columns:minmax(0,1fr)}
+ .ts.ts-second-page .ts-melchora-feature .ts-exhibit-figure{grid-row:auto;grid-column:auto;max-height:400px}
+ .ts.ts-second-page .ts-melchora-chapters>.ts-content-kicker{grid-column:1}
+ .ts.ts-second-page .ts-f2-babaylan-portrait{min-height:250px}
+ .ts.ts-second-page .ts-f2-babaylan-portrait img{max-height:350px}
+ .ts.ts-second-page .ts-f2-faith-small-portrait img{max-height:none;height:310px}
+ .ts.ts-second-page .ts-f2-freedom-gallery{grid-template-columns:minmax(0,1fr)}
+ .ts.ts-second-page .ts-f2-freedom-item .ts-f2-freedom-image{height:clamp(220px,65vw,340px)}
+ .ts.ts-second-page .ts-f2-freedom-item:nth-child(n+5) .ts-f2-freedom-image{height:clamp(300px,80vw,430px)}
+ .ts.ts-second-page .ts-f2-portrait-grid,.ts.ts-second-page:has(#ts-detail:not([hidden])) .ts-f2-portrait-section:has(.ts-f2-portrait-grid>.ts-f2-portrait-card:nth-child(4):last-child) .ts-f2-portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ts.ts-second-page .ts-f2-portrait-name{font-size:clamp(17px,4.1vw,22px)}
+ .ts.ts-second-page .ts-f2-peace-spread.is-reversed .ts-f2-peace-art{order:0}
+ .ts.ts-second-page .ts-f2-peace-art{min-height:240px}
+ .ts.ts-second-page .ts-f2-peace-art img{max-height:350px}
+ .ts.ts-second-page .ts-f2-profile-shell{grid-template-columns:minmax(0,1fr);gap:14px}
+ .ts.ts-second-page .ts-f2-profile-photo{max-height:250px}
+}
+@media(max-width:420px){
+ .ts.ts-second-page .ts-f2-portrait-label{left:10px;right:8px;bottom:13px}
+ .ts.ts-second-page .ts-f2-portrait-name{font-size:16px}
+ .ts.ts-second-page .ts-f2-portrait-card{aspect-ratio:3/5}
+}
