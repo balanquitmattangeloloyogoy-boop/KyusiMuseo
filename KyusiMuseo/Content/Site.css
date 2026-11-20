@@ -1307,3 +1307,78 @@ button, input, select, textarea { max-width: 100%; }
     .site-footer .footer-main{max-width:100%;grid-template-columns:minmax(0,1fr)}
     .site-footer .footer-contact p{overflow-wrap:anywhere;min-width:0}
 }
+
+/* Feature-museum footer only: shared markup; Bahay Modernismo files untouched.
+   Matches the reference footer's three-column quote, mark, and contacts. */
+.site-footer--feature-museum{
+  background:#11100f;
+  border-top:1px solid rgba(225,190,125,.16);
+}
+.site-footer--feature-museum .footer-main{
+  box-sizing:border-box;
+  width:min(1410px,calc(100% - 12%));
+  max-width:1410px;
+  min-height:174px;
+  padding:24px 0;
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(150px,.64fr) minmax(0,1.04fr);
+  gap:0;align-items:stretch;
+}
+.site-footer--feature-museum .footer-description{
+  height:auto;min-height:108px;display:flex;align-items:center;
+  padding:0 clamp(24px,3vw,48px) 0 0;border-right:1px solid rgba(206,182,138,.17);
+}
+.site-footer--feature-museum .footer-story{max-width:385px}
+.site-footer--feature-museum .footer-story h2{
+  margin:0 0 10px;font:normal clamp(15px,1.25vw,20px)/1.18 Georgia,"Times New Roman",serif;
+  color:#e7c68c;letter-spacing:-.01em;
+}
+.site-footer--feature-museum .footer-story p{
+  margin:0;max-width:350px;font-size:12px;line-height:1.55;color:#ddd4c8;
+}
+.site-footer--feature-museum .footer-brand{
+  height:auto;min-height:108px;padding:0 clamp(14px,2vw,26px);
+  border-right:1px solid rgba(206,182,138,.17);gap:6px;
+}
+.site-footer--feature-museum .footer-emblem{width:66px;height:66px;object-fit:contain}
+.site-footer--feature-museum .footer-wordmark{width:132px;height:auto;max-height:27px;object-fit:contain}
+.site-footer--feature-museum .footer-contact{
+  align-self:center;padding:0 0 0 clamp(24px,3vw,48px);
+}
+.site-footer--feature-museum .footer-contact p{
+  margin:0 0 11px;display:flex;align-items:flex-start;
+  gap:11px;color:#e5ded4;font-size:12px;line-height:1.45;
+}
+.site-footer--feature-museum .footer-contact p:last-child{margin-bottom:0}
+.site-footer--feature-museum .footer-contact-icon{color:#e7c68c;line-height:1.4;flex:0 0 18px}
+.site-footer .footer-contact a{
+  color:inherit;text-decoration:none;border-bottom:1px solid transparent;
+  overflow-wrap:anywhere;
+}
+.site-footer .footer-contact a:hover,.site-footer .footer-contact a:focus-visible{
+  color:#efd09d;border-bottom-color:#d8b47e;
+}
+@media(max-width:790px){
+ .site-footer--feature-museum .footer-main{
+  width:calc(100% - 42px);grid-template-columns:1fr 1fr;gap:16px;padding:24px 0;
+ }
+ .site-footer--feature-museum .footer-description{
+  grid-column:1/-1;min-height:0;border-right:0;
+  border-bottom:1px solid rgba(206,182,138,.17);padding:0 0 19px;
+ }
+ .site-footer--feature-museum .footer-brand{
+  min-height:130px;border-right:1px solid rgba(206,182,138,.17);
+ }
+ .site-footer--feature-museum .footer-contact{padding-left:15px}
+}
+@media(max-width:470px){
+ .site-footer--feature-museum .footer-main{
+  width:calc(100% - 40px);grid-template-columns:minmax(0,1fr);gap:17px;
+ }
+ .site-footer--feature-museum .footer-description{grid-column:auto}
+ .site-footer--feature-museum .footer-brand{
+  min-height:110px;border-right:0;border-bottom:1px solid rgba(206,182,138,.17);
+  padding:0 0 19px;
+ }
+ .site-footer--feature-museum .footer-contact{padding:0}
+}
