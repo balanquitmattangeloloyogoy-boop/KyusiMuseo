@@ -76,3 +76,52 @@
 @media (prefers-reduced-motion: reduce) {
     .km-motion-target { opacity: 1 !important; translate: none !important; transition: none !important; }
 }
+
+/* Interactive museum main-page hover polish. No layout shifts or quiz overrides. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Exhibit and information cards on museum landing pages */
+  :where(.pcmuseum,.qms-page,.qh-page) :where(
+    .pc-paper-card,.pc-dark-card,.pc-stats > div,
+    .qms-facts > div,.qms-gallery-card,
+    .qh-hero-facts > div,.qh-aurora-feature
+  ) {
+    transition: transform .35s cubic-bezier(.2,.8,.2,1),
+                box-shadow .35s ease, border-color .35s ease,
+                filter .35s ease;
+  }
+  :where(.pcmuseum,.qms-page,.qh-page) :where(
+    .pc-paper-card,.pc-dark-card,.pc-stats > div,
+    .qms-facts > div,.qms-gallery-card,
+    .qh-hero-facts > div,.qh-aurora-feature
+  ):hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.2), 0 0 18px rgba(218,176,105,.14);
+    filter: brightness(1.07);
+  }
+  /* Museum overview feature descriptions: gold accent on hover. */
+  .pcmuseum #pc-overview .pc-feature-highlights > div:hover strong {
+    color: #f5d49a;
+    transition: color .25s ease;
+  }
+  /* Static museum photos (avoid carousel slide/image transforms). */
+  :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
+  :where(.pc-overview-image,.qms-overview-photo,.museum-placeholder-image) {
+    transition: filter .4s ease, box-shadow .4s ease;
+  }
+  :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
+  :where(.pc-overview-image,.qms-overview-photo,.museum-placeholder-image):hover {
+    filter: brightness(1.1) saturate(1.06);
+    box-shadow: 0 0 22px rgba(229,192,124,.3);
+  }
+  /* Main page navigation links and action buttons. */
+  :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
+  :where(a.back-home,.pc-actions a,.qms-hero-inner a,.qh-hero-content a) {
+    transition: color .25s ease, background-color .25s ease,
+                box-shadow .3s ease, filter .3s ease;
+  }
+  :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
+  :where(a.back-home,.pc-actions a,.qms-hero-inner a,.qh-hero-content a):hover {
+    filter: brightness(1.12);
+    box-shadow: 0 0 15px rgba(229,192,124,.2);
+  }
+}
