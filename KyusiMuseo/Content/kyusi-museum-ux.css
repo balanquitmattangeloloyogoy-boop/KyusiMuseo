@@ -125,3 +125,103 @@
     box-shadow: 0 0 15px rgba(229,192,124,.2);
   }
 }
+
+/* Exhibit polish: Romulo newspaper card and historical timeline. */
+@media (hover: hover) and (pointer: fine) {
+  .pcmuseum .pc-filipino .pc-paper-card {
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .pcmuseum .pc-filipino .pc-paper-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 48px rgba(0,0,0,.36), 0 0 0 1px rgba(214,175,112,.2);
+  }
+  .pcmuseum .pc-filipino .pc-paper-table > div {
+    border-radius: 7px;
+    transition: background-color .25s ease, padding-left .25s ease;
+  }
+  .pcmuseum .pc-filipino .pc-paper-table > div:hover {
+    background: rgba(170,130,75,.10);
+    padding-left: 10px;
+  }
+  .pcmuseum .pc-history-timeline > div {
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-left: -12px;
+    transition: background-color .3s ease, transform .3s ease, box-shadow .3s ease;
+  }
+  .pcmuseum .pc-history-timeline > div:hover {
+    background: rgba(226,191,132,.075);
+    transform: translateX(7px);
+    box-shadow: inset 2px 0 0 rgba(232,193,124,.75);
+  }
+  .pcmuseum .pc-history-timeline > div:hover h3 { color: #f2d6a3; }
+}
+/* Heritage House lower floor: editorial card, centered content, refined controls. */
+.qh-ethics-section .qh-ethics-layout {
+  align-items: center;
+  gap: clamp(32px, 5vw, 90px);
+}
+.qh-ethics-section .qh-ethics-intro h1 {
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.qh-ethics-section .qh-ethics-list {
+  min-width: 0;
+}
+.qh-ethics-section .qh-ethics-item {
+  border: 1px solid rgba(217,176,109,.35);
+  border-radius: 20px;
+  background: linear-gradient(135deg,rgba(48,39,31,.97),rgba(24,21,18,.97));
+  box-shadow: 0 20px 45px rgba(0,0,0,.25);
+  overflow: hidden;
+}
+.qh-ethics-section .qh-ethics-item.qh-ethics-active {
+  box-shadow: 0 22px 50px rgba(0,0,0,.33), inset 0 1px 0 rgba(247,213,158,.08);
+}
+.qh-ethics-section .qh-ethics-number {
+  color: #e8c994;
+}
+.qh-ethics-section .qh-ethics-item p {
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.qh-ethics-section .qh-ethics-controls {
+  gap: 14px;
+  align-items: center;
+}
+.qh-ethics-section .qh-ethics-prev,
+.qh-ethics-section .qh-ethics-next {
+  min-width: 118px;
+  border-radius: 999px;
+  transition: background-color .25s ease, border-color .25s ease,
+              box-shadow .25s ease, transform .25s ease, color .25s ease;
+}
+.qh-ethics-section .qh-ethics-counter {
+  letter-spacing: .16em;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .qh-ethics-section .qh-ethics-item.qh-ethics-active {
+    transition: box-shadow .35s ease, border-color .35s ease, filter .35s ease;
+  }
+  .qh-ethics-section .qh-ethics-item.qh-ethics-active:hover {
+    border-color: rgba(245,203,136,.8);
+    box-shadow: 0 24px 60px rgba(0,0,0,.38), 0 0 26px rgba(213,164,87,.13);
+    filter: brightness(1.09);
+  }
+  .qh-ethics-section .qh-ethics-prev:not(:disabled):hover,
+  .qh-ethics-section .qh-ethics-next:not(:disabled):hover {
+    transform: translateY(-3px);
+    background: rgba(219,172,94,.14);
+    border-color: #e5bb76;
+    box-shadow: 0 7px 20px rgba(211,160,76,.16);
+    color: #f6ddad;
+  }
+}
+@media (max-width: 700px) {
+  .qh-ethics-section .qh-ethics-layout { gap: 22px; }
+  .qh-ethics-section .qh-ethics-item { border-radius: 14px; }
+  .qh-ethics-section .qh-ethics-prev,
+  .qh-ethics-section .qh-ethics-next { min-width: 0; }
+}
