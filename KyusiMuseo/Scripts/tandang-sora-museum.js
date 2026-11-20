@@ -7,7 +7,7 @@ const $=s=>root.querySelector(s),$$=s=>Array.from(root.querySelectorAll(s));
 const E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
 const images=root.dataset.images,ground=data.exhibits.filter(x=>x.floor==="ground"),second=data.exhibits.filter(x=>x.floor==="second"),floors={ground,second};
 const main=$("#ts-main"),detail=$("#ts-detail");
-let active=null,previousHash="",pageY=null;
+let active=null,previousHash="",pageY=null,chapterArrowStep=null;
 // Some second-floor images use unpadded names (05-09). The Figma source
 // has no real photo for 01, 10, 16, 18 or 21, so keep an intentional art
 // treatment instead of rendering placeholder files or fabricated images.
@@ -182,6 +182,8 @@ function renderChapterShowcase(parent,rows){
  });
  previous.addEventListener("click",()=>select(current-1));
  next.addEventListener("click",()=>select(current+1));
+ // Keyboard arrows navigate these twelve chapters while the chapter panel is in view.
+ chapterArrowStep=direction=>select(current+direction);
  section.append(top,pills,plate);parent.append(section);select(0);
 }
 
@@ -274,7 +276,7 @@ function melchora(main,rows,item){
  main.append(feature,chapters);
 }
 function renderContent(item){
- const body=$("#ts-detail-content");body.replaceChildren();
+ const body=$("#ts-detail-content");chapterArrowStep=null;body.replaceChildren();
  const grid=E("div","ts-editorial-grid"),main=E("div","ts-editorial-main");
  grid.append(main);body.append(grid);
  const rows=contentLines(item);
@@ -325,26 +327,32 @@ function render(item){
  });
  renderContent(item);
  $("#ts-detail-back").textContent="\u2190 Back to "+(item.floor==="ground"?"Ground Floor":"Second Floor");
- $("#ts-detail-next").textContent=item.num===floors[item.floor].length?"Back to "+(item.floor==="ground"?"Ground Floor":"Second Floor")+" →":"Next exhibit →";
+ $("#ts-detail-next").textContent=item.num===floors[item.floor].length?(item.floor==="ground"?"Go to Second Floor →":"Back to Second Floor →"):"Next exhibit →";
 }
 
 function open(item,push){
+ // Do not jump back to the hero on every exhibit change.
+ const sameFloor=!!active&&active.floor===item.floor;
+ const previousY=window.scrollY;
  if(!active)previousHash=location.hash;
  render(item);main.hidden=true;detail.hidden=false;detail.style.minHeight="";
  if(push)history.pushState({ts:true},"","#ts-"+item.floor+"-"+String(item.num).padStart(2,"0"));
- // Never keep previous article height, which made a large blank gap above footer.
- window.scrollTo({top:0,behavior:"instant"});
+ if(!sameFloor){window.scrollTo({top:0,behavior:"instant"});return;}
+ requestAnimationFrame(()=>{
+  const maxY=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  window.scrollTo({top:Math.min(previousY,maxY),behavior:"instant"});
+ });
 }
-function back(push){
+function back(push,destinationFloor){
  if(!active)return;
- const floor=active.floor;
+ const floor=destinationFloor||active.floor;
  active=null;detail.hidden=true;detail.style.minHeight="";main.hidden=false;
  if(push)history.pushState({tsMain:true},"",previousHash||"#ts-"+floor);
  requestAnimationFrame(()=>$("#ts-"+floor).scrollIntoView({block:"start"}));
 }
 function next(direction){
  if(!active)return;const list=floors[active.floor];
- if(direction>0&&active.num===list.length){back(true);return;}
+ if(direction>0&&active.num===list.length){back(true,active.floor==="ground"?"second":undefined);return;}
  if(direction<0&&active.num===1)return;
  open(list[active.num-1+direction],true);
 }
@@ -358,7 +366,17 @@ function syncHash(){
 addEventListener("popstate",syncHash);syncHash();
 document.addEventListener("keydown",e=>{
  if(!active||e.altKey||e.ctrlKey||e.metaKey||root.querySelector("dialog[open]")||e.target.closest("input,textarea,select"))return;
- if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();next(e.key==="ArrowRight"?1:-1);}
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+  e.preventDefault();
+  const direction=e.key==="ArrowRight"?1:-1;
+  const chapter=$("#ts-chapter-showcase");
+  if(active.floor==="ground"&&active.num===4&&chapter&&chapterArrowStep){
+   const bounds=chapter.getBoundingClientRect();
+   const visible=Math.min(bounds.bottom,window.innerHeight)-Math.max(bounds.top,0);
+   if(visible>Math.min(window.innerHeight*.22,160)){chapterArrowStep(direction);return;}
+  }
+  next(direction);
+ }
  else if(e.key==="Escape")back(true);
 });
 let priorBodyStyles=null;
