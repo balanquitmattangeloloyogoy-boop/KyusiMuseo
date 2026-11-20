@@ -121,6 +121,25 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\fonts\Inter-OFL.txt" />
+    <Content Include="Content\fonts\Playfair-Display-OFL.txt" />
+    <Content Include="Content\fonts\inter-medium.ttf" />
+    <Content Include="Content\fonts\inter-regular.ttf" />
+    <Content Include="Content\fonts\inter-semibold.ttf" />
+    <Content Include="Content\fonts\playfair-bold.ttf" />
+    <Content Include="Content\fonts\playfair-regular.ttf" />
+    <Content Include="Content\images\landing\CarMuseum.png" />
+    <Content Include="Content\images\landing\Modernismo.png" />
+    <Content Include="Content\images\landing\email.svg" />
+    <Content Include="Content\images\landing\emblem.png" />
+    <Content Include="Content\images\landing\heritage.png" />
+    <Content Include="Content\images\landing\location.svg" />
+    <Content Include="Content\images\landing\next.svg" />
+    <Content Include="Content\images\landing\phone.svg" />
+    <Content Include="Content\images\landing\previous.svg" />
+    <Content Include="Content\images\landing\tomb.png" />
+    <Content Include="Content\images\landing\womenMuseum.png" />
+    <Content Include="Content\images\landing\wordmark.png" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
