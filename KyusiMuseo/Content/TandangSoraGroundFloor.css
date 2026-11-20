@@ -1,4 +1,4 @@
-@import url("./TandangSoraWomensMuseum.css?v=ts-quiz-20261120-v5");
+@import url("./TandangSoraWomensMuseum.css?v=ts-master-identical-style-enter-20261121-v2");
 
 /* Separate floor listing and details, shared proportions with existing museum. */
 .ts.ts-floor-page .ts-floor-entry{padding-top:clamp(135px,15vw,195px);padding-bottom:clamp(64px,7vw,100px);min-height:clamp(520px,75vh,770px)}
