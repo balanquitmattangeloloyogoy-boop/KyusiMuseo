@@ -310,16 +310,46 @@
         scrollSection(window.matchMedia("(min-width: 761px) and (min-height: 480px)").matches?"#bm-exhibits":"#bm-exhibit-stage");
     }));
 
-    thumbs.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();if(thumbs.contains(document.activeElement))document.activeElement.blur();stepSlide(e.key==="ArrowRight"?1:-1);}});
+    // Detect the section currently occupying the center of the screen, so
+    // keyboard arrows work immediately after scrolling to the exhibit.
+    // Keep this separate from the inactivity / automatic photo slideshow timer.
+    let exhibitKeyboardActive=false,keyboardViewportFrame=null;
+    function updateExhibitKeyboardViewport(){
+        keyboardViewportFrame=null;
+        const rect=stage.getBoundingClientRect();
+        const viewportHeight=window.innerHeight||document.documentElement.clientHeight;
+        const visible=Math.max(0,Math.min(viewportHeight,rect.bottom)-Math.max(0,rect.top));
+        const center=viewportHeight/2;
+        exhibitKeyboardActive=!document.hidden&&visible>=Math.min(160,viewportHeight*.25)&&rect.top<=center&&rect.bottom>=center;
+    }
+    function scheduleExhibitKeyboardViewport(){
+        if(keyboardViewportFrame!==null)return;
+        keyboardViewportFrame=requestAnimationFrame(updateExhibitKeyboardViewport);
+    }
+    window.addEventListener("scroll",scheduleExhibitKeyboardViewport,{passive:true});
+    window.addEventListener("resize",scheduleExhibitKeyboardViewport,{passive:true});
+    document.addEventListener("visibilitychange",scheduleExhibitKeyboardViewport);
+    if("IntersectionObserver" in window){
+        const keyboardObserver=new IntersectionObserver(scheduleExhibitKeyboardViewport,{threshold:[0,.1,.25,.5,.75,1]});
+        keyboardObserver.observe(stage);
+    }
+    scheduleExhibitKeyboardViewport();
+    // One handler serves both the document and the thumbnail strip; handling
+    // arrows in both places would otherwise advance two pictures per keypress.
     document.addEventListener("keydown",e=>{
-        if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||document.querySelector("dialog[open]")||e.target.closest("input,textarea,select,[contenteditable=true]"))return;
+        if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||
+           document.querySelector("dialog[open]")||
+           e.target.closest("input,textarea,select,[contenteditable='true']"))return;
         const direction=e.key==="ArrowLeft"||e.key==="<"?-1:e.key==="ArrowRight"||e.key===">"?1:0;
         if(!direction)return;
-        const rect=stage.getBoundingClientRect();
-        const visible=Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top);
-        if(visible<Math.min(innerHeight,rect.height)*.45||e.target.closest("#bm-era"))return;
-        if(e.target.closest("a,button")&&!stage.contains(e.target))return;
-        e.preventDefault();stepSlide(direction);
+        // Check immediately as well as on scroll, avoiding stale selection if
+        // the user presses an arrow at the end of a smooth scroll.
+        updateExhibitKeyboardViewport();
+        if(!exhibitKeyboardActive)return;
+        if(e.target.closest("a,button,[role='button']")&&!stage.contains(e.target))return;
+        e.preventDefault();
+        if(thumbs.contains(document.activeElement))document.activeElement.blur();
+        stepSlide(direction);
     });
     let touch=null;
     stage.addEventListener("touchstart",e=>{if(e.target.closest("button,.bm-thumbnails"))return;touch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY];},{passive:true});
