@@ -64,10 +64,11 @@
     let groupIndex=0,topicIndex=0,transition=0,activeImg=q("#bm-exhibit-img"),nextImg=q("#bm-exhibit-next");
     const thumbs=q("#bm-thumbnails"),title=q("#bm-exhibit-title"),copy=q("#bm-exhibit-copy"),stage=q("#bm-exhibit-stage"),reveal=q("#bm-photo-reveal");
     const content=q(".bm-exhibit-content"),photoToggle=q("#bm-photo-toggle");let photoTimer=null,stageVisible=false;
+    const photoIdleMs=60000,photoOnlyPauseMs=5000;
     function clearPhotoTimer(){if(photoTimer!==null){window.clearTimeout(photoTimer);photoTimer=null;}}
-    function hidePhotoControls(){clearPhotoTimer();stopFigureHover();if(content.contains(document.activeElement))document.activeElement.blur();stopExhibitHover();stage.classList.add("is-photo-only");content.inert=true;reveal.hidden=false;photoToggle.setAttribute("aria-label","Show exhibit text");photoToggle.title="Show exhibit text";photoToggle.setAttribute("aria-pressed","true");}
-    function schedulePhotoView(){clearPhotoTimer();if(!stageVisible||document.hidden||stage.classList.contains("is-photo-only"))return;photoTimer=window.setTimeout(()=>{if(!stageVisible||document.hidden)return;if(content.contains(document.activeElement)&&document.activeElement.matches(":focus-visible")){schedulePhotoView();return;}hidePhotoControls();},60000);}
-    function restorePhotoControls(){stage.classList.remove("is-photo-only");content.inert=false;reveal.hidden=true;photoToggle.setAttribute("aria-label","Hide exhibit text");photoToggle.title="Hide exhibit text";photoToggle.setAttribute("aria-pressed","false");schedulePhotoView();}
+    function hidePhotoControls(){clearPhotoTimer();stopFigureHover();if(content.contains(document.activeElement))document.activeElement.blur();stopExhibitHover();stage.classList.add("is-photo-only");content.inert=true;reveal.hidden=false;photoToggle.setAttribute("aria-label","Show exhibit text");photoToggle.title="Show exhibit text";photoToggle.setAttribute("aria-pressed","true");scheduleAutoIdle();}
+    function schedulePhotoView(){clearPhotoTimer();if(!stageVisible||document.hidden||stage.classList.contains("is-photo-only"))return;photoTimer=window.setTimeout(()=>{if(!stageVisible||document.hidden)return;if(content.contains(document.activeElement)&&document.activeElement.matches(":focus-visible")){schedulePhotoView();return;}hidePhotoControls();},photoIdleMs);}
+    function restorePhotoControls(){stopAutoSlideshow();stage.classList.remove("is-photo-only");content.inert=false;reveal.hidden=true;photoToggle.setAttribute("aria-label","Hide exhibit text");photoToggle.title="Hide exhibit text";photoToggle.setAttribute("aria-pressed","false");schedulePhotoView();}
     photoToggle.addEventListener("click",()=>{if(stage.classList.contains("is-photo-only"))restorePhotoControls();else hidePhotoControls();});
     reveal.addEventListener("click",e=>{restorePhotoControls();if(e.detail===0)photoToggle.focus({preventScroll:true});});
     stage.addEventListener("click",()=>{if(!stage.classList.contains("is-photo-only"))schedulePhotoView();});
@@ -117,12 +118,14 @@
     }
     function scheduleAutoIdle(){
         stopAutoSlideshow();
-        if(!stageVisible||document.hidden||document.querySelector("dialog[open]"))return;
+        // Wait five seconds AFTER the sixty-second text fade has switched to
+        // photo-only mode. The slideshow must not race the text-hide timer.
+        if(!stageVisible||document.hidden||document.querySelector("dialog[open]")||!stage.classList.contains("is-photo-only"))return;
         idleTimer=window.setTimeout(()=>{
             idleTimer=null;
-            if(!stageVisible||document.hidden||document.querySelector("dialog[open]"))return;
+            if(!stageVisible||document.hidden||document.querySelector("dialog[open]")||!stage.classList.contains("is-photo-only"))return;
             autoPlaying=true;advanceAutoSlide();
-        },60000);
+        },photoOnlyPauseMs);
     }
     function advanceAutoSlide(){
         if(!autoPlaying||!stageVisible||document.hidden||document.querySelector("dialog[open]")){stopAutoSlideshow();return;}
@@ -131,6 +134,7 @@
     }
     function markExhibitActivity(){
         if(!stageVisible)return;
+        if(!stage.classList.contains("is-photo-only"))schedulePhotoView();
         scheduleAutoIdle();
     }
     ["pointerdown","keydown","touchstart","wheel"].forEach(type=>document.addEventListener(type,markExhibitActivity,{passive:true}));
