@@ -387,3 +387,37 @@
     color: #f1dfbd !important;
   }
 }
+
+/* Consistent static statistic counters across every museum landing page.
+   Do not animate individual counter cells: their dividers are part of the grid. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.pcmuseum .pc-stats, .pcmuseum .pc-hero-facts,
+      .qms-page .qms-stats, .qms-page .qms-facts,
+      .qh-page .qh-hero-facts) > * {
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    transition: none !important;
+  }
+  :is(.pcmuseum .pc-stats, .pcmuseum .pc-hero-facts,
+      .qms-page .qms-stats, .qms-page .qms-facts,
+      .qh-page .qh-hero-facts) > *:hover {
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    transition: none !important;
+  }
+  /* Avoid row padding shifts and colored mini-cards inside fact strips. */
+  .pcmuseum .pc-stats > div:hover,
+  .qms-page .qms-stats > div:hover,
+  .qms-page .qms-facts > div:hover,
+  .qh-page .qh-hero-facts > div:hover {
+    border-radius: 0;
+  }
+}
