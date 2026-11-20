@@ -35,29 +35,50 @@ function makeCard(item){
  b.append(E("span","ts-card-shade"),info,E("span","ts-card-arrow","\u2192"));
  b.addEventListener("click",()=>open(item,true));return b;
 }
+// Keep carousel selection independent of scroll. This reaches 04/04
+// even when all four cards fit inside a wide desktop viewport.
+const floorIndex={ground:0,second:0},ignoreScrollUntil={ground:0,second:0};
 function updateCount(floor){
- const el=$("#ts-"+floor+"-cards"),cards=[...el.children];if(!cards.length)return;
- const left=el.getBoundingClientRect().left;
- const index=cards.reduce((prev,c,i)=>Math.abs(c.getBoundingClientRect().left-left)<Math.abs(cards[prev].getBoundingClientRect().left-left)?i:prev,0);
- $("#ts-"+floor+"-count").textContent=String(index+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
- $('[data-floor-nav="'+floor+'"][data-dir="-1"]').disabled=index===0;
- $('[data-floor-nav="'+floor+'"][data-dir="1"]').disabled=index===cards.length-1;
+ const row=$("#ts-"+floor+"-cards"),cards=[...row.children];if(!cards.length)return;
+ const i=Math.max(0,Math.min(cards.length-1,floorIndex[floor]));
+ floorIndex[floor]=i;
+ $("#ts-"+floor+"-count").textContent=String(i+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
+ const previous=$('[data-floor-nav="'+floor+'"][data-dir="-1"]');
+ const next=$('[data-floor-nav="'+floor+'"][data-dir="1"]');
+ if(previous)previous.disabled=i===0;
+ if(next)next.disabled=i===cards.length-1;
+ cards.forEach((card,n)=>{
+  card.classList.toggle("is-selected",n===i);
+  card.setAttribute("aria-current",n===i?"true":"false");
+ });
 }
-function moveFloor(floor,direction){
- const el=$("#ts-"+floor+"-cards"),cards=[...el.children];if(!cards.length)return;
- const left=el.getBoundingClientRect().left;
- const i=cards.reduce((prev,c,n)=>Math.abs(c.getBoundingClientRect().left-left)<Math.abs(cards[prev].getBoundingClientRect().left-left)?n:prev,0);
- const target=cards[Math.max(0,Math.min(cards.length-1,i+direction))];
- const targetLeft=el.scrollLeft+target.getBoundingClientRect().left-el.getBoundingClientRect().left;
- el.scrollTo({left:targetLeft,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+function moveFloor(floor,delta){
+ const row=$("#ts-"+floor+"-cards"),cards=[...row.children];if(!cards.length)return;
+ floorIndex[floor]=Math.max(0,Math.min(cards.length-1,floorIndex[floor]+delta));
+ updateCount(floor);
+ const target=cards[floorIndex[floor]];
+ ignoreScrollUntil[floor]=Date.now()+900;
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ row.scrollTo({left:target.offsetLeft-cards[0].offsetLeft,behavior:reduced?"auto":"smooth"});
+}
+function syncSwipe(floor){
+ const row=$("#ts-"+floor+"-cards"),cards=[...row.children];
+ if(!cards.length||Date.now()<ignoreScrollUntil[floor])return;
+ const left=row.getBoundingClientRect().left;
+ let nearest=0,best=Infinity;
+ cards.forEach((card,i)=>{
+  const dist=Math.abs(card.getBoundingClientRect().left-left);
+  if(dist<best){best=dist;nearest=i;}
+ });
+ floorIndex[floor]=nearest;updateCount(floor);
 }
 for(const floor of ["ground","second"]){
  const row=$("#ts-"+floor+"-cards");floors[floor].forEach(x=>row.append(makeCard(x)));
- row.addEventListener("scroll",()=>updateCount(floor),{passive:true});
+ row.addEventListener("scroll",()=>syncSwipe(floor),{passive:true});
  row.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();moveFloor(floor,e.key==="ArrowLeft"?-1:1);}});
  updateCount(floor);
 }
-$("[data-floor-nav]").forEach(b=>b.addEventListener("click",()=>moveFloor(b.dataset.floorNav,Number(b.dataset.dir))));
+$$("[data-floor-nav]").forEach(b=>b.addEventListener("click",()=>moveFloor(b.dataset.floorNav,Number(b.dataset.dir))));
 if("ResizeObserver" in window){
  const observer=new ResizeObserver(()=>{updateCount("ground");updateCount("second");});
  observer.observe($("#ts-ground-cards"));observer.observe($("#ts-second-cards"));
@@ -289,19 +310,19 @@ $("#ts-quiz-form").addEventListener("submit",e=>{
  if(i<4){state.current=i+1;save();showQuiz();return;}
  state.score=data.quiz.reduce((s,x,index)=>s+(state.answers[index]===x.answer?1:0),0);
  state.submitted=true;if(state.score>=4)state.stamp=true;save();showQuiz();
- if(state.score>=4){quizDialog.close();passport();passportDialog.showModal();}
+ if(state.score>=4){quizDialog.close();passport();passportDialog.showModal();lock();}
 });
 $("#ts-quiz-retake").addEventListener("click",()=>{
  state.answers=[null,null,null,null,null];state.current=0;state.score=null;state.submitted=false;save();showQuiz();
 });
-$("#ts-quiz-open").addEventListener("click",()=>{lock();showQuiz();quizDialog.showModal();});
-$("#ts-passport-open").addEventListener("click",()=>{lock();passport();passportDialog.showModal();});
+$("#ts-quiz-open").addEventListener("click",()=>{showQuiz();quizDialog.showModal();lock();});
+$("#ts-passport-open").addEventListener("click",()=>{passport();passportDialog.showModal();lock();});
 $("#ts-quiz-close").addEventListener("click",()=>quizDialog.close());
 $("#ts-passport-close").addEventListener("click",()=>passportDialog.close());
 $("#ts-passport-done").addEventListener("click",()=>passportDialog.close());
 for(const dialog of [quizDialog,passportDialog]){
  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
- dialog.addEventListener("close",unlock);
+ dialog.addEventListener("close",()=>requestAnimationFrame(unlock));
 }
 passport();
 })();
