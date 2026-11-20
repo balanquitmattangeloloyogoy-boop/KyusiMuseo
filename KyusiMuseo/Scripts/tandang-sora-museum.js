@@ -2,6 +2,7 @@
 "use strict";
 const root=document.getElementById("ts-museum"),data=window.TANDANG_SORA_DATA;
 if(!root||!data)return;
+document.body.classList.add("ts-page");
 const $=s=>root.querySelector(s),$$=s=>Array.from(root.querySelectorAll(s));
 const E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
 const images=root.dataset.images,ground=data.exhibits.filter(x=>x.floor==="ground"),second=data.exhibits.filter(x=>x.floor==="second"),floors={ground,second};
@@ -28,7 +29,9 @@ function moveFloor(floor,direction){
  const el=$("#ts-"+floor+"-cards"),cards=[...el.children];if(!cards.length)return;
  const left=el.getBoundingClientRect().left;
  const i=cards.reduce((prev,c,n)=>Math.abs(c.getBoundingClientRect().left-left)<Math.abs(cards[prev].getBoundingClientRect().left-left)?n:prev,0);
- cards[Math.max(0,Math.min(cards.length-1,i+direction))].scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",inline:"start",block:"nearest"});
+ const target=cards[Math.max(0,Math.min(cards.length-1,i+direction))];
+ const targetLeft=el.scrollLeft+target.getBoundingClientRect().left-el.getBoundingClientRect().left;
+ el.scrollTo({left:targetLeft,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
 }
 for(const floor of ["ground","second"]){
  const row=$("#ts-"+floor+"-cards");floors[floor].forEach(x=>row.append(makeCard(x)));
@@ -37,47 +40,111 @@ for(const floor of ["ground","second"]){
  updateCount(floor);
 }
 $$("[data-floor-nav]").forEach(b=>b.addEventListener("click",()=>moveFloor(b.dataset.floorNav,Number(b.dataset.dir))));
-const denyNames=new Set(["Brand / Logo","Footer Quote","Summary","Phone Text","Email Text","Location Text","Arrow","Counter","Chapter Number"]);
-const navigation=new Set(["Home","Museums","About","Bibliography","Contacts","Kyusi Museo","Read more →","Next exhibit →","← Back to Ground Floor","← Back to Second Floor"]);
-for(const item of data.exhibits)navigation.add(item.title);
-function contentFor(item){
- const found=new Set(),parts=[];
- for(const row of item.details||[]){
-  const text=(row.text||"").trim(),name=row.name||"";
-  if(!text||found.has(name+"|"+text)||denyNames.has(name)||navigation.has(text))continue;
-  if(text.length<11&&name!=="Heading"&&name!=="Title")continue;
-  if(text==="GROUND FLOOR"||text==="SECOND FLOOR"||text==="Read more →"||text==="EXHIBIT 01")continue;
-  if(/^(0?[1-9]|1[0-9]|2[0-4])$/.test(text))continue;
-  if(text.startsWith("GROUND FLOOR ·")||text.startsWith("SECOND FLOOR ·")||text.startsWith("← Back")||text.startsWith("EXHIBIT "))continue;
-  if(name==="Pill Label"||name==="Photo Credit"||name==="Caption"&&text.length<28)continue;
-  const titleType=["Heading","Sub-heading","Title","Name","Section Label","Chapter Title","Caption Title","Date / Org Header","Date Label","HONORS & LEGACY","Eyebrow","Year"].some(x=>name===x||name.startsWith(x+" "));
-  const paragraphType=["Paragraph","Description","Body","Value","Intro","Text","Chapter Paragraph","Tagline","Caption","Fact","Story","Summary"].some(x=>name===x||name.startsWith(x+" "));
-  if(!titleType&&!paragraphType&&text.length<70)continue;
-  parts.push({name,text,heading:titleType});found.add(name+"|"+text);
+
+const allTitles=new Set(data.exhibits.map(x=>x.title));
+const ignored=new Set(["Home","Museums","About","Bibliography","Contacts","Kyusi Museo","Read more →","Read more","Read Exhibit →","Next exhibit →","Back to Museum Overview →"]);
+const groundLabels=[
+ ["Key Figures:","Locations / Focus:","Themes:"],
+ ["Key Figure:","Nickname:","Known As:"],
+ ["Key Figure:","Her Journey:","Focus Areas:"],
+ ["Born:","Given Name / Nickname:","Education:"]
+];
+function contentLines(item){
+ const used=new Set(),out=[];
+ for(const x of item.details||[]){
+  const t=(x.text||"").trim(),name=x.name||"";
+  if(!t||used.has(t)||t===item.title||allTitles.has(t)||ignored.has(t))continue;
+  if(/^(← Back|EXHIBIT \d+$|GROUND FLOOR ·|SECOND FLOOR ·)/.test(t))continue;
+  if(/^\d{1,2}(?: \/ \d{1,2})?$/.test(t)&&/Counter|Number|Label/.test(name))continue;
+  if(["Brand / Logo","Footer Quote","Summary","Phone Text","Email Text","Location Text","Arrow","Counter","Chapter Number"].includes(name))continue;
+  if(name==="Pill Label"&&/GROUND FLOOR|SECOND FLOOR|EXHIBIT/i.test(t))continue;
+  used.add(t);out.push({name,t});
  }
- return parts;
+ return out;
+}
+function timeline(main){
+ main.append(E("h2","ts-article-heading","HERSTORICAL PHILIPPINE TIMELINE"));
+ const tabs=E("div","ts-era-tabs"),section=E("section","ts-era-body");
+ tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Historical eras");
+ section.setAttribute("aria-live","polite");main.append(tabs,section);
+ const eras=Array.isArray(data.timeline)?data.timeline:[];
+ function select(i){
+  const era=eras[i];section.replaceChildren();section.append(E("h3","",era.title));
+  const list=E("ol","ts-era-events");
+  (era.content||[]).forEach(row=>{if(row.text?.trim())list.append(E("li","",row.text.trim()));});
+  section.append(list);
+  [...tabs.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
+ }
+ eras.forEach((era,i)=>{
+  const button=E("button","",era.title);button.type="button";
+  button.addEventListener("click",()=>select(i));tabs.append(button);
+ });
+ if(eras.length)select(0);
+}
+function renderContent(item){
+ const body=$("#ts-detail-content");body.replaceChildren();
+ const grid=E("div","ts-editorial-grid"),main=E("div","ts-editorial-main");
+ grid.append(main);body.append(grid);
+ const rows=contentLines(item);
+ if(item.floor==="second"&&item.num===1){
+  grid.classList.add("ts-editorial-solo");timeline(main);return;
+ }
+ if(item.floor==="ground"){
+  const chips=E("div","ts-detail-pills");
+  rows.filter(x=>x.name==="Pill Label"&&!/GROUND FLOOR|EXHIBIT/i.test(x.t)).forEach(x=>chips.append(E("span","",x.t)));
+  if(chips.children.length)main.append(chips);
+  const heading=rows.find(x=>x.name==="Sub-heading");
+  main.append(E("h2","ts-article-heading",heading?.t||String(item.num).padStart(2,"0")+" — Exhibit Overview"));
+  rows.filter(x=>/^Paragraph \d+$/.test(x.name)).forEach(x=>main.append(E("p","ts-article-paragraph",x.t)));
+  const chapter=rows.find(x=>x.name==="Chapter Title");
+  if(chapter){
+    const section=E("section","ts-chapter");
+    section.append(E("p","ts-kicker","CHAPTER SHOWCASE"),E("h3","",chapter.t));
+    const copy=rows.find(x=>x.name==="Chapter Paragraph");
+    if(copy)section.append(E("p","",copy.t));main.append(section);
+  }
+  const values=rows.filter(x=>x.name==="Value");
+  if(values.length){
+   const aside=E("aside","ts-editorial-facts");aside.setAttribute("aria-label","Exhibit facts");
+   values.forEach((x,i)=>{
+    const part=E("div","ts-fact-row");
+    part.append(E("h4","",groundLabels[item.num-1]?.[i]||""),E("p","",x.t));aside.append(part);
+   });
+   grid.append(aside);
+  }else grid.classList.add("ts-editorial-solo");
+ }else{
+  grid.classList.add("ts-editorial-solo");
+  for(const row of rows){
+   const n=row.name,t=row.t;
+   if(n==="Byline"||n==="Pill Label"||/^Read more/.test(t))continue;
+   if(["Date Label","Section Label","Eyebrow"].includes(n)){
+    main.append(E("p","ts-content-kicker",t));continue;
+   }
+   const heading=["Heading","Sub-heading","Title","Chapter Title","Name","Date / Org Header","HONORS & LEGACY","Caption Title","Year","Section Title"].includes(n)||
+      (t.length<90&&n===t&&t===t.toUpperCase());
+   main.append(E(heading?"h3":"p",heading?"ts-content-heading":/^Photo Credit|Caption/.test(n)?"ts-source-note":"ts-article-paragraph",t));
+  }
+ }
 }
 function render(item){
- active=item;$("#ts-detail-heading").textContent=item.title;
+ active=item;
+ $("#ts-detail-heading").textContent=item.title;
  $("#ts-detail-floor").textContent=(item.floor==="ground"?"GROUND FLOOR":"SECOND FLOOR")+" · "+String(item.num).padStart(2,"0")+" / "+String(floors[item.floor].length).padStart(2,"0");
  const photo=$("#ts-detail-photo");photo.src=img(item);photo.alt=item.title;
  photo.onerror=()=>{photo.onerror=null;photo.src=images+"hero.png";};
- const index=$("#ts-detail-index");index.replaceChildren();
+ const tabs=$("#ts-detail-index");tabs.replaceChildren();
  floors[item.floor].forEach(x=>{
-  const b=E("button",x===item?"is-active":"",String(x.num).padStart(2,"0")+" · "+x.title);b.type="button";
-  b.setAttribute("aria-current",x===item?"true":"false");
-  b.addEventListener("click",()=>open(x,true));index.append(b);
-  if(x===item)requestAnimationFrame(()=>b.scrollIntoView({block:"nearest",inline:"center"}));
+  const b=E("button",x===item?"is-active":"",String(x.num).padStart(2,"0")+" · "+x.title);
+  b.type="button";b.setAttribute("aria-current",String(x===item));
+  b.addEventListener("click",()=>open(x,true));tabs.append(b);
  });
- const body=$("#ts-detail-content");body.replaceChildren();
- for(const part of contentFor(item).slice(0,150)){
-  const box=E("article","ts-article-entry"+(["Paragraph 1","Intro 1"].includes(part.name)?" is-intro":""));
-  if(part.heading){box.append(E("p","ts-detail-label",part.name),E("h2","",part.text));}
-  else{if(["Value","Tagline","Caption"].includes(part.name))box.append(E("p","ts-detail-label",part.name));box.append(E("p","",part.text));}
-  body.append(box);
- }
- if(!body.children.length)body.append(E("article","ts-article-entry is-intro",item.title));
+ requestAnimationFrame(()=>{
+  const b=tabs.querySelector(".is-active");
+  if(b){const rect=b.getBoundingClientRect(),parent=tabs.getBoundingClientRect();tabs.scrollLeft+=rect.left-parent.left-(tabs.clientWidth-rect.width)/2;}
+ });
+ renderContent(item);
  $("#ts-detail-back").textContent="← Back to "+(item.floor==="ground"?"Ground Floor":"Second Floor");
+ $("#ts-detail-next").textContent=item.num===floors[item.floor].length?"Back to Museum Overview →":"Next exhibit →";
 }
 function open(item,push){
  if(!active)previousHash=location.hash;
@@ -92,7 +159,9 @@ function back(push){
 }
 function next(direction){
  if(!active)return;const list=floors[active.floor];
- open(list[(active.num-1+direction+list.length)%list.length],true);
+ if(direction>0&&active.num===list.length){back(true);return;}
+ if(direction<0&&active.num===1)return;
+ open(list[active.num-1+direction],true);
 }
 $("#ts-detail-back").addEventListener("click",()=>back(true));
 $("#ts-detail-next").addEventListener("click",()=>next(1));
@@ -107,13 +176,24 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();next(e.key==="ArrowRight"?1:-1);}
  else if(e.key==="Escape")back(true);
 });
+let priorBodyStyles=null;
 function lock(){
- if(pageY!==null)return;pageY=scrollY;
- document.body.style.position="fixed";document.body.style.top=(-pageY)+"px";document.body.style.width="100%";
+ if(pageY!==null)return;
+ pageY=scrollY;
+ const b=document.body,html=document.documentElement;
+ priorBodyStyles={position:b.style.position,top:b.style.top,width:b.style.width,left:b.style.left,
+   right:b.style.right,overflow:b.style.overflow,gutter:html.style.scrollbarGutter};
+ html.style.scrollbarGutter="stable";
+ b.style.position="fixed";b.style.top=(-pageY)+"px";b.style.left="0";b.style.right="auto";
+ b.style.width=html.clientWidth+"px";b.style.overflow="hidden";
 }
 function unlock(){
  if(pageY===null||root.querySelector("dialog[open]"))return;
- const y=pageY;pageY=null;document.body.style.position="";document.body.style.top="";document.body.style.width="";scrollTo(0,y);
+ const y=pageY,b=document.body,html=document.documentElement,s=priorBodyStyles;
+ pageY=null;priorBodyStyles=null;
+ for(const k of ["position","top","width","left","right","overflow"])b.style[k]=s[k];
+ html.style.scrollbarGutter=s.gutter;
+ const old=html.style.scrollBehavior;html.style.scrollBehavior="auto";scrollTo(0,y);html.style.scrollBehavior=old;
 }
 const quizKey="kyusi-museo/tandang-sora/quiz-v1";
 let state={answers:[null,null,null,null,null],current:0,score:null,submitted:false,stamp:false};
@@ -130,7 +210,14 @@ function earned(){
  return [false,bahay,false,state.stamp,false];
 }
 const names=["Presidential Car Museum","Bahay Modernismo","Quezon Heritage House","Tandang Sora Women's Museum","Libingan ni Manuel L. Quezon"];
-const icons=["▤","⌂","♜","♀","♟"];
+const icons=[
+ '<path d="m5 11 1.5-4h11L19 11M5 11H4a1 1 0 0 0-1 1v6h2m14-7h1a1 1 0 0 1 1 1v6h-2M5 18h14M5 11h14M5 16h2m10 0h2M7 18v2M17 18v2"/>',
+ '<path d="M3 11 12 4l9 7v9H3zM9 20v-7h6v7M7 11h2m6 0h2"/>',
+ '<path d="m3 10 9-6 9 6M5 10v10m14-10v10M2 20h20M9 20v-7h6v7M3 10h18"/>',
+ '<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22m-4-3.5h8"/>',
+ '<path d="m10 4 2-2 2 2 2 15H8zM7 19h10v3H7z"/>'
+];
+const svgIcon=path=>'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
 function passport(){
  const stamps=earned(),count=stamps.filter(Boolean).length;
  $("#ts-stamp-count").textContent=count+"/5";$("#ts-meter-fill").style.width=(count*20)+"%";
@@ -139,7 +226,10 @@ function passport(){
  names.forEach((name,i)=>{
   const c=E("div","ts-stamp"+(stamps[i]?" is-earned":""));
   c.setAttribute("aria-label",name+(stamps[i]?", stamp earned":", not collected"));
-  c.append(E("span","ts-stamp-badge",stamps[i]?"✓":"♙"),E("span","ts-stamp-circle",icons[i]),E("strong","",name));
+  const badge=E("span","ts-stamp-badge"),circle=E("span","ts-stamp-circle");
+  badge.innerHTML=svgIcon(stamps[i]?'<path d="m5 12 4 4 10-10"/>':'<rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>');
+  circle.innerHTML=svgIcon(icons[i]);
+  c.append(badge,circle,E("strong","",name));
   grid.append(c);
  });
 }
