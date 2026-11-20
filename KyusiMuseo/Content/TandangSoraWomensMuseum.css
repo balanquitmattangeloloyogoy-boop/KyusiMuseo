@@ -690,3 +690,11 @@ body.ts-page{max-width:100%;overflow-x:clip}
  .ts .ts-chapter-copy{font-size:14px}
  .ts .ts-exhibit-card{flex-basis:min(83vw,360px)!important;height:220px!important}
 }
+
+
+/* No invented exhibit art where Figma intentionally leaves the photo fill empty. */
+.ts #ts-second-cards .ts-exhibit-art{background:linear-gradient(140deg,#2b251e,#181512 70%);border:0;padding:0}
+.ts #ts-second-cards .ts-exhibit-art::before{display:none}
+.ts #ts-second-cards .ts-exhibit-art .ts-art-number,
+.ts #ts-second-cards .ts-exhibit-art .ts-art-label{display:none}
+.ts #ts-second-cards .ts-exhibit-card .ts-card-arrow{border-color:#e6c587}
