@@ -437,3 +437,125 @@ body.ts-page{max-width:100%;overflow-x:clip}
  .ts .ts-floating-actions{z-index:1000}
  .ts .ts-dialog[open]{max-height:calc(100dvh - 20px)}
 }
+
+/* November 20 Women's Museum detail fixes, scoped exclusively to #ts-museum. */
+.ts .ts-hero{
+  height:100svh;
+  min-height:720px;
+  max-height:none;
+  overflow:hidden;
+}
+.ts .ts-hero-copy{padding-bottom:clamp(34px,6.5vh,78px)}
+.ts .ts-hero-facts{max-width:1200px}
+.ts .ts-detail-hero{scroll-margin-top:0}
+.ts .ts-detail-index{border-bottom-color:rgba(220,181,121,.17)}
+.ts .ts-detail-body{padding-top:clamp(24px,3vw,46px);padding-bottom:clamp(46px,5vw,78px)}
+.ts .ts-detail-body .ts-article{margin:0 0 clamp(28px,3.5vw,54px)}
+.ts .ts-detail-actions{
+  box-sizing:border-box;display:flex;align-items:center;
+  justify-content:space-between;gap:18px;
+  border-top:1px solid rgba(219,185,139,.20);
+  padding-top:20px;margin-top:clamp(20px,3vw,44px);
+}
+.ts .ts-detail-actions>button{flex:0 0 auto;min-height:44px}
+.ts .ts-detail-actions>button:last-child{margin-left:auto}
+.ts .ts-story-list p,.ts .ts-story h2{border-bottom-color:rgba(219,185,139,.19)}
+.ts .ts-hero-facts{border-top-color:rgba(219,185,139,.30)}
+.ts .ts-details,.ts .ts-vision{border-top-color:rgba(65,55,43,.29)}
+.ts .ts-article-entry,.ts .ts-editorial-facts .ts-fact-row,
+.ts .ts-content-kicker,.ts .ts-chapter,.ts .ts-era-body{
+ border-top-color:rgba(219,185,139,.19)
+}
+.ts .ts-editorial-facts{border-top-color:rgba(219,185,139,.19)}
+.ts .ts-legacy-card{border-color:rgba(219,185,139,.16)}
+.ts .ts-detail-index button.is-active{border-bottom-color:#d6ab6c}
+.ts .ts-dialog-close{
+  position:absolute;right:17px;top:17px;
+  display:flex;justify-content:center;align-items:center;
+  box-sizing:border-box;width:34px;height:34px;min-width:34px;
+  padding:0;margin:0;line-height:1;font:normal 23px/1 Arial,Helvetica,sans-serif;
+  text-align:center;transform:none;
+}
+.ts .ts-dialog-close:hover{background:rgba(231,196,140,.10)}
+/* Chapter 04's imported first chapter gets its own full-width panel and
+   a twelve-position chapter navigator. Unavailable sources stay labeled. */
+.ts .ts-chapter-showcase{
+  width:100%;min-width:0;padding-top:clamp(32px,4vw,62px);
+  border-top:1px solid rgba(219,185,139,.18);
+  margin-top:clamp(36px,4vw,72px);
+}
+.ts .ts-chapter-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:24px}
+.ts .ts-chapter-heading h2{
+  font:normal clamp(28px,3vw,45px)/1.15 Georgia,"Times New Roman",serif;
+  letter-spacing:-.02em;margin:8px 0 0;color:#efd7b3;
+}
+.ts .ts-chapter-controls{display:flex;align-items:center;gap:12px}
+.ts .ts-chapter-count{font-size:12px;color:#d5ba92;letter-spacing:.13em;margin-right:8px;white-space:nowrap}
+.ts .ts-chapter-arrow{
+ display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+ border:1px solid rgba(231,196,140,.48);border-radius:50%;
+ background:#16120f;color:#efd3a2;cursor:pointer;font-size:20px;line-height:1;
+}
+.ts .ts-chapter-arrow:hover:not(:disabled){background:#302416}
+.ts .ts-chapter-arrow:disabled{opacity:.33;cursor:default}
+.ts .ts-chapter-spotlight{
+ position:relative;overflow:hidden;min-width:0;min-height:270px;
+ padding:clamp(26px,3.6vw,54px);
+ border:1px solid rgba(224,192,147,.24);border-radius:12px;
+ background:
+   radial-gradient(circle at 83% 13%,rgba(142,104,66,.18),transparent 46%),
+   linear-gradient(140deg,#1c1713,#0c0a09 88%);
+}
+.ts .ts-chapter-spotlight::after{
+ content:"";position:absolute;top:-62%;right:-9%;height:225%;aspect-ratio:1;
+ border:1px solid rgba(217,183,125,.10);border-radius:50%;pointer-events:none;
+}
+.ts .ts-chapter-index{font-size:11px;color:#dcbb85;font-weight:700;letter-spacing:.14em;margin-bottom:17px}
+.ts .ts-chapter-title{
+ font:normal clamp(24px,2.55vw,39px)/1.12 Georgia,"Times New Roman",serif;
+ color:#f2dfbd;max-width:800px;margin:0 0 18px;
+}
+.ts .ts-chapter-copy{font-size:clamp(14px,1.13vw,16px);line-height:1.72;max-width:1000px;color:#e7dfd3}
+.ts .ts-chapter-unavailable .ts-chapter-copy{color:#bdb0a1;font-style:italic}
+.ts .ts-chapter-rail{
+ display:flex;gap:13px;min-width:0;width:100%;
+ margin-top:17px;padding:3px 1px 13px;
+ overflow-x:auto;scrollbar-width:thin;scrollbar-color:#735e42 transparent;
+ scroll-snap-type:x proximity;
+}
+.ts .ts-chapter-thumb{
+ flex:0 0 clamp(142px,15vw,215px);
+ min-height:126px;position:relative;display:flex;flex-direction:column;
+ align-items:flex-start;justify-content:space-between;gap:18px;
+ border:1px solid rgba(220,185,130,.20);border-radius:8px;
+ padding:15px;background:linear-gradient(145deg,#272018,#110f0c);
+ color:#d7c5a9;text-align:left;cursor:pointer;
+ scroll-snap-align:start;
+}
+.ts .ts-chapter-thumb:hover,.ts .ts-chapter-thumb.is-active{border-color:#dfbf88}
+.ts .ts-chapter-thumb-index{font-size:10px;letter-spacing:.13em;color:#d3b17d}
+.ts .ts-chapter-thumb-title{
+ font:normal clamp(13px,1.05vw,16px)/1.2 Georgia,"Times New Roman",serif;
+ text-align:left;overflow-wrap:anywhere;
+}
+@media(max-width:1000px) and (min-width:701px){
+ .ts .ts-editorial-grid:not(.ts-editorial-solo){
+   grid-template-columns:minmax(0,1.2fr) minmax(215px,.8fr);
+   gap:24px;
+ }
+ .ts .ts-editorial-main{max-width:none}
+ .ts .ts-editorial-facts{max-width:none}
+}
+@media(max-width:700px){
+ .ts .ts-hero{height:auto;min-height:100svh}
+ .ts .ts-hero-copy{padding-top:clamp(155px,25vh,240px);padding-bottom:clamp(38px,8vh,62px)}
+ .ts .ts-hero h1{font-size:clamp(40px,9vw,63px)}
+ .ts .ts-detail-actions{flex-wrap:wrap}
+ .ts .ts-chapter-spotlight{min-height:0}
+ .ts .ts-chapter-thumb{flex-basis:165px}
+ .ts .ts-dialog-close{top:13px;right:13px}
+}
+@media(max-height:710px) and (min-width:701px){
+ .ts .ts-hero{min-height:650px}
+ .ts .ts-hero-copy{padding-bottom:34px}
+}
