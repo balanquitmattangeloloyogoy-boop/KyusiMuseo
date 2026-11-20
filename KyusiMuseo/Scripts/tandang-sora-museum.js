@@ -8,13 +8,31 @@ const E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=
 const images=root.dataset.images,ground=data.exhibits.filter(x=>x.floor==="ground"),second=data.exhibits.filter(x=>x.floor==="second"),floors={ground,second};
 const main=$("#ts-main"),detail=$("#ts-detail");
 let active=null,previousHash="",pageY=null;
-const img=x=>images+x.image;
+// Image files numbered 05-09 were imported without leading zeros. The
+// 01 timeline thumbnail and 10-24 files in this branch are placeholder
+// images, so they must never be presented as exhibit photographs.
+const hasPhoto=x=>x.floor==="ground"||(x.floor==="second"&&x.num>=2&&x.num<=9);
+const img=x=>images+(x.floor==="second"&&x.num>=5&&x.num<=9?"second-"+x.num+".png":x.image);
+function exhibitArt(item){
+ const art=E("span","ts-exhibit-art");
+ art.setAttribute("aria-hidden","true");
+ art.append(
+  E("span","ts-art-label",item.floor==="ground"?"GROUND FLOOR":"SECOND FLOOR"),
+  E("span","ts-art-number",String(item.num).padStart(2,"0"))
+ );
+ return art;
+}
 function makeCard(item){
  const b=E("button","ts-exhibit-card");b.type="button";b.setAttribute("aria-label","Open "+item.title);
- const photo=E("img");photo.src=img(item);photo.loading="lazy";photo.alt=item.title;
- photo.onerror=()=>{photo.onerror=null;photo.src=images+"hero.png";};
- const info=E("span","ts-card-info");info.append(E("span","ts-card-title",item.title),E("span","ts-card-meta",String(item.num).padStart(2,"0")+" · Exhibit"));
- b.append(photo,E("span","ts-card-shade"),info,E("span","ts-card-arrow","→"));
+ if(hasPhoto(item)){
+  const photo=E("img");photo.src=img(item);photo.loading="lazy";photo.alt=item.title;
+  photo.onerror=()=>photo.replaceWith(exhibitArt(item));
+  b.append(photo);
+ }else{
+  b.append(exhibitArt(item));
+ }
+ const info=E("span","ts-card-info");info.append(E("span","ts-card-title",item.title),E("span","ts-card-meta",String(item.num).padStart(2,"0")+" / Exhibit"));
+ b.append(E("span","ts-card-shade"),info,E("span","ts-card-arrow","\u2192"));
  b.addEventListener("click",()=>open(item,true));return b;
 }
 function updateCount(floor){
@@ -39,7 +57,13 @@ for(const floor of ["ground","second"]){
  row.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();moveFloor(floor,e.key==="ArrowLeft"?-1:1);}});
  updateCount(floor);
 }
-$$("[data-floor-nav]").forEach(b=>b.addEventListener("click",()=>moveFloor(b.dataset.floorNav,Number(b.dataset.dir))));
+$("[data-floor-nav]").forEach(b=>b.addEventListener("click",()=>moveFloor(b.dataset.floorNav,Number(b.dataset.dir))));
+if("ResizeObserver" in window){
+ const observer=new ResizeObserver(()=>{updateCount("ground");updateCount("second");});
+ observer.observe($("#ts-ground-cards"));observer.observe($("#ts-second-cards"));
+}else{
+ addEventListener("resize",()=>{updateCount("ground");updateCount("second");});
+}
 
 const allTitles=new Set(data.exhibits.map(x=>x.title));
 const ignored=new Set(["Home","Museums","About","Bibliography","Contacts","Kyusi Museo","Read more →","Read more","Read Exhibit →","Next exhibit →","Back to Museum Overview →"]);
@@ -54,6 +78,7 @@ function contentLines(item){
  for(const x of item.details||[]){
   const t=(x.text||"").trim(),name=x.name||"";
   if(!t||used.has(t)||t===item.title||allTitles.has(t)||ignored.has(t))continue;
+ if(/^(insert image|image placeholder|photo here)$/i.test(t))continue;
   if(/^(← Back|EXHIBIT \d+$|GROUND FLOOR ·|SECOND FLOOR ·)/.test(t))continue;
   if(/^\d{1,2}(?: \/ \d{1,2})?$/.test(t)&&/Counter|Number|Label/.test(name))continue;
   if(["Brand / Logo","Footer Quote","Summary","Phone Text","Email Text","Location Text","Arrow","Counter","Chapter Number"].includes(name))continue;
@@ -130,8 +155,14 @@ function render(item){
  active=item;
  $("#ts-detail-heading").textContent=item.title;
  $("#ts-detail-floor").textContent=(item.floor==="ground"?"GROUND FLOOR":"SECOND FLOOR")+" · "+String(item.num).padStart(2,"0")+" / "+String(floors[item.floor].length).padStart(2,"0");
- const photo=$("#ts-detail-photo");photo.src=img(item);photo.alt=item.title;
- photo.onerror=()=>{photo.onerror=null;photo.src=images+"hero.png";};
+ const photo=$("#ts-detail-photo"),art=$("#ts-detail-art");
+ art.replaceChildren(exhibitArt(item));
+ if(hasPhoto(item)){
+  photo.hidden=false;art.hidden=true;photo.src=img(item);photo.alt=item.title;
+  photo.onerror=()=>{photo.hidden=true;art.hidden=false;};
+ }else{
+  photo.hidden=true;art.hidden=false;photo.removeAttribute("src");photo.alt="";
+ }
  const tabs=$("#ts-detail-index");tabs.replaceChildren();
  floors[item.floor].forEach(x=>{
   const b=E("button",x===item?"is-active":"",String(x.num).padStart(2,"0")+" · "+x.title);
@@ -140,7 +171,11 @@ function render(item){
  });
  requestAnimationFrame(()=>{
   const b=tabs.querySelector(".is-active");
-  if(b){const rect=b.getBoundingClientRect(),parent=tabs.getBoundingClientRect();tabs.scrollLeft+=rect.left-parent.left-(tabs.clientWidth-rect.width)/2;}
+  if(b){
+   const rect=b.getBoundingClientRect(),parent=tabs.getBoundingClientRect();
+   if(rect.left<parent.left)tabs.scrollLeft+=rect.left-parent.left-16;
+   else if(rect.right>parent.right)tabs.scrollLeft+=rect.right-parent.right+16;
+  }
  });
  renderContent(item);
  $("#ts-detail-back").textContent="← Back to "+(item.floor==="ground"?"Ground Floor":"Second Floor");
