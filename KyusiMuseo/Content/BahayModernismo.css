@@ -984,3 +984,9 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
     .bm .bm-stamp-grid .bm-stamp-slot:nth-child(5){grid-column:1 / -1}
     .bm .bm-passport-dialog{overflow-y:auto}
 }
+
+/* Give each of the five Quezon City landmark photographs more room in the detail modal. */
+@media (min-width: 761px){
+  .bm .bm-modal-grid{grid-template-columns:minmax(0,50fr) minmax(0,50fr)}
+  .bm .bm-modal-photo img{transform:scale(1.08);transform-origin:center 45%}
+}
