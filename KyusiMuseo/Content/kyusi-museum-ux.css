@@ -288,3 +288,53 @@
     transition: none !important;
   }
 }
+
+/* Fix nested-box hover artifacts: use a minimal underline/text accent for rows
+   and numbers instead of a raised rectangular shadow. */
+@media (hover: hover) and (pointer: fine) {
+  .pcmuseum #pc-overview .pc-stats > div,
+  .pcmuseum #pc-overview .pc-feature-highlights > div,
+  .qms-page .qms-features > *,
+  .qms-page .qms-stats > *,
+  .qms-page .qms-info-rows > div,
+  .qh-page .qh-detail-row,
+  .qh-page .qh-hero-facts > div {
+    box-shadow: none !important;
+    background: transparent !important;
+    border-color: inherit;
+    filter: none !important;
+    transition: color .25s ease, opacity .25s ease !important;
+  }
+  .pcmuseum #pc-overview .pc-stats > div:hover,
+  .pcmuseum #pc-overview .pc-feature-highlights > div:hover,
+  .qms-page .qms-features > *:hover,
+  .qms-page .qms-stats > *:hover,
+  .qms-page .qms-info-rows > div:hover,
+  .qh-page .qh-detail-row:hover,
+  .qh-page .qh-hero-facts > div:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    filter: none !important;
+    padding-left: initial;
+  }
+  .pcmuseum #pc-overview .pc-stats > div:hover :is(strong,span),
+  .qms-page .qms-stats > *:hover :is(strong,span),
+  .qms-page .qms-features > *:hover :is(strong,h3),
+  .qh-page .qh-hero-facts > div:hover :is(strong,span) {
+    color: #eac88f;
+    transition: color .25s ease;
+  }
+  /* The light information panels stay intact; no inset floating boxes. */
+  .qh-page .qh-details .qh-detail-row:hover,
+  .qms-page .qms-info-card .qms-info-rows > div:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    padding-left: 0;
+  }
+  .qh-page .qh-details .qh-detail-row:hover :is(strong,span),
+  .qms-page .qms-info-card .qms-info-rows > div:hover :is(strong,span) {
+    color: inherit;
+  }
+}
