@@ -1,0 +1,525 @@
+﻿/* Contacts Step 1: scoped styles. Shared navbar/footer styles remain in Site.css. */
+.km-contacts {
+    --km-contact-bg: #0E0D0B;
+    --km-contact-surface: #12110F;
+    --km-contact-gold: #E5C285;
+    --km-contact-cream: #F3E5C8;
+    --km-contact-muted: #A09A93;
+    padding-top: 80px;
+    width: 100%;
+    background: var(--km-contact-bg);
+    color: var(--km-contact-cream);
+    font-family: "Inter", Arial, sans-serif;
+}
+
+    .km-contacts .km-contacts-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 80px;
+        min-height: 752px;
+        padding: 96px 6.25%;
+        overflow: hidden;
+    }
+
+    .km-contacts .km-contacts-heading {
+        position: relative;
+        isolation: isolate;
+    }
+
+        .km-contacts .km-contacts-heading::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            pointer-events: none;
+            width: 560px;
+            height: 560px;
+            top: 50%;
+            left: -60px;
+            transform: translateY(-50%);
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(229, 194, 133, .2) 0%, rgba(229, 194, 133, .06) 45%, rgba(229, 194, 133, 0) 72%);
+        }
+
+        .km-contacts .km-contacts-heading h1 {
+            margin: 0;
+            color: var(--km-contact-cream);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 88px;
+            font-weight: 400;
+            line-height: 1.08;
+            letter-spacing: 0;
+        }
+
+    .km-contacts .km-contacts-list {
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+    }
+
+    .km-contacts .km-contacts-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 95px;
+        padding: 22px 0 23px 68px;
+    }
+
+    .km-contacts .km-contacts-item-social {
+        min-height: 105px;
+    }
+
+    .km-contacts .km-contacts-item dt {
+        margin: 0 0 4px;
+        color: var(--km-contact-cream);
+        font: 600 16px/24px "Inter", Arial, sans-serif;
+    }
+
+    .km-contacts .km-contacts-item dd {
+        margin: 0;
+        color: var(--km-contact-muted);
+        font: 400 15px/22px "Inter", Arial, sans-serif;
+        overflow-wrap: anywhere;
+    }
+
+    .km-contacts .km-contacts-icon {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border: 1px solid rgba(229, 194, 133, .4);
+        border-radius: 50%;
+        color: var(--km-contact-gold);
+        background: transparent;
+    }
+
+    .km-contacts .km-contacts-item a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 200ms ease;
+    }
+
+        .km-contacts .km-contacts-item a:hover {
+            color: var(--km-contact-gold);
+        }
+
+        .km-contacts .km-contacts-item a:focus-visible {
+            outline: 2px solid var(--km-contact-gold);
+            outline-offset: 5px;
+            border-radius: 3px;
+        }
+
+    .km-contacts .km-contacts-social {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 100%;
+    }
+
+    .km-contacts .km-contacts-facebook {
+        display: grid;
+        place-items: center;
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        color: var(--km-contact-surface);
+        background: var(--km-contact-gold);
+        border: 1px solid var(--km-contact-gold);
+        border-radius: 50%;
+        transition: background 200ms ease;
+    }
+
+    .km-contacts .km-contacts-social:hover .km-contacts-facebook {
+        background: var(--km-contact-cream);
+    }
+
+@media (max-width: 1050px) {
+    .km-contacts .km-contacts-hero {
+        gap: 48px;
+    }
+
+    .km-contacts .km-contacts-heading h1 {
+        font-size: 72px;
+    }
+}
+
+@media (max-width: 768px) {
+    .km-contacts .km-contacts-hero {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        gap: 48px;
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+
+    .km-contacts .km-contacts-heading h1 {
+        font-size: clamp(48px, 10vw, 72px);
+    }
+
+    .km-contacts .km-contacts-heading::before {
+        width: 440px;
+        height: 440px;
+    }
+}
+
+@media (max-width: 420px) {
+    .km-contacts .km-contacts-item {
+        padding-left: 60px;
+    }
+
+    .km-contacts .km-contacts-social {
+        gap: 10px;
+    }
+
+    .km-contacts .km-contacts-item dd {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-contacts .km-contacts-item a,
+    .km-contacts .km-contacts-facebook {
+        transition: none;
+    }
+}
+
+/* Contacts Step 2: directory selector and live map/detail panel. */
+.km-contacts [hidden] {
+    display: none !important;
+}
+
+.km-contacts .km-directory-selector {
+    padding: 96px 6.25% 64px;
+    text-align: center;
+}
+
+.km-contacts .km-directory-eyebrow {
+    margin: 0 0 16px;
+    color: var(--km-contact-gold);
+    font: 600 12px/15px "Inter", Arial, sans-serif;
+    letter-spacing: .12em;
+}
+
+.km-contacts .km-directory-heading {
+    max-width: 900px;
+    margin: 0 auto 48px;
+    color: var(--km-contact-cream);
+    font: 400 40px/48px "Playfair Display", Georgia, serif;
+}
+
+.km-contacts .km-directory-pills {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.km-contacts .km-directory-pill {
+    min-height: 54px;
+    padding: 14px 28px;
+    border: 1px solid rgba(229,194,133,.45);
+    border-radius: 999px;
+    color: var(--km-contact-cream);
+    background: #12110F;
+    font: 400 16px/24px "Inter", Arial, sans-serif;
+    cursor: pointer;
+    transition: color 200ms ease, background 200ms ease, border-color 200ms ease;
+}
+
+    .km-contacts .km-directory-pill:hover {
+        border-color: #E5C285;
+    }
+
+    .km-contacts .km-directory-pill.is-selected {
+        color: #0E0D0B;
+        background: #E5C285;
+        border-color: #E5C285;
+    }
+
+    .km-contacts .km-directory-pill:focus-visible,
+    .km-contacts .km-directory-summary:focus-visible,
+    .km-contacts .km-directory-row a:focus-visible {
+        outline: 2px solid #E5C285;
+        outline-offset: 4px;
+    }
+
+.km-contacts .km-directory-panel-wrap {
+    padding: 24px 6.25% 112px;
+}
+
+.km-contacts .km-directory-panel {
+    display: grid;
+    grid-template-columns: minmax(0,520fr) minmax(0,598fr);
+    min-height: 499px;
+    background: #12110F;
+    border: 1px solid rgba(229,194,133,.35);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.km-contacts .km-directory-map-shell {
+    min-width: 0;
+    display: grid;
+    align-items: center;
+    background: #0E0D0B;
+}
+
+.km-contacts .km-directory-map {
+    display: block;
+    width: 100%;
+    height: 440px;
+    border: 0;
+    filter: none;
+}
+
+    .km-contacts .km-directory-map:focus {
+        filter: none;
+    }
+
+.km-contacts .km-directory-details {
+    padding: 44px;
+    min-width: 0;
+}
+
+.km-contacts .km-directory-summary {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 40px;
+    align-items: start;
+    gap: 16px;
+    list-style: none;
+    cursor: pointer;
+}
+
+    .km-contacts .km-directory-summary::-webkit-details-marker {
+        display: none;
+    }
+
+.km-contacts .km-directory-title {
+    margin: 0;
+    color: var(--km-contact-cream);
+    font: 400 30px/38px "Playfair Display", Georgia, serif;
+}
+
+.km-contacts .km-directory-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(229,194,133,.4);
+    border-radius: 50%;
+    color: #E5C285;
+}
+
+    .km-contacts .km-directory-toggle svg {
+        transition: transform 200ms ease;
+    }
+
+.km-contacts .km-directory-details[open] .km-directory-toggle svg {
+    transform: rotate(180deg);
+}
+
+.km-contacts .km-directory-body {
+    margin: 24px 0 0;
+    padding: 8px 24px;
+    border: 1px solid #2A251E;
+    border-radius: 12px;
+    background: #0E0D0B;
+}
+
+.km-contacts .km-directory-row {
+    position: relative;
+    min-height: 70px;
+    padding: 14px 0 14px 56px;
+}
+
+    .km-contacts .km-directory-row dt {
+        margin: 0 0 2px;
+        color: #A09A93;
+        font: 500 12px/18px "Inter", Arial, sans-serif;
+    }
+
+    .km-contacts .km-directory-row dd {
+        margin: 0;
+        color: #F3E5C8;
+        font: 400 15px/22px "Inter", Arial, sans-serif;
+        overflow-wrap: anywhere;
+    }
+
+.km-contacts .km-directory-icon {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(229,194,133,.4);
+    border-radius: 50%;
+    color: #E5C285;
+}
+
+.km-contacts .km-directory-row a {
+    color: inherit;
+    text-decoration: none;
+}
+
+    .km-contacts .km-directory-row a:hover {
+        color: #E5C285;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+.km-contacts .km-directory-email + .km-directory-email {
+    margin-top: 10px;
+}
+
+.km-contacts .km-directory-email-label {
+    display: block;
+    margin-bottom: 2px;
+    color: #A09A93;
+    font: 500 12px/18px "Inter", Arial, sans-serif;
+}
+
+.km-contacts .km-directory-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.km-contacts .km-directory-symbols {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.km-contacts .km-directory-no-script {
+    color: #A09A93;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 1050px) {
+    .km-contacts .km-directory-details {
+        padding: 28px;
+    }
+
+    .km-contacts .km-directory-body {
+        padding-inline: 16px;
+    }
+
+    .km-contacts .km-directory-title {
+        font-size: 26px;
+        line-height: 1.25;
+    }
+}
+
+@media (max-width: 768px) {
+    .km-contacts .km-directory-selector {
+        padding-top: 56px;
+        padding-bottom: 40px;
+    }
+
+    .km-contacts .km-directory-heading {
+        font-size: 32px;
+        line-height: 1.2;
+        margin-bottom: 32px;
+    }
+
+    .km-contacts .km-directory-pills {
+        gap: 12px;
+    }
+
+    .km-contacts .km-directory-pill {
+        min-height: 46px;
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .km-contacts .km-directory-panel {
+        grid-template-columns: minmax(0,1fr);
+        min-height: 0;
+    }
+
+    .km-contacts .km-directory-map {
+        height: 340px;
+    }
+
+    .km-contacts .km-directory-panel-wrap {
+        padding-bottom: 64px;
+    }
+}
+
+@media (max-width: 420px) {
+    .km-contacts .km-directory-details {
+        padding: 24px 16px;
+    }
+
+    .km-contacts .km-directory-body {
+        padding-inline: 12px;
+    }
+
+    .km-contacts .km-directory-row {
+        padding-left: 48px;
+    }
+
+    .km-contacts .km-directory-map {
+        height: 300px;
+    }
+
+    .km-contacts .km-directory-title {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-contacts .km-directory-pill,
+    .km-contacts .km-directory-toggle svg {
+        transition: none;
+    }
+}
+
+/* Contacts Step 3: repeatable reveals; content stays visible without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+    .km-contacts [data-km-contact-reveal] {
+        transition: opacity 700ms ease, transform 850ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+        .km-contacts [data-km-contact-reveal].is-reveal-pending {
+            opacity: 0;
+            transform: translateY(28px);
+        }
+
+        .km-contacts [data-km-contact-reveal].is-reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    .km-contacts .km-contacts-list.is-reveal-visible {
+        transition-delay: 100ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-contacts [data-km-contact-reveal],
+    .km-contacts [data-km-contact-reveal].is-reveal-pending {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
