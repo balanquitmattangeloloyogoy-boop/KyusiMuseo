@@ -1,0 +1,18 @@
+@import url("./TandangSoraWomensMuseum.css");
+
+/* Separate floor listing and details, shared proportions with existing museum. */
+.ts.ts-floor-page .ts-floor-entry{padding-top:clamp(135px,15vw,195px);padding-bottom:clamp(64px,7vw,100px);min-height:clamp(520px,75vh,770px)}
+.ts.ts-floor-page .ts-floor-breadcrumb{display:flex;gap:14px;align-items:center;color:#bda780;font:600 12px/1.5 Inter,Arial,sans-serif;margin-bottom:38px;letter-spacing:.05em;text-transform:uppercase}
+.ts.ts-floor-page .ts-floor-breadcrumb a{color:#e6c587;text-decoration:none}
+.ts.ts-floor-page .ts-floor-breadcrumb a:hover{text-decoration:underline}
+.ts.ts-floor-page .ts-floor-head{margin-bottom:34px}
+.ts.ts-floor-page .ts-floor-help{margin:20px 0 0;font:500 13px/1.7 Inter,Arial,sans-serif;color:#a99f90}
+.ts.ts-floor-page .ts-floor-other{display:inline-flex;margin-top:32px;padding:12px 20px;border-radius:999px;border:1px solid #bcae96;color:#f3e5c8;text-decoration:none;font:600 13px/1.5 Inter,Arial,sans-serif}
+.ts.ts-floor-page .ts-floor-other:hover{background:#e7c48c;color:#17120d}
+.ts.ts-floor-page .ts-exhibit-card.is-selected{border-color:#e7c48c}
+.ts.ts-floor-page .ts-exhibit-card.is-selected .ts-card-arrow{background:#e7c48c;color:#21180d}
+.ts.ts-floor-page .ts-exhibit-card:focus-visible{outline:2px solid #e7c48c;outline-offset:3px}
+.ts.ts-floor-page .ts-detail[hidden],.ts.ts-floor-page #ts-main[hidden]{display:none!important}
+.ts.ts-floor-page .ts-detail{min-height:0}
+@media(max-width:700px){.ts.ts-floor-page .ts-floor-entry{padding-top:125px;min-height:560px}.ts.ts-floor-page .ts-floor-breadcrumb{margin-bottom:28px}.ts.ts-floor-page .ts-floor-head{align-items:flex-start}}
+.ts.ts-second-page .ts-floor-controls span{font-variant-numeric:tabular-nums}.ts.ts-second-page .ts-second-story,.ts.ts-second-page .ts-figma-gallery{max-width:100%}
