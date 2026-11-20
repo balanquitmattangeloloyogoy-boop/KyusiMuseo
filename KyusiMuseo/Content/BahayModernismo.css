@@ -1174,3 +1174,51 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
+
+/* Figma frame 174:3467 / cutout 174:497. Keep the monument centered,
+   show only the upper architecture, and crop at the bottom of the frame. */
+@media (min-width: 761px) {
+  .bm #bm-city .bm-city-visual {
+    position: relative;
+    display: block;
+    align-self: stretch;
+    overflow: hidden;
+    min-width: 0;
+    isolation: isolate;
+  }
+  .bm #bm-city .bm-city-visual img.bm-city-model {
+    position: absolute;
+    display: block;
+    top: 0;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    width: auto;
+    height: 135%;
+    max-width: none;
+    max-height: none;
+    opacity: 1;
+    object-fit: contain;
+    object-position: center top;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 6px 22px rgba(0,0,0,.23));
+  }
+}
+@media (max-width: 760px) {
+  .bm #bm-city .bm-city-visual {
+    position: relative;
+    overflow: hidden;
+  }
+  .bm #bm-city .bm-city-visual img.bm-city-model {
+    position: absolute;
+    inset: 0 auto auto 50%;
+    width: auto;
+    height: 133%;
+    max-width: none;
+    max-height: none;
+    transform: translateX(-50%);
+    object-fit: contain;
+    object-position: center top;
+    opacity: 1;
+  }
+}
