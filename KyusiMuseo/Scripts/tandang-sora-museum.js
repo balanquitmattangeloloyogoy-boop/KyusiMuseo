@@ -66,7 +66,7 @@ if("ResizeObserver" in window){
 }
 
 const allTitles=new Set(data.exhibits.map(x=>x.title));
-const ignored=new Set(["Home","Museums","About","Bibliography","Contacts","Kyusi Museo","Read more →","Read more","Read Exhibit →","Next exhibit →","Back to Museum Overview →"]);
+const ignored=new Set(["Home","Museums","About","Bibliography","Contacts","Kyusi Museo","Read more \u2192","Read more","Read Exhibit \u2192","Next exhibit \u2192","Back to Museum Overview \u2192"]);
 const groundLabels=[
  ["Key Figures:","Locations / Focus:","Themes:"],
  ["Key Figure:","Nickname:","Known As:"],
@@ -79,7 +79,7 @@ function contentLines(item){
   const t=(x.text||"").trim(),name=x.name||"";
   if(!t||used.has(t)||t===item.title||allTitles.has(t)||ignored.has(t))continue;
  if(/^(insert image|image placeholder|photo here)$/i.test(t))continue;
-  if(/^(← Back|EXHIBIT \d+$|GROUND FLOOR ·|SECOND FLOOR ·)/.test(t))continue;
+  if(/^(\u2190 Back|EXHIBIT \d+$|GROUND FLOOR \u00b7|SECOND FLOOR \u00b7)/.test(t))continue;
   if(/^\d{1,2}(?: \/ \d{1,2})?$/.test(t)&&/Counter|Number|Label/.test(name))continue;
   if(["Brand / Logo","Footer Quote","Summary","Phone Text","Email Text","Location Text","Arrow","Counter","Chapter Number"].includes(name))continue;
   if(name==="Pill Label"&&/GROUND FLOOR|SECOND FLOOR|EXHIBIT/i.test(t))continue;
@@ -119,7 +119,7 @@ function renderContent(item){
   rows.filter(x=>x.name==="Pill Label"&&!/GROUND FLOOR|EXHIBIT/i.test(x.t)).forEach(x=>chips.append(E("span","",x.t)));
   if(chips.children.length)main.append(chips);
   const heading=rows.find(x=>x.name==="Sub-heading");
-  main.append(E("h2","ts-article-heading",heading?.t||String(item.num).padStart(2,"0")+" — Exhibit Overview"));
+  main.append(E("h2","ts-article-heading",heading?.t||String(item.num).padStart(2,"0")+" \u2014 Exhibit Overview"));
   rows.filter(x=>/^Paragraph \d+$/.test(x.name)).forEach(x=>main.append(E("p","ts-article-paragraph",x.t)));
   const chapter=rows.find(x=>x.name==="Chapter Title");
   if(chapter){
@@ -154,7 +154,7 @@ function renderContent(item){
 function render(item){
  active=item;
  $("#ts-detail-heading").textContent=item.title;
- $("#ts-detail-floor").textContent=(item.floor==="ground"?"GROUND FLOOR":"SECOND FLOOR")+" · "+String(item.num).padStart(2,"0")+" / "+String(floors[item.floor].length).padStart(2,"0");
+ $("#ts-detail-floor").textContent=(item.floor==="ground"?"GROUND FLOOR":"SECOND FLOOR")+" \u00b7 "+String(item.num).padStart(2,"0")+" / "+String(floors[item.floor].length).padStart(2,"0");
  const photo=$("#ts-detail-photo"),art=$("#ts-detail-art");
  art.replaceChildren(exhibitArt(item));
  if(hasPhoto(item)){
@@ -165,7 +165,7 @@ function render(item){
  }
  const tabs=$("#ts-detail-index");tabs.replaceChildren();
  floors[item.floor].forEach(x=>{
-  const b=E("button",x===item?"is-active":"",String(x.num).padStart(2,"0")+" · "+x.title);
+  const b=E("button",x===item?"is-active":"",String(x.num).padStart(2,"0")+" \u00b7 "+x.title);
   b.type="button";b.setAttribute("aria-current",String(x===item));
   b.addEventListener("click",()=>open(x,true));tabs.append(b);
  });
@@ -178,8 +178,8 @@ function render(item){
   }
  });
  renderContent(item);
- $("#ts-detail-back").textContent="← Back to "+(item.floor==="ground"?"Ground Floor":"Second Floor");
- $("#ts-detail-next").textContent=item.num===floors[item.floor].length?"Back to Museum Overview →":"Next exhibit →";
+ $("#ts-detail-back").textContent="\u2190 Back to "+(item.floor==="ground"?"Ground Floor":"Second Floor");
+ $("#ts-detail-next").textContent=item.num===floors[item.floor].length?"Back to Museum Overview \u2192":"Next exhibit \u2192";
 }
 function open(item,push){
  if(!active)previousHash=location.hash;
@@ -280,7 +280,7 @@ function showQuiz(){
   label.append(radio,E("span","",text));target.append(label);
  });
  $("#ts-quiz-feedback").textContent=done?"You scored "+state.score+"/5. "+(state.score>=4?"Your E-QC stamp is collected!":"Score 4 or 5 to earn your stamp. You can retake the quiz."):"";
- $("#ts-quiz-next").hidden=done;$("#ts-quiz-next").textContent=i===4?"Claim E-QC Stamp →":"Next →";
+ $("#ts-quiz-next").hidden=done;$("#ts-quiz-next").textContent=i===4?"Claim E-QC Stamp \u2192":"Next \u2192";
  $("#ts-quiz-retake").hidden=!done;passport();
 }
 $("#ts-quiz-form").addEventListener("submit",e=>{
