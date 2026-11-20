@@ -52,24 +52,8 @@
             </div>
         </section>
 
-        <section class="ts-floor" id="ts-ground">
-            <div class="ts-inner">
-                <header class="ts-floor-head">
-                    <div><p class="ts-kicker">01</p><h2><a class="ts-floor-enter" href="@Url.Action("TandangSoraGroundFloor", "Museums")" aria-label="Open GROUND FLOOR exhibits">GROUND FLOOR <span aria-hidden="true">&#8599;</span></a></h2></div>
-                    <div class="ts-floor-controls"><span id="ts-ground-count" aria-live="polite">01 / 04</span><button type="button" data-floor-nav="ground" data-dir="-1" aria-label="Previous Ground Floor exhibit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m15 18-6-6 6-6"/></svg></button><button type="button" data-floor-nav="ground" data-dir="1" aria-label="Next Ground Floor exhibit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m9 18 6-6-6-6"/></svg></button></div>
-                </header>
-                <div class="ts-card-scroll" id="ts-ground-cards" tabindex="0" aria-label="Ground Floor exhibits"></div>
-            </div>
-        </section>
-        <section class="ts-floor ts-second-floor" id="ts-second">
-            <div class="ts-inner">
-                <header class="ts-floor-head">
-                    <div><p class="ts-kicker">02</p><h2><a class="ts-floor-enter" href="@Url.Action("TandangSoraSecondFloor", "Museums")" aria-label="Open SECOND FLOOR exhibits">SECOND FLOOR <span aria-hidden="true">&#8599;</span></a></h2></div>
-                    <div class="ts-floor-controls"><span id="ts-second-count" aria-live="polite">01 / 24</span><button type="button" data-floor-nav="second" data-dir="-1" aria-label="Previous Second Floor exhibit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m15 18-6-6 6-6"/></svg></button><button type="button" data-floor-nav="second" data-dir="1" aria-label="Next Second Floor exhibit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m9 18 6-6-6-6"/></svg></button></div>
-                </header>
-                <div class="ts-card-scroll" id="ts-second-cards" tabindex="0" aria-label="Second Floor exhibits"></div>
-            </div>
-        </section>
+        @Html.Partial("_TandangSoraGroundFloorSection")
+        @Html.Partial("_TandangSoraSecondFloorSection")
     </div>
     <div class="ts-floating-actions" id="ts-actions">
         <button type="button" id="ts-passport-open" class="ts-float-button" aria-label="Open E-QC Passport"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg> <strong>E-QC Passport</strong><span class="ts-meter"><i id="ts-meter-fill"></i></span><span id="ts-stamp-count">0/5</span></button>
@@ -97,9 +81,9 @@
         </div>
     </dialog>
 </div>
-<link rel="stylesheet" href="@Url.Content("~/Content/TandangSoraLanding.css")?v=ts-split-20261120-v1" />
+<link rel="stylesheet" href="@Url.Content("~/Content/TandangSoraLanding.css")?v=ts-auto-floor-20261120-v2" />
 @section scripts {
-    <script src="@Url.Content("~/Scripts/tandang-sora-data.js")?v=ts-split-20261120-v1"></script>
-    <script src="@Url.Content("~/Scripts/tandang-sora-landing.js")?v=ts-split-20261120-v1"></script>
-    <script src="@Url.Content("~/Scripts/tandang-sora-passport.js")?v=ts-split-20261120-v1"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora-data.js")?v=ts-auto-floor-20261120-v2"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora-landing.js")?v=ts-auto-floor-20261120-v2"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora-passport.js")?v=ts-auto-floor-20261120-v2"></script>
 }

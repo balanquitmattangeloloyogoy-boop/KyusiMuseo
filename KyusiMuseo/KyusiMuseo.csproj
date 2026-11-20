@@ -180,6 +180,8 @@
     <Content Include="Scripts\bahay-modernismo.js" />
     <Content Include="Content\images\bahay-modernismo\**\*.*" />
     <Content Include="Views\Museums\TandangSoraWomensMuseum.cshtml" />
+    <Content Include="Views\Museums\_TandangSoraGroundFloorSection.cshtml" />
+    <Content Include="Views\Museums\_TandangSoraSecondFloorSection.cshtml" />
     <Content Include="Views\Museums\TandangSoraGroundFloor.cshtml" />
     <Content Include="Views\Museums\TandangSoraSecondFloor.cshtml" />
     <Content Include="Content\TandangSora.css" />

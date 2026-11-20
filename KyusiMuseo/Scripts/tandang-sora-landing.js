@@ -3,7 +3,9 @@
 const root=document.getElementById("ts-museum"),data=window.TANDANG_SORA_DATA;
 if(!root||!data)return;document.body.classList.add("ts-page");
 const $=s=>root.querySelector(s),E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
-const images=root.dataset.images,selection={ground:0,second:0};
+const images=root.dataset.images,selection={ground:0,second:0},navigation={},sections={};
+let activeFloor=null,visibilityScheduled=false;
+const manualScrollUntil={ground:0,second:0},automatedScrollUntil={ground:0,second:0};
 const valid=new Set([2,3,4,5,6,7,8,9,11,12,13,14,15,17,19,20,22,23,24]);
 const urlFor=floor=>floor==="ground"?root.dataset.groundUrl:root.dataset.secondUrl;
 const photoFor=item=>images+(item.floor==="second"&&item.num>=5&&item.num<=9?"second-"+item.num+".png":item.image);
@@ -27,16 +29,79 @@ for(const floor of ["ground","second"]){
  }
  function move(delta){
   selection[floor]=Math.max(0,Math.min(items.length-1,selection[floor]+delta));paint();
+  automatedScrollUntil[floor]=Date.now()+1300;
   row.scrollTo({left:row.children[selection[floor]].offsetLeft-row.children[0].offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
  }
+ navigation[floor]={move,items};
+ sections[floor]=$("#ts-"+floor);
  left.addEventListener("click",()=>move(-1));right.addEventListener("click",()=>move(1));
  row.addEventListener("keydown",e=>{
   if(["ArrowLeft","ArrowRight","<",">"].includes(e.key)){e.preventDefault();move(e.key==="ArrowLeft"||e.key==="<"?-1:1);}
   else if(e.key==="Enter"&&e.target===row){e.preventDefault();open(items[selection[floor]]);}
  });
- $("#ts-"+floor).addEventListener("click",e=>{if(!e.target.closest("a,button,.ts-card-scroll"))location.assign(urlFor(floor));});
+ // A floor section or heading is not a link. Only clicking an exhibit card opens it.
+ row.addEventListener("touchstart",()=>{manualScrollUntil[floor]=Date.now()+2000;},{passive:true});
+ row.addEventListener("pointerdown",()=>{manualScrollUntil[floor]=Date.now()+2000;},{passive:true});
+ row.addEventListener("wheel",e=>{
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY))manualScrollUntil[floor]=Date.now()+2000;
+ },{passive:true});
+ row.addEventListener("scroll",()=>{
+  if(Date.now()>manualScrollUntil[floor]||Date.now()<automatedScrollUntil[floor])return;
+  const center=row.getBoundingClientRect().left+row.clientWidth/2;
+  let nearest=0,dist=Infinity;
+  [...row.children].forEach((card,i)=>{
+   const box=card.getBoundingClientRect();
+   const d=Math.abs((box.left+box.width/2)-center);
+   if(d<dist){nearest=i;dist=d;}
+  });
+  if(selection[floor]!==nearest){selection[floor]=nearest;paint();}
+ },{passive:true});
  paint();
 }
+// The visible floor, not keyboard focus or a click, controls the arrow keys.
+function visiblePixels(section){
+ const rect=section.getBoundingClientRect();
+ return Math.max(0,Math.min(window.innerHeight,rect.bottom)-Math.max(0,rect.top));
+}
+function detectFloor(){
+ visibilityScheduled=false;
+ const a=visiblePixels(sections.ground),b=visiblePixels(sections.second);
+ const limit=Math.min(120,window.innerHeight*.16),largest=Math.max(a,b);
+ const candidate=a>=b?"ground":"second";
+ if(largest<limit){activeFloor=null;}
+ else if(activeFloor===null||activeFloor===candidate){activeFloor=candidate;}
+ else {
+  // Do not switch floors repeatedly when both sections share the viewport.
+  const previous=activeFloor==="ground"?a:b;
+  if(largest-previous>Math.max(25,window.innerHeight*.07))activeFloor=candidate;
+ }
+ for(const floor of ["ground","second"])
+  sections[floor].classList.toggle("is-keyboard-active",floor===activeFloor);
+}
+function queueDetection(){
+ if(visibilityScheduled)return;
+ visibilityScheduled=true;
+ requestAnimationFrame(detectFloor);
+}
+window.addEventListener("scroll",queueDetection,{passive:true});
+window.addEventListener("resize",queueDetection,{passive:true});
+if("IntersectionObserver" in window){
+ const watcher=new IntersectionObserver(queueDetection,{threshold:[0,.1,.25,.5,.75,1]});
+ watcher.observe(sections.ground);watcher.observe(sections.second);
+}
+document.addEventListener("keydown",e=>{
+ if(e.defaultPrevented||!activeFloor||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||
+    root.querySelector("dialog[open]")||e.target.closest("input,textarea,select,[contenteditable='true']"))return;
+ const interactive=e.target.closest("a,button,[role='button']");
+ if(interactive&&!interactive.matches("[data-floor-nav],.ts-exhibit-card"))return;
+ const direction=(e.key==="ArrowLeft"||e.key==="<")?-1:(e.key==="ArrowRight"||e.key===">")?1:0;
+ if(direction){
+  e.preventDefault();navigation[activeFloor].move(direction);
+ }else if(e.key==="Enter"){
+  e.preventDefault();open(navigation[activeFloor].items[selection[activeFloor]]);
+ }
+});
+queueDetection();
 const legacy=location.hash.match(/^#ts-(ground|second)-([0-9]{2})$/);
 if(legacy)location.replace(urlFor(legacy[1])+location.hash);
 })();

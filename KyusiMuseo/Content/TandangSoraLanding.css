@@ -6,3 +6,10 @@
 .ts.ts-landing .ts-exhibit-card.is-selected{border-color:var(--ts-gold)}
 .ts.ts-landing .ts-exhibit-card.is-selected .ts-card-arrow{color:#19130f;background:var(--ts-gold)}
 .ts.ts-landing #ts-second-cards .ts-exhibit-art{display:grid;place-items:center;color:#ad8a61;font:700 62px Georgia,serif;background:linear-gradient(145deg,#302920,#191512)}
+
+/* The landing page shows both floors together. Keyboard-active is determined by
+   viewport visibility; selected exhibit styling is not dependent on scrolling. */
+.ts.ts-landing .ts-floor-head h2{color:#f3e5c8}
+.ts.ts-landing .ts-exhibit-card.is-selected{border-color:#e6c587;box-shadow:0 0 0 1px rgba(230,197,135,.44)}
+.ts.ts-landing .ts-exhibit-card.is-selected .ts-card-arrow{background:#e6c587;color:#1c150e}
+.ts.ts-landing .ts-floor.is-keyboard-active .ts-floor-controls span{color:#e6c587}
