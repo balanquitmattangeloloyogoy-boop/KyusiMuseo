@@ -1222,3 +1222,44 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
     opacity: 1;
   }
 }
+
+/* Match Figma Quezon City overview framing without upscaling the 607×828 cut-out.
+   Previous 135% scale enlarged pixels and cropped too much of the tower. */
+@media (min-width: 761px) {
+  .bm #bm-city .bm-city-visual {
+    position: relative;
+    overflow: hidden;
+    align-self: stretch;
+  }
+  .bm #bm-city .bm-city-visual img.bm-city-model {
+    position: absolute;
+    top: 2%;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    height: 96%;
+    width: auto;
+    max-width: 100%;
+    max-height: none;
+    transform: translateX(-50%);
+    object-fit: contain;
+    object-position: center top;
+    image-rendering: auto;
+  }
+}
+@media (max-width: 760px) {
+  .bm #bm-city .bm-city-visual img.bm-city-model {
+    position: absolute;
+    top: 0;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    max-height: none;
+    transform: translateX(-50%);
+    object-fit: contain;
+    object-position: center top;
+  }
+}
