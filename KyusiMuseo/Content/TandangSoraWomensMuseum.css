@@ -559,3 +559,38 @@ body.ts-page{max-width:100%;overflow-x:clip}
  .ts .ts-hero{min-height:650px}
  .ts .ts-hero-copy{padding-bottom:34px}
 }
+
+/* Figma chapter-04 gallery: one lead panel beside twelve chapter tiles. */
+@media(min-width:1101px){
+ .ts .ts-chapter-showcase{
+  display:grid;
+  grid-template-columns:minmax(290px,.35fr) minmax(0,1fr);
+  column-gap:clamp(18px,2.3vw,36px);
+  align-items:stretch;
+ }
+ .ts .ts-chapter-head{grid-column:1/-1}
+ .ts .ts-chapter-spotlight{grid-column:1}
+ .ts .ts-chapter-rail{grid-column:2}
+}
+.ts .ts-chapter-rail{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:12px;align-items:stretch;
+ overflow:visible;width:100%;margin-top:0;padding:0;
+ scroll-snap-type:none;
+}
+.ts .ts-chapter-thumb{
+ width:100%;min-width:0;min-height:136px;flex:none;
+}
+@media(min-width:701px) and (max-width:1100px){
+ .ts .ts-chapter-rail{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-top:17px;
+ }
+}
+@media(max-width:700px){
+ .ts .ts-chapter-rail{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;margin-top:15px;
+ }
+ .ts .ts-chapter-thumb{min-height:118px}
+}
