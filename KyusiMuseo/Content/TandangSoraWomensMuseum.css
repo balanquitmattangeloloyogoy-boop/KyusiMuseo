@@ -623,3 +623,70 @@ body.ts-page{max-width:100%;overflow-x:clip}
  .ts .ts-hero{min-height:100svh;min-height:100dvh}
  .ts .ts-hero-copy{padding-top:clamp(130px,19vh,200px);padding-bottom:70px}
 }
+
+
+/* Figma 263:665 and 249:2058: accurate chapter plate + both floor carousels. */
+.ts .ts-chapter-showcase{
+ display:block!important;width:100%;max-width:1120px;margin:48px auto 0;
+ padding:64px 0 0;border-top:1px solid rgba(219,185,139,.18);
+}
+.ts .ts-chapter-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 28px}
+.ts .ts-chapter-heading h2{font:700 clamp(26px,3vw,32px)/1.25 Georgia,"Times New Roman",serif;letter-spacing:0;margin:8px 0 0;color:#f3e5c8}
+.ts .ts-chapter-controls{display:flex;align-items:center;gap:16px}
+.ts .ts-chapter-count{font-size:15px;font-weight:700;letter-spacing:.04em;color:#f3e5c8;margin-right:0}
+.ts .ts-chapter-arrow{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;padding:0;
+ border:1px solid rgba(226,218,209,.72);border-radius:50%;background:transparent;color:#f3e5c8;
+ font:normal 24px/1 Arial,Helvetica,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.ts .ts-chapter-arrow:disabled{opacity:.34;cursor:default;border-color:#40382d}
+.ts .ts-chapter-arrow:hover:not(:disabled){background:rgba(230,197,135,.12)}
+.ts .ts-chapter-pills{display:flex;align-items:center;gap:10px;max-width:100%;overflow-x:auto;
+ white-space:nowrap;scrollbar-width:none;scroll-behavior:smooth;padding:0 0 22px}
+.ts .ts-chapter-pills::-webkit-scrollbar{display:none}
+.ts .ts-chapter-pill{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;padding:0;
+ border:1px solid #30291f;border-radius:999px;background:transparent;color:#e2dad1;
+ font:600 13px/1 Arial,Helvetica,sans-serif;cursor:pointer}
+.ts .ts-chapter-pill:hover{border-color:#e6c587}
+.ts .ts-chapter-pill.is-active{background:#e6c587;border-color:#e6c587;color:#1a1a1a}
+.ts .ts-chapter-plate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ width:100%;min-height:670px;overflow:hidden;border:1px solid #30291f;border-radius:16px}
+.ts .ts-chapter-editorial{min-width:0;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;padding:44px clamp(25px,3.8vw,50px);background:#181614;text-align:center}
+.ts .ts-chapter-index{font:600 12px/1.4 Arial,Helvetica,sans-serif;color:#e6c587;letter-spacing:.12em;
+ margin:0 0 18px}
+.ts .ts-chapter-title{width:100%;max-width:470px;margin:0!important;
+ color:#f3e5c8;font:700 clamp(21px,2.1vw,26px)/1.31 Georgia,"Times New Roman",serif!important;text-align:center;
+ overflow-wrap:break-word}
+.ts .ts-chapter-divider{display:block;width:120px;max-width:45%;height:1px;margin:20px auto;background:#e6c587}
+.ts .ts-chapter-copy{width:100%;max-width:475px;margin:0!important;color:#e2dad1;
+ font:600 clamp(13px,1.2vw,16px)/1.65 Arial,Helvetica,sans-serif;text-align:left;overflow-wrap:break-word}
+.ts .ts-chapter-matte{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;
+ padding:clamp(20px,3.7vw,48px);background:#141210}
+.ts .ts-chapter-photo{display:block;max-width:100%;width:auto;height:auto;max-height:570px;
+ object-fit:contain;border:0;border-radius:0}
+.ts .ts-card-scroll{gap:20px;scroll-padding:0 2px}
+.ts .ts-exhibit-card{flex:0 0 360px!important;height:220px!important;border-radius:16px}
+.ts .ts-exhibit-card .ts-card-shade{background:linear-gradient(to bottom,transparent 25%,rgba(15,14,12,.5) 60%,rgba(15,14,12,.85))}
+.ts .ts-exhibit-card .ts-card-title{font:700 20px/1.3 Georgia,"Times New Roman",serif;color:#f3e5c8}
+.ts .ts-exhibit-card .ts-card-meta{font:600 12px/1.3 Arial,Helvetica,sans-serif;color:#e6c587;letter-spacing:.06em}
+.ts .ts-exhibit-card .ts-card-arrow{width:40px;height:40px;right:17px;bottom:16px}
+.ts .ts-exhibit-card:hover{transform:translateY(-3px)}
+@media(max-width:920px){
+ .ts .ts-chapter-plate{grid-template-columns:1fr;min-height:0}
+ .ts .ts-chapter-editorial{min-height:390px;padding:44px clamp(25px,6vw,60px)}
+ .ts .ts-chapter-matte{min-height:400px;padding:30px}
+ .ts .ts-chapter-photo{max-height:480px}
+ .ts .ts-chapter-showcase{padding-top:40px}
+ .ts .ts-exhibit-card{flex-basis:min(78vw,360px)!important}
+}
+@media(max-width:600px){
+ .ts .ts-chapter-showcase{margin-top:34px;padding-top:36px}
+ .ts .ts-chapter-head{align-items:flex-start;flex-wrap:wrap;gap:14px}
+ .ts .ts-chapter-controls{width:100%;justify-content:flex-end}
+ .ts .ts-chapter-pills{gap:8px;padding-bottom:16px}
+ .ts .ts-chapter-pill{width:42px;flex-basis:42px}
+ .ts .ts-chapter-editorial{min-height:0;padding:34px 24px}
+ .ts .ts-chapter-matte{min-height:270px;padding:18px}
+ .ts .ts-chapter-photo{max-height:410px}
+ .ts .ts-chapter-copy{font-size:14px}
+ .ts .ts-exhibit-card{flex-basis:min(83vw,360px)!important;height:220px!important}
+}
