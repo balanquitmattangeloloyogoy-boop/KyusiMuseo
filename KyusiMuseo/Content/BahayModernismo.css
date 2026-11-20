@@ -1125,3 +1125,52 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
     object-position: center;
   }
 }
+
+/* 2026-11-20: Figma crop for the Quezon Memorial Shrine. The source stays the
+   full-resolution, full-height PNG, but the frame intentionally crops the base. */
+@media (min-width: 761px) {
+  .bm .bm-city-visual {
+    position: relative;
+    align-self: stretch;
+    min-height: 570px;
+    overflow: visible;
+    display: block;
+  }
+  .bm .bm-city-visual .bm-city-model {
+    position: absolute;
+    display: block;
+    inset: auto -21% -47% auto;
+    height: 151%;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 12px 32px rgba(0,0,0,.28));
+  }
+}
+@media (max-width: 760px) {
+  .bm .bm-city-visual {
+    position: relative;
+    overflow: hidden;
+  }
+  .bm .bm-city-visual .bm-city-model {
+    position: absolute;
+    inset: auto 0 -37% 0;
+    margin: auto;
+    height: 145%;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+/* All five landmark cut-outs fade into the dark surface at the bottom;
+   the date and caption stay readable on top of the fade. */
+.bm #bm-modal .bm-modal-photo img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,.9) 65%, rgba(0,0,0,.36) 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,.9) 65%, rgba(0,0,0,.36) 84%, transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
