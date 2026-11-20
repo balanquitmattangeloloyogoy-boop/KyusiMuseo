@@ -12,6 +12,51 @@ images.forEach(function(img){
   if(frame)frame.classList.add('km-person-frame');
  }
 });
+
+// Shared entrance and scroll reveals across all museum main pages.
+// Apply only to static content, never carousel slides, overlays or floating controls.
+(function () {
+    var page = document.querySelector('.pcmuseum,.qms-page,.qh-page,.placeholder-page');
+    if (!page) return;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) return;
+
+    var selectors = [
+        '.pc-hero-body h1', '.pc-hero-body .pc-subtitle', '.pc-hero-description',
+        '.qms-hero-inner h1', '.qms-facts > div',
+        '.qh-hero-content .qh-kicker', '.qh-hero-content h1',
+        '.qh-hero-content .qh-intro', '.qh-hero-facts > div',
+        '.placeholder-page > .eyebrow', '.placeholder-page > h1',
+        '.placeholder-page > p', '.placeholder-page > .museum-placeholder-image',
+        '.placeholder-page > .back-home'
+    ];
+    var elements = Array.prototype.slice.call(page.querySelectorAll(selectors.join(',')));
+    // Reveal section headings and explanatory copy as visitors scroll.
+    Array.prototype.forEach.call(page.querySelectorAll('section'), function (section) {
+        if (section.matches('.pc-hero,.qms-hero,.qh-hero,.placeholder-page,#pc-overview')) return;
+        var targets = section.querySelectorAll('h2,h3');
+        Array.prototype.forEach.call(targets, function (target) {
+            if (target.closest('[hidden],.pc-modal,.qms-dialog,.qh-modal,.eqc-modal,.pc-carousel,.pc-car-carousel,.pc-showcase-carousel,.qh-scroll-story,.qh-ethics,.km-floating-actions,.pc-floating-actions,[role="dialog"]')) return;
+            elements.push(target);
+        });
+    });
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('km-motion-visible');
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -25px 0px' });
+
+    elements.forEach(function (element, index) {
+        if (element.classList.contains('km-motion-target')) return;
+        element.classList.add('km-motion-target');
+        // Stagger neighboring elements without delaying the whole page.
+        element.style.setProperty('--km-motion-delay', ((index % 4) * 90) + 'ms');
+        observer.observe(element);
+    });
+})();
+
 /* Image enlargement is opt-in for stable exhibit images only: interactive carousels and
    galleries with existing click handlers keep their own interactions. */
 if(root.matches('.qr1,.qr2'))return;

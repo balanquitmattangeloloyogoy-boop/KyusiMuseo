@@ -53,3 +53,26 @@
 @media(prefers-reduced-motion:reduce){
  :where(.qr1,.qr2,.pcmuseum,.qms-page,.qh-page,.qh-detail-page) img{transition:none!important}
 }
+
+/* Shared museum-page motion: restrained, staggered and scroll-triggered. */
+@media (prefers-reduced-motion: no-preference) {
+    .km-motion-target {
+        opacity: 0;
+        translate: 0 22px;
+        transition: opacity .8s ease, translate .8s cubic-bezier(.2,.75,.2,1);
+        transition-delay: var(--km-motion-delay, 0ms);
+    }
+    .km-motion-target.km-motion-visible {
+        opacity: 1;
+        translate: 0 0;
+    }
+    .placeholder-page .museum-placeholder-image.km-motion-target {
+        translate: 0 16px;
+    }
+    .placeholder-page .museum-placeholder-image.km-motion-visible {
+        translate: 0 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .km-motion-target { opacity: 1 !important; translate: none !important; transition: none !important; }
+}
