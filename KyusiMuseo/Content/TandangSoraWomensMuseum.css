@@ -362,7 +362,7 @@ body.ts-page{max-width:100%;overflow-x:clip}
   width:100%;max-width:none;overflow-x:clip;
 }
 .ts .ts-inner{
-  width:min(var(--ts-page-width),calc(100% - (2 * var(--ts-page-gutter))));
+  width:min(var(--ts-page-width),calc(100% - var(--ts-page-gutter) - var(--ts-page-gutter)));
   max-width:none;margin-inline:auto;
 }
 .ts .ts-hero-copy,.ts .ts-story,.ts .ts-overview-aside,
@@ -403,12 +403,12 @@ body.ts-page{max-width:100%;overflow-x:clip}
 .ts .ts-floor-controls button:not(:disabled){cursor:pointer;pointer-events:auto}
 .ts .ts-floating-actions{z-index:1000;pointer-events:none}
 .ts .ts-floating-actions .ts-float-button{pointer-events:auto;position:relative;z-index:1;cursor:pointer}
-.ts .ts-detail-title{width:min(var(--ts-page-width),calc(100% - (2 * var(--ts-page-gutter))))}
+.ts .ts-detail-title{width:min(var(--ts-page-width),calc(100% - var(--ts-page-gutter) - var(--ts-page-gutter)))}
 .ts .ts-detail-index{
   padding-left:max(var(--ts-page-gutter),calc((100vw - var(--ts-page-width))/2));
   padding-right:max(var(--ts-page-gutter),calc((100vw - var(--ts-page-width))/2));
 }
-.ts .ts-detail-body{width:min(var(--ts-page-width),calc(100% - (2 * var(--ts-page-gutter))))}
+.ts .ts-detail-body{width:min(var(--ts-page-width),calc(100% - var(--ts-page-gutter) - var(--ts-page-gutter)))}
 .ts .ts-editorial-grid{grid-template-columns:minmax(0,1.4fr) minmax(265px,.85fr)}
 .ts .ts-editorial-main{max-width:900px}
 .ts .ts-editorial-solo .ts-editorial-main{max-width:1040px}
