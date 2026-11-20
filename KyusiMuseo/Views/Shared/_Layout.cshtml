@@ -7,8 +7,9 @@
     <title>@ViewBag.Title - Kyusi Museo</title>
 
     <link rel="stylesheet"
-          href="@Url.Content("~/Content/Site.css?v=20261120-landing-services")" />
+          href="@Url.Content("~/Content/Site.css?v=20261120-landing-pages")" />
     <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-museum-ux.css?v=20261120-heritage-no-glow")" />
+    @RenderSection("styles", required: false)
 </head>
 <body>
     <header class="site-header">
@@ -61,8 +62,8 @@
             </div>
 
             <a href="@Url.Action("About", "Home")">About</a>
-            <a href="@Url.Action("Bibliography", "Home")">Bibliography</a>
-            <a href="@Url.Action("Index", "Home")#services">Services</a>
+            <a href="@Url.Action("Biography", "Home")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Biography" ? "km-biography-nav-active" : null)" aria-current="@(ViewContext.RouteData.Values["action"].ToString() == "Biography" ? "page" : null)">Biography</a>
+            <a href="@Url.Action("Services", "Home")">Services</a>
             <a href="@Url.Action("Contacts", "Home")">Contacts</a>
         </nav>
     </header>
@@ -85,17 +86,15 @@
 
             <div class="footer-contact">
                 <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/phone.svg")" alt="" width="20" height="20" /> <a href="tel:+6398726454863">+63 987 264 54863</a></p>
-                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/email.svg")" alt="" width="20" height="20" /> <a href="mailto:kyusiMuseo@gmail.com">kyusiMuseo@gmail.com</a></p>
+                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/email.svg")" alt="" width="20" height="20" /> <a href="@(ViewBag.UseGmailCompose == true ? "https://mail.google.com/mail/?view=cm&fs=1&to=kyusiMuseo@gmail.com" : "mailto:kyusiMuseo@gmail.com")" target="@(ViewBag.UseGmailCompose == true ? "_blank" : null)" rel="@(ViewBag.UseGmailCompose == true ? "noopener noreferrer" : null)">kyusiMuseo@gmail.com</a></p>
                 <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/location.svg")" alt="" width="20" height="20" /> Located in Quezon City, Philippines</p>
             </div>
         </div>
 
     </footer>
 
-    <script src="@Url.Content("~/Scripts/site.js?v=20261120-landing-merged")"></script>
+    <script src="@Url.Content("~/Scripts/site.js")"></script>
     @RenderSection("scripts", required: false)
     <script defer src="@Url.Content("~/Scripts/kyusi-museum-ux.js?v=20261120-museum-motion")"></script>
 </body>
 </html>
-
-

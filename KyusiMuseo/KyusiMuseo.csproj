@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
@@ -121,6 +121,25 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\About.css" />
+    <Content Include="Content\Biography.css" />
+    <Content Include="Content\Contacts.css" />
+    <Content Include="Content\images\Bio\MelchoraBg.png" />
+    <Content Include="Content\images\Bio\MelchoraPortrait.png" />
+    <Content Include="Content\images\Bio\QuezonPortrait.png" />
+    <Content Include="Content\images\Bio\QuezonPortraitBg.png" />
+    <Content Include="Content\images\about\Matt.png" />
+    <Content Include="Content\images\about\cariza.png" />
+    <Content Include="Content\images\about\cath.png" />
+    <Content Include="Content\images\about\darlene.png" />
+    <Content Include="Content\images\about\daryl.png" />
+    <Content Include="Scripts\about.js" />
+    <Content Include="Scripts\contacts.js" />
+    <Content Include="Scripts\services.js" />
+    <Content Include="Views\Home\Biography.cshtml" />
+    <Content Include="Views\Home\Services.cshtml" />
+    <Content Include="Views\biography.js" />
+    <Content Include="Scripts\biography.js" />
     <Content Include="Content\fonts\Inter-OFL.txt" />
     <Content Include="Content\fonts\Playfair-Display-OFL.txt" />
     <Content Include="Content\fonts\inter-medium.ttf" />

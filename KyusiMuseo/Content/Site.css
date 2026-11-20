@@ -1923,3 +1923,631 @@ button, input, select, textarea { max-width: 100%; }
 
 
 .museum-track .museum-card-link:focus-visible { outline: 2px solid #e7c88a; outline-offset: 4px; }
+
+
+/* Services Step 1: all new rules are scoped to this page. */
+.km-services {
+    --km-services-bg: #0E0D0B;
+    --km-services-surface: #12110F;
+    --km-services-gold: #E5C285;
+    --km-services-cream: #F3E5C8;
+    --km-services-body: #E2DAD1;
+    --km-services-line: rgba(229, 194, 133, .2);
+    padding: 80px 6.25% 0;
+    color: var(--km-services-cream);
+    background: var(--km-services-bg);
+    font-family: "Inter", Arial, sans-serif;
+}
+
+    .km-services .km-services-hero {
+        padding: 96px 0 76px;
+        border-bottom: 1px solid var(--km-services-line);
+    }
+
+    .km-services .km-services-eyebrow {
+        margin: 0 0 20px;
+        color: var(--km-services-gold);
+        font: 600 12px/16px "Inter", Arial, sans-serif;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+    }
+
+    .km-services .km-services-hero h1 {
+        margin: 0;
+        color: var(--km-services-cream);
+        font: 700 72px/84px "Playfair Display", Georgia, serif;
+        letter-spacing: 0;
+    }
+
+    .km-services .km-services-passport {
+        display: grid;
+        grid-template-columns: minmax(0, 416fr) minmax(0, 640fr);
+        align-items: start;
+        gap: 64px;
+        padding: 80px 0 96px;
+    }
+
+    .km-services .km-services-anchor {
+        position: sticky;
+        top: 40px;
+    }
+
+    .km-services .km-services-index {
+        display: block;
+        margin-bottom: 24px;
+        color: var(--km-services-gold);
+        font: 400 88px/96px "Playfair Display", Georgia, serif;
+    }
+
+    .km-services .km-services-anchor h2 {
+        margin: 0;
+        color: var(--km-services-cream);
+        font: 700 30px/42px "Playfair Display", Georgia, serif;
+        letter-spacing: 0;
+    }
+
+    .km-services .km-services-copy {
+        min-width: 0;
+    }
+
+        .km-services .km-services-copy p {
+            margin: 0;
+            color: var(--km-services-body);
+            font: 400 16px/1.65 "Inter", Arial, sans-serif;
+        }
+
+    .km-services .km-services-intro {
+        padding-bottom: 40px;
+    }
+
+    .km-services .km-services-block {
+        padding: 40px 0;
+        border-top: 1px solid var(--km-services-line);
+    }
+
+        .km-services .km-services-block h3 {
+            margin: 0 0 16px;
+            color: var(--km-services-cream);
+            font: 400 26px/34px "Playfair Display", Georgia, serif;
+            letter-spacing: 0;
+        }
+
+    .km-services .km-services-destinations {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: km-destination;
+    }
+
+        .km-services .km-services-destinations li {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: 14px;
+            min-height: 56px;
+            padding: 16px 20px;
+            border: 1px solid rgba(229, 194, 133, .35);
+            border-radius: 14px;
+            background: var(--km-services-surface);
+            color: var(--km-services-body);
+            font: 400 15px/22px "Inter", Arial, sans-serif;
+            counter-increment: km-destination;
+        }
+
+            .km-services .km-services-destinations li::before {
+                content: counter(km-destination, decimal-leading-zero);
+                color: var(--km-services-gold);
+                font: 600 12px/18px "Inter", Arial, sans-serif;
+            }
+
+    .km-services .km-services-how {
+        padding-bottom: 0;
+    }
+
+    .km-services .km-services-card {
+        padding: 40px;
+        border: 1px solid rgba(229, 194, 133, .35);
+        border-radius: 16px;
+        background: var(--km-services-surface);
+    }
+
+        .km-services .km-services-card h3 {
+            margin-bottom: 24px;
+        }
+
+    .km-services .km-services-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 24px 0;
+        padding: 0;
+        list-style: none;
+    }
+
+        .km-services .km-services-tags li {
+            padding: 8px 16px;
+            border: 1px solid rgba(229, 194, 133, .45);
+            border-radius: 999px;
+            background: rgba(229, 194, 133, .1);
+            color: var(--km-services-gold);
+            font: 500 12px/18px "Inter", Arial, sans-serif;
+        }
+
+    .km-services .km-services-copy .km-services-qualify {
+        color: var(--km-services-cream);
+        font-weight: 600;
+        line-height: 24px;
+    }
+
+    .km-services .km-services-requirements {
+        margin: 24px 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: km-requirement;
+    }
+
+        .km-services .km-services-requirements li {
+            display: grid;
+            grid-template-columns: 32px minmax(0, 1fr);
+            gap: 16px;
+            color: var(--km-services-body);
+            font: 400 15px/24.5px "Inter", Arial, sans-serif;
+            counter-increment: km-requirement;
+        }
+
+            .km-services .km-services-requirements li + li {
+                margin-top: 16px;
+            }
+
+            .km-services .km-services-requirements li::before {
+                content: counter(km-requirement) ".";
+                color: var(--km-services-gold);
+                font: 400 20px/26px "Playfair Display", Georgia, serif;
+            }
+
+    .km-services .km-services-notice {
+        margin: 24px 0;
+        padding: 24px 28px;
+        border: 1px solid rgba(229, 194, 133, .4);
+        border-left: 3px solid var(--km-services-gold);
+        border-radius: 8px;
+        background: rgba(229, 194, 133, .1);
+    }
+
+        .km-services .km-services-notice p {
+            color: var(--km-services-cream);
+            font: 600 15px/25px "Inter", Arial, sans-serif;
+        }
+
+    .km-services .km-services-reference {
+        padding-top: 24px;
+        border-top: 1px solid var(--km-services-line);
+    }
+
+        .km-services .km-services-reference p {
+            font-size: 14px;
+            line-height: 22px;
+        }
+
+            .km-services .km-services-reference p + p {
+                margin-top: 24px;
+            }
+
+        .km-services .km-services-reference a {
+            color: var(--km-services-gold);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            overflow-wrap: anywhere;
+        }
+
+            .km-services .km-services-reference a:hover {
+                color: var(--km-services-cream);
+            }
+
+            .km-services .km-services-reference a:focus-visible {
+                outline: 2px solid var(--km-services-gold);
+                outline-offset: 4px;
+            }
+
+@media (max-width: 1050px) {
+    .km-services .km-services-passport {
+        gap: 40px;
+    }
+
+    .km-services .km-services-card {
+        padding: 28px;
+    }
+
+    .km-services .km-services-anchor h2 {
+        font-size: 28px;
+        line-height: 1.4;
+    }
+
+    .km-services .km-services-destinations li {
+        padding: 14px;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .km-services .km-services-hero {
+        padding-top: 64px;
+        padding-bottom: 48px;
+    }
+
+        .km-services .km-services-hero h1 {
+            font-size: 60px;
+            line-height: 1.1;
+        }
+
+    .km-services .km-services-passport {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 48px;
+        gap: 40px;
+        padding-bottom: 64px;
+    }
+
+    .km-services .km-services-anchor {
+        position: static;
+    }
+
+    .km-services .km-services-index {
+        font-size: 64px;
+        line-height: 1.1;
+    }
+}
+
+@media (max-width: 480px) {
+    .km-services .km-services-hero h1 {
+        font-size: 52px;
+    }
+
+    .km-services .km-services-destinations {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .km-services .km-services-card {
+        padding: 24px 20px;
+    }
+
+    .km-services .km-services-block h3 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .km-services .km-services-notice {
+        padding: 20px;
+    }
+
+    .km-services .km-services-requirements li {
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 12px;
+    }
+}
+
+/* Keep the sticky heading reachable on short desktop windows. */
+@media (max-height: 650px) {
+    .km-services .km-services-anchor {
+        position: static;
+    }
+}
+
+
+/* Services Step 2: souvenirs catalog and editorial cards only. */
+.km-services .km-merch {
+    padding: 56px 0 96px;
+    border-top: 1px solid var(--km-services-line);
+}
+
+.km-services .km-merch-header {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 56px;
+}
+
+.km-services .km-merch-index {
+    color: var(--km-services-gold);
+    font: 400 88px/96px "Playfair Display", Georgia, serif;
+}
+
+.km-services .km-merch-header h2 {
+    margin: 0;
+    color: var(--km-services-cream);
+    font: 700 44px/54px "Playfair Display", Georgia, serif;
+    letter-spacing: 0;
+}
+
+.km-services .km-merch-catalog-heading {
+    display: flex;
+    align-items: start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.km-services .km-merch-badge {
+    display: grid;
+    place-items: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--km-services-gold);
+    border-radius: 50%;
+    color: var(--km-services-gold);
+    font: 600 12px/18px "Inter", Arial, sans-serif;
+}
+
+.km-services .km-merch-catalog-heading h3 {
+    margin: 0;
+    color: var(--km-services-cream);
+    font: 400 26px/34px "Playfair Display", Georgia, serif;
+}
+
+.km-services .km-merch-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+    .km-services .km-merch-table th,
+    .km-services .km-merch-table td {
+        padding: 22px 0;
+        border-top: 1px solid var(--km-services-line);
+        vertical-align: middle;
+        transition: background 200ms ease;
+    }
+
+    .km-services .km-merch-table tr:last-child th,
+    .km-services .km-merch-table tr:last-child td {
+        border-bottom: 1px solid var(--km-services-line);
+    }
+
+    .km-services .km-merch-table th {
+        padding-right: 24px;
+        color: var(--km-services-cream);
+        font: 400 16px/24px "Inter", Arial, sans-serif;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+.km-services .km-merch-book {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.km-services .km-merch-book-index {
+    padding-top: 3px;
+    color: var(--km-services-gold);
+    font: 500 12px/18px "Inter", Arial, sans-serif;
+}
+
+.km-services .km-merch-table .km-merch-price {
+    width: 124px;
+    color: var(--km-services-gold);
+    font: 600 16px/24px "Inter", Arial, sans-serif;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.km-services .km-merch-table tr:hover th,
+.km-services .km-merch-table tr:hover td {
+    background: rgba(229, 194, 133, .045);
+}
+
+.km-services .km-merch-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    margin-top: 56px;
+}
+
+.km-services .km-merch-card {
+    min-width: 0;
+    padding: 32px;
+    border: 1px solid rgba(229, 194, 133, .35);
+    border-radius: 16px;
+    background: #12110F;
+}
+
+    .km-services .km-merch-card h3 {
+        margin: 24px 0;
+        color: var(--km-services-cream);
+        font: 700 24px/32px "Playfair Display", Georgia, serif;
+    }
+
+    .km-services .km-merch-card p {
+        margin: 0;
+        padding: 24px 0;
+        border-top: 1px solid var(--km-services-line);
+        color: var(--km-services-body);
+        font: 400 15px/24px "Inter", Arial, sans-serif;
+    }
+
+        .km-services .km-merch-card p:last-child {
+            padding-bottom: 0;
+        }
+
+    .km-services .km-merch-card strong {
+        color: var(--km-services-cream);
+        font-weight: 600;
+    }
+
+@media (max-width: 1050px) {
+    .km-services .km-merch-header h2 {
+        font-size: 36px;
+        line-height: 1.2;
+    }
+
+    .km-services .km-merch-card {
+        padding: 24px;
+    }
+
+    .km-services .km-merch-cards {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .km-services .km-merch-cards {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .km-services .km-merch {
+        padding-top: 40px;
+        padding-bottom: 64px;
+    }
+
+    .km-services .km-merch-header {
+        align-items: start;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .km-services .km-merch-index {
+        font-size: 64px;
+        line-height: 1.1;
+    }
+
+    .km-services .km-merch-header h2 {
+        font-size: 28px;
+        padding-top: 8px;
+    }
+
+    .km-services .km-merch-catalog-heading h3 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .km-services .km-merch-book {
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .km-services .km-merch-table th {
+        font-size: 14px;
+        line-height: 22px;
+        padding-right: 12px;
+    }
+
+    .km-services .km-merch-table .km-merch-price {
+        width: 92px;
+        font-size: 13px;
+    }
+
+    .km-services .km-merch-table th,
+    .km-services .km-merch-table td {
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .km-services .km-merch-cards {
+        margin-top: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-services .km-merch-table th,
+    .km-services .km-merch-table td {
+        transition: none;
+    }
+}
+
+
+/* Services Step 3: animations and hover polish only. */
+.km-services .km-services-motion,
+.km-services .km-merch-card-reveal {
+    min-width: 0;
+}
+
+.km-services .km-merch-price-value {
+    display: inline-block;
+}
+
+.km-services .km-merch-table th,
+.km-services .km-merch-table td {
+    transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.km-services .km-merch-table tr:hover th,
+.km-services .km-merch-table tr:hover td {
+    border-top-color: rgba(229, 194, 133, .65);
+    box-shadow: inset 0 1px 0 rgba(229, 194, 133, .25);
+}
+
+.km-services .km-merch-card {
+    transition: transform 300ms cubic-bezier(.22, 1, .36, 1), border-color 250ms ease, box-shadow 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .km-services .km-merch-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(229, 194, 133, .7);
+        box-shadow: 0 10px 30px rgba(229, 194, 133, .09);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Animate children; observed containers keep stable viewport geometry. */
+    .km-services [data-km-services-reveal] > .km-services-motion {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 700ms ease, transform 850ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .km-services [data-km-services-reveal].is-service-pending > .km-services-motion {
+        opacity: 0;
+        transform: translateY(24px);
+        transition-delay: 0ms;
+    }
+
+    .km-services .km-merch-card-reveal.is-service-visible > .km-services-motion {
+        transition-delay: var(--km-service-stagger, 0ms);
+    }
+
+    .km-services .km-merch-table [data-km-services-reveal] .km-merch-book,
+    .km-services .km-merch-table [data-km-services-reveal] .km-merch-price-value {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 600ms ease, transform 750ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .km-services .km-merch-table [data-km-services-reveal].is-service-pending .km-merch-book,
+    .km-services .km-merch-table [data-km-services-reveal].is-service-pending .km-merch-price-value {
+        opacity: 0;
+        transform: translateY(12px);
+        transition-delay: 0ms;
+    }
+
+    .km-services .km-merch-table [data-km-services-reveal].is-service-visible .km-merch-price-value {
+        transition-delay: 70ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-services .km-services-motion,
+    .km-services .km-merch-book,
+    .km-services .km-merch-price-value {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .km-services .km-merch-card,
+    .km-services .km-merch-table th,
+    .km-services .km-merch-table td {
+        transition: none;
+    }
+
+        .km-services .km-merch-card:hover {
+            transform: none;
+        }
+}
