@@ -185,22 +185,35 @@ function renderChapterShowcase(parent,rows){
  section.append(top,pills,plate);parent.append(section);select(0);
 }
 
+/* Original image assets exported from the corresponding Figma content frames. */
+const figmaMedia={"4":[["second-04-mother-ignacia.png","Mother Ignacia del Espiritu Santo"],["second-04-beaterio-constitution.png","Beaterio Constitution"],["second-04-sister-mary-mananzan.png","Sister Mary John Mananzan"],["second-04-ciudad-mistica.png","CIUDAD MISTICA"]],"5":[["second-05-katipunan-flag.png","Katipunan Flag"],["second-05-philippine-flag.png","Philippine Flag"],["second-05-balangiga.png","Balangiga"],["second-05-marcela-certificate.png","Marcela Marcelo Certificate"],["second-05-oraciones.png","Oraciones"],["second-05-gumamela-celis.png","Gumamela Celis"]],"6":[["second-06-gabriela-silang.png","Gabriela Silang"],["second-06-marina-dizon.png","Marina Dizon"],["second-06-trinidad-tecson.png","Trinidad Tecson"],["second-06-gregoria-de-jesus.png","Gregoria de Jesus"]],"7":[["second-07-hilaria-aguinaldo.png","Hilaria del Rosario de Aguinaldo"],["second-07-agueda-kahabagan.png","Agueda Kahabagan"],["second-07-teresa-magbanua.png","Teresa Magbanua"],["second-07-casiana-nacionales.png","Casiana Nacionales"]],"8":[["second-08-petra-macliing.png","PETRA MACLI-ING"],["second-08-bai-hadja-fatima.png","BAI HADJA FATIMA MATABAY PLANG"]],"11":[["second-11-mercedes.png","Mercedes Tiongson"],["second-11-girls-school.png","Girls' school in Manila"]],"12":[["second-12-concepcion.png","Concepcion Felix de Calderon"],["second-12-josefa-llanes-escoda.png","Josefa Llanes Escoda"]],"13":[["second-13-rally-mendiola.png","MAKIBAKA"],["second-13-gabriela.png","GABRIELA rally"]],"15":[["second-15-ipaglaban.png","Ipaglaban!"]],"17":[["second-17-geronima.png","Geronima T. Pecson"]],"19":[["second-19-hidilyn.png","Hidilyn Diaz"]],"20":[["second-20-tattooed-woman.png","Tattooed Woman"]],"22":[["second-22-maria-ressa.png","Maria Ressa"],["second-22-women-writers.png","Women Writers in Media Now"]]};
 function secondHeading(row){
  const n=row.name,t=row.t;
  return ["Heading","Sub-heading","Title","Chapter Title","Name","Date / Org Header","HONORS & LEGACY","Caption Title","Year","Section Title","T’boli Babaylan","Iraya Mangyan Ritual"].includes(n)
- || (t.length<95&&n===t&&t===t.toUpperCase());
+ || (t.length<95&&n===t);
 }
 function figure(item){
  if(!hasPhoto(item))return null;
  const figure=E("figure","ts-exhibit-figure"),photo=E("img","ts-exhibit-inline-photo");
- photo.loading="lazy";photo.src=img(item);photo.alt=item.title;
+ photo.loading="lazy";photo.src=item.floor==="second"&&item.num===3?images+"figma/babaylan-portrait.png":img(item);photo.alt=item.title;
  photo.onerror=()=>figure.remove();
  figure.append(photo);return figure;
 }
+
+function figmaPicture(file,label){
+ const frame=E("figure","ts-figma-picture"),photo=E("img");
+ photo.src=images+"figma/"+file;photo.alt=label;photo.loading="lazy";photo.decoding="async";
+ photo.onerror=()=>frame.remove();
+ frame.append(photo,E("figcaption","",label));
+ return frame;
+}
 function narrative(main,rows,item){
  const wrapper=E("div","ts-second-story"),lead=E("div","ts-exhibit-lead");
- const intro=E("div","ts-second-story-text"),pic=figure(item);lead.append(intro);if(pic)lead.append(pic);
- wrapper.append(lead);let current=intro,poem=null;
+ const intro=E("div","ts-second-story-text"),cover=figure(item);
+ lead.append(intro);if(cover)lead.append(cover);wrapper.append(lead);
+ const imagesForThisExhibit=figmaMedia[item.num]||[],used=new Set();
+ const nameKey=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ let current=intro,poem=null;
  const poetry=new Set(["I doubt and do not understand","What is the intent of the One","Who created this earth doomed to destruction?","There will be changes on this land;","Some people will take possession of it,","Others will inherit it.","This town shall be destroyed,","This province, this kingdom, this island."]);
  for(const row of rows){
   const n=row.name,t=row.t;
@@ -209,15 +222,31 @@ function narrative(main,rows,item){
    if(!poem){poem=E("blockquote","ts-exhibit-poem");current.append(poem);}
    poem.append(E("p","",t));continue;
   }
-  if(["Date Label","Section Label","Eyebrow"].includes(n)||secondHeading(row)){
-   const section=E("section","ts-story-block"),kicker=["Date Label","Section Label","Eyebrow"].includes(n);
+  const kicker=["Date Label","Section Label","Eyebrow"].includes(n),heading=secondHeading(row);
+  if(kicker||heading){
+   const section=E("section","ts-story-block");
    section.append(E(kicker?"p":"h3",kicker?"ts-content-kicker":"ts-content-heading",t));
-   wrapper.append(section);current=section;continue;
+   const matching=imagesForThisExhibit.find(([file,name])=>!used.has(file)&&(nameKey(t)===nameKey(name)||nameKey(t).includes(nameKey(name))));
+   const rowbox=E("div",matching?"ts-story-block-spread":"ts-story-block-copy");
+   const copy=E("div","ts-story-copy");
+   rowbox.append(copy);
+   if(matching){rowbox.append(figmaPicture(...matching));used.add(matching[0]);}
+   section.append(rowbox);wrapper.append(section);current=copy;poem=null;
+   continue;
   }
   current.append(E("p",/^Photo Credit|Caption/i.test(n)?"ts-source-note":"ts-article-paragraph",t));
  }
+ const remainder=imagesForThisExhibit.filter(([file])=>!used.has(file));
+ if(remainder.length){
+  const gallery=E("section","ts-figma-gallery");
+  gallery.append(E("h3","ts-gallery-heading","Exhibit photographs"));
+  const tiles=E("div","ts-figma-gallery-grid");
+  remainder.forEach(([file,name])=>tiles.append(figmaPicture(file,name)));
+  gallery.append(tiles);wrapper.append(gallery);
+ }
  main.append(wrapper);
 }
+
 function melchora(main,rows,item){
  const feature=E("div","ts-melchora-feature"),chapters=E("div","ts-melchora-chapters");
  const top=[];let current=null,isHistory=false;
