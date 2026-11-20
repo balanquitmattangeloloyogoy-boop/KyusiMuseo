@@ -133,3 +133,38 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
  body .km-floating-actions #qh-passport-open.km-pill{height:34px!important;min-height:34px!important;padding:6px 9px!important;font-size:11px!important;gap:5px!important}
  body .km-floating-actions .km-pill-meter{width:22px!important;min-width:22px!important}
 }
+
+/* Desktop museum overview: readable scale and balanced two-column composition. */
+@media (min-width: 1100px) {
+  .qms-page .qms-overview {
+    padding-inline: clamp(34px, 4vw, 80px);
+  }
+  .qms-page .qms-overview-grid {
+    width: 100%;
+    max-width: 1520px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(34px, 3.4vw, 60px);
+  }
+  .qms-page .qms-overview-photo {
+    height: clamp(260px, 21vw, 365px);
+  }
+  .qms-page .qms-left > h2 {
+    font-size: clamp(34px, 2.8vw, 49px);
+    line-height: 1.12;
+  }
+  .qms-page .qms-features {
+    gap: 20px;
+  }
+  .qms-page .qms-features h3 {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .qms-page .qms-features p {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .qms-page .qms-stats strong { font-size: 33px; }
+  .qms-page .qms-stats span { font-size: 12px; }
+  .qms-page .qms-info-rows > div,
+  .qms-page .qms-symbolism p { font-size: 14px; line-height: 1.65; }
+}
