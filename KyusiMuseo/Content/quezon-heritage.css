@@ -1689,7 +1689,7 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
   }
   .qh-detail-page .qh-lower-exhibits .qh-exhibit-split:hover,
   .qh-detail-page .qh-lower-exhibits .qh-lower-house:hover {
-    box-shadow: inset 3px 0 0 rgba(232,199,143,.8), 0 0 24px rgba(232,199,143,.12) !important;
+    box-shadow: 0 0 18px rgba(232,199,143,.09) !important;
   }
   .qh-detail-page .qh-ethics-section .qh-ethics-item.qh-ethics-active:hover {
     box-shadow: 0 0 0 1px rgba(232,199,143,.6), 0 0 24px rgba(232,199,143,.24) !important;
@@ -1699,4 +1699,11 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
   .qh-detail-page .qh-lower-exhibits :is(.qh-aurora-art,.qh-house-photo,.qh-exhibit-photo,.qh-exhibit-split,.qh-lower-house) {
     transition: none !important;
   }
+}
+
+/* Do not draw a bright vertical stripe along lower-floor text exhibits. */
+.qh-detail-page .qh-lower-exhibits .qh-exhibit-split:hover,
+.qh-detail-page .qh-lower-exhibits .qh-lower-house:hover {
+  border-left-color: transparent;
+  outline: none;
 }
