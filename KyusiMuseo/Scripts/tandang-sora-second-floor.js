@@ -283,7 +283,8 @@ secondProfileDialog.setAttribute("aria-label","Exhibit biography");
 const profileClose=E("button","ts-f2-profile-close","×");profileClose.type="button";profileClose.setAttribute("aria-label","Close biography");
 const profilePhoto=E("img","ts-f2-profile-photo");
 const profileText=E("div","ts-f2-profile-text"),profileDate=E("p","ts-f2-date"),profileName=E("h2","ts-f2-profile-name"),profileBody=E("p","ts-f2-profile-body");
-profileText.append(profileDate,profileName,profileBody);
+const profileCaption=E("p","ts-f2-profile-caption");
+profileText.append(profileDate,profileName,profileBody,profileCaption);
 const profileShell=E("div","ts-f2-profile-shell");profileShell.append(profileClose,profilePhoto,profileText);
 secondProfileDialog.append(profileShell);
 root.append(secondProfileDialog);
@@ -292,7 +293,10 @@ secondProfileDialog.addEventListener("click",e=>{if(e.target===secondProfileDial
 function showSecondBiography(data){
  profileName.textContent=data.name;profileDate.textContent=data.date||"";
  profileBody.textContent=data.bio||"";
- profilePhoto.src=images+"figma/"+data.file;profilePhoto.alt=data.name;
+ secondProfileDialog.classList.toggle("is-text-only",!!data.textOnly);
+ profilePhoto.hidden=!!data.textOnly;profileDate.hidden=!!data.textOnly;
+ profileCaption.textContent=data.caption||"";profileCaption.hidden=!data.caption;
+ if(!data.textOnly){profilePhoto.src=images+"figma/"+data.file;profilePhoto.alt=data.name;}
  secondProfileDialog.showModal();profileClose.focus();
 }
 function secondPortraitCards(main,item){
@@ -393,7 +397,8 @@ function renderSecondEight(main,item){
 
 /* Second floor exhibits 09–16. Narrative follows the museum CONTENT document;
    geometry follows the corresponding high-fidelity Figma detail frames. */
-const tsMalolosReading=["Along with Alberta Uitangcoy (1865–1953) and Basilia Tantoco (1865–1925), led the women of Malolos in petitioning Governor-General Valeriano Weyler for permission to open a school where they could study Spanish. (caption revised according to Dr. Tiongson's suggestions, 09/27)","Boys were encouraged to take a wide range of courses, such as natural and social science, while girls received only primary education and were required to take sewing lessons instead. This system conditioned girls to believe their primary roles were as mothers and wives. They were denied equal access to learning Spanish, as friars branded those learning Spanish as filibusterers or enemies of Spain.","The Women of Malolos, a group of 20 women from Malolos, Bulacan, participated in a peaceful movement for educational reforms in the country. Twenty women in Malolos refused to tolerate this discriminatory treatment. They demanded better education and teaching of Spanish to women. They petitioned Governor-General Valeriano Weyler to open a night school to learn the Castilian language, which operated from February to May 1889. The early closure of the school was due to subversion charges against Teodoro Sandico, their previous teacher who helped write the petition."];
+const tsMalolosCaption="The Women of Malolos, a group of 20 women from Malolos, Bulacan, participated in a peaceful movement for educational reforms in the country.";
+const tsMalolosReading=["Along with Alberta Uitangcoy (1865–1953) and Basilia Tantoco (1865–1925), led the women of Malolos in petitioning Governor-General Valeriano Weyler for permission to open a school where they could study Spanish. (caption revised according to Dr. Tiongson's suggestions, 09/27)","Boys were encouraged to take a wide range of courses, such as natural and social science, while girls received only primary education and were required to take sewing lessons instead. This system conditioned girls to believe their primary roles were as mothers and wives. They were denied equal access to learning Spanish, as friars branded those learning Spanish as filibusterers or enemies of Spain.","Twenty women in Malolos refused to tolerate this discriminatory treatment. They demanded better education and teaching of Spanish to women. They petitioned Governor-General Valeriano Weyler to open a night school to learn the Castilian language, which operated from February to May 1889. The early closure of the school was due to subversion charges against Teodoro Sandico, their previous teacher who helped write the petition."];
 function tsF2Element(tag,cls,...children){
  const el=E(tag,cls);for(const child of children)if(child)el.append(child);
  return el;
@@ -448,7 +453,7 @@ function renderSecondEleven(main,item){
   text.append(tsText("h3","ts-content-heading",entry.name),tsText("span","ts-f2-readmore","Read more →"));
   card.append(thumb,text);
   if(entry.credit)card.append(tsText("span","ts-f2-11-credit",entry.credit));
-  card.addEventListener("click",()=>showSecondBiography({name:entry.name,date:entry.date||"",file:entry.file,bio:entry.info}));
+  card.addEventListener("click",()=>showSecondBiography({name:entry.name,date:entry.date||"",file:entry.file,bio:entry.info,textOnly:i===2,caption:i===2?tsMalolosCaption:""}));
   gallery.append(card);
  });
  article.append(gallery);
