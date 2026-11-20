@@ -449,3 +449,132 @@
   .ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-shell{padding:65px 22px 28px}
   .ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-body{font-size:15px}
 }
+
+/* WOMEN'S MUSEUM: SECOND FLOOR EXHIBITS 17–24.
+   Layouts measured from the per-exhibit Figma detail frames (1280px wide,
+   80px side padding), without re-centering content inside a second column. */
+.ts.ts-second-page .ts-f3-gold-line{display:block;width:48px;height:2px;margin:15px 0 18px;background:#e6c587}
+.ts.ts-second-page .ts-f3-date{font:600 12px/1.5 "Inter",Arial,sans-serif;color:#dcb776;letter-spacing:.055em;margin:0 0 10px}
+.ts.ts-second-page .ts-f3-section-heading{display:flex;align-items:center;gap:20px;width:100%;margin:0 0 28px;text-align:left}
+.ts.ts-second-page .ts-f3-section-heading h2{margin:0;flex:0 0 auto;color:#e6c587;font:700 13px/1.4 "Inter",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.ts.ts-second-page .ts-f3-rule{height:1px;min-width:0;flex:1;background:#3e3426}
+.ts.ts-second-page .ts-f3-readmore{display:inline-flex;align-items:center;justify-content:flex-start;width:max-content;background:none;border:0;border-bottom:1px solid transparent;color:#e6c587;cursor:pointer;font:600 13px/1.5 "Inter",Arial,sans-serif;padding:8px 0;text-align:left}
+.ts.ts-second-page .ts-f3-readmore:hover,.ts.ts-second-page .ts-f3-readmore:focus-visible{border-bottom-color:#e6c587}
+.ts.ts-second-page .ts-f3-photo{position:relative;min-width:0;width:100%;overflow:hidden}
+.ts.ts-second-page .ts-f3-photo>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.ts.ts-second-page .ts-f3-photo>.ts-source-note{margin:12px 0 0}
+.ts.ts-second-page .ts-f3-governance,.ts.ts-second-page .ts-f3-science-sports,.ts.ts-second-page .ts-f3-arts,.ts.ts-second-page .ts-f3-music,.ts.ts-second-page .ts-f3-media,.ts.ts-second-page .ts-f3-babaylan-me{box-sizing:border-box;width:100%;max-width:none;margin:0;text-align:left}
+.ts.ts-second-page .ts-f3-governance-intro{width:100%;display:grid;gap:18px;margin:0 0 50px}
+.ts.ts-second-page .ts-f3-governance-intro>.ts-article-paragraph{margin:0}
+.ts.ts-second-page .ts-f3-governance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:50px 32px;align-items:start}
+.ts.ts-second-page .ts-f3-governance-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-photo{height:clamp(290px,30vw,390px);margin:0 0 20px;background:transparent}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-photo>img{object-fit:contain}
+.ts.ts-second-page .ts-f3-governance-card .ts-content-heading{font-size:clamp(23px,2.6vw,29px);margin:0 0 12px}
+.ts.ts-second-page .ts-f3-card-info{min-width:0}
+.ts.ts-second-page .ts-f3-card-info>.ts-source-note{margin:0 0 4px;overflow-wrap:anywhere}
+.ts.ts-second-page .ts-f3-legislations{max-width:760px;width:100%;padding:0;margin:0;text-align:left}
+.ts.ts-second-page .ts-f3-law-intro{margin:0 0 32px;font-size:16px}
+.ts.ts-second-page .ts-f3-legislation-group{width:100%;margin:0 0 38px}
+.ts.ts-second-page .ts-f3-legislation-timeline{position:relative;max-width:760px;margin:0;padding:0 0 0 56px}
+.ts.ts-second-page .ts-f3-legislation-timeline:before{content:"";position:absolute;top:17px;bottom:16px;left:16px;width:1px;background:#b39259}
+.ts.ts-second-page .ts-f3-legislation-event{position:relative;min-height:70px;padding:0 0 22px;text-align:left}
+.ts.ts-second-page .ts-f3-legislation-node{position:absolute;left:-46px;top:5px;height:13px;width:13px;border:2px solid #e6c587;background:#17130f;border-radius:100%;z-index:1}
+.ts.ts-second-page .ts-f3-legislation-event .ts-f3-date{font:700 15px/1.55 "Inter",Arial,sans-serif;color:#e6c587;letter-spacing:0;margin:0 0 3px}
+.ts.ts-second-page .ts-f3-legislation-event .ts-article-paragraph{font:500 15px/1.65 "Inter",Arial,sans-serif;margin:0}
+.ts.ts-second-page .ts-f3-legislations .ts-f3-section-heading{padding:10px 0 17px}
+.ts.ts-second-page .ts-f3-people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 32px;align-items:start;margin:0 0 52px}
+.ts.ts-second-page .ts-f3-person{min-width:0}
+.ts.ts-second-page .ts-f3-person>.ts-f3-photo{height:clamp(285px,31vw,468px);margin:0 0 18px}
+.ts.ts-second-page .ts-f3-person>.ts-content-heading{font:700 clamp(22px,2.4vw,29px)/1.22 "Playfair Display",Georgia,serif;margin:0 0 9px}
+.ts.ts-second-page .ts-f3-person>.ts-source-note{margin:10px 0}
+.ts.ts-second-page .ts-f3-person>.ts-article-paragraph{font-size:15px}
+.ts.ts-second-page .ts-f3-also-featured{padding:26px 14px 16px 0;min-width:0}
+.ts.ts-second-page .ts-f3-also-featured .ts-content-heading{margin:0 0 15px;font-size:25px}
+.ts.ts-second-page .ts-f3-arts>.ts-f3-section-heading{margin:0 0 26px}
+.ts.ts-second-page .ts-f3-art-diptych{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:430px;background:#181614;border:1px solid #2a251e;border-radius:15px;overflow:hidden;margin:0 0 35px}
+.ts.ts-second-page .ts-f3-art-intro{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:36px 44px}
+.ts.ts-second-page .ts-f3-art-intro .ts-content-heading{font:700 clamp(24px,2.8vw,34px)/1.22 "Playfair Display",Georgia,serif}
+.ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo{height:100%;min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px;box-sizing:border-box}
+.ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo>img{width:100%;max-height:370px;flex:1;object-fit:contain}
+.ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo>.ts-source-note{font-size:12px;flex:none}
+.ts.ts-second-page .ts-f3-arts-poems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px;align-items:start;padding:30px 0 45px;border-bottom:1px solid #2a251e;margin-bottom:48px}
+.ts.ts-second-page .ts-f3-arts-poem .ts-content-heading{font-size:clamp(22px,2.4vw,28px)}
+.ts.ts-second-page .ts-f3-arts-poem>.ts-article-paragraph{margin:0 0 15px}
+.ts.ts-second-page .ts-f3-arts-feature{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:clamp(28px,5vw,60px);align-items:start;margin:0 0 52px;padding:22px 0 46px;border-bottom:1px solid #2a251e}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo{min-height:320px;display:flex;flex-direction:column;align-items:flex-start}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>img{width:100%;max-height:420px;flex:1;object-fit:contain;object-position:center top}
+.ts.ts-second-page .ts-f3-arts-feature-text>.ts-article-paragraph{margin:0 0 20px}
+.ts.ts-second-page .ts-f3-music-profiles{display:grid;grid-template-columns:minmax(0,1fr);gap:25px;margin:0 0 30px}
+.ts.ts-second-page .ts-f3-music-person{width:100%;padding-bottom:20px;border-bottom:1px solid #423628}
+.ts.ts-second-page .ts-f3-music-person .ts-content-heading{font-size:clamp(23px,2.4vw,30px);margin:0}
+.ts.ts-second-page .ts-f3-music-person>.ts-article-paragraph{margin:0}
+.ts.ts-second-page .ts-f3-music-notable{border-top:1px solid #403326;border-bottom:1px solid #403326;max-width:780px;padding:23px 26px;margin:40px auto;color:#f3e5c8}
+.ts.ts-second-page .ts-f3-music-notable .ts-article-paragraph{margin:0;font-size:15px}
+.ts.ts-second-page .ts-f3-music-spreads{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:20px 0}
+.ts.ts-second-page .ts-f3-music-spread{padding:25px 0 20px;border-bottom:1px solid #3a2f23}
+.ts.ts-second-page .ts-f3-music-spread .ts-content-heading{font-size:clamp(23px,2.4vw,30px);margin:0}
+.ts.ts-second-page .ts-f3-music-spread>.ts-article-paragraph{margin:0 0 12px}
+.ts.ts-second-page .ts-f3-media>.ts-article-paragraph{margin:0 0 25px}
+.ts.ts-second-page .ts-f3-media-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start;margin:40px 0 52px}
+.ts.ts-second-page .ts-f3-media-card{min-width:0}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo{height:235px;margin:0 0 22px;background:#1a1511}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo>img{object-fit:cover}
+.ts.ts-second-page .ts-f3-media-card .ts-content-heading{font-size:clamp(22px,2.3vw,28px);margin:0 0 12px}
+.ts.ts-second-page .ts-f3-media-card>.ts-article-paragraph{margin:0 0 12px}
+.ts.ts-second-page .ts-f3-firsts{margin:52px 0 0;width:100%}
+.ts.ts-second-page .ts-f3-firsts-subtitle{margin:0 0 38px}
+.ts.ts-second-page .ts-f3-firsts-group{margin:0 0 37px;border-top:1px solid #342c21;padding:24px 0 0}
+.ts.ts-second-page .ts-f3-firsts-group>.ts-f3-section-heading{margin-bottom:28px}
+.ts.ts-second-page .ts-f3-firsts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 28px}
+.ts.ts-second-page .ts-f3-firsts-entry{min-width:0;border-bottom:1px solid rgba(230,197,135,.16);padding:0 0 18px}
+.ts.ts-second-page .ts-f3-firsts-name{color:#f3e5c8;font:700 clamp(16px,1.65vw,21px)/1.28 "Playfair Display",Georgia,serif;margin:0 0 8px;overflow-wrap:anywhere}
+.ts.ts-second-page .ts-f3-firsts-entry>.ts-article-paragraph{font-size:13px;line-height:1.6;margin:0}
+.ts.ts-second-page .ts-f3-babaylan-feature{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);overflow:hidden;height:440px;min-height:0;border:1px solid #393228;border-radius:18px;background:#171411;isolation:isolate}
+.ts.ts-second-page .ts-f3-babaylan-feature-copy{z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:42px 48px;background:linear-gradient(90deg,#171411 67%,rgba(23,20,17,.7))}
+.ts.ts-second-page .ts-f3-babaylan-feature-copy>.ts-content-heading{font-size:clamp(27px,3vw,36px);margin:0 0 20px}
+.ts.ts-second-page .ts-f3-babaylan-visual{min-width:0;position:relative;overflow:hidden}
+.ts.ts-second-page .ts-f3-babaylan-visual>img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center}
+.ts.ts-second-page .ts-f3-babaylan-quote{display:grid;grid-template-columns:minmax(0,60fr) minmax(210px,35fr);gap:clamp(24px,5vw,60px);margin-top:30px;align-items:start}
+.ts.ts-second-page .ts-f3-babaylan-verse>.ts-article-paragraph{margin:0 0 20px}
+.ts.ts-second-page .ts-f3-babaylan-signature{padding:17px 0 17px 28px;border-left:2px solid #e6c587;color:#e6c587}
+.ts.ts-second-page .ts-f3-babaylan-signature>.ts-article-paragraph{color:#e6c587;font:700 clamp(16px,1.65vw,20px)/1.5 "Playfair Display",Georgia,serif}
+.ts.ts-second-page .ts-f3-syabit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:558px;background:#181614;border:1px solid #2a251e;border-radius:16px;overflow:hidden;width:100%}
+.ts.ts-second-page .ts-f3-syabit-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px clamp(26px,5vw,58px);text-align:center}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-content-heading{text-align:center;font-size:clamp(28px,3vw,38px);margin:0}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-f3-gold-line{margin:18px auto 24px;width:56px}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-article-paragraph{text-align:center;margin:0 0 20px;font-size:15px;line-height:1.75}
+.ts.ts-second-page .ts-f3-syabit-art{display:flex;align-items:center;justify-content:center;min-width:0;padding:clamp(28px,4vw,60px);background:#15120f}
+.ts.ts-second-page .ts-f3-syabit-art>img{display:block;width:auto;height:auto;max-width:min(100%,320px);max-height:374px;object-fit:contain}
+@media(max-width:950px){
+ .ts.ts-second-page .ts-f3-people-grid,.ts.ts-second-page .ts-f3-governance-grid,.ts.ts-second-page .ts-f3-media-gallery{gap:28px 20px}
+ .ts.ts-second-page .ts-f3-governance-card .ts-f3-photo{height:270px}
+ .ts.ts-second-page .ts-f3-firsts-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}
+ .ts.ts-second-page .ts-f3-art-intro{padding:28px}
+}
+@media(max-width:700px){
+ .ts.ts-second-page .ts-f3-governance-grid,.ts.ts-second-page .ts-f3-people-grid,.ts.ts-second-page .ts-f3-arts-poems,.ts.ts-second-page .ts-f3-media-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ts.ts-second-page .ts-f3-governance-card .ts-f3-photo{height:230px}
+ .ts.ts-second-page .ts-f3-person>.ts-f3-photo{height:250px}
+ .ts.ts-second-page .ts-f3-art-diptych,.ts.ts-second-page .ts-f3-arts-feature,.ts.ts-second-page .ts-f3-babaylan-feature,.ts.ts-second-page .ts-f3-babaylan-quote,.ts.ts-second-page .ts-f3-syabit{grid-template-columns:minmax(0,1fr)}
+ .ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo{min-height:310px}
+ .ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo>img{max-height:300px}
+ .ts.ts-second-page .ts-f3-arts-feature{gap:20px}
+ .ts.ts-second-page .ts-f3-babaylan-feature{height:auto;min-height:0}
+ .ts.ts-second-page .ts-f3-babaylan-feature-copy{padding:28px 26px}
+ .ts.ts-second-page .ts-f3-babaylan-visual{height:310px}
+ .ts.ts-second-page .ts-f3-babaylan-signature{margin-top:15px}
+ .ts.ts-second-page .ts-f3-syabit-copy{padding:35px 24px}
+ .ts.ts-second-page .ts-f3-syabit-art{min-height:350px}
+ .ts.ts-second-page .ts-f3-firsts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+ .ts.ts-second-page .ts-f3-governance-grid,.ts.ts-second-page .ts-f3-people-grid,.ts.ts-second-page .ts-f3-arts-poems,.ts.ts-second-page .ts-f3-media-gallery,.ts.ts-second-page .ts-f3-firsts-grid{grid-template-columns:minmax(0,1fr)}
+ .ts.ts-second-page .ts-f3-governance-card .ts-f3-photo{height:340px}
+ .ts.ts-second-page .ts-f3-person>.ts-f3-photo{height:340px}
+ .ts.ts-second-page .ts-f3-legislation-timeline{padding-left:39px}
+ .ts.ts-second-page .ts-f3-legislation-timeline:before{left:11px}
+ .ts.ts-second-page .ts-f3-legislation-node{left:-34px}
+ .ts.ts-second-page .ts-f3-babaylan-visual{height:240px}
+ .ts.ts-second-page .ts-f3-syabit-art>img{max-width:100%;max-height:350px}
+}
