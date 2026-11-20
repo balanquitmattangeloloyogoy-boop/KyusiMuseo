@@ -696,6 +696,91 @@ function renderSecondTwenty(main,item){
  visual.append(visualPhoto,visualText);wrap.append(visual);main.append(wrap);
 }
 
+
+function renderSecondTwentyOne(main,item){
+ const article=E("div","ts-f3-music");
+ const profiles=E("div","ts-f3-music-profiles");
+ [[1,2,3],[4,null,5],[6,null,7]].forEach(([title,dates,body])=>{
+  const section=E("section","ts-f3-music-person");
+  section.append(tsF3Title(tsRow(item,title)),tsF3Line());
+  if(dates!==null)section.append(tsF2Para(tsRow(item,dates),"ts-f3-date"));
+  section.append(tsF2Para(tsRow(item,body)));profiles.append(section);
+ });
+ article.append(profiles);
+ article.append(tsF2Element("aside","ts-f3-music-notable",tsF2Para(tsRow(item,8))));
+ const musical=E("div","ts-f3-music-spreads");
+ [[9,10,null],[11,12,null],[13,14,15],[16,17,18]].forEach(([title,body,credit])=>{
+  const sec=E("section","ts-f3-music-spread");
+  sec.append(tsF3Title(tsRow(item,title)),tsF3Line(),tsF2Para(tsRow(item,body)));
+  if(credit!==null)sec.append(tsF2Para(tsRow(item,credit),"ts-source-note"));
+  musical.append(sec);
+ });
+ article.append(musical,tsF2Element("aside","ts-f3-music-notable",tsF2Para(tsRow(item,19))));
+ main.append(article);
+}
+function renderSecondTwentyTwo(main,item){
+ const article=E("div","ts-f3-media");
+ article.append(tsF2Para(tsRow(item,1)));
+ const grid=E("div","ts-f3-media-gallery");
+ [
+  {name:tsRow(item,2),description:tsRow(item,3),credit:tsRow(item,4),file:"second-22-maria-ressa.png",bio:ts22Biography[0]},
+  {name:tsRow(item,6),description:tsRow(item,8),credit:tsRow(item,7),file:"second-22-women-writers.png",bio:ts22Biography[1]}
+ ].forEach((entry,i)=>{
+  const card=E("article","ts-f3-media-card");
+  card.append(tsF3CardImage(entry.file,entry.name),tsF3Title(entry.name),tsF2Para(entry.description),tsF2Para(entry.credit,"ts-source-note"));
+  const button=E("button","ts-f3-readmore","Read more →");button.type="button";
+  button.addEventListener("click",()=>tsF3OpenBiography(entry.name,"",entry.file,entry.bio,"",true));
+  card.append(button);grid.append(card);
+ });
+ article.append(grid,tsF2Para(tsRow(item,9)));
+ const groupHeaders=new Set(["GOVERNMENT (EXECUTIVE)","GOVERNMENT (LEGISLATIVE)","GOVERNMENT (JUDICIAL)","MILITARY","BUSINESS","HEALTH","EDUCATION","LAW","SCIENCE","ARTS","SPORTS"]);
+ const all=item.details||[];
+ const lead=all.findIndex(x=>x.text==="Filipino Firsts");
+ const directory=E("div","ts-f3-firsts");
+ directory.append(tsF3Section("FILIPINO FIRSTS"));
+ directory.append(tsF2Para("A Salute to One Hundred Women Pioneers 1898-1998","ts-f3-firsts-subtitle"));
+ let sec=null,cards=null;
+ for(let i=Math.max(lead+1,0);i<all.length;i++){
+  const row=all[i],name=(row.name||"").trim(),txt=(row.text||"").trim();
+  if(!txt||txt.startsWith("← Back")||txt==="Next exhibit →")break;
+  if(groupHeaders.has(txt)){
+   sec=E("section","ts-f3-firsts-group");sec.append(tsF3Section(txt));
+   cards=E("div","ts-f3-firsts-grid");sec.append(cards);directory.append(sec);continue;
+  }
+  if(!cards||name==="First"||txt==="A Salute to One Hundred Women Pioneers 1898-1998"||txt==="Filipino Firsts")continue;
+  const next=all[i+1];
+  if(next&&next.name==="First"){
+   const tile=E("div","ts-f3-firsts-entry");
+   tile.append(tsText("h3","ts-f3-firsts-name",txt),tsF2Para(next.text));
+   cards.append(tile);i++;
+  }
+ }
+ article.append(directory);main.append(article);
+}
+function renderSecondTwentyThree(main,item){
+ const article=E("div","ts-f3-babaylan-me");
+ const hero=E("section","ts-f3-babaylan-feature");
+ const image=E("div","ts-f3-babaylan-visual");image.append(tsImage("second-23-babaylan-feature.png",tsRow(item,2)));
+ const intro=E("div","ts-f3-babaylan-feature-copy");
+ intro.append(tsF3Line(),tsF3Title(tsRow(item,2)),tsF2Para(tsRow(item,3),"ts-source-note"));
+ hero.append(intro,image);article.append(hero);
+ const quote=E("section","ts-f3-babaylan-quote");
+ const verses=E("div","ts-f3-babaylan-verse");
+ for(let i=4;i<=6;i++)verses.append(tsF2Para(tsRow(item,i)));
+ const signer=E("div","ts-f3-babaylan-signature");
+ signer.append(tsF2Para(tsRow(item,7)));
+ quote.append(verses,signer);article.append(quote);main.append(article);
+}
+function renderSecondTwentyFour(main,item){
+ const panel=E("section","ts-f3-syabit");
+ const copy=E("div","ts-f3-syabit-copy");
+ copy.append(tsF3Title(tsRow(item,1)),tsF3Line());
+ for(let i=2;i<=4;i++)copy.append(tsF2Para(tsRow(item,i)));
+ const art=E("div","ts-f3-syabit-art");
+ art.append(tsImage("second-24-pis-syabit-textile.png","Pis Syabit woven Tausug textile"));
+ panel.append(copy,art);main.append(panel);
+}
+
 function renderContent(item){
  const body=$("#ts-detail-content");chapterArrowStep=null;body.replaceChildren();
  const grid=E("div","ts-editorial-grid"),main=E("div","ts-editorial-main");
@@ -719,7 +804,7 @@ function renderContent(item){
   return;
  }
  grid.classList.add("ts-editorial-solo","ts-second-editorial");
- if(item.num===2)melchora(main,rows,item);else if(item.num===3)renderSecondThree(main,item);else if(item.num===4)renderSecondFour(main,item);else if(item.num===5)renderSecondFive(main,item);else if(item.num===6||item.num===7)secondPortraitCards(main,item);else if(item.num===8)renderSecondEight(main,item);else if(item.num===9)renderSecondNine(main,item);else if(item.num===10)renderSecondTen(main,item);else if(item.num===11)renderSecondEleven(main,item);else if(item.num===12)renderSecondTwelve(main,item);else if(item.num===13)renderSecondThirteen(main,item);else if(item.num===14)renderSecondFourteen(main,item);else if(item.num===15)renderSecondFifteen(main,item);else if(item.num===16)renderSecondSixteen(main,item);else if(item.num===17)renderSecondSeventeen(main,item);else if(item.num===18)renderSecondEighteen(main,item);else if(item.num===19)renderSecondNineteen(main,item);else if(item.num===20)renderSecondTwenty(main,item);else narrative(main,rows,item);
+ if(item.num===2)melchora(main,rows,item);else if(item.num===3)renderSecondThree(main,item);else if(item.num===4)renderSecondFour(main,item);else if(item.num===5)renderSecondFive(main,item);else if(item.num===6||item.num===7)secondPortraitCards(main,item);else if(item.num===8)renderSecondEight(main,item);else if(item.num===9)renderSecondNine(main,item);else if(item.num===10)renderSecondTen(main,item);else if(item.num===11)renderSecondEleven(main,item);else if(item.num===12)renderSecondTwelve(main,item);else if(item.num===13)renderSecondThirteen(main,item);else if(item.num===14)renderSecondFourteen(main,item);else if(item.num===15)renderSecondFifteen(main,item);else if(item.num===16)renderSecondSixteen(main,item);else if(item.num===17)renderSecondSeventeen(main,item);else if(item.num===18)renderSecondEighteen(main,item);else if(item.num===19)renderSecondNineteen(main,item);else if(item.num===20)renderSecondTwenty(main,item);else if(item.num===21)renderSecondTwentyOne(main,item);else if(item.num===22)renderSecondTwentyTwo(main,item);else if(item.num===23)renderSecondTwentyThree(main,item);else if(item.num===24)renderSecondTwentyFour(main,item);else narrative(main,rows,item);
 }
 function render(item){
  active=item;
