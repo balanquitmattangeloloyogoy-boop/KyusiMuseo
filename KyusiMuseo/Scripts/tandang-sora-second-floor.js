@@ -103,7 +103,7 @@ function timeline(main){
  const tabs=E("div","ts-era-tabs"),section=E("section","ts-era-body");
  tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Historical eras");
  section.setAttribute("aria-live","polite");main.append(tabs,section);
- const eras=Array.isArray(data.timeline)?data.timeline:[];
+ const eras=secondFloorDocumentTimeline;
  function select(i){
   const era=eras[i],track=E("div","ts-dated-timeline");
   section.replaceChildren(E("h3","ts-era-title",era.title));
@@ -263,6 +263,129 @@ function melchora(main,rows,item){
  top.slice(2).forEach(x=>feature.append(x));
  main.append(feature,chapters);
 }
+
+/* Second-floor exhibits 01-08. Biographies and timeline are transcribed from
+   the museum CONTENT document; image paths are existing Figma exports. */
+const secondFloorDocumentBiographies={"6":["Gabriela Silang, was the first female leader to spearhead a revolutionary movement against Spanish colonial rule. She and her husband, Diego Silang, led the Ilocos independence movement in 1762. Gabriela led nearly 2,000 troops against the Spaniards but was eventually captured and hanged in Vigan. Her legacy endures through women's organizations and the Order of Gabriela Silang, an all-female order.","Marina Dizon, joined the Katipunan in 1893 and was elected as the first Secretary of the Katipunan’s women’s chapter. She would also perform in front of the Guardia Civil to divert attention from secret revolutionary meetings. While fleeing the Guardia Civil, she burned important Katipunan documents to prevent their capture.","Marcela Marcelo, also known as \"Selang Bagsik\" (Ferocious Sela) of Malibay, joined the battlefields armed only with a bolo. She died during the Battle of Pasong Santol in Cavite while leading soldiers in defense. She would later be depicted on the members' certificate of the Veteranos de la Revolucion.","Trinidad Tecson, known as the \"Mother of Biak-na-Bato,\" bravely acquired arms and ammunition by entering courthouses and jails and overpowering the Guardia Civil. She served as both a combatant and a nurse. Trinidad participated in 12 battles against the Spaniards.","Gregoria de Jesus, known as \"Oriang\" and wife of Supremo Andres Bonifacio, served as the Vice President of the Katipunan's women's chapter. As a top officer and skilled soldier, Oriang endured many hardships during the revolution. After Andres Bonifacio's execution, she lived in the mountains with other revolutionaries, where she met Julio Nakpil. Oriang and Julio later married and had eight children.","Rosa Sevilla–Alvero and Florentina Arellano were propagandists who contributed to the revolutionary publications El Heraldo de la Revolucion (The Herald of the Revolution) and La Independencia (The Independence)."],"7":["Hilaria del Rosario de Aguinaldo, was the first president of Asociación de la Cruz Roja (Red Cross Association), established in 1899. She organized humanitarian initiatives that aided those in need during the resistance.","Agueda Kahabagan, was the first documented female general who fought during the Philippine Revolution and the Philippine-American War. She led attacks in Laguna and other parts of the Southern Tagalog region.","Teresa Magbanua, dubbed as “the fiercest woman in the whole Visayan islands during the revolution,” was one of only a few women to join battles across Panay during the Philippine Revolution and the Philippine-American War and contributed to the resistance during the Japanese occupation.","Casiana Nacionales, also known as Geronima, was the only woman documented to join the 1901 surprise attack in Balangiga, Samar. This attack is considered one of the worst defeats of the United States during the Philippine-American War.","Remedios Gomez, also known as Kumander Liwayway, was part of the Central Luzon Hukbalahap and was regarded for her “military prowess” in Tarlac and Pampanga. Despite being greatly outnumbered, she led the defeat of Japanese troops during the Battle of Kamansi.","Nieves Fernandez, a Hukbalahap commander from Leyte, became known as “The Silent Killer” who ambushed and killed Japanese soldiers on her own while only wielding a makeshift shotgun and a bolo knife.","Josefina Guerrero, served as a surveillance asset for the United States and provided information critical in the recapture of Manila during World War II. Guerrero had leprosy and wanted to help her country despite her illness.","Maria Rosa Henson, also known as Lola Rosa, was sexually exploited by Japanese soldiers during World War II before joining the Hukbalahap in Pampanga. Henson was the first Filipina comfort woman to make her story public in 1992."]};
+const secondFloorDocumentTimeline=[{"title":"Precolonial Era","content":[{"year":"Precolonial Era","text":"Gender relations were more egalitarian. Women led the spiritual and cultural realms."}]},{"title":"Spanish Colonial Period","content":[{"year":"1565","text":"Start of Spanish colonial rule."},{"year":"1589","text":"Founding of Colegio de Santa Potenciana, the first school for girls"},{"year":"1684","text":"Founding of Beaterio de la Compañia de Jesus"},{"year":"1763","text":"Gabriela Silang led the revolutionary movement in Ilocos"},{"year":"1892","text":"Founding of the Superior Normal School for Women Teachers founded by the Assumption Sisters"},{"year":"1893 (July)","text":"Women were first initiated into the Katipunan"},{"year":"1896 (August)","text":"The Cry of Pugad Lawin marked the start of the Philippine Revolution against Spanish rule."},{"year":"August 29, 1896","text":"Tandang Sora was arrested."},{"year":"1898","text":"The Philippine Declaration of Independence was proclaimed. Meanwhile, Spain ceded the Philippines to the United States of America for $20 million in the 1898 Treaty of Paris."}]},{"title":"American Colonial Period","content":[{"year":"February 1899","text":"American infantry fired shots at Filipino forces"},{"year":"1899","text":"Beginning of the Philippine-American War"},{"year":"1901","text":"Emilio Aguinaldo surrendered to American forces"},{"year":"1902","text":"End of the Philippine-American War"},{"year":"1905","text":"Founding of Asociacion Feminista Filipina"},{"year":"1913","text":"Battle of Bud Bagsak in Sulu. It ended the long Muslim resistance against the Americans"},{"year":"1935","text":"Establishment of the Philippine Commonwealth"},{"year":"September 15, 1937","text":"President Manuel Quezon signed the Women’s Suffrage Bill into law, granting Filipino women the right to vote"},{"year":"1940","text":"Founding of the Girl Scouts of the Philippines"},{"year":"1941","text":"Elisa Ochoa was elected. She was the first woman legislator."}]},{"title":"Japanese Occupation","content":[{"year":"1942","text":"Start of Japanese occupation"},{"year":"1945","text":"End of Japanese occupation"}]},{"title":"Post-War and Independence Period","content":[{"year":"July 4, 1946","text":"Philippine Independence from the United States"},{"year":"1946-1960s","text":"Post-war recovery; women began entering male-dominated professions"},{"year":"1947","text":"Geronima T. Pecson was elected. She was the first woman senator."}]},{"title":"Martial Law and Women’s Rights Movements","content":[{"year":"1970","text":"First Quarter Storm"},{"year":"1972","text":"Declaration of Martial Law"},{"year":"1974","text":"Maryknoll College (now Miriam College) introduced and offered a subject on Women and Society"},{"year":"1975","text":"Establishment of the National Commission on the Role of Filipino Women (NCRFW)"},{"year":"1979","text":"United Nations adopted the Convention on the Elimination of All Forms of Discrimination Against Women (CEDAW). The first draft was prepared by Filipino diplomat and former Senator Leticia Ramos-Shahani"},{"year":"January 17","text":"Lifting of Martial Law"},{"year":"","text":"Silliman University offered the first Certificate Course in Women’s Studies and founded the first Centre for Women’s Studies and Development"},{"year":"February 22-25, 1986","text":"EDSA People Power Revolution"}]},{"title":"Post-Martial Law and Contemporary Era","content":[{"year":"1986","text":"Corazon Aquino was elected president. She was the first woman president of the Philippines."},{"year":"","text":"Women's movements campaigned for gender equality provisions in the new constitution. Four organizations consolidated the proposals: Concerned Women of the Philippines, Women's Caucus, GABRIELA, and Lakas ng Kababaihan, spearheaded by PILIPINA."},{"year":"1987","text":"Gender equality was incorporated into the 1987 Constitution"},{"year":"March 1, 1988","text":"Proclamation No. 224 s. 1988, “Declaring the First Week of March of Every Year as Women’s Week and March 8, 1988, and Every Year Thereafter as Women’s Rights and International Peace Day.” Signed by former President Corazon C. Aquino on March 1, 1988, it affirmed our solidarity with the United Nations and recognized Filipino women’s contribution to the struggle for national independence, civil liberties, equality, and human rights."},{"year":"1989","text":"Approval and adoption of the Philippine Development Plan for Women (PDPW) 1989-1992, serving as the government’s blueprint for integrating women into development processes"},{"year":"1990","text":"RA 6949 or An Act to Declare March 8 of Every Year as Working Special Holiday to be known as the National Women‘s Day was signed by President Corazon C. Aquino on April 10, 1990."},{"year":"1992","text":"Enactment of Republic Act 7192: Women in Development and Nation Building Act"},{"year":"1995","text":"Approval and adoption of the Philippine Plan for Gender-Responsive Development 1995-2025"},{"year":"1995","text":"Beijing Declaration and Platform for Action (BPfA), a landmark document for advancing women's rights and gender equality worldwide. This was adopted during the Fourth World Conference on Women in 1995."},{"year":"2004","text":"RA 9262 or the Anti-Violence Against Women and Their Children Act was signed into law."},{"year":"August 14, 2009","text":"Enactment of the Philippine Magna Carta of Women"}]}];
+function tsImage(file,alt,extraClass=""){
+ const p=E("img",extraClass);p.src=images+"figma/"+file;p.alt=alt;p.loading="lazy";p.decoding="async";return p;
+}
+function tsText(tag,cls,value){return E(tag,cls,value||"");}
+function tsBlock(...children){const box=E("div","ts-f2-block");box.append(...children);return box;}
+function tsRow(item,n){return item.details?.[n]?.text?.trim()||"";}
+const secondProfileDialog=E("dialog","ts-f2-profile-dialog");
+secondProfileDialog.setAttribute("aria-label","Exhibit biography");
+const profileClose=E("button","ts-f2-profile-close","×");profileClose.type="button";profileClose.setAttribute("aria-label","Close biography");
+const profilePhoto=E("img","ts-f2-profile-photo");
+const profileText=E("div","ts-f2-profile-text"),profileDate=E("p","ts-f2-date"),profileName=E("h2","ts-f2-profile-name"),profileBody=E("p","ts-f2-profile-body");
+profileText.append(profileDate,profileName,profileBody);
+const profileShell=E("div","ts-f2-profile-shell");profileShell.append(profileClose,profilePhoto,profileText);
+secondProfileDialog.append(profileShell);
+root.append(secondProfileDialog);
+profileClose.addEventListener("click",()=>secondProfileDialog.close());
+secondProfileDialog.addEventListener("click",e=>{if(e.target===secondProfileDialog)secondProfileDialog.close();});
+function showSecondBiography(data){
+ profileName.textContent=data.name;profileDate.textContent=data.date||"";
+ profileBody.textContent=data.bio||"";
+ profilePhoto.src=images+"figma/"+data.file;profilePhoto.alt=data.name;
+ secondProfileDialog.showModal();profileClose.focus();
+}
+function secondPortraitCards(main,item){
+ const files=figmaMedia[item.num]||[],profiles=secondFloorDocumentBiographies[item.num]||[];
+ const renderRange=(from,to,title)=>{
+  const sec=E("section","ts-f2-portrait-section");
+  if(title)sec.append(tsText("h2","ts-f2-portrait-group-title",title));
+  const grid=E("div","ts-f2-portrait-grid");
+  files.slice(from,to).forEach(([file,name],i)=>{
+   const fullIndex=from+i;
+   const card=E("button","ts-f2-portrait-card");card.type="button";card.setAttribute("aria-label","Read more about "+name);
+   const d=item.details||[];
+   const at=d.findIndex(x=>x.text.trim().toLowerCase()===name.toLowerCase());
+   const date=at>0&&d[at-1].name==="Dates"?d[at-1].text:"";
+   const info=E("span","ts-f2-portrait-label");
+   info.append(tsText("span","ts-f2-date",date),tsText("strong","ts-f2-portrait-name",name),tsText("span","ts-f2-readmore","Read more →"));
+   card.append(tsImage(file,name),info);
+   card.addEventListener("click",()=>showSecondBiography({name,date,file,bio:profiles[fullIndex]||name}));
+   grid.append(card);
+  });
+  sec.append(grid);main.append(sec);
+ };
+ if(item.num===7){renderRange(0,4,"PHILIPPINE-AMERICAN WAR");renderRange(4,8,"JAPANESE OCCUPATION");}
+ else renderRange(0,6,"");
+}
+function renderSecondThree(main,item){
+ const d=item.details;const wrapper=E("div","ts-f2-babaylan");
+ wrapper.append(tsText("p","ts-article-paragraph",tsRow(item,1)));
+ const sec=E("section","ts-f2-babaylan-spread"),left=E("div","ts-f2-babaylan-copy");
+ left.append(tsText("h2","ts-content-heading",tsRow(item,2)),tsText("p","ts-article-paragraph",tsRow(item,3)));
+ const poem=E("blockquote","ts-f2-poem");
+ d.slice(4,12).forEach(x=>poem.append(tsText("p","",x.text)));
+ left.append(poem,tsText("p","ts-source-note",tsRow(item,12)),tsText("p","ts-article-paragraph",tsRow(item,13)));
+ const art=E("div","ts-f2-babaylan-portrait");art.append(tsImage("babaylan-portrait.png","T’boli Babaylan portrait"));
+ sec.append(left,art);wrapper.append(sec);
+ wrapper.append(tsBlock(tsText("h2","ts-content-heading",tsRow(item,14)),tsText("p","ts-article-paragraph",tsRow(item,15))));
+ main.append(wrapper);
+}
+function renderSecondFour(main,item){
+ const block=E("div","ts-f2-faith");
+ block.append(tsText("p","ts-article-paragraph",tsRow(item,1)));
+ const spread=(name,content,file,caption,extra)=>{
+  const row=E("section","ts-f2-faith-spread"),text=E("div","ts-f2-faith-text");
+  text.append(tsText("h2","ts-content-heading",name));
+  if(extra)text.append(tsText("p","ts-f2-date",extra));
+  text.append(tsText("p","ts-article-paragraph",content));
+  const pic=E("figure","ts-f2-faith-photo");pic.append(tsImage(file,name));
+  if(caption)pic.append(tsText("figcaption","ts-source-note",caption));
+  row.append(text,pic);block.append(row);
+ };
+ spread(tsRow(item,2),tsRow(item,4),"second-04-mother-ignacia.png","",tsRow(item,3));
+ spread(tsRow(item,5),tsRow(item,6),"second-04-beaterio-constitution.png",tsRow(item,7));
+ const portrait=E("section","ts-f2-faith-small-portrait");
+ const pic=E("figure","");pic.append(tsImage("second-04-sister-mary-mananzan.png",tsRow(item,8)),tsText("figcaption","ts-source-note",tsRow(item,9)));
+ portrait.append(pic);block.append(portrait);
+ const banner=E("section","ts-f2-faith-banner");
+ banner.append(tsImage("second-04-ciudad-mistica.png","Ciudad Mistica gathering"));
+ const copy=E("div","ts-f2-faith-banner-copy");
+ copy.append(tsText("p","ts-content-kicker",tsRow(item,10)),tsText("h2","ts-content-heading",tsRow(item,11)),tsText("p","ts-article-paragraph",tsRow(item,12)));
+ banner.append(copy);block.append(banner,tsText("p","ts-article-paragraph",tsRow(item,13)));
+ main.append(block);
+}
+function renderSecondFive(main,item){
+ const d=item.details||[];
+ const body=E("div","ts-f2-freedom");
+ body.append(tsText("p","ts-article-paragraph",tsRow(item,1)),tsText("p","ts-article-paragraph",tsRow(item,2)));
+ const gallery=E("div","ts-f2-freedom-gallery");
+ (figmaMedia[5]||[]).forEach(([file,label],i)=>{
+  const at=d.findIndex(x=>x.text.trim().toLowerCase()===label.toLowerCase());
+  let caption="",credit="";
+  for(let j=at+1;j<d.length&&j<=at+3;j++){
+   if(d[j].name==="Caption"&&caption==="")caption=d[j].text.trim();
+   if(d[j].name==="Photo Credit")credit=d[j].text.trim();
+  }
+  const fig=E("figure","ts-f2-freedom-item");
+  const image=E("div","ts-f2-freedom-image");image.append(tsImage(file,label));
+  fig.append(image,tsText("h3","ts-content-heading",label),tsText("figcaption","ts-article-paragraph",caption));
+  if(credit)fig.append(tsText("p","ts-source-note",credit));
+  gallery.append(fig);
+ });
+ body.append(gallery);main.append(body);
+}
+function renderSecondEight(main,item){
+ const wrapper=E("div","ts-f2-peace");
+ wrapper.append(tsText("p","ts-article-paragraph",tsRow(item,1)));
+ const files=figmaMedia[8]||[];
+ files.forEach(([file],i)=>{
+  const offset=2+i*5;
+  const name=tsRow(item,offset),date=tsRow(item,offset+1),lead=tsRow(item,offset+2),body=tsRow(item,offset+3),credit=tsRow(item,offset+4);
+  const spread=E("section","ts-f2-peace-spread"+(i===1?" is-reversed":""));
+  const art=E("div","ts-f2-peace-art");art.append(tsImage(file,name));
+  const copy=E("div","ts-f2-peace-copy");copy.append(tsText("h2","ts-content-heading",name),tsText("p","ts-f2-date",date),tsText("p","ts-article-paragraph",lead),tsText("p","ts-article-paragraph",body),tsText("p","ts-source-note",credit));
+  spread.append(art,copy);wrapper.append(spread);
+ });
+ main.append(wrapper);
+}
+
 function renderContent(item){
  const body=$("#ts-detail-content");chapterArrowStep=null;body.replaceChildren();
  const grid=E("div","ts-editorial-grid"),main=E("div","ts-editorial-main");
@@ -286,7 +409,7 @@ function renderContent(item){
   return;
  }
  grid.classList.add("ts-editorial-solo","ts-second-editorial");
- if(item.num===2)melchora(main,rows,item);else narrative(main,rows,item);
+ if(item.num===2)melchora(main,rows,item);else if(item.num===3)renderSecondThree(main,item);else if(item.num===4)renderSecondFour(main,item);else if(item.num===5)renderSecondFive(main,item);else if(item.num===6||item.num===7)secondPortraitCards(main,item);else if(item.num===8)renderSecondEight(main,item);else narrative(main,rows,item);
 }
 function render(item){
  active=item;
@@ -302,7 +425,7 @@ function render(item){
  }
  const tabs=$("#ts-detail-index");tabs.replaceChildren();
  floors[item.floor].forEach(x=>{
-  const b=E("button",x===item?"is-active":"",String(x.num).padStart(2,"0")+" \u00b7 "+x.title);
+  const b=E("button",x===item?"is-active":"",currentFloor==="second"?String(x.num).padStart(2,"0"):String(x.num).padStart(2,"0")+" \u00b7 "+x.title);b.setAttribute("aria-label",x.title);
   b.type="button";b.setAttribute("aria-current",String(x===item));
   b.addEventListener("click",()=>open(x,true));tabs.append(b);
  });
