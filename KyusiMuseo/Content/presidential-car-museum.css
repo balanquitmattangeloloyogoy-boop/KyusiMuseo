@@ -937,3 +937,63 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
  body .km-floating-actions #qh-passport-open.km-pill{height:34px!important;min-height:34px!important;padding:6px 9px!important;font-size:11px!important;gap:5px!important}
  body .km-floating-actions .km-pill-meter{width:22px!important;min-width:22px!important}
 }
+
+/* Presidential Car Museum: three-column museum-overview feature highlights */
+.pcmuseum #pc-overview .pc-overview-features-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(34px, 3.4vw, 53px);
+    line-height: 1.06;
+    font-weight: 400;
+    letter-spacing: -.025em;
+    color: #f3e3c8;
+    margin: 10px 0 28px;
+}
+.pcmuseum #pc-overview .pc-feature-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0 0 32px;
+    padding: 0 0 32px;
+    border-bottom: 1px solid #3d352c;
+}
+.pcmuseum #pc-overview .pc-feature-highlights > div { min-width: 0; }
+.pcmuseum #pc-overview .pc-feature-highlights b {
+    display: block;
+    position: relative;
+    height: 12px;
+    border-top: 1px solid #b6a27e;
+    margin: 0 0 8px;
+}
+.pcmuseum #pc-overview .pc-feature-highlights b::before {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    top: -5px;
+    left: 0;
+    background: #f1dfbd;
+    border-radius: 50%;
+}
+.pcmuseum #pc-overview .pc-feature-highlights strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #eee2cc;
+    margin-bottom: 9px;
+}
+.pcmuseum #pc-overview .pc-feature-highlights p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.75;
+    color: #c9bfb0;
+}
+@media (max-width: 650px) {
+    .pcmuseum #pc-overview .pc-feature-highlights {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+    .pcmuseum #pc-overview .pc-overview-features-title {
+        font-size: clamp(30px, 8vw, 42px);
+    }
+}
