@@ -1439,71 +1439,91 @@ body.museum-footer-visible .ts .ts-floating-actions{
 }
 
 
-/* Shared Figma footer for Bahay Modernismo and Tandang Sora Women's Museum.
-   The 1280px Figma canvas uses a 1120px-wide, 289px-high footer. */
-.site-footer--feature-museum{background:#141210;border-color:#2a251e}
+
+/* Figma footer for the two feature museums only.
+   Wider gutters on laptop/desktop, exact gold and cream colors, true emblem. */
+.site-footer--feature-museum{background:#141210;border-top:1px solid #2a251e}
 .site-footer--feature-museum .footer-main{
- width:min(1660px,calc(100% - 12.5%));max-width:1660px;min-height:289px;
- margin-inline:auto;padding:64px 0;
- grid-template-columns:minmax(0,393fr) minmax(0,320fr) minmax(0,400fr);
- align-items:center;gap:0;
+ box-sizing:border-box;
+ width:min(1840px,calc(100% - clamp(40px,8vw,140px)));
+ max-width:none;min-height:260px;
+ margin:0 auto;padding:clamp(36px,4vw,60px) 0;
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(200px,.78fr) minmax(0,1.05fr);
+ gap:0;align-items:center;
 }
 .site-footer--feature-museum .footer-description{
- height:auto;min-height:116px;align-items:center;padding:8px 48px 8px 0;
- border-right:1px solid #2a251e;
+ height:auto;min-height:126px;
+ padding:10px clamp(20px,3vw,46px) 10px 0;
+ border-right:1px solid #2a251e;display:flex;align-items:center;
 }
-.site-footer--feature-museum .footer-story{max-width:345px}
+.site-footer--feature-museum .footer-story{width:100%;max-width:450px}
 .site-footer--feature-museum .footer-story h2{
  margin:0 0 12px;color:#e6c587;
- font:700 clamp(20px,1.88vw,24px)/1.33 Georgia,"Times New Roman",serif;letter-spacing:0;
+ font:700 clamp(20px,1.45vw,25px)/1.3 Georgia,"Times New Roman",serif;
+ letter-spacing:0;
 }
 .site-footer--feature-museum .footer-story p{
- max-width:345px;margin:0;color:#e2dad1;font:700 14px/1.6 Arial,Helvetica,sans-serif;
+ margin:0;max-width:420px;color:#e2dad1;
+ font:700 clamp(12px,.85vw,14px)/1.6 Arial,Helvetica,sans-serif;
 }
 .site-footer--feature-museum .footer-brand{
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- min-height:116px;height:auto;gap:8px;border-right:1px solid #2a251e;
- padding:8px 48px;
+ min-width:0;min-height:126px;height:auto;
+ border-right:1px solid #2a251e;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:8px;padding:10px clamp(18px,3vw,45px);
 }
-.site-footer--feature-museum .footer-emblem{width:72px;height:72px;object-fit:contain}
-.site-footer--feature-museum .footer-wordmark{width:114px;height:21px;max-height:none;object-fit:contain}
-.site-footer--feature-museum .footer-contact{min-width:0;min-height:116px;padding:8px 0 8px 48px;justify-content:center}
+.site-footer--feature-museum .footer-emblem{
+ display:block;width:clamp(72px,5vw,92px);height:auto;aspect-ratio:1;object-fit:contain;
+}
+.site-footer--feature-museum .footer-wordmark{
+ display:block;width:clamp(114px,8vw,148px);height:auto;max-height:none;object-fit:contain;
+}
+.site-footer--feature-museum .footer-contact{
+ min-width:0;min-height:126px;
+ display:flex;flex-direction:column;justify-content:center;align-self:center;
+ padding:10px 0 10px clamp(20px,3vw,46px);
+}
 .site-footer--feature-museum .footer-contact p{
- font:700 14px/20px Arial,Helvetica,sans-serif;color:#e2dad1;margin:0 0 16px;gap:12px;
+ display:flex;align-items:center;min-width:0;margin:0 0 16px;gap:12px;
+ font:700 clamp(12px,.83vw,14px)/1.45 Arial,Helvetica,sans-serif;color:#e2dad1;
 }
 .site-footer--feature-museum .footer-contact p:last-child{margin-bottom:0}
-.site-footer--feature-museum .footer-contact-icon{flex:0 0 20px;color:#e6c587;font-size:17px}
-@media(max-width:980px){
+.site-footer--feature-museum .footer-contact-icon{
+ flex:0 0 20px;font-size:17px;color:#e6c587;line-height:1.2;text-align:center;
+}
+.site-footer--feature-museum .footer-contact a{color:#e2dad1;text-decoration:none;border-bottom:1px solid transparent}
+.site-footer--feature-museum .footer-contact a:hover,
+.site-footer--feature-museum .footer-contact a:focus-visible{color:#e6c587;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){
  .site-footer--feature-museum .footer-main{
-  width:calc(100% - 48px);grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr);
+  width:calc(100% - 48px);
+  grid-template-columns:minmax(0,1fr) minmax(165px,.72fr) minmax(0,1.1fr);
  }
- .site-footer--feature-museum .footer-description{padding-right:22px}
- .site-footer--feature-museum .footer-brand{padding-inline:20px}
- .site-footer--feature-museum .footer-contact{padding-left:22px}
- .site-footer--feature-museum .footer-story h2{font-size:20px}
- .site-footer--feature-museum .footer-story p,.site-footer--feature-museum .footer-contact p{font-size:12px}
+ .site-footer--feature-museum .footer-description{padding-right:20px}
+ .site-footer--feature-museum .footer-brand{padding-inline:18px}
+ .site-footer--feature-museum .footer-contact{padding-left:20px}
 }
 @media(max-width:700px){
  .site-footer--feature-museum .footer-main{
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding-block:34px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:20px;min-height:0;padding:30px 0;
  }
  .site-footer--feature-museum .footer-description{
-  grid-column:1/-1;min-height:0;border-right:0;border-bottom:1px solid #2a251e;padding:0 0 20px;
+  grid-column:1/-1;border-right:0;border-bottom:1px solid #2a251e;
+  padding:0 0 22px;min-height:0;
  }
- .site-footer--feature-museum .footer-brand{min-height:114px;padding:0 16px 0 0}
- .site-footer--feature-museum .footer-contact{min-height:114px;padding-left:16px}
+ .site-footer--feature-museum .footer-brand{
+  min-height:112px;border-right:1px solid #2a251e;padding:0 16px 0 0;
+ }
+ .site-footer--feature-museum .footer-contact{min-height:112px;padding:0 0 0 16px}
 }
 @media(max-width:460px){
- .site-footer--feature-museum .footer-main{grid-template-columns:minmax(0,1fr);gap:18px}
+ .site-footer--feature-museum .footer-main{
+  width:calc(100% - 40px);grid-template-columns:minmax(0,1fr);gap:20px;
+ }
  .site-footer--feature-museum .footer-description{grid-column:auto}
  .site-footer--feature-museum .footer-brand{
   border-right:0;border-bottom:1px solid #2a251e;padding:0 0 20px;
  }
- .site-footer--feature-museum .footer-contact{padding:0;min-height:0}
+ .site-footer--feature-museum .footer-contact{min-height:0;padding:0}
 }
-
-
-/* Figma typography for the two feature museum footers. */
-.site-footer--feature-museum .footer-story h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
-.site-footer--feature-museum .footer-story p,
-.site-footer--feature-museum .footer-contact p{font-family:"Inter",Arial,Helvetica,sans-serif}
