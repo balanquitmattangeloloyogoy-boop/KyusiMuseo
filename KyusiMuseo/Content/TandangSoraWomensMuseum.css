@@ -594,3 +594,32 @@ body.ts-page{max-width:100%;overflow-x:clip}
  }
  .ts .ts-chapter-thumb{min-height:118px}
 }
+
+/* 2026-11-20: follow-up visual fixes, scoped to Tandang Sora. */
+.ts .ts-hero{
+  height:auto;
+  min-height:100svh;
+  min-height:100dvh;
+}
+.ts .ts-hero-copy{
+  padding-top:clamp(110px,18vh,190px);
+  padding-bottom:clamp(56px,8vh,96px);
+}
+.ts .ts-dialog-close{
+  display:grid;place-items:center;
+  padding:0;line-height:1;
+  font-size:24px;font-family:Arial,Helvetica,sans-serif;
+  text-align:center;vertical-align:middle;
+}
+.ts .ts-editorial-facts .ts-fact-row,
+.ts .ts-detail-actions,
+.ts .ts-article-entry{
+  border-color:rgba(203,165,108,.26);
+}
+.ts .ts-editorial-facts{border-color:rgba(203,165,108,.26)}
+.ts .ts-detail-index{border-bottom-color:rgba(203,165,108,.24)}
+.ts .ts-article-paragraph{color:#d9d0c4}
+@media(max-width:700px){
+ .ts .ts-hero{min-height:100svh;min-height:100dvh}
+ .ts .ts-hero-copy{padding-top:clamp(130px,19vh,200px);padding-bottom:70px}
+}
