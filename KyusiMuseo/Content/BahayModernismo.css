@@ -1061,3 +1061,27 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
   .bm #bm-modal .bm-modal-grid { width: 100%; max-width: 100%; overflow: hidden; }
   .bm #bm-modal .bm-modal-photo img { width: 100%; max-width: 100%; transform: none; object-fit: contain; }
 }
+
+/* Landmark Figma overlay: large cut-out art extends beneath the adjacent panel. */
+@media (min-width: 761px) {
+  .bm #bm-modal .bm-modal-grid { overflow: hidden; isolation: isolate; }
+  .bm #bm-modal .bm-modal-photo { overflow: visible; isolation: auto; z-index: 1; }
+  .bm #bm-modal .bm-modal-photo img {
+    left: -9%; right: auto; top: -3%; bottom: auto;
+    width: 155%; height: 109%; max-width: none; max-height: none;
+    padding: 0; object-fit: contain; object-position: center;
+    transform: none; pointer-events: none;
+  }
+  .bm #bm-modal .bm-modal-photo::after {
+    inset: 0 -60% 0 0; z-index: 2;
+    background: linear-gradient(90deg,transparent 34%,rgba(15,14,12,.48) 62%,#0f0e0c 99%),
+                linear-gradient(0deg,#0f0e0c 0%,transparent 38%);
+  }
+  .bm #bm-modal .bm-modal-callout {z-index: 3}
+  .bm #bm-modal .bm-modal-content {z-index: 4}
+}
+.bm #bm-modal .bm-modal-body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.bm #bm-modal .bm-modal-body::-webkit-scrollbar {display:none;width:0;height:0}
