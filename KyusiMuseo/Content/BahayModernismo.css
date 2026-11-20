@@ -990,3 +990,74 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
   .bm .bm-modal-grid{grid-template-columns:minmax(0,50fr) minmax(0,50fr)}
   .bm .bm-modal-photo img{transform:scale(1.08);transform-origin:center 45%}
 }
+
+
+/* 2026-11-20: Restore the five landmark dialogs to the 960 x 640 Figma design.
+   Keep the text inside the viewport rather than stretching photos over it. */
+@media (min-width: 761px) {
+  .bm dialog#bm-modal {
+    box-sizing: border-box;
+    width: min(960px, calc(100vw - 36px));
+    max-width: calc(100vw - 36px);
+    max-height: min(640px, calc(100dvh - 32px));
+    height: min(640px, calc(100dvh - 32px));
+    margin: auto;
+    overflow: hidden;
+  }
+  .bm #bm-modal .bm-modal-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .bm #bm-modal .bm-modal-photo {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .bm #bm-modal .bm-modal-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    padding: 12px 8px 50px;
+    object-fit: contain;
+    object-position: center center;
+    transform: none;
+    filter: none;
+  }
+  .bm #bm-modal .bm-modal-photo::after {
+    inset: 0;
+    background: linear-gradient(0deg, #0f0e0c 0%, rgba(15,14,12,.65) 13%, transparent 42%);
+  }
+  .bm #bm-modal .bm-modal-content {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 56px 34px 24px 26px;
+    overflow: hidden;
+  }
+  .bm #bm-modal .bm-modal-content h2 {
+    font-size: clamp(25px, 2.6vw, 36px);
+    overflow-wrap: anywhere;
+  }
+  .bm #bm-modal .bm-modal-body {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .bm #bm-modal .bm-modal-callout { left: 24px; right: 16px; bottom: 25px; }
+  .bm #bm-modal .bm-modal-year { font-size: clamp(42px, 5vw, 65px); }
+}
+@media (max-width: 760px) {
+  .bm #bm-modal { box-sizing: border-box; width: calc(100vw - 20px); max-width: calc(100vw - 20px); margin: auto; }
+  .bm #bm-modal .bm-modal-grid { width: 100%; max-width: 100%; overflow: hidden; }
+  .bm #bm-modal .bm-modal-photo img { width: 100%; max-width: 100%; transform: none; object-fit: contain; }
+}
