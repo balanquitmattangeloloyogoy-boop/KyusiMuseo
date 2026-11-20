@@ -1389,3 +1389,51 @@ body.museum-footer-visible .ts .ts-floating-actions{
   opacity:0;visibility:hidden;pointer-events:none!important;
   transition:opacity .18s ease,visibility .18s ease;
 }
+
+/* Shared footer for the two feature museums. Figma reference: three evenly
+   balanced columns, quote on left, centered emblem, working contacts right. */
+.site-footer--feature-museum .footer-main{
+ width:min(1600px,calc(100% - 12%));
+ grid-template-columns:minmax(0,1.2fr) minmax(180px,.75fr) minmax(0,1.05fr);
+ min-height:170px;
+ align-items:center;
+}
+.site-footer--feature-museum .footer-description{
+ min-height:110px;
+ padding-left:0;
+}
+.site-footer--feature-museum .footer-story{max-width:385px}
+.site-footer--feature-museum .footer-brand{
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ min-height:110px;
+ text-align:center;
+}
+.site-footer--feature-museum .footer-contact{
+ display:flex;flex-direction:column;justify-content:center;
+ min-height:110px;
+}
+.site-footer--feature-museum .footer-contact a{
+ display:inline-block;
+ color:#e5ded4;
+ text-decoration:none;
+ cursor:pointer;
+}
+.site-footer--feature-museum .footer-contact a:hover,
+.site-footer--feature-museum .footer-contact a:focus-visible{
+ color:#e7c68c;text-decoration:underline;text-underline-offset:3px;
+}
+@media(max-width:790px){
+ .site-footer--feature-museum .footer-main{
+  width:calc(100% - 42px);grid-template-columns:1fr 1fr;
+ }
+ .site-footer--feature-museum .footer-description{grid-column:1/-1}
+ .site-footer--feature-museum .footer-brand{min-height:125px}
+ .site-footer--feature-museum .footer-contact{min-height:125px;padding-left:15px}
+}
+@media(max-width:470px){
+ .site-footer--feature-museum .footer-main{grid-template-columns:minmax(0,1fr)}
+ .site-footer--feature-museum .footer-description{grid-column:auto}
+ .site-footer--feature-museum .footer-contact{min-height:0;padding:0}
+ .site-footer--feature-museum .footer-brand{min-height:105px}
+}
