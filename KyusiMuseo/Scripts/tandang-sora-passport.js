@@ -30,7 +30,8 @@ try{const saved=JSON.parse(localStorage.getItem(quizKey)||"null");if(saved&&Arra
  state.answers=saved.answers.map(x=>Number.isInteger(x)&&x>=0&&x<4?x:null);
  state.current=Math.max(0,Math.min(4,Number(saved.current)||0));
  state.submitted=!!saved.submitted&&Number.isInteger(saved.score);state.score=state.submitted?saved.score:null;
- state.stamp=!!saved.stamp||(state.submitted&&state.score>=4);
+ // Previously claimed stamps remain earned. A new pass must wait for the Claim button.
+ state.stamp=!!saved.stamp;
 }}catch(_){}
 const save=()=>{try{localStorage.setItem(quizKey,JSON.stringify(state));}catch(_){}};
 function earned(){
@@ -129,38 +130,43 @@ function showQuiz(){
  }else{
   const score=E("p","ts-quiz-score",state.score+" / 5");
   const summary=E("p","ts-quiz-score-description",state.score>=4
-   ?"You earned your E-QC stamp! It is saved in your passport."
-   :"You need 4 out of 5 correct answers to earn a stamp. Try again!");
+   ?(state.stamp?"Your previously earned stamp is safely saved.":"Congratulations! You passed! Claim your E-QC stamp below.")
+   :(state.stamp?"You did not reach 4 out of 5 on this retake, but your previously earned stamp is still saved.":"You need at least 4 out of 5 correct answers to earn a stamp. Try again!"));
   target.append(score,summary);
  }
  const feedback=$("#ts-quiz-feedback");
  feedback.classList.remove("is-correct","is-wrong");
  if(done){
-  feedback.textContent=state.score>=4?"Stamp collected!":"You can retake the quiz to earn the stamp.";
+  feedback.textContent=state.score>=4?"QUIZ COMPLETE":"You can retake the quiz to earn the stamp.";
  }else if(answered){
   const correct=choice===item.answer;
   feedback.classList.add(correct?"is-correct":"is-wrong");
   feedback.textContent=correct?"Correct!":"Incorrect. The correct answer is "+item.options[item.answer]+".";
  }else{feedback.textContent="";}
  const next=$("#ts-quiz-next");
- next.hidden=done;next.disabled=done||!answered;
- next.textContent=i===4?"Claim E-QC Stamp →":"Next →";
- $("#ts-quiz-retake").hidden=!done;
+ next.hidden=done&&state.score<4;
+ next.disabled=!done&&!answered;
+ next.textContent=done?(state.stamp?"View E-QC Passport →":"Claim E-QC Stamp →"):"Next →";
+ const retry=$("#ts-quiz-retake");retry.hidden=!done||state.score>=4;
+ retry.textContent="Try Again →";
  passport();
 }
 $("#ts-quiz-form").addEventListener("submit",e=>{
- e.preventDefault();if(state.submitted)return;
+ e.preventDefault();
+ if(state.submitted){
+  if(state.score>=4){
+   if(!state.stamp){state.stamp=true;save();}
+   quizDialog.close();openPassport();
+  }
+  return;
+ }
  const i=state.current;
  if(state.answers[i]===null){$("#ts-quiz-feedback").textContent="Select an answer to continue.";return;}
  if(i<4){state.current=i+1;save();showQuiz();return;}
  state.score=data.quiz.reduce((sum,q,index)=>sum+(state.answers[index]===q.answer?1:0),0);
  state.submitted=true;
- if(state.score>=4)state.stamp=true;
+ // Master flow: display the result first. The stamp is only saved on Claim.
  save();showQuiz();
- if(state.score>=4){
-  quizDialog.close();
-  openPassport();
- }
 });
 $("#ts-quiz-retake").addEventListener("click",resetQuiz);
 retakeEarnedButton.addEventListener("click",resetQuiz);
