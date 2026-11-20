@@ -226,5 +226,37 @@
     </div>
 </section>
 
-<!-- Preserve the existing Services navbar anchor. -->
-<span id="services" aria-hidden="true"></span>
+
+<!-- SERVICES: actual features visitors can use on Kyusi Museo -->
+<section class="home-services" id="services" aria-labelledby="home-services-title">
+    <div class="home-services-inner">
+        <div class="home-services-heading">
+            <p class="eyebrow">EXPLORE · DISCOVER · LEARN</p>
+            <h2 id="home-services-title">Our Services</h2>
+            <p>Discover the history and heritage of Quezon City through our digital museum experience.</p>
+        </div>
+
+        <div class="home-services-grid">
+            <article class="home-service-card">
+                <span class="home-service-number" aria-hidden="true">01</span>
+                <h3>Museum Discovery</h3>
+                <p>Explore museum collections, historical places, and cultural landmarks through dedicated museum pages.</p>
+                <a href="#featured">Explore museums <span aria-hidden="true">&rarr;</span></a>
+            </article>
+
+            <article class="home-service-card">
+                <span class="home-service-number" aria-hidden="true">02</span>
+                <h3>Interactive Exhibits</h3>
+                <p>Discover stories, historic photographs, and exhibits through interactive galleries and detailed information.</p>
+                <a href="@Url.Action("QuezonMemorialShrine", "Museums")">Visit a museum <span aria-hidden="true">&rarr;</span></a>
+            </article>
+
+            <article class="home-service-card">
+                <span class="home-service-number" aria-hidden="true">03</span>
+                <h3>Quizzes &amp; E-QC Passport</h3>
+                <p>Test what you learned with museum quizzes and collect digital stamps in your E-QC Passport where available.</p>
+                <a href="@Url.Action("PresidentialCarMuseum", "Museums")">Explore the Passport <span aria-hidden="true">&rarr;</span></a>
+            </article>
+        </div>
+    </div>
+</section>
