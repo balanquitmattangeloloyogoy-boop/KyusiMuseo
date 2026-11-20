@@ -63,33 +63,116 @@ function passport(){
  });
 }
 const quizDialog=$("#ts-quiz-dialog"),passportDialog=$("#ts-passport-dialog");
+const quizForm=$("#ts-quiz-form");
+const quizKicker=quizDialog.querySelector(".ts-dialog-shell > .ts-kicker");
+const earnedPanel=E("section","ts-quiz-earned");
+earnedPanel.hidden=true;
+const earnedTitle=E("h2","ts-quiz-earned-title","You already earned this stamp!");
+const earnedDescription=E("p","ts-quiz-earned-description",
+ "Congratulations! You have already completed the Tandang Sora Women's Museum quiz and collected its E-QC Passport stamp. Your stamp is safely saved. You can view your passport or retake the quiz for fun.");
+const earnedActions=E("div","ts-quiz-earned-actions");
+const viewPassportButton=E("button","ts-primary","View Passport →");
+const retakeEarnedButton=E("button","ts-primary ts-primary-ghost","Retake Quiz");
+viewPassportButton.type="button";retakeEarnedButton.type="button";
+earnedActions.append(viewPassportButton,retakeEarnedButton);
+earnedPanel.append(earnedTitle,earnedDescription,earnedActions);
+quizForm.before(earnedPanel);
+function openPassport(){
+ passport();passportDialog.showModal();lock();
+}
+function resetQuiz(){
+ // Retakes never remove a stamp that was earned earlier.
+ state.answers=[null,null,null,null,null];
+ state.current=0;state.score=null;state.submitted=false;
+ save();showQuiz();
+}
+function showEarned(){
+ quizKicker.textContent="E-QC PASSPORT · STAMP COLLECTED";
+ quizForm.hidden=true;earnedPanel.hidden=false;
+ passport();
+}
+function optionBadge(correct){
+ const badge=E("span","ts-option-icon "+(correct?"is-correct":"is-wrong"));
+ badge.setAttribute("aria-hidden","true");
+ badge.innerHTML=correct
+  ?'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#173b29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>'
+  :'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f87171" stroke-width="3" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+ return badge;
+}
 function showQuiz(){
+ earnedPanel.hidden=true;quizForm.hidden=false;
+ quizKicker.textContent="QUICK QUIZ · EARN AN E-QC STAMP";
  const done=state.submitted,i=state.current,item=data.quiz[i],target=$("#ts-quiz-answers");
+ const choice=state.answers[i],answered=choice!==null;
  target.replaceChildren();
  $("#ts-quiz-progress").textContent=done?"YOUR RESULT":"QUESTION "+(i+1)+" OF 5";
- $("#ts-question-title").textContent=done?"Your result":item.q;
- if(!done)item.options.forEach((text,choice)=>{
-  const label=E("label","ts-option"),radio=E("input");radio.type="radio";radio.name="ts-answer";radio.value=choice;radio.checked=state.answers[i]===choice;
-  radio.addEventListener("change",()=>{state.answers[i]=choice;save();$("#ts-quiz-feedback").textContent="";});
-  label.append(radio,E("span","",text));target.append(label);
- });
- $("#ts-quiz-feedback").textContent=done?"You scored "+state.score+"/5. "+(state.score>=4?"Your E-QC stamp is collected!":"Score 4 or 5 to earn your stamp. You can retake the quiz."):"";
- $("#ts-quiz-next").hidden=done;$("#ts-quiz-next").textContent=i===4?"Claim E-QC Stamp \u2192":"Next \u2192";
- $("#ts-quiz-retake").hidden=!done;passport();
+ $("#ts-question-title").textContent=done?"Your quiz result":item.q;
+ if(!done){
+  item.options.forEach((text,index)=>{
+   const correct=index===item.answer;
+   const label=E("label","ts-option");
+   const radio=E("input");radio.type="radio";radio.name="ts-answer";
+   radio.value=String(index);radio.checked=choice===index;
+   radio.disabled=answered;
+   const caption=E("span","ts-option-text",text);
+   label.append(radio,caption);
+   if(answered){
+    label.classList.add(correct?"is-correct":index===choice?"is-wrong":"is-muted");
+    if(correct||index===choice)label.append(optionBadge(correct));
+   }
+   radio.addEventListener("change",()=>{
+    if(state.answers[i]!==null)return;
+    state.answers[i]=index;save();showQuiz();
+   });
+   target.append(label);
+  });
+ }else{
+  const score=E("p","ts-quiz-score",state.score+" / 5");
+  const summary=E("p","ts-quiz-score-description",state.score>=4
+   ?"You earned your E-QC stamp! It is saved in your passport."
+   :"You need 4 out of 5 correct answers to earn a stamp. Try again!");
+  target.append(score,summary);
+ }
+ const feedback=$("#ts-quiz-feedback");
+ feedback.classList.remove("is-correct","is-wrong");
+ if(done){
+  feedback.textContent=state.score>=4?"Stamp collected!":"You can retake the quiz to earn the stamp.";
+ }else if(answered){
+  const correct=choice===item.answer;
+  feedback.classList.add(correct?"is-correct":"is-wrong");
+  feedback.textContent=correct?"Correct!":"Incorrect. The correct answer is "+item.options[item.answer]+".";
+ }else{feedback.textContent="";}
+ const next=$("#ts-quiz-next");
+ next.hidden=done;next.disabled=done||!answered;
+ next.textContent=i===4?"Claim E-QC Stamp →":"Next →";
+ $("#ts-quiz-retake").hidden=!done;
+ passport();
 }
 $("#ts-quiz-form").addEventListener("submit",e=>{
- e.preventDefault();if(state.submitted)return;const i=state.current;
+ e.preventDefault();if(state.submitted)return;
+ const i=state.current;
  if(state.answers[i]===null){$("#ts-quiz-feedback").textContent="Select an answer to continue.";return;}
  if(i<4){state.current=i+1;save();showQuiz();return;}
- state.score=data.quiz.reduce((s,x,index)=>s+(state.answers[index]===x.answer?1:0),0);
- state.submitted=true;if(state.score>=4)state.stamp=true;save();showQuiz();
- if(state.score>=4){quizDialog.close();passport();passportDialog.showModal();lock();}
+ state.score=data.quiz.reduce((sum,q,index)=>sum+(state.answers[index]===q.answer?1:0),0);
+ state.submitted=true;
+ if(state.score>=4)state.stamp=true;
+ save();showQuiz();
+ if(state.score>=4){
+  quizDialog.close();
+  openPassport();
+ }
 });
-$("#ts-quiz-retake").addEventListener("click",()=>{
- state.answers=[null,null,null,null,null];state.current=0;state.score=null;state.submitted=false;save();showQuiz();
+$("#ts-quiz-retake").addEventListener("click",resetQuiz);
+retakeEarnedButton.addEventListener("click",resetQuiz);
+viewPassportButton.addEventListener("click",()=>{
+ quizDialog.close();
+ openPassport();
 });
-$("#ts-quiz-open").addEventListener("click",()=>{showQuiz();quizDialog.showModal();lock();});
-$("#ts-passport-open").addEventListener("click",()=>{passport();passportDialog.showModal();lock();});
+$("#ts-quiz-open").addEventListener("click",()=>{
+ if(state.stamp)showEarned();else showQuiz();
+ quizDialog.showModal();lock();
+});
+$("#ts-passport-open").addEventListener("click",openPassport);
 $("#ts-quiz-close").addEventListener("click",()=>quizDialog.close());
 $("#ts-passport-close").addEventListener("click",()=>passportDialog.close());
 $("#ts-passport-done").addEventListener("click",()=>passportDialog.close());
