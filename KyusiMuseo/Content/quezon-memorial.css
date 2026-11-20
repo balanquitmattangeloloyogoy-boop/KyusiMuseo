@@ -221,3 +221,47 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
 @media (prefers-reduced-motion: reduce) {
   .qms-page #qms-overview .qms-features article { opacity: 1; translate: none; }
 }
+
+/* Shrine museum-details interaction: elegant text and divider accents,
+   without floating panels, inset boxes or layout movement. */
+@media (hover: hover) and (pointer: fine) {
+  .qms-page #qms-overview .qms-info-card {
+    transition: background-color .35s ease !important;
+  }
+  .qms-page #qms-overview .qms-info-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    background-color: #f6f2eb;
+  }
+  .qms-page #qms-overview .qms-info-card > h2 {
+    transition: color .3s ease;
+  }
+  .qms-page #qms-overview .qms-info-card:hover > h2 {
+    color: #78592d;
+  }
+  .qms-page #qms-overview .qms-info-rows > div,
+  .qms-page #qms-overview .qms-info-rows > div:hover {
+    padding-left: 0 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  .qms-page #qms-overview .qms-info-rows > div > span {
+    transition: color .25s ease;
+  }
+  .qms-page #qms-overview .qms-info-rows > div:hover > span {
+    color: #95672e;
+  }
+  .qms-page #qms-overview .qms-symbolism h3 {
+    transition: color .25s ease;
+  }
+  .qms-page #qms-overview .qms-symbolism:hover h3 {
+    color: #95672e;
+  }
+  .qms-page #qms-overview .qms-directions:hover {
+    background: #26201a;
+    color: #f5e6c8;
+    border-color: #26201a;
+  }
+}
