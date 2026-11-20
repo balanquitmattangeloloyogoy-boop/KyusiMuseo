@@ -380,6 +380,7 @@ function renderSecondFive(main,item){
  });
  body.append(gallery);main.append(body);
 }
+const tsPeacePetraRole="Petra Macli-ing, founding member Cordillera People's Alliance";
 function renderSecondEight(main,item){
  const wrapper=E("div","ts-f2-peace");
  wrapper.append(tsText("p","ts-article-paragraph",tsRow(item,1)));
@@ -389,7 +390,9 @@ function renderSecondEight(main,item){
   const name=tsRow(item,offset),date=tsRow(item,offset+1),lead=tsRow(item,offset+2),body=tsRow(item,offset+3),credit=tsRow(item,offset+4);
   const spread=E("section","ts-f2-peace-spread"+(i===1?" is-reversed":""));
   const art=E("div","ts-f2-peace-art");art.append(tsImage(file,name));
-  const copy=E("div","ts-f2-peace-copy");copy.append(tsText("h2","ts-content-heading",name),tsText("p","ts-f2-date",date),tsText("p","ts-article-paragraph",lead),tsText("p","ts-article-paragraph",body),tsText("p","ts-source-note",credit));
+  const copy=E("div","ts-f2-peace-copy");copy.append(tsText("h2","ts-content-heading",name),tsText("p","ts-f2-date",date));
+  if(i===0)copy.append(tsF2Para(tsPeacePetraRole,"ts-source-note"));
+  copy.append(tsText("p","ts-article-paragraph",lead),tsText("p","ts-article-paragraph",body),tsText("p","ts-source-note",credit));
   spread.append(art,copy);wrapper.append(spread);
  });
  main.append(wrapper);
@@ -632,6 +635,7 @@ function renderSecondEighteen(main,item){
  }
  main.append(wrap);
 }
+const tsScienceBackground="Encarnacion Alzona (first female historian and woman to earn PhD), Natividad Almeda-López (first female lawyer), Mercedes Raffiñan Villarosa (first woman licensed architect), Emerita Quito (pioneer Filipina philosopher)";
 function renderSecondNineteen(main,item){
  const wrap=E("div","ts-f3-science-sports");
  wrap.append(tsF3Section("SCIENCE"));
@@ -652,7 +656,7 @@ function renderSecondNineteen(main,item){
   }
   science.append(card);
  });
- wrap.append(science,tsF3Section("SPORTS"));
+ wrap.append(science,tsF2Para(tsScienceBackground,"ts-source-note ts-f3-science-background"),tsF3Section("SPORTS"));
  const sport=E("div","ts-f3-people-grid");
  const sports=[
   ["second-19-hidilyn.png",14,15,16],
