@@ -1382,3 +1382,10 @@ button, input, select, textarea { max-width: 100%; }
  }
  .site-footer--feature-museum .footer-contact{padding:0}
 }
+
+/* Do not let floating quiz and passport controls cover museum footer text. */
+body.museum-footer-visible .bm .bm-hero-actions,
+body.museum-footer-visible .ts .ts-floating-actions{
+  opacity:0;visibility:hidden;pointer-events:none!important;
+  transition:opacity .18s ease,visibility .18s ease;
+}
