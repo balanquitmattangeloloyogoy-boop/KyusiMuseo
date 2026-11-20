@@ -104,3 +104,12 @@
 @media (max-width: 599px) {
  .qr2 #gallery-5 .qr2-legacy {max-width:none;width:100%;margin-inline:0;grid-template-columns:1fr;}
 }
+
+/* Portrait credits remain below their corresponding cards in the two-column grid. */
+.qr2-tribute-grid > .qr2-tribute-entry { min-width: 0; }
+.qr2-tribute-entry > .qr2-tribute-card { width: 100%; }
+.qr2-photo-credit {
+  margin: 10px 0 0;
+  color: #aaa39a;
+  font: 500 12px/1.5 Arial, sans-serif;
+}
