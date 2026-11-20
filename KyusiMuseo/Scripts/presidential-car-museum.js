@@ -1,4 +1,4 @@
-
+    
 (function(){
 
     // Align navigation with the start of each full-screen section.
