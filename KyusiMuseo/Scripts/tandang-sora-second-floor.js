@@ -331,18 +331,24 @@ function open(item,push){
   window.scrollTo({top:Math.min(previousY,maxY),behavior:"instant"});
  });
 }
+// Exhibit details are reached from the continuous Women's Museum landing page.
+// Both exit buttons return to a landing-page section, not a separate floor listing.
+function openLandingFloor(floor){
+ const landingLink=root.querySelector(".ts-floor-breadcrumb a");
+ if(!landingLink)return;
+ const landingUrl=new URL(landingLink.href,window.location.href);
+ landingUrl.hash="ts-"+floor;
+ window.location.assign(landingUrl.href);
+}
 function back(push){
- if(!active)return;
- active=null;detail.hidden=true;detail.style.minHeight="";main.hidden=false;
- if(push)history.pushState({tsMain:true},"","#ts-"+currentFloor);
- requestAnimationFrame(()=>$("#ts-"+currentFloor).scrollIntoView({block:"start"}));
+ openLandingFloor(currentFloor);
 }
 function next(direction){
  if(!active)return;
  const list=floors[currentFloor];
  if(direction>0&&active.num===list.length){
-  if(currentFloor==="ground"){location.assign(root.dataset.otherFloorUrl);return;}
-  back(true);return;
+  openLandingFloor("second");
+  return;
  }
  if(direction<0&&active.num===1)return;
  open(list[active.num-1+direction],true);
