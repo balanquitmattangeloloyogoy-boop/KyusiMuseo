@@ -70,13 +70,15 @@ const earnedPanel=E("section","ts-quiz-earned");
 earnedPanel.hidden=true;
 const earnedTitle=E("h2","ts-quiz-earned-title","You already earned this stamp!");
 const earnedDescription=E("p","ts-quiz-earned-description",
- "Congratulations! You have already completed the Tandang Sora Women's Museum quiz and collected its E-QC Passport stamp. Your stamp is safely saved. You can view your passport or retake the quiz for fun.");
+ "Congratulations! You have already completed the Tandang Sora Women's Museum quiz and collected its E-QC Passport stamp.");
+const earnedDetails=E("p","ts-quiz-earned-description",
+ "Your stamp is safely saved. You can explore another museum to collect more stamps, or retake this quiz just for fun. Retaking will not remove your stamp.");
 const earnedActions=E("div","ts-quiz-earned-actions");
 const viewPassportButton=E("button","ts-primary","View Passport →");
 const retakeEarnedButton=E("button","ts-primary ts-primary-ghost","Retake Quiz");
 viewPassportButton.type="button";retakeEarnedButton.type="button";
 earnedActions.append(viewPassportButton,retakeEarnedButton);
-earnedPanel.append(earnedTitle,earnedDescription,earnedActions);
+earnedPanel.append(earnedTitle,earnedDescription,earnedDetails,earnedActions);
 quizForm.before(earnedPanel);
 function openPassport(){
  passport();passportDialog.showModal();lock();
@@ -107,7 +109,7 @@ function showQuiz(){
  const choice=state.answers[i],answered=choice!==null;
  target.replaceChildren();
  $("#ts-quiz-progress").textContent=done?"YOUR RESULT":"QUESTION "+(i+1)+" OF 5";
- $("#ts-question-title").textContent=done?"Your quiz result":item.q;
+ $("#ts-question-title").textContent=done?"":item.q;
  if(!done){
   item.options.forEach((text,index)=>{
    const correct=index===item.answer;
@@ -124,15 +126,18 @@ function showQuiz(){
    radio.addEventListener("change",()=>{
     if(state.answers[i]!==null)return;
     state.answers[i]=index;save();showQuiz();
+    $("#ts-quiz-next").focus({preventScroll:true});
    });
    target.append(label);
   });
  }else{
-  const score=E("p","ts-quiz-score",state.score+" / 5");
-  const summary=E("p","ts-quiz-score-description",state.score>=4
-   ?(state.stamp?"Your previously earned stamp is safely saved.":"Congratulations! You passed! Claim your E-QC stamp below.")
-   :(state.stamp?"You did not reach 4 out of 5 on this retake, but your previously earned stamp is still saved.":"You need at least 4 out of 5 correct answers to earn a stamp. Try again!"));
-  target.append(score,summary);
+  const passed=state.score>=4;
+  const heading=E("h2","ts-quiz-result-title",passed?"Congratulations! You passed!":"Not quite there — try again!");
+  const score=E("p","ts-quiz-score","Your score: "+state.score+" out of 5 correct answers.");
+  const summary=E("p","ts-quiz-score-description",passed
+   ?(state.stamp?"Your previously earned stamp is safely saved.":"Great work! You need at least 4 correct answers to earn a stamp, and you made it. Claim your stamp below.")
+   :(state.stamp?"Your previously earned stamp is still saved. You can try again to improve your score.":"You need at least 4 out of 5 correct answers to earn a stamp. Review the exhibits and give it another try!"));
+  target.append(heading,score,summary);
  }
  const feedback=$("#ts-quiz-feedback");
  feedback.classList.remove("is-correct","is-wrong");
@@ -167,6 +172,15 @@ $("#ts-quiz-form").addEventListener("submit",e=>{
  state.submitted=true;
  // Master flow: display the result first. The stamp is only saved on Claim.
  save();showQuiz();
+});
+// Keyboard shortcut: Enter advances ONLY an answered question. Results
+// still require a separate, deliberate Claim click as in master.
+quizDialog.addEventListener("keydown",e=>{
+ if(e.key!=="Enter"||e.repeat||e.defaultPrevented||quizForm.hidden||state.submitted)return;
+ if(state.answers[state.current]===null)return;
+ if(e.target.closest("button")&&e.target.id!=="ts-quiz-next")return;
+ e.preventDefault();
+ quizForm.requestSubmit();
 });
 $("#ts-quiz-retake").addEventListener("click",resetQuiz);
 retakeEarnedButton.addEventListener("click",resetQuiz);
