@@ -209,7 +209,7 @@ function figmaPicture(file,label){
 }
 function narrative(main,rows,item){
  const wrapper=E("div","ts-second-story"),lead=E("div","ts-exhibit-lead");
- const intro=E("div","ts-second-story-text"),cover=figure(item);
+ const intro=E("div","ts-second-story-text"),cover=(figmaMedia[item.num]||[]).length?null:figure(item);
  lead.append(intro);if(cover)lead.append(cover);wrapper.append(lead);
  const imagesForThisExhibit=figmaMedia[item.num]||[],used=new Set();
  const nameKey=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
@@ -239,7 +239,6 @@ function narrative(main,rows,item){
  const remainder=imagesForThisExhibit.filter(([file])=>!used.has(file));
  if(remainder.length){
   const gallery=E("section","ts-figma-gallery");
-  gallery.append(E("h3","ts-gallery-heading","Exhibit photographs"));
   const tiles=E("div","ts-figma-gallery-grid");
   remainder.forEach(([file,name])=>tiles.append(figmaPicture(file,name)));
   gallery.append(tiles);wrapper.append(gallery);
