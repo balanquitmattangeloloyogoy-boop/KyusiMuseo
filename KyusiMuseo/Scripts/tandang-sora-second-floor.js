@@ -558,6 +558,144 @@ function renderSecondSixteen(main,item){
  main.append(section);
 }
 
+
+/* Second floor 17–24: each title maps to its actual Figma screen. Source
+   paragraphs and biography details are copied from the museum CONTENT doc. */
+const ts17Biography=["Was a suffragist and the first female senator of the Philippines. As a senator, she championed education through legislation, including the Free and Compulsory Education Act of 1953 and the Vocational Education Act.","Authored the first draft of the Convention on the Elimination of Discrimination Against Women (CEDAW), chaired the UN Commission on the Status of Women (CSW), and pushed for the establishment of the National Commission on the Role of Filipino Women (NCRFW). As a senator, Shahani authored landmark legislation such as the Strengthening the Prohibition of Discrimination Against Women in the Workplace Act and the Anti-Rape Law and Rape Victim Assistance and Protection Act.","Was the first Muslim woman senator of the Philippines, serving from 1987 to 1995. In the Senate, she authored eight laws and chaired the committees on Civil Service and Government Recognition and Women and Family Relations. She was conferred the Tandang Sora Award in 2019.","Dubbed as the \"Iron Lady of Asia,\" became the youngest presiding judge of the Regional Trial Court in Quezon City and the first Filipino and Asian from a developing country elected as a judge at the International Criminal Court (ICC). She was awarded the Ramon Magsaysay Award, Asia's highest honor for transformative leadership.","Was the first woman to top the Philippine Bar Exams in 1930. She served in the Department of Justice before being elected to Congress in 1955 and later became a senator during the Sixth Congress. Ziga was a strong advocate for women's and children's rights and played a key role in regulating the practice of dietetics in the Philippines."];
+const ts19Biography=["Was a pioneering Filipino historian, educator and suffragist. The first Filipino woman to obtain a Ph.D. She was conferred in 1985 the rank and title of National Scientist of the Philippines.","Was a food technologist, pharmaceutical chemist, humanitarian, and war heroine during World War II. Born in Taal, Batangas and an Orosa Palayok Fe del Mundo (doctor who founded the first pediatric hospital in the Philippines and the first woman to study at Harvard Medical School), Maria Ylagan Orosa (inventor and food scientist), Honoria Acosta-Sison (first Filipino woman medical doctor), Luz Oliveros-Belardo (pharmaceutical chemist, National Scientist)"];
+const ts22Biography=["A journalist and author, was awarded the Nobel Peace Prize in 2021 for her efforts to safeguard freedom of speech and expression.","Seated L-R: Sheila S Coronel, Fanny Garcia, Sol Juvida, Rochit Tañedo. Standing L-R: Paulynn Sicam,  Ma. Ceres P. Doyo, JoAnn Q. Maglipon, Marites D. Vitug, Karina A. Bolasco, Marra PL Lanot, Neni SR Cruz (Not in the photo are Leonor Aureus Briscoe, Arlene Babst-Vokey, Mila Astorga-Garcia, Fe Panaligan Koons, Sylvia L. Mayuga, Gemma Nemenzo, Lilia Quindoza Santiago, Marites Dañguilan Vitug, and Criselda Yabes)"];
+function tsF3Title(text){return tsText("h2","ts-content-heading",text)}
+function tsF3Line(){return E("span","ts-f3-gold-line")}
+function tsF3Section(label){
+ const row=E("div","ts-f3-section-heading");
+ row.append(tsText("h2","",label),E("span","ts-f3-rule"));
+ return row;
+}
+function tsF3CardImage(file,alt){
+ const box=E("div","ts-f3-photo");
+ box.append(tsImage(file,alt));return box;
+}
+function tsF3OpenBiography(name,date,file,bio,caption,textOnly){
+ showSecondBiography({name,date,file,bio,caption:caption||"",textOnly:!!textOnly});
+}
+function renderSecondSeventeen(main,item){
+ const root17=E("div","ts-f3-governance");
+ const intro=E("div","ts-f3-governance-intro");
+ for(let i=1;i<=3;i++)intro.append(tsF2Para(tsRow(item,i)));
+ root17.append(intro);
+ const entries=[
+  ["second-17-geronima.png",4,5,6],
+  ["second-17-leticia-shahani.png",7,8,9],
+  ["second-17-santanina-rasul.png",10,11,12],
+  ["second-17-miriam-santiago.png",13,14,15],
+  ["second-17-tecla-ziga.png",16,17,18]
+ ];
+ const gallery=E("div","ts-f3-governance-grid");
+ entries.forEach(([file,dt,nm,cr],i)=>{
+  const name=tsRow(item,nm),date=tsRow(item,dt),credit=tsRow(item,cr);
+  const card=E("article","ts-f3-governance-card");
+  const image=tsF3CardImage(file,name);
+  const info=E("div","ts-f3-card-info");
+  info.append(tsF2Para(date,"ts-f3-date"),tsF3Title(name),tsF2Para(credit,"ts-source-note"));
+  const link=E("button","ts-f3-readmore","Read more →");
+  link.type="button";
+  link.setAttribute("aria-label","Read more about "+name);
+  link.addEventListener("click",()=>tsF3OpenBiography(name,date,file,ts17Biography[i],credit,false));
+  info.append(link);card.append(image,info);gallery.append(card);
+ });
+ root17.append(gallery);main.append(root17);
+}
+function renderSecondEighteen(main,item){
+ const wrap=E("div","ts-f3-legislations");
+ wrap.append(tsF2Para(tsRow(item,1),"ts-f3-law-intro"));
+ let group=null,timeline=null,lastDate=null;
+ const newSection=(label)=>{
+   const sec=E("section","ts-f3-legislation-group");
+   if(label)sec.append(tsF3Section(label));
+   const tl=E("div","ts-f3-legislation-timeline");
+   sec.append(tl);wrap.append(sec);group=sec;timeline=tl;
+ };
+ newSection("");
+ for(const row of item.details.slice(2)){
+   const n=row.name||"",t=(row.text||"").trim();
+   if(n.startsWith("←")||n.includes("Next exhibit"))break;
+   if(n==="Addressing Violence Against Women and Ge"||n==="Women’s Health"){
+     newSection(t);lastDate=null;continue;
+   }
+   if(n==="Date Header"){
+     const entry=E("div","ts-f3-legislation-event");
+     entry.append(E("span","ts-f3-legislation-node"),tsText("h3","ts-f3-date",t));
+     timeline.append(entry);lastDate=entry;continue;
+   }
+   if(n==="Description"&&lastDate){lastDate.append(tsF2Para(t));continue;}
+ }
+ main.append(wrap);
+}
+function renderSecondNineteen(main,item){
+ const wrap=E("div","ts-f3-science-sports");
+ wrap.append(tsF3Section("SCIENCE"));
+ const science=E("div","ts-f3-people-grid");
+ const entries=[
+  ["second-19-encarnacion-alzona.png",2,3,4],
+  ["second-19-maria-orosa.png",6,7,8],
+  ["second-19-honoria-sison.png",10,11,12]
+ ];
+ entries.forEach(([file,nm,dt,cr],i)=>{
+  const name=tsRow(item,nm),date=tsRow(item,dt),credit=tsRow(item,cr);
+  const card=E("article","ts-f3-person");
+  card.append(tsF3CardImage(file,name),tsF3Title(name),tsF2Para(date,"ts-f3-date"),tsF2Para(credit,"ts-source-note"));
+  if(i<2){
+   const button=E("button","ts-f3-readmore","Read more →");button.type="button";
+   button.addEventListener("click",()=>tsF3OpenBiography(name,date,file,ts19Biography[i],"",true));
+   card.append(button);
+  }
+  science.append(card);
+ });
+ wrap.append(science,tsF3Section("SPORTS"));
+ const sport=E("div","ts-f3-people-grid");
+ const sports=[
+  ["second-19-hidilyn.png",14,15,16],
+  ["second-19-lydia-de-vega.png",17,18,19]
+ ];
+ sports.forEach(([file,nm,caption,credit])=>{
+  const name=tsRow(item,nm),card=E("article","ts-f3-person");
+  card.append(tsF3CardImage(file,name),tsF3Title(name),tsF2Para(tsRow(item,caption)),tsF2Para(tsRow(item,credit),"ts-source-note"));
+  sport.append(card);
+ });
+ sport.append(tsF2Element("aside","ts-f3-also-featured",tsText("h3","ts-content-heading","Also Featured"),tsF2Para(tsRow(item,20))));
+ wrap.append(sport);main.append(wrap);
+}
+function renderSecondTwenty(main,item){
+ const wrap=E("div","ts-f3-arts");
+ wrap.append(tsF3Section(tsRow(item,1)));
+ const first=E("section","ts-f3-art-diptych");
+ const biography=E("div","ts-f3-art-intro");
+ biography.append(tsF3Title(tsRow(item,2)),tsF2Para(tsRow(item,3),"ts-f3-date"),tsF3Line(),tsF2Para(tsRow(item,4)));
+ const portrait=tsF3CardImage("second-20-leona-florentino.png",tsRow(item,2));
+ portrait.append(tsF2Para(tsRow(item,5),"ts-source-note"));
+ first.append(biography,portrait);wrap.append(first,tsF2Para(tsRow(item,6)));
+ const poems=E("div","ts-f3-arts-poems");
+ [[7,8,9],[10,11],[12,13,14]].forEach(indexes=>{
+  const card=E("section","ts-f3-arts-poem");
+  card.append(tsF3Title(tsRow(item,indexes[0])),tsF3Line());
+  indexes.slice(1).forEach(i=>card.append(tsF2Para(tsRow(item,i))));
+  poems.append(card);
+ });
+ wrap.append(poems,tsF3Section(tsRow(item,15)));
+ const tattoo=E("section","ts-f3-arts-feature");
+ const tattooText=E("div","ts-f3-arts-feature-text");
+ tattooText.append(tsF3Title(tsRow(item,16)),tsF3Line(),tsF2Para(tsRow(item,17)),tsF2Para(tsRow(item,18)),tsF2Para(tsRow(item,20)),tsF2Para(tsRow(item,21)));
+ const tattooPhoto=tsF3CardImage("second-20-tattooed-woman.png",tsRow(item,16));
+ tattooPhoto.append(tsF2Para(tsRow(item,19),"ts-source-note"));
+ tattoo.append(tattooPhoto,tattooText);wrap.append(tattoo,tsF3Section(tsRow(item,22)));
+ const visual=E("section","ts-f3-arts-feature");
+ const visualText=E("div","ts-f3-arts-feature-text");
+ visualText.append(tsF3Title(tsRow(item,23)),tsF3Line(),tsF2Para(tsRow(item,24)),tsF2Para(tsRow(item,26)));
+ const visualPhoto=tsF3CardImage("second-20-pelagia-mendoza.png",tsRow(item,23));
+ visualPhoto.append(tsF2Para(tsRow(item,25),"ts-source-note"));
+ visual.append(visualPhoto,visualText);wrap.append(visual);main.append(wrap);
+}
+
 function renderContent(item){
  const body=$("#ts-detail-content");chapterArrowStep=null;body.replaceChildren();
  const grid=E("div","ts-editorial-grid"),main=E("div","ts-editorial-main");
@@ -581,7 +719,7 @@ function renderContent(item){
   return;
  }
  grid.classList.add("ts-editorial-solo","ts-second-editorial");
- if(item.num===2)melchora(main,rows,item);else if(item.num===3)renderSecondThree(main,item);else if(item.num===4)renderSecondFour(main,item);else if(item.num===5)renderSecondFive(main,item);else if(item.num===6||item.num===7)secondPortraitCards(main,item);else if(item.num===8)renderSecondEight(main,item);else if(item.num===9)renderSecondNine(main,item);else if(item.num===10)renderSecondTen(main,item);else if(item.num===11)renderSecondEleven(main,item);else if(item.num===12)renderSecondTwelve(main,item);else if(item.num===13)renderSecondThirteen(main,item);else if(item.num===14)renderSecondFourteen(main,item);else if(item.num===15)renderSecondFifteen(main,item);else if(item.num===16)renderSecondSixteen(main,item);else narrative(main,rows,item);
+ if(item.num===2)melchora(main,rows,item);else if(item.num===3)renderSecondThree(main,item);else if(item.num===4)renderSecondFour(main,item);else if(item.num===5)renderSecondFive(main,item);else if(item.num===6||item.num===7)secondPortraitCards(main,item);else if(item.num===8)renderSecondEight(main,item);else if(item.num===9)renderSecondNine(main,item);else if(item.num===10)renderSecondTen(main,item);else if(item.num===11)renderSecondEleven(main,item);else if(item.num===12)renderSecondTwelve(main,item);else if(item.num===13)renderSecondThirteen(main,item);else if(item.num===14)renderSecondFourteen(main,item);else if(item.num===15)renderSecondFifteen(main,item);else if(item.num===16)renderSecondSixteen(main,item);else if(item.num===17)renderSecondSeventeen(main,item);else if(item.num===18)renderSecondEighteen(main,item);else if(item.num===19)renderSecondNineteen(main,item);else if(item.num===20)renderSecondTwenty(main,item);else narrative(main,rows,item);
 }
 function render(item){
  active=item;
