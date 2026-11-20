@@ -404,3 +404,48 @@
  .ts.ts-second-page .ts-f2-13-spine:after{left:10px}
  .ts.ts-second-page .ts-f2-14-slogans li{font-size:15px}
 }
+
+/* Figma 279:3935: Women of Malolos has a text-only modal (680×443),
+   unlike the photo biographies in other exhibits. */
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only {
+  box-sizing:border-box;
+  width:min(680px,calc(100vw - 32px));
+  max-width:min(680px,calc(100vw - 32px));
+  border:1px solid #2a251e;
+  border-radius:20px;
+  background:#181614;
+  color:#efece6;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-shell {
+  display:block;
+  padding:64px 48px 48px;
+  box-sizing:border-box;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-photo,
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-date {display:none!important}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-text {padding:0;display:block}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-name {
+  margin:0 0 20px;padding:0 0 20px;
+  border-bottom:1px solid #2a251e;
+  font:700 24px/32px "Playfair Display",Georgia,serif;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-body {
+  margin:0 0 20px;
+  color:#efece6;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-caption {
+  margin:0;color:#a09a93;
+  font:700 13px/20px "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-profile-caption[hidden]{display:none}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-close {
+  top:23px;right:23px;width:40px;height:40px;
+  border:1px solid #e6c587;border-radius:50%;
+  background:transparent;color:#f3e5c8;
+  font:400 24px/38px Arial,sans-serif;
+}
+@media(max-width:600px){
+  .ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-shell{padding:65px 22px 28px}
+  .ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-body{font-size:15px}
+}
