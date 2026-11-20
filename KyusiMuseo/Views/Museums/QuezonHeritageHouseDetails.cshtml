@@ -147,9 +147,13 @@
             var counter = section.querySelector('.qh-ethics-counter');
             if (!cards.length || !prev || !next) return;
             section.dataset.ethicsReady = 'yes';
-            var index = 0, lastWheel = 0, startY = 0;
-            function show(n) {
-                index = Math.max(0, Math.min(cards.length - 1, n));
+            var index = 0, startY = 0, wheelAccum = 0, lastChange = 0;
+            var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function show(n, direction) {
+                var nextIndex = Math.max(0, Math.min(cards.length - 1, n));
+                if (nextIndex === index && section.dataset.ethicsShown === 'yes') return;
+                index = nextIndex;
+                section.dataset.ethicsShown = 'yes';
                 cards.forEach(function (card, i) {
                     var active = i === index;
                     card.classList.toggle('qh-ethics-active', active);
@@ -158,19 +162,44 @@
                     card.style.setProperty('display', active ? 'grid' : 'none', 'important');
                     card.style.setProperty('opacity', active ? '1' : '0', 'important');
                     card.style.setProperty('visibility', active ? 'visible' : 'hidden', 'important');
+                    card.classList.remove('qh-ethics-slide-up', 'qh-ethics-slide-down');
+                    if (active && !reducedMotion && direction) {
+                        // Restart the vertical slide when a different principle appears.
+                        void card.offsetWidth;
+                        card.classList.add(direction > 0 ? 'qh-ethics-slide-up' : 'qh-ethics-slide-down');
+                    }
                 });
                 prev.disabled = index === 0;
                 next.disabled = index === cards.length - 1;
                 if (counter) counter.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
             }
-            prev.addEventListener('click', function () { show(index - 1); });
-            next.addEventListener('click', function () { show(index + 1); });
+            prev.addEventListener('click', function () { show(index - 1, -1); });
+            next.addEventListener('click', function () { show(index + 1, 1); });
+            // Scroll down/up to change one principle at a time while this section
+            // is centered in the viewport. At either end, normal page scroll resumes.
+            section.addEventListener('wheel', function (event) {
+                if (event.ctrlKey || event.metaKey || Math.abs(event.deltaY) < 1) return;
+                var rect = section.getBoundingClientRect();
+                var center = window.innerHeight / 2;
+                if (rect.top > center || rect.bottom < center) { wheelAccum = 0; return; }
+                var direction = Math.sign(event.deltaY);
+                if ((direction > 0 && index === cards.length - 1) ||
+                    (direction < 0 && index === 0)) { wheelAccum = 0; return; }
+                event.preventDefault();
+                var now = Date.now();
+                if (now - lastChange < 650) return;
+                wheelAccum = Math.sign(wheelAccum) !== direction ? event.deltaY : wheelAccum + event.deltaY;
+                if (Math.abs(wheelAccum) < 55) return;
+                wheelAccum = 0;
+                lastChange = now;
+                show(index + direction, direction);
+            }, { passive: false });
             section.addEventListener('touchstart', function (event) {
                 startY = event.touches[0].clientY;
             }, { passive: true });
             section.addEventListener('touchend', function (event) {
                 var dy = startY - event.changedTouches[0].clientY;
-                if (Math.abs(dy) > 55) show(index + (dy > 0 ? 1 : -1));
+                if (Math.abs(dy) > 55) show(index + (dy > 0 ? 1 : -1), dy > 0 ? 1 : -1);
             }, { passive: true });
             show(0);
         }
