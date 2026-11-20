@@ -390,6 +390,169 @@ function renderSecondEight(main,item){
  main.append(wrapper);
 }
 
+
+/* Second floor exhibits 09–16. Narrative follows the museum CONTENT document;
+   geometry follows the corresponding high-fidelity Figma detail frames. */
+const tsMalolosReading=["Along with Alberta Uitangcoy (1865–1953) and Basilia Tantoco (1865–1925), led the women of Malolos in petitioning Governor-General Valeriano Weyler for permission to open a school where they could study Spanish. (caption revised according to Dr. Tiongson's suggestions, 09/27)","Boys were encouraged to take a wide range of courses, such as natural and social science, while girls received only primary education and were required to take sewing lessons instead. This system conditioned girls to believe their primary roles were as mothers and wives. They were denied equal access to learning Spanish, as friars branded those learning Spanish as filibusterers or enemies of Spain.","The Women of Malolos, a group of 20 women from Malolos, Bulacan, participated in a peaceful movement for educational reforms in the country. Twenty women in Malolos refused to tolerate this discriminatory treatment. They demanded better education and teaching of Spanish to women. They petitioned Governor-General Valeriano Weyler to open a night school to learn the Castilian language, which operated from February to May 1889. The early closure of the school was due to subversion charges against Teodoro Sandico, their previous teacher who helped write the petition."];
+function tsF2Element(tag,cls,...children){
+ const el=E(tag,cls);for(const child of children)if(child)el.append(child);
+ return el;
+}
+function tsF2Para(text,cls="ts-article-paragraph"){
+ return tsText("p",cls,text);
+}
+function tsF2ArticlePicture(file,caption,cls=""){
+ const f=tsF2Element("figure","ts-f2-9-16-picture "+cls);
+ f.append(tsImage(file,caption||"Exhibit photograph"));
+ if(caption)f.append(tsText("figcaption","ts-source-note",caption));
+ return f;
+}
+function renderSecondNine(main,item){
+ const d=item.details||[],article=E("div","ts-f2-9-work");
+ article.append(tsF2Para(tsRow(item,1)));
+ const blocks=[
+  {title:tsRow(item,2),paragraphs:[tsRow(item,3),tsRow(item,4)]},
+  {title:tsRow(item,5),paragraphs:[tsRow(item,6)]},
+  {title:tsRow(item,7),paragraphs:[tsRow(item,8),tsRow(item,9)]}
+ ];
+ for(const block of blocks){
+  const sec=E("section","ts-f2-9-work-entry"),text=E("div","ts-f2-9-work-copy");
+  text.append(tsText("h2","ts-content-heading",block.title),E("span","ts-f2-gold-rule"));
+  block.paragraphs.filter(Boolean).forEach(x=>text.append(tsF2Para(x)));
+  sec.append(text);article.append(sec);
+ }
+ main.append(article);
+}
+function renderSecondTen(main,item){
+ const d=item.details||[],article=E("div","ts-f2-10-editorial");
+ article.append(tsF2Para(tsRow(item,1)));
+ const spread=E("section","ts-f2-10-spread");
+ const text=E("div","ts-f2-10-copy");
+ text.append(tsText("h2","ts-content-heading",tsRow(item,2)),E("span","ts-f2-gold-rule"),tsF2Para(tsRow(item,3)),tsF2Para(tsRow(item,4)));
+ spread.append(text);article.append(spread);main.append(article);
+}
+function renderSecondEleven(main,item){
+ const article=E("div","ts-f2-11-malolos");
+ const gallery=E("div","ts-f2-11-gallery");
+ const cards=[
+   {name:tsRow(item,2),date:tsRow(item,1),file:"second-11-mercedes.png",info:tsMalolosReading[0],portrait:true},
+   {name:tsRow(item,4),file:"second-11-girls-school.png",info:tsMalolosReading[1]},
+   {name:tsRow(item,7),file:"second-11-women-of-malolos.png",info:tsMalolosReading[2],credit:tsRow(item,6)}
+ ];
+ cards.forEach((entry,i)=>{
+  const card=E("button","ts-f2-11-card"+(i===0?" is-portrait":""));card.type="button";
+  card.setAttribute("aria-label","Read more: "+entry.name);
+  const thumb=E("div","ts-f2-11-card-image");thumb.append(tsImage(entry.file,entry.name));
+  const text=E("div","ts-f2-11-card-text");
+  if(entry.date)text.append(tsText("span","ts-f2-date",entry.date));
+  text.append(tsText("h3","ts-content-heading",entry.name),tsText("span","ts-f2-readmore","Read more →"));
+  card.append(thumb,text);
+  if(entry.credit)card.append(tsText("span","ts-f2-11-credit",entry.credit));
+  card.addEventListener("click",()=>showSecondBiography({name:entry.name,date:entry.date||"",file:entry.file,bio:entry.info}));
+  gallery.append(card);
+ });
+ article.append(gallery);
+ const listSection=E("section","ts-f2-11-list-section");
+ listSection.append(tsText("h2","ts-content-heading",tsRow(item,9)),tsF2Para(tsRow(item,10)));
+ const names=E("ul","ts-f2-11-names");
+ item.details.slice(11,31).forEach(row=>{if(row.text.trim())names.append(tsText("li","",row.text.trim()));});
+ listSection.append(names,tsF2Para(tsRow(item,31),"ts-source-note"),tsF2Para(tsRow(item,32)));
+ article.append(listSection);main.append(article);
+}
+function renderSecondTwelve(main,item){
+ const article=E("div","ts-f2-12-suffrage");
+ article.append(tsF2Para(tsRow(item,1)));
+ const items=[
+  {name:tsRow(item,2),date:tsRow(item,3),text:[tsRow(item,4)],credit:tsRow(item,5),image:"second-12-concepcion.png"},
+  {name:tsRow(item,6),date:tsRow(item,7),text:[tsRow(item,8)],image:"second-12-trinidad-rizal.png"},
+  {name:tsRow(item,10),text:[tsRow(item,11)],caption:tsRow(item,9),image:"second-12-gota-de-leche.png"},
+  {name:tsRow(item,12),date:tsRow(item,13),text:[tsRow(item,14),tsRow(item,15)],image:"second-12-pura-kalaw.png"},
+  {name:tsRow(item,16),date:tsRow(item,17),text:[tsRow(item,18),tsRow(item,19)],image:"second-12-aurora-quezon.png"},
+  {name:tsRow(item,20),text:[tsRow(item,21),tsRow(item,22)],credit:tsRow(item,23),image:"second-12-josefa-llanes-escoda.png"}
+ ];
+ const grid=E("div","ts-f2-12-magazine");
+ items.forEach((entry,i)=>{
+  const card=E("article","ts-f2-12-card");
+  const picture=E("div","ts-f2-12-picture");picture.append(tsImage(entry.image,entry.name));card.append(picture);
+  if(entry.caption)card.append(tsF2Para(entry.caption,"ts-source-note"));
+  card.append(tsText("h2","ts-content-heading",entry.name));
+  if(entry.date)card.append(tsF2Para(entry.date,"ts-f2-date"));
+  card.append(E("span","ts-f2-gold-rule"));
+  entry.text.filter(Boolean).forEach(t=>card.append(tsF2Para(t)));
+  if(entry.credit)card.append(tsF2Para(entry.credit,"ts-source-note"));
+  grid.append(card);
+ });
+ article.append(grid,tsF2Para(tsRow(item,24)));main.append(article);
+}
+function renderSecondThirteen(main,item){
+ const article=E("div","ts-f2-13-movement");
+ [1,2,3].forEach(i=>article.append(tsF2Para(tsRow(item,i))));
+ const milestones=[
+  {date:tsRow(item,4),name:tsRow(item,5),body:[tsRow(item,6),tsRow(item,7)]},
+  {name:tsRow(item,8),body:[tsRow(item,10),tsRow(item,11)],photos:[
+   ["second-13-rally-mendiola.png",tsRow(item,12)],
+   ["second-13-rally-liwasang-boni.png",tsRow(item,13)]],caption:tsRow(item,9)},
+  {name:tsRow(item,14),body:[tsRow(item,16),tsRow(item,17),tsRow(item,18)],label:tsRow(item,15)},
+  {name:tsRow(item,19),body:[tsRow(item,21),tsRow(item,23),tsRow(item,25),tsRow(item,27)],
+   photos:[["second-13-pilipina.png",tsRow(item,20)]],label:tsRow(item,22)},
+  {name:tsRow(item,28),body:[tsRow(item,29),tsRow(item,31),tsRow(item,32),tsRow(item,34),tsRow(item,36),tsRow(item,37)],
+   photos:[["second-13-kalayaan.png",tsRow(item,33)]],slogan:tsRow(item,38)},
+  {name:tsRow(item,39),body:[tsRow(item,40),tsRow(item,42),tsRow(item,43)],
+   photos:[["second-13-gabriela.png",tsRow(item,41)]],slogan:tsRow(item,44)}
+ ];
+ const timeline=E("div","ts-f2-13-timeline");
+ milestones.forEach((m,i)=>{
+  const entry=E("section","ts-f2-13-milestone");
+  const spine=E("div","ts-f2-13-spine");spine.append(E("span","ts-f2-13-dot"));
+  const stack=E("div","ts-f2-13-stack");
+  if(m.date)stack.append(tsF2Para(m.date,"ts-f2-date"));
+  stack.append(tsText("h2","ts-content-heading",m.name));
+  stack.append(E("span","ts-f2-gold-rule"));
+  if(m.caption)stack.append(tsF2Para(m.caption,"ts-source-note"));
+  if(m.label)stack.append(tsF2Para(m.label,"ts-content-kicker"));
+  (m.body||[]).filter(Boolean).forEach(t=>stack.append(tsF2Para(t)));
+  (m.photos||[]).forEach(([file,caption])=>stack.append(tsF2ArticlePicture(file,caption,"ts-f2-13-photo")));
+  if(m.slogan)stack.append(tsF2Para(m.slogan,"ts-f2-13-slogan"));
+  entry.append(spine,stack);timeline.append(entry);
+ });
+ article.append(timeline);main.append(article);
+}
+function renderSecondFourteen(main,item){
+ const article=E("div","ts-f2-14-panawagan");
+ const split=E("div","ts-f2-14-split"),narrative=E("div","ts-f2-14-narrative");
+ for(let i=1;i<=4;i++)narrative.append(tsF2Para(tsRow(item,i)));
+ const credits=E("aside","ts-f2-14-credits");
+ [
+  ["Concept and Design",tsRow(item,5)],
+  ["Production",tsRow(item,6)],
+  ["Year",tsRow(item,7)]
+ ].forEach(([key,val])=>credits.append(tsF2Element("div","ts-f2-14-credit",tsF2Para(key,"ts-content-kicker"),tsF2Para(val))));
+ split.append(narrative,credits);
+ const slogans=E("ul","ts-f2-14-slogans");
+ (item.details||[]).filter(x=>x.name==="Call Text").forEach(row=>slogans.append(tsText("li","",row.text.trim())));
+ article.append(split,slogans);main.append(article);
+}
+function renderSecondFifteen(main,item){
+ const feature=E("div","ts-f2-15-feature");
+ const picture=E("figure","ts-f2-15-art");picture.append(tsImage("second-15-ipaglaban.png","Ipaglaban! textile artwork"));
+ const content=E("div","ts-f2-15-copy");
+ content.append(tsText("h2","ts-content-heading",tsRow(item,1)));
+ for(let i=2;i<=5;i++)content.append(tsF2Para(tsRow(item,i)));
+ const credits=E("div","ts-f2-15-credits");
+ [["Concept and Design",tsRow(item,6)],["Production",tsRow(item,7)],["Year",tsRow(item,8)]].forEach(([key,val])=>{
+  credits.append(tsF2Element("div","ts-f2-15-credit",tsF2Para(key,"ts-content-kicker"),tsF2Para(val)));
+ });
+ content.append(credits);feature.append(picture,content);main.append(feature);
+}
+function renderSecondSixteen(main,item){
+ const section=E("section","ts-f2-16-knowledge");
+ section.append(tsF2Para(tsRow(item,1),"ts-f2-16-statement"));
+ const institutes=E("ul","ts-f2-16-institutions");
+ for(let i=2;i<=7;i++)institutes.append(tsText("li","",tsRow(item,i)));
+ section.append(institutes,tsF2Para(tsRow(item,8),"ts-f2-16-closing"));
+ main.append(section);
+}
+
 function renderContent(item){
  const body=$("#ts-detail-content");chapterArrowStep=null;body.replaceChildren();
  const grid=E("div","ts-editorial-grid"),main=E("div","ts-editorial-main");
@@ -413,7 +576,7 @@ function renderContent(item){
   return;
  }
  grid.classList.add("ts-editorial-solo","ts-second-editorial");
- if(item.num===2)melchora(main,rows,item);else if(item.num===3)renderSecondThree(main,item);else if(item.num===4)renderSecondFour(main,item);else if(item.num===5)renderSecondFive(main,item);else if(item.num===6||item.num===7)secondPortraitCards(main,item);else if(item.num===8)renderSecondEight(main,item);else narrative(main,rows,item);
+ if(item.num===2)melchora(main,rows,item);else if(item.num===3)renderSecondThree(main,item);else if(item.num===4)renderSecondFour(main,item);else if(item.num===5)renderSecondFive(main,item);else if(item.num===6||item.num===7)secondPortraitCards(main,item);else if(item.num===8)renderSecondEight(main,item);else if(item.num===9)renderSecondNine(main,item);else if(item.num===10)renderSecondTen(main,item);else if(item.num===11)renderSecondEleven(main,item);else if(item.num===12)renderSecondTwelve(main,item);else if(item.num===13)renderSecondThirteen(main,item);else if(item.num===14)renderSecondFourteen(main,item);else if(item.num===15)renderSecondFifteen(main,item);else if(item.num===16)renderSecondSixteen(main,item);else narrative(main,rows,item);
 }
 function render(item){
  active=item;
