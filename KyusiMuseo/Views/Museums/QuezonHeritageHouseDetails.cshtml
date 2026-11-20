@@ -4,7 +4,7 @@
     var floor = (Request.QueryString["floor"] ?? "upper").ToLowerInvariant() == "lower" ? "lower" : "upper";
     var isUpper = floor == "upper";
 }
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261120-lower-gold-glow")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261120-no-stripe")" />
 
 <main class="qh-detail-page">
     @if (isUpper)
