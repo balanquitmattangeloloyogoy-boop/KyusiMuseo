@@ -755,6 +755,29 @@ function renderSecondTwentyTwo(main,item){
    cards.append(tile);i++;
   }
  }
+ 
+ // Four additional Figma categories and the final Sports entry were missing
+ // from the existing data export. Restore their exact text from CONTENT.
+ const additionalFirsts=[{"category":"SPORTS","entries":[["Carmen Wilson-Ylanan","First Filipino Woman Basketball Coach"]]},{"category":"JOURNALISM","entries":[["Betty Go-Belmonte","First Filipino Woman Newspaper Publisher of a National Daily"],["Letty Jimenez-Magsanoc","First Filipino Woman Editor of a National Daily"],["Severina Luna-Orosa","First Filipino Woman Newspaper Columnist"]]},{"category":"PROFESSIONS","entries":[["Aurora Amada Carandang-Gloria","First Filipino Woman Commercial Pilot"],["Belen Enrile Gutierrez","First Filipino Woman Certified Public Accountant"],["Joseta Jara-Martinez","First Filipino Woman Social Worker"],["Engracia Cruz Reyes","First Filipino Woman Restaurateur"],["Carolina Flores Trinidad","First Filipino Woman Major Radio Personality"],["Esperanza Araullo Zamora","First Filipino Woman Hotelier"]]},{"category":"INTERNATIONAL RECOGNITION","entries":[["Juanita Dy Amatong","First Filipino Woman Executive Director of the World Bank"],["Josefina Phodaca Ambrosio","First Filipino Woman President of the Federacion Internacional de Abogadas"],["Helen Benitez","First Filipino Woman Chairperson of the United Nations Commission on the Status of Women"],["Corazon Alma de Leon","First Filipino Woman Member of the International Civil Service Commission of the United Nations"],["Narcisa de Leon Escaler","First Filipino Woman Permanent Representative to the United Nations"],["Jovita Fuentes","First Filipino Woman Opera Singer to Gain International Renown"],["Cecile Licad","First Filipino Woman Pianist to Win an International Music Award"],["Perla Santos Ocampo","First Filipino Woman President of the International Pediatrics Association"],["Purificación Valera Quisumbing","First Filipino Woman Chair of the United Nations Commission on Human Rights"],["Leticia Ramos-Shahani","First Filipino Woman Career Assistant Secretary of the United Nations"],["Lea Salonga","First Filipino Woman to Win the Sir Lawrence Olivier Award and the Tony Award for Best Actress"]]},{"category":"CIVIC ORGANIZATIONS","entries":[["Loreto Paras-Sulit","First Woman Secretary General of the Philippine National Red Cross"]]}];
+ additionalFirsts.forEach(({category,entries})=>{
+  let holder=null;
+  if(category==="SPORTS"){
+   const tail=directory.lastElementChild;
+   if(tail&&tail.querySelector(".ts-f3-section-heading h2")?.textContent==="SPORTS")holder=tail.querySelector(".ts-f3-firsts-grid");
+  }
+  if(!holder){
+   const section=E("section","ts-f3-firsts-group");
+   section.append(tsF3Section(category));
+   holder=E("div","ts-f3-firsts-grid");
+   section.append(holder);directory.append(section);
+  }
+  entries.forEach(([name,first])=>{
+   const entry=E("div","ts-f3-firsts-entry");
+   entry.append(tsText("h3","ts-f3-firsts-name",name),tsF2Para(first));
+   holder.append(entry);
+  });
+ });
+ 
  article.append(directory);main.append(article);
 }
 function renderSecondTwentyThree(main,item){
