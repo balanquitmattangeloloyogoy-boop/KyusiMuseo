@@ -236,13 +236,16 @@
             const p=JSON.parse(localStorage.getItem(key)||"null");return !!(p&&(p.stamp===true||p.submitted&&p.score>=4));
         });}catch(_){return false;}
     }
+    const stampSvg=(path)=>'<svg viewBox="0 0 24 24" aria-hidden="true" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
     const stampList=[
-        {title:"Presidential Car Museum",icon:"♜",earned:false},
-        {title:"Bahay Modernismo",icon:"⌂",earned:false},
-        {title:"Quezon Heritage House",icon:"♙",earned:false},
-        {title:"Tandang Sora Women's Museum",icon:"✦",earned:false},
-        {title:"Libingan ni Manuel L. Quezon",icon:"⚜",earned:false}
+        {title:"Presidential Car Museum",icon:stampSvg('<path d="m5 11 1.5-4h11L19 11M5 11H4a1 1 0 0 0-1 1v6h2m14-7h1a1 1 0 0 1 1 1v6h-2M5 18h14M5 11h14M5 16h2m10 0h2M7 18v2M17 18v2"/>'),earned:false},
+        {title:"Bahay Modernismo",icon:stampSvg('<path d="M3 11 12 4l9 7v9H3zM9 20v-7h6v7M7 11h2m6 0h2"/>'),earned:false},
+        {title:"Quezon Heritage House",icon:stampSvg('<path d="m3 10 9-6 9 6M5 10v10m14-10v10M2 20h20M9 20v-7h6v7M3 10h18"/>'),earned:false},
+        {title:"Tandang Sora Women's Museum",icon:stampSvg('<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22m-4-3.5h8"/>'),earned:false},
+        {title:"Libingan ni Manuel L. Quezon",icon:stampSvg('<path d="m10 4 2-2 2 2 2 15H8zM7 19h10v3H7z"/>'),earned:false}
     ];
+    const checkSvg=stampSvg('<path d="m5 12 4 4 10-10"/>');
+    const lockSvg=stampSvg('<rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>');
     function renderPassport(){
         stampList[1].earned=bahayStamp();stampList[3].earned=progress.stamp;
         const count=stampList.filter(x=>x.earned).length;
@@ -254,7 +257,10 @@
             const card=el("div","tsw-stamp"+(s.earned?" is-earned":""));
             card.setAttribute("role","listitem");
             card.setAttribute("aria-label",s.title+(s.earned?", stamp earned":", not collected"));
-            card.append(el("span","tsw-stamp-mark",s.earned?"✓":"♧"),el("span","tsw-stamp-ring",s.icon),el("strong","",s.title));
+            const badge=el("span","tsw-stamp-mark"),ring=el("span","tsw-stamp-ring");
+            badge.innerHTML=s.earned?checkSvg:lockSvg;
+            ring.innerHTML=s.icon;
+            card.append(badge,ring,el("strong","",s.title));
             area.append(card);
         });
     }

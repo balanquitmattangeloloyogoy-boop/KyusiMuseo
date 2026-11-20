@@ -189,3 +189,7 @@ body.tsw-page .site-header .brand{color:#f5eee4}
     .tsw-passport-pill{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.tsw *, .tsw *::before,.tsw *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Passport art: vector museum emblems and lock/check glyphs (same museum design language). */
+.tsw .tsw-stamp-ring svg{width:29px;height:29px;display:block}
+.tsw .tsw-stamp-mark svg{width:13px;height:13px;display:block}
