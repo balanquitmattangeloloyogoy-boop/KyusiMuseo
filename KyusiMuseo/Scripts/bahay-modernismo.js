@@ -45,6 +45,8 @@
     }
     const data=JSON.parse(q("#bm-data").textContent);
     const asset=name=>root.dataset.images+encodeURIComponent(name);
+    // Use the Figma-quality photos in the large exhibit stage, and keep lighter originals for thumbnails.
+    const hdGalleryPhotos={"garage.jpg":"garage-hd.png","bungalow.jpg":"bungalow-hd.png","dwelling.jpg":"dwelling-hd.png","broadcasting.jpg":"broadcasting-hd.png","glamor.jpg":"glamor-hd.png","atomic.jpg":"atomic-hd.png","kitchen.jpg":"kitchen-hd.png","boomer.jpg":"boomer-hd.png","american.jpg":"american-hd.png"};
     const fallback=root.dataset.fallback;
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const motion=reduced?"auto":"smooth";
@@ -266,7 +268,7 @@
         const fadeMs=automatic?1500:420;
         stage.style.setProperty("--bm-exhibit-fade",fadeMs+"ms");
         stage.style.setProperty("--bm-exhibit-text-fade",(automatic?650:250)+"ms");
-        if(instant){setPhoto(activeImg,item.img);activeImg.alt=item.title;activeImg.style.opacity="1";nextImg.style.opacity="0";setText(item,group);return;}
+        if(instant){setPhoto(activeImg,hdGalleryPhotos[item.img]||item.img);activeImg.alt=item.title;activeImg.style.opacity="1";nextImg.style.opacity="0";setText(item,group);return;}
         exhibitAnimating=true;
         const incoming=nextImg,outgoing=activeImg,probe=new Image();
         function complete(){
@@ -292,7 +294,7 @@
         }
         probe.onload=()=>{if(probe.decode){probe.decode().then(ready,ready);}else ready();};
         probe.onerror=()=>{complete();};
-        probe.src=asset(item.img);
+        probe.src=asset(hdGalleryPhotos[item.img]||item.img);
     }
     all("[data-exhibit-dir]").forEach(b=>b.addEventListener("click",()=>stepSlide(Number(b.dataset.exhibitDir))));
     function scrollSection(target,content){
