@@ -578,3 +578,37 @@
  .ts.ts-second-page .ts-f3-babaylan-visual{height:240px}
  .ts.ts-second-page .ts-f3-syabit-art>img{max-width:100%;max-height:350px}
 }
+
+/* Complete Figma biography modals for exhibits 06, 07 and 11.
+   Dates and individual source paragraphs were previously hidden/merged. */
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-body{
+  white-space:pre-line;
+  overflow-wrap:break-word;
+  line-height:1.65;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-profile-name{
+  margin:0 0 8px;
+  padding:0;
+  border:0;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-date{
+  display:block!important;
+  margin:0 0 20px;
+  padding:0 0 20px;
+  border-bottom:1px solid #2a251e;
+  color:#e6c587;
+  font:700 12px/20px "Inter",Arial,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  white-space:normal;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-profile-body{
+  margin:0;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-profile-shell{
+  padding-top:64px;
+}
+@media(max-width:600px){
+  .ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-profile-body{font-size:15px}
+}
