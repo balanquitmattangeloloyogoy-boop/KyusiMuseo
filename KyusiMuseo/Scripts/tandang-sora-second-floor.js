@@ -237,31 +237,35 @@ function narrative(main,rows,item){
 }
 
 function melchora(main,rows,item){
- const feature=E("div","ts-melchora-feature"),chapters=E("div","ts-melchora-chapters");
- const top=[];let current=null,isHistory=false;
+ // Figma 279:537 / 279:538 / 279:550:
+ // Two left-aligned text columns, unused right-side art slot, then
+ // a divider and three stacked full-width story cards.
+ const feature=E("div","ts-melchora-feature");
+ const chapters=E("div","ts-melchora-chapters");
+ const intro=[];let current=null,isHistory=false;
  const period=new Set(["1896 REVOLUTION","1903–1919","HONORS & LEGACY"]);
  for(const row of rows){
   const n=row.name,t=row.t;
   if(n==="Byline"||n==="Pill Label")continue;
-  if(n==="Section Label"||t==="# Historical Chapters"){isHistory=true;chapters.append(E("p","ts-content-kicker","# Historical Chapters"));current=null;continue;}
+  if(n==="Section Label"||t==="# Historical Chapters"){isHistory=true;current=null;continue;}
   if(period.has(t)){
    isHistory=true;current=E("section","ts-melchora-chapter");
-   current.append(E("p","ts-chapter-label",t));chapters.append(current);continue;
+   current.append(E("span","ts-chapter-label",t));chapters.append(current);continue;
   }
   if(secondHeading(row)){
    if(isHistory){
     if(!current){current=E("section","ts-melchora-chapter");chapters.append(current);}
-   }else{current=E("section","ts-melchora-intro");top.push(current);}
+   }else{current=E("section","ts-melchora-intro");intro.push(current);}
    current.append(E("h3","ts-content-heading",t));continue;
   }
-  if(!current){current=E("section","ts-melchora-intro");top.push(current);}
+  if(!current){current=E("section","ts-melchora-intro");intro.push(current);}
   current.append(E("p","ts-article-paragraph",t));
  }
- if(top[0])feature.append(top[0]);
- const photo=figure(item);if(photo)feature.append(photo);
- if(top[1])feature.append(top[1]);
- top.slice(2).forEach(x=>feature.append(x));
- main.append(feature,chapters);
+ intro.forEach(section=>feature.append(section));
+ const divider=E("div","ts-melchora-divider");
+ divider.append(E("span","ts-melchora-divider-label","# Historical Chapters"),
+                E("span","ts-melchora-divider-rule"));
+ main.append(feature,divider,chapters);
 }
 
 /* Second-floor exhibits 01-08. Biographies and timeline are transcribed from
