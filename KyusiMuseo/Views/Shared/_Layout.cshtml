@@ -99,6 +99,20 @@
         </div>
     </footer>
 
+
+    @if (featureMuseumFooter)
+    {
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                var museumFooter = document.querySelector(".site-footer--feature-museum");
+                if (!museumFooter || !("IntersectionObserver" in window)) return;
+                var footerObserver = new IntersectionObserver(function (entries) {
+                    document.body.classList.toggle("museum-footer-visible", entries[0].isIntersecting);
+                }, { threshold: 0.02 });
+                footerObserver.observe(museumFooter);
+            });
+        </script>
+    }
     <script src="@Url.Content("~/Scripts/site.js")"></script>
     @RenderSection("scripts", required: false)
 </body>
