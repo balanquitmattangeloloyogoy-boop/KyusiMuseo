@@ -475,6 +475,7 @@
         const slot=q("#bm-modernismo-stamp");
         slot.classList.toggle("is-earned",earned);
         slot.querySelector(".bm-stamp-state").textContent=earned?"Stamp earned":"Not collected";
+        slot.setAttribute("aria-label","Bahay Modernismo, "+(earned?"stamp earned":"not collected"));
     }
     function renderQuiz(){
         questionsArea.replaceChildren();

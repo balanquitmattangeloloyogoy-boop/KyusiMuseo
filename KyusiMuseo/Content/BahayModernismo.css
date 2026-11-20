@@ -861,3 +861,126 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
     .bm .bm-city-cards button:hover:not(.is-active),
     .bm .bm-thumbnails button:hover:not(.is-active){box-shadow:none;transform:none}
 }
+
+/* E-QC Passport: matches Figma's 520px card, 3×2 icon-only stamp grid,
+   small lock/check badges, thin ring icons, and muted locked cards. */
+.bm .bm-passport-dialog{
+    width:min(520px,calc(100vw - 24px));
+    max-width:calc(100vw - 24px);
+    max-height:calc(100dvh - 24px);
+    background:#181513;
+    border:1px solid #bd9b65;
+    border-radius:18px;
+    color:#f2e9d9;
+}
+.bm .bm-passport-shell{padding:32px;min-height:0}
+.bm .bm-passport-shell h2{
+    margin:0 40px 16px 0;
+    font-size:28px;line-height:1.1;
+    color:#f3e8d1;
+}
+.bm .bm-passport-shell .bm-quiz-note{
+    margin:0;color:#d4cec5;font-size:15px;line-height:1.5;
+    font-weight:500;max-width:430px;
+}
+.bm .bm-passport-dialog .bm-quiz-close{
+    top:18px;right:20px;width:32px;height:32px;
+    font-size:19px;line-height:28px;
+    border-color:#9e8459;color:#dbbe83;
+    background:transparent;
+}
+.bm .bm-stamp-grid{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:12px;
+    width:100%;
+    margin:24px 0;
+    max-height:none;
+    overflow:visible;
+}
+.bm .bm-stamp-grid .bm-stamp-slot{
+    position:relative;grid-column:span 2;
+    min-width:0;min-height:160px;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:10px;padding:20px 9px 14px;
+    text-align:center;
+    background:#100f0e;
+    color:#9b948a;
+    border:1px dashed #544633;
+    border-radius:10px;
+    box-shadow:none;
+}
+.bm .bm-stamp-grid .bm-stamp-slot:nth-child(4){grid-column:2 / span 2}
+.bm .bm-stamp-grid .bm-stamp-slot:nth-child(5){grid-column:4 / span 2}
+.bm .bm-stamp-ring{
+    width:60px;height:60px;flex:0 0 60px;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid #80663e;
+    color:#a88a53;
+    border-radius:50%;
+}
+.bm .bm-stamp-icon{display:block;width:28px;height:28px}
+.bm .bm-stamp-grid .bm-stamp-slot strong{
+    flex:0 1 auto;
+    font-size:13px;line-height:1.22;
+    font-weight:500;
+    color:inherit;
+    max-width:100%;
+    overflow-wrap:normal;
+}
+.bm .bm-stamp-badge{
+    position:absolute;top:8px;right:9px;
+    display:flex;align-items:center;justify-content:center;
+    width:20px;height:20px;color:#9c9386;
+}
+.bm .bm-stamp-badge-icon{display:block;width:12px;height:12px}
+.bm .bm-stamp-check{display:none}
+.bm .bm-stamp-grid .bm-stamp-slot.is-earned{
+    color:#faf4e9;
+    border:1px solid #d7b476;
+    background:#11100e;
+}
+.bm .bm-stamp-slot.is-earned .bm-stamp-ring{
+    border-color:#e1bb76;
+    color:#e9c283;
+    background:#e6ba6916;
+}
+.bm .bm-stamp-slot.is-earned .bm-stamp-badge{
+    border-radius:50%;background:#e9c98b;color:#251a0e;
+}
+.bm .bm-stamp-slot.is-earned .bm-stamp-lock{display:none}
+.bm .bm-stamp-slot.is-earned .bm-stamp-check{display:flex}
+.bm .bm-passport-footer{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:12px;
+}
+.bm .bm-passport-summary{
+    margin:0;color:#e6c48a;font-weight:600;
+    font-size:14px;line-height:1.3;
+}
+.bm #bm-passport-to-quiz{
+    background:#ebc882;color:#1c160f;border-color:#ebc882;
+    font-size:14px;min-height:48px;padding:12px 24px;
+}
+@media(max-width:600px){
+    .bm .bm-passport-shell{padding:clamp(16px,5vw,26px)}
+    .bm .bm-passport-shell h2{font-size:clamp(22px,6vw,28px)}
+    .bm .bm-passport-shell .bm-quiz-note{font-size:13px}
+    .bm .bm-stamp-grid{gap:8px;margin:18px 0}
+    .bm .bm-stamp-grid .bm-stamp-slot,
+    .bm .bm-stamp-grid .bm-stamp-slot:nth-child(4),
+    .bm .bm-stamp-grid .bm-stamp-slot:nth-child(5){min-height:125px}
+    .bm .bm-stamp-ring{width:50px;height:50px;flex-basis:50px}
+    .bm .bm-stamp-icon{width:24px;height:24px}
+    .bm .bm-stamp-grid .bm-stamp-slot strong{font-size:11px}
+    .bm .bm-passport-footer{gap:12px}
+}
+@media(max-width:350px){
+    .bm .bm-stamp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bm .bm-stamp-grid .bm-stamp-slot,
+    .bm .bm-stamp-grid .bm-stamp-slot:nth-child(4),
+    .bm .bm-stamp-grid .bm-stamp-slot:nth-child(5){grid-column:auto}
+    .bm .bm-stamp-grid .bm-stamp-slot:nth-child(5){grid-column:1 / -1}
+    .bm .bm-passport-dialog{overflow-y:auto}
+}
