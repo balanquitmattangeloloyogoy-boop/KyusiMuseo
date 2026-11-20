@@ -828,25 +828,4 @@ body.ts-page{max-width:100%;overflow-x:clip}
  .ts .ts-chapter-copy{font-size:14px;line-height:1.65}
 }
 
-
-/* Second-floor carousel: let the final exhibits reach the leading edge.
-   Without this tail room, a four-card viewport stops with 21/24 at its left,
-   and scroll syncing incorrectly snaps the counter back to 21. */
-.ts #ts-second-cards::after{
- content:"";
- display:block;
- flex:0 0 max(0px,calc(100% - 360px));
- min-width:0;
- pointer-events:none;
- scroll-snap-align:none;
-}
-@media(max-width:920px){
- .ts #ts-second-cards::after{
-  flex-basis:max(0px,calc(100% - min(78vw,360px)));
- }
-}
-@media(max-width:600px){
- .ts #ts-second-cards::after{
-  flex-basis:max(0px,calc(100% - min(83vw,360px)));
- }
-}
+/* End of the carousel has no artificial spacer: the last exhibit stays on the right. */
