@@ -1085,3 +1085,43 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
   -ms-overflow-style: none;
 }
 .bm #bm-modal .bm-modal-body::-webkit-scrollbar {display:none;width:0;height:0}
+
+/* Quezon Memorial Shrine: show the complete Figma cutout and its base.
+   Do not upscale/crop the model to fill the full right-hand column. */
+@media (min-width: 761px) {
+  .bm .bm-city-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
+  .bm .bm-city-visual .bm-city-model {
+    position: relative;
+    inset: auto;
+    flex: none;
+    display: block;
+    width: auto;
+    height: min(78%, 720px);
+    max-width: 86%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 12px 32px rgba(0,0,0,.28));
+  }
+}
+@media (max-width: 760px) {
+  .bm .bm-city-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .bm .bm-city-visual .bm-city-model {
+    width: auto;
+    height: 90%;
+    max-width: 83%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+}
