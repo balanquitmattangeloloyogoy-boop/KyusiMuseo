@@ -1501,3 +1501,9 @@ body.museum-footer-visible .ts .ts-floating-actions{
  }
  .site-footer--feature-museum .footer-contact{padding:0;min-height:0}
 }
+
+
+/* Figma typography for the two feature museum footers. */
+.site-footer--feature-museum .footer-story h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+.site-footer--feature-museum .footer-story p,
+.site-footer--feature-museum .footer-contact p{font-family:"Inter",Arial,Helvetica,sans-serif}
