@@ -1443,7 +1443,7 @@ body.museum-footer-visible .ts .ts-floating-actions{
    The 1280px Figma canvas uses a 1120px-wide, 289px-high footer. */
 .site-footer--feature-museum{background:#141210;border-color:#2a251e}
 .site-footer--feature-museum .footer-main{
- width:min(1120px,calc(100% - 80px));max-width:1120px;min-height:289px;
+ width:min(1660px,calc(100% - 12.5%));max-width:1660px;min-height:289px;
  margin-inline:auto;padding:64px 0;
  grid-template-columns:minmax(0,393fr) minmax(0,320fr) minmax(0,400fr);
  align-items:center;gap:0;
