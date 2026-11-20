@@ -3,7 +3,7 @@
     ViewBag.Title = "Tandang Sora Women's Museum";
     var images = Url.Content("~/Content/images/tandang-sora/");
 }
-<div id="ts-museum" class="ts" data-images="@images">
+<div id="ts-museum" class="ts ts-landing" data-images="@images" data-ground-url="@Url.Action("TandangSoraGroundFloor", "Museums")" data-second-url="@Url.Action("TandangSoraSecondFloor", "Museums")">
     <div id="ts-main">
         <section id="ts-home" class="ts-hero">
             <img class="ts-hero-photo" src="@Url.Content("~/Content/images/tandang-sora/hero.png")" alt="Tandang Sora Women's Museum building" />
@@ -55,7 +55,7 @@
         <section class="ts-floor" id="ts-ground">
             <div class="ts-inner">
                 <header class="ts-floor-head">
-                    <div><p class="ts-kicker">01</p><h2>GROUND FLOOR</h2></div>
+                    <div><p class="ts-kicker">01</p><h2><a class="ts-floor-enter" href="@Url.Action("TandangSoraGroundFloor", "Museums")" aria-label="Open GROUND FLOOR exhibits">GROUND FLOOR <span aria-hidden="true">&#8599;</span></a></h2></div>
                     <div class="ts-floor-controls"><span id="ts-ground-count" aria-live="polite">01 / 04</span><button type="button" data-floor-nav="ground" data-dir="-1" aria-label="Previous Ground Floor exhibit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m15 18-6-6 6-6"/></svg></button><button type="button" data-floor-nav="ground" data-dir="1" aria-label="Next Ground Floor exhibit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m9 18 6-6-6-6"/></svg></button></div>
                 </header>
                 <div class="ts-card-scroll" id="ts-ground-cards" tabindex="0" aria-label="Ground Floor exhibits"></div>
@@ -64,34 +64,13 @@
         <section class="ts-floor ts-second-floor" id="ts-second">
             <div class="ts-inner">
                 <header class="ts-floor-head">
-                    <div><p class="ts-kicker">02</p><h2>SECOND FLOOR</h2></div>
+                    <div><p class="ts-kicker">02</p><h2><a class="ts-floor-enter" href="@Url.Action("TandangSoraSecondFloor", "Museums")" aria-label="Open SECOND FLOOR exhibits">SECOND FLOOR <span aria-hidden="true">&#8599;</span></a></h2></div>
                     <div class="ts-floor-controls"><span id="ts-second-count" aria-live="polite">01 / 24</span><button type="button" data-floor-nav="second" data-dir="-1" aria-label="Previous Second Floor exhibit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m15 18-6-6 6-6"/></svg></button><button type="button" data-floor-nav="second" data-dir="1" aria-label="Next Second Floor exhibit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m9 18 6-6-6-6"/></svg></button></div>
                 </header>
                 <div class="ts-card-scroll" id="ts-second-cards" tabindex="0" aria-label="Second Floor exhibits"></div>
             </div>
         </section>
     </div>
-
-    <section id="ts-detail" class="ts-detail" hidden aria-label="Exhibit details">
-        <div class="ts-detail-hero">
-            <img id="ts-detail-photo" alt="" />
-            <div id="ts-detail-art" class="ts-detail-art" hidden aria-hidden="true"></div>
-            <div class="ts-detail-shade"></div>
-            <div class="ts-inner ts-detail-title">
-                <p class="ts-kicker" id="ts-detail-floor"></p>
-                <h1 id="ts-detail-heading"></h1>
-            </div>
-        </div>
-        <nav class="ts-detail-index" id="ts-detail-index" aria-label="Exhibits on this floor"></nav>
-        <div class="ts-inner ts-detail-body">
-            <div id="ts-detail-content" class="ts-article" aria-live="polite"></div>
-            <div class="ts-detail-actions">
-                <button type="button" id="ts-detail-back" class="ts-outline-link">&#8592; Back to Floor</button>
-                <button type="button" id="ts-detail-next" class="ts-outline-link">Next exhibit &#8594;</button>
-            </div>
-        </div>
-    </section>
-
     <div class="ts-floating-actions" id="ts-actions">
         <button type="button" id="ts-passport-open" class="ts-float-button" aria-label="Open E-QC Passport"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg> <strong>E-QC Passport</strong><span class="ts-meter"><i id="ts-meter-fill"></i></span><span id="ts-stamp-count">0/5</span></button>
         <button type="button" id="ts-quiz-open" class="ts-float-button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16z"/></svg> <strong>Take Quiz</strong></button>
@@ -118,9 +97,9 @@
         </div>
     </dialog>
 </div>
-<link rel="stylesheet" href="@Url.Content("~/Content/TandangSoraWomensMuseum.css")?v=ts-20261120-groundfloor-footer4" />
+<link rel="stylesheet" href="@Url.Content("~/Content/TandangSoraLanding.css")?v=ts-split-20261120-v1" />
 @section scripts {
-    <script charset="utf-8" src="@Url.Content("~/Scripts/tandang-sora-data.js")?v=ts-20261120-groundfloor-footer4"></script>
-    <script charset="utf-8" src="@Url.Content("~/Scripts/tandang-sora-chapters.js")?v=ts-20261120-groundfloor-footer4"></script>
-    <script charset="utf-8" src="@Url.Content("~/Scripts/tandang-sora-museum.js")?v=ts-20261120-groundfloor-footer4"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora-data.js")?v=ts-split-20261120-v1"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora-landing.js")?v=ts-split-20261120-v1"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora-passport.js")?v=ts-split-20261120-v1"></script>
 }

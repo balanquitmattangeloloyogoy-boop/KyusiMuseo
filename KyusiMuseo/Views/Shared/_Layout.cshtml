@@ -15,7 +15,7 @@
 </head>
 @{
     var currentAction = Convert.ToString(ViewContext.RouteData.Values["action"]);
-    var featureMuseumFooter = currentAction == "BahayModernismo" || currentAction == "TandangSoraWomensMuseum";
+    var featureMuseumFooter = currentAction == "BahayModernismo" || currentAction == "TandangSoraWomensMuseum" || currentAction == "TandangSoraGroundFloor" || currentAction == "TandangSoraSecondFloor";
 }
 <body class="@(featureMuseumFooter ? "km-feature-museum-page" : "")">
     <header class="site-header">
