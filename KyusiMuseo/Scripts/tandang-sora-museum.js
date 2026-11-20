@@ -127,70 +127,58 @@ function timeline(main){
  });
  if(eras.length)select(0);
 }
-// The Figma file's imported content contains chapter 01 of 12. Keep that
-// copy exact. The other 11 designs have not been imported as text/images;
-// show numbered slots rather than fabricating titles or artwork.
+// Figma chapter 01-12: numbered pills, centered editorial text and a real photo panel.
 function renderChapterShowcase(parent,rows){
- const chapter=rows.find(x=>x.name==="Chapter Title");
- if(!chapter)return;
- const description=rows.find(x=>x.name==="Chapter Paragraph");
+ const chapters=window.TANDANG_SORA_CHAPTERS||[];
+ if(!chapters.length)return;
  const section=E("section","ts-chapter-showcase");
  section.id="ts-chapter-showcase";
- section.setAttribute("aria-label","Alma Karlin's world journey chapter showcase");
- const top=E("div","ts-chapter-head");
- const heading=E("div","ts-chapter-heading");
+ section.setAttribute("aria-label","Alma Karlin's world journey chapters");
+ const top=E("div","ts-chapter-head"),heading=E("div","ts-chapter-heading");
  heading.append(
-  E("p","ts-kicker",rows.find(x=>x.name==="Eyebrow")?.t||"ALMA KARLIN'S WORLD JOURNEY"),
-  E("h2","",rows.find(x=>x.name==="Heading")?.t||"Chapters of Her Odyssey")
+  E("p","ts-kicker","ALMA KARLIN'S WORLD JOURNEY"),
+  E("h2","","Chapters of Her Odyssey")
  );
- const ctrls=E("div","ts-chapter-controls");
- const count=E("span","ts-chapter-count","01 / 12");
- const previous=E("button","ts-chapter-arrow","\u2190"),next=E("button","ts-chapter-arrow","\u2192");
- previous.type="button";next.type="button";
+ const ctrls=E("div","ts-chapter-controls"),count=E("span","ts-chapter-count","");
+ count.setAttribute("aria-live","polite");
+ const previous=E("button","ts-chapter-arrow","‹"),next=E("button","ts-chapter-arrow","›");
+ previous.type=next.type="button";
  previous.setAttribute("aria-label","Previous chapter");
  next.setAttribute("aria-label","Next chapter");
  ctrls.append(count,previous,next);top.append(heading,ctrls);
- const spotlight=E("article","ts-chapter-spotlight");
- const index=E("p","ts-chapter-index","CHAPTER 01 / 12");
- const title=E("h3","ts-chapter-title",chapter.t);
- const content=E("p","ts-chapter-copy",description?.t||"");
- spotlight.append(index,title,content);
- const rail=E("div","ts-chapter-rail");
- rail.setAttribute("aria-label","Chapter thumbnails");
- rail.setAttribute("role","group");
- const cards=[];
+ const pills=E("nav","ts-chapter-pills");pills.setAttribute("aria-label","Choose a chapter");
+ const buttons=[];
+ const plate=E("div","ts-chapter-plate");
+ const editorial=E("article","ts-chapter-editorial"),index=E("p","ts-chapter-index");
+ const title=E("h3","ts-chapter-title"),rule=E("span","ts-chapter-divider"),content=E("p","ts-chapter-copy");
+ rule.setAttribute("aria-hidden","true");editorial.append(index,title,rule,content);
+ const matte=E("div","ts-chapter-matte"),photo=E("img","ts-chapter-photo");
+ photo.loading="lazy";photo.decoding="async";
+ matte.append(photo);plate.append(editorial,matte);
  let current=0;
- for(let n=0;n<12;n++){
-  const button=E("button","ts-chapter-thumb");
-  button.type="button";
-  button.append(E("span","ts-chapter-thumb-index",String(n+1).padStart(2,"0")+" / 12"),
-                E("span","ts-chapter-thumb-title",n===0?chapter.t:"Chapter "+String(n+1).padStart(2,"0")));
-  button.setAttribute("aria-label","Show chapter "+(n+1)+" of 12");
-  button.addEventListener("click",()=>select(n));
-  rail.append(button);cards.push(button);
- }
  function select(n){
-  current=Math.max(0,Math.min(11,n));
-  count.textContent=String(current+1).padStart(2,"0")+" / 12";
-  index.textContent="CHAPTER "+String(current+1).padStart(2,"0")+" / 12";
-  title.textContent=current===0?chapter.t:"Chapter "+String(current+1).padStart(2,"0");
-  content.textContent=current===0?(description?.t||""):
-    "This chapter's original Figma text and image have not been included in the imported exhibit files.";
-  spotlight.classList.toggle("ts-chapter-unavailable",current!==0);
-  previous.disabled=current===0;next.disabled=current===11;
-  cards.forEach((button,i)=>{
-   button.classList.toggle("is-active",i===current);
-   button.setAttribute("aria-pressed",String(i===current));
-  });
-  // Keep the selected thumbnail visible without moving the whole page.
-  const button=cards[current];
-  if(button&&rail.scrollTo){
-   rail.scrollTo({left:Math.max(0,button.offsetLeft-cards[0].offsetLeft-rail.clientWidth/3),behavior:"smooth"});
+  current=Math.max(0,Math.min(chapters.length-1,n));
+  const chapter=chapters[current];
+  count.textContent=String(current+1).padStart(2,"0")+" / "+chapters.length;
+  index.textContent=count.textContent;
+  title.textContent=chapter.title;
+  content.textContent=chapter.text;
+  photo.src=images+chapter.image;photo.alt="Alma Karlin's world journey: "+chapter.title;
+  previous.disabled=current===0;next.disabled=current===chapters.length-1;
+  buttons.forEach((b,i)=>{b.classList.toggle("is-active",i===current);b.setAttribute("aria-pressed",String(i===current));});
+  const selected=buttons[current];
+  if(selected&&pills.scrollWidth>pills.clientWidth){
+   pills.scrollTo({left:Math.max(0,selected.offsetLeft-pills.offsetLeft-pills.clientWidth/2+selected.offsetWidth/2),behavior:"smooth"});
   }
  }
+ chapters.forEach((chapter,i)=>{
+  const b=E("button","ts-chapter-pill",String(i+1).padStart(2,"0"));
+  b.type="button";b.setAttribute("aria-label","Chapter "+(i+1)+": "+chapter.title);
+  b.addEventListener("click",()=>select(i));pills.append(b);buttons.push(b);
+ });
  previous.addEventListener("click",()=>select(current-1));
  next.addEventListener("click",()=>select(current+1));
- section.append(top,spotlight,rail);parent.append(section);select(0);
+ section.append(top,pills,plate);parent.append(section);select(0);
 }
 function renderContent(item){
  const body=$("#ts-detail-content");body.replaceChildren();
