@@ -68,18 +68,32 @@
         @RenderBody()
     </main>
 
-    <footer class="site-footer">
+    @{
+        var currentAction = Convert.ToString(ViewContext.RouteData.Values["action"]);
+        var featureMuseumFooter = currentAction == "BahayModernismo" || currentAction == "TandangSoraWomensMuseum";
+    }
+    <footer class="site-footer @(featureMuseumFooter ? "site-footer--feature-museum" : "")">
         <div class="footer-main">
             <div class="footer-description">
-                <p>Discover the history, art, and cultural heritage of Quezon City through its museums and landmarks.</p>
+                @if (featureMuseumFooter)
+                {
+                    <div class="footer-story">
+                        <h2>&#8220;Discover Kyusi. Remember Kyusi&#8221;</h2>
+                        <p>Kyusi Museo, a digital museum celebrating the history, culture, and heritage of Quezon City, open to everyone, anytime, anywhere.</p>
+                    </div>
+                }
+                else
+                {
+                    <p>Discover the history, art, and cultural heritage of Quezon City through its museums and landmarks.</p>
+                }
             </div>
             <div class="footer-brand">
-                <img class="footer-emblem" src="@Url.Content("~/Content/images/kyusi-footer-wordmark.png")" alt="Kyusi Museo circular emblem" />
-                <img class="footer-wordmark" src="@Url.Content("~/Content/images/kyusi-footer-emblem.png")" alt="Kyusi Museo wordmark" />
+                <img class="footer-emblem" src="@Url.Content("~/Content/images/kyusi-footer-emblem.png")" alt="Kyusi Museo circular emblem" />
+                <img class="footer-wordmark" src="@Url.Content("~/Content/images/kyusi-footer-wordmark.png")" alt="Kyusi Museo wordmark" />
             </div>
             <div class="footer-contact">
-                <p><span class="footer-contact-icon" aria-hidden="true">&#9742;</span><span>+63 987 264 54863</span></p>
-                <p><span class="footer-contact-icon" aria-hidden="true">&#9993;</span><span>kyusiMuseo@gmail.com</span></p>
+                <p><span class="footer-contact-icon" aria-hidden="true">&#9742;</span><a href="tel:+6398726454863" aria-label="Call Kyusi Museo at +63 987 264 54863">+63 987 264 54863</a></p>
+                <p><span class="footer-contact-icon" aria-hidden="true">&#9993;</span><a href="mailto:kyusiMuseo@gmail.com" aria-label="Email Kyusi Museo">kyusiMuseo@gmail.com</a></p>
                 <p><span class="footer-contact-icon" aria-hidden="true">&#9678;</span><span>Located in Quezon City, Philippines</span></p>
             </div>
         </div>
