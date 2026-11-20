@@ -126,9 +126,7 @@
     }
     function advanceAutoSlide(){
         if(!autoPlaying||!stageVisible||document.hidden||document.querySelector("dialog[open]")){stopAutoSlideshow();return;}
-        const current=slides.findIndex(x=>x.g===groupIndex&&x.topic===topicIndex);
-        const next=slides[(current+1)%slides.length];
-        selectExhibit(next.g,next.topic,next.g!==groupIndex,false,true);
+        stepSlide(1,true);
         autoStepTimer=window.setTimeout(advanceAutoSlide,autoInterval);
     }
     function markExhibitActivity(){
@@ -153,42 +151,60 @@
             b.setAttribute("aria-pressed",String(selected));
         });
     }
-    function centerThumbnailForward(index){
-        if(thumbSnap!==null)clearTimeout(thumbSnap);
+
+    // Recenter to the nearest copy: next moves left; previous moves right.
+    // Three equal copies let 12 -> 01 and 01 -> 12 wrap without a long jump.
+    function centerThumbnailNear(index,direction=0){
+        if(thumbSnap!==null){clearTimeout(thumbSnap);thumbSnap=null;}
         if(thumbAnimationFrame!==null){cancelAnimationFrame(thumbAnimationFrame);thumbAnimationFrame=null;}
-        const choices=Array.from(thumbs.children).filter(b=>Number(b.dataset.index)===index);
-        const choose=()=>choices.map(b=>({b,left:thumbnailCenter(b)})).filter(x=>x.left>thumbs.scrollLeft+2).sort((a,b)=>a.left-b.left)[0];
-        let target=choose();
-        if(!target){thumbs.scrollLeft-=cycleLength();target=choose();}
+        const matching=()=>Array.from(thumbs.children).filter(b=>Number(b.dataset.index)===index)
+            .map(b=>({b,position:thumbnailCenter(b)}));
+        function nearest(){
+            const available=matching().filter(x=>direction>0?x.position>thumbs.scrollLeft+2:direction<0?x.position<thumbs.scrollLeft-2:true);
+            available.sort((a,b)=>Math.abs(a.position-thumbs.scrollLeft)-Math.abs(b.position-thumbs.scrollLeft));
+            return available[0];
+        }
+        let target=nearest();
+        if(!target){
+            thumbs.scrollLeft=thumbnailCenter(thumbs.children[totalExhibits+previousExhibit]);
+            target=nearest();
+        }
         if(!target){syncActiveThumbnail();return;}
-        const start=thumbs.scrollLeft,end=target.left,duration=reduced?0:580;
-        if(duration===0){thumbs.scrollLeft=end;syncActiveThumbnail();return;}
+        const start=thumbs.scrollLeft,end=target.position,duration=reduced?0:390;
+        function finish(){
+            thumbAnimationFrame=null;
+            // The same visual cycle is positioned centrally without reverse animation.
+            thumbs.scrollLeft=thumbnailCenter(thumbs.children[totalExhibits+index]);
+            syncActiveThumbnail();
+        }
+        if(duration===0){thumbs.scrollLeft=end;finish();return;}
         let begin=null;
         function tick(now){
             if(begin===null)begin=now;
             const t=Math.min(1,(now-begin)/duration);
-            const eased=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+            const eased=1-Math.pow(1-t,3);
             thumbs.scrollLeft=start+(end-start)*eased;
             syncActiveThumbnail();
-            if(t<1){thumbAnimationFrame=requestAnimationFrame(tick);return;}
-            thumbAnimationFrame=null;
-            // The identical loop copy can be reset invisibly; no backwards movement on-screen.
-            const third=thumbnailCenter(thumbs.children[totalExhibits*2]);
-            if(thumbs.scrollLeft>=third-2)thumbs.scrollLeft-=cycleLength();
-            syncActiveThumbnail();
+            if(t<1)thumbAnimationFrame=requestAnimationFrame(tick);
+            else finish();
         }
         thumbAnimationFrame=requestAnimationFrame(tick);
     }
     requestAnimationFrame(()=>{thumbs.scrollLeft=thumbnailCenter(thumbs.children[totalExhibits]);syncActiveThumbnail();});
-    function updateSelected(scroll){
+    function updateSelected(scroll,direction=0){
         // A clicked thumbnail may keep keyboard focus even after the selection moves.
         // Remove that old focus so a previous exhibit doesn't retain a second gold frame.
         const focused=document.activeElement;
         if(focused&&thumbs.contains(focused)&&Number(focused.dataset.index)!==groupIndex)focused.blur();
         syncActiveThumbnail();
-        if(scroll&&groupIndex!==previousExhibit)centerThumbnailForward(groupIndex);
+        if(scroll&&groupIndex!==previousExhibit)centerThumbnailNear(groupIndex,direction);
         previousExhibit=groupIndex;
         const nav=q("#bm-subnav"),group=data.groups[groupIndex],figures=[group].concat(group.more);
+        const previousStrip=nav.querySelector(".bm-figure-strip");
+        if(previousStrip&&previousStrip.contains(document.activeElement)){
+            const focusAt=Array.from(previousStrip.children).indexOf(document.activeElement);
+            if(renderedFigureGroup!==groupIndex||focusAt!==topicIndex)document.activeElement.blur();
+        }
         if(renderedFigureGroup!==groupIndex){
             stopFigureHover();nav.replaceChildren();renderedFigureGroup=groupIndex;
             if(figures.length>1){
@@ -207,6 +223,11 @@
             nav.querySelector(".bm-figure-counter").textContent="FIGURES \u2022 "+String(topicIndex+1).padStart(2,"0")+" / "+String(figures.length).padStart(2,"0");
             const strip=nav.querySelector(".bm-figure-strip");
             Array.from(strip.children).forEach((b,i)=>{b.classList.toggle("is-active",i===topicIndex);b.setAttribute("aria-pressed",String(i===topicIndex));});
+            const chosen=strip.children[topicIndex];
+            if(chosen&&strip.scrollWidth>strip.clientWidth){
+                const offset=chosen.getBoundingClientRect().left-strip.getBoundingClientRect().left;
+                strip.scrollTo({left:Math.max(0,strip.scrollLeft+offset-(strip.clientWidth-chosen.clientWidth)/2),behavior:reduced?"auto":"smooth"});
+            }
         }
     }
     function appendFacts(container,rows){container.replaceChildren();rows.forEach(([label,value])=>{container.append(E("dt","",label),E("dd","",value));});container.hidden=!rows.length;}
@@ -222,14 +243,19 @@
         schedulePhotoView();
     }
     let exhibitAnimating=false,pendingExhibit=null;
-    function selectExhibit(index,sub,scroll,instant,automatic=false){
+    function selectExhibit(index,sub,scroll,instant,automatic=false,direction=0){
         if(!automatic){restorePhotoControls();scheduleAutoIdle();}
         groupIndex=(index+data.groups.length)%data.groups.length;
         topicIndex=Math.min(Math.max(sub||0,0),data.groups[groupIndex].more.length);
-        updateSelected(scroll);
+        updateSelected(scroll,direction);
         const request={item:getTopic(),group:groupIndex,instant:reduced||instant===true,automatic};
         if(exhibitAnimating){pendingExhibit=request;return;}
         renderExhibit(request);
+    }
+    function stepSlide(direction,automatic=false){
+        const at=slides.findIndex(x=>x.g===groupIndex&&x.topic===topicIndex);
+        const next=slides[(at+direction+slides.length)%slides.length];
+        selectExhibit(next.g,next.topic,next.g!==groupIndex,false,automatic,direction);
     }
     function renderExhibit(request){
         const {item,group,instant,automatic}=request;
@@ -264,7 +290,7 @@
         probe.onerror=()=>{complete();};
         probe.src=asset(item.img);
     }
-    all("[data-exhibit-dir]").forEach(b=>b.addEventListener("click",()=>selectExhibit(groupIndex+Number(b.dataset.exhibitDir),0,true)));
+    all("[data-exhibit-dir]").forEach(b=>b.addEventListener("click",()=>stepSlide(Number(b.dataset.exhibitDir))));
     function scrollSection(target,content){
         const el=q(target);if(!el)return;
         const contentEl=content?el.querySelector(content):el;
@@ -280,7 +306,7 @@
         scrollSection(window.matchMedia("(min-width: 761px) and (min-height: 480px)").matches?"#bm-exhibits":"#bm-exhibit-stage");
     }));
 
-    thumbs.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();if(thumbs.contains(document.activeElement))document.activeElement.blur();selectExhibit(groupIndex+(e.key==="ArrowRight"?1:-1),0,true);}});
+    thumbs.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();if(thumbs.contains(document.activeElement))document.activeElement.blur();stepSlide(e.key==="ArrowRight"?1:-1);}});
     document.addEventListener("keydown",e=>{
         if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||document.querySelector("dialog[open]")||e.target.closest("input,textarea,select,[contenteditable=true]"))return;
         const direction=e.key==="ArrowLeft"||e.key==="<"?-1:e.key==="ArrowRight"||e.key===">"?1:0;
@@ -289,11 +315,18 @@
         const visible=Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top);
         if(visible<Math.min(innerHeight,rect.height)*.45||e.target.closest("#bm-era"))return;
         if(e.target.closest("a,button")&&!stage.contains(e.target))return;
-        e.preventDefault();selectExhibit(groupIndex+direction,0,true);
+        e.preventDefault();stepSlide(direction);
     });
     let touch=null;
     stage.addEventListener("touchstart",e=>{if(e.target.closest("button,.bm-thumbnails"))return;touch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY];},{passive:true});
-    stage.addEventListener("touchend",e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];touch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)selectExhibit(groupIndex+(dx<0?1:-1),0,true);},{passive:true});
+    stage.addEventListener("touchend",e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];touch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)stepSlide(dx<0?1:-1);},{passive:true});
+    // Clicking the unobstructed photo area follows the same figure-by-figure order.
+    // Clicking figure buttons, text, and the eye does not trigger this action.
+    stage.addEventListener("click",e=>{
+        if(e.target!==stage||stage.classList.contains("is-photo-only")||e.pointerType&&e.pointerType!=="mouse")return;
+        const bounds=stage.getBoundingClientRect();
+        stepSlide(e.clientX<bounds.left+bounds.width/2?-1:1);
+    });
     selectExhibit(0,0,false,true);
     if(!("IntersectionObserver" in window))scheduleAutoIdle();
     const [cityLead,cityRest]=twoParts(data.cityIntro);
