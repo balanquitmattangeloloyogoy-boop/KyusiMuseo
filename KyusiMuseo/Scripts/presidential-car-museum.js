@@ -1,6 +1,25 @@
 
 (function(){
 
+    // Reveal the overview once it enters the viewport; no repeat flicker.
+    (function () {
+        var overview = document.getElementById('pc-overview');
+        if (!overview) return;
+        if (!('IntersectionObserver' in window) ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            overview.classList.add('pc-overview-visible');
+            return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            if (entries.some(function (entry) { return entry.isIntersecting; })) {
+                overview.classList.add('pc-overview-visible');
+                observer.disconnect();
+            }
+        }, { threshold: 0.12 });
+        observer.observe(overview);
+    })();
+
+
     // Align navigation with the start of each full-screen section.
     function pcAlignAnchor(hash, smooth) {
       if (!hash || hash.charAt(0) !== '#') return;
