@@ -698,3 +698,70 @@ body.ts-page{max-width:100%;overflow-x:clip}
 .ts #ts-second-cards .ts-exhibit-art .ts-art-number,
 .ts #ts-second-cards .ts-exhibit-art .ts-art-label{display:none}
 .ts #ts-second-cards .ts-exhibit-card .ts-card-arrow{border-color:#e6c587}
+
+
+/* Figma-matched exhibit body: content hierarchy, artwork, and dated vertical timeline. */
+.ts .ts-detail{min-height:0}
+.ts .ts-detail-body{padding-top:clamp(30px,4vw,56px);padding-bottom:clamp(48px,5vw,80px)}
+.ts .ts-editorial-grid{align-items:start;column-gap:clamp(30px,5vw,72px)}
+.ts .ts-editorial-grid:not(.ts-editorial-solo){grid-template-columns:minmax(0,1.65fr) minmax(290px,.65fr)}
+.ts .ts-editorial-main,.ts .ts-editorial-solo .ts-editorial-main{max-width:none;width:100%;min-width:0}
+.ts .ts-article-heading{margin:0 0 26px;color:#f3e5c8;font:700 clamp(28px,3vw,36px)/1.3 Georgia,"Times New Roman",serif}
+.ts .ts-editorial-main .ts-article-paragraph{color:#e2dad1;font:700 16px/1.68 Arial,Helvetica,sans-serif;margin:0 0 22px;max-width:100%;overflow-wrap:break-word}
+.ts .ts-detail-pills{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.ts .ts-detail-pills span{border:1px solid #806d4b;border-radius:20px;color:#e6c587;font:700 11px/1.2 Arial,sans-serif;padding:9px 16px;letter-spacing:.09em}
+.ts .ts-editorial-facts{border-left:0;max-width:none;padding:0;margin-top:0}
+.ts .ts-editorial-facts .ts-fact-row{border-top:1px solid #4b3b26;padding:18px 0 22px}
+.ts .ts-editorial-facts .ts-fact-row h4{font:700 12px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.025em;color:#e6c587;margin:0 0 9px}
+.ts .ts-editorial-facts .ts-fact-row p{font:700 15px/1.65 Arial,Helvetica,sans-serif;color:#f3e5c8;margin:0}
+.ts .ts-detail-actions{margin-top:32px}
+.ts .ts-detail-index{position:sticky;top:0;z-index:12;display:flex;align-items:stretch;gap:10px;height:72px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;border-bottom:1px solid #2a251e;background:#141210;padding-top:0;padding-bottom:0;scroll-padding-left:0;overscroll-behavior-x:contain}
+.ts .ts-detail-index button{flex:0 0 auto;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#e2dad1;font:600 12px/1.25 Arial,Helvetica,sans-serif;letter-spacing:.07em;padding:0 12px}
+.ts .ts-detail-index button.is-active{border:0;border-bottom:2px solid #e6c587;border-radius:0;background:transparent;color:#e6c587}
+.ts .ts-era-tabs{display:flex;gap:10px;flex-wrap:wrap;overflow:visible;margin:16px 0 22px}
+.ts .ts-era-tabs button{white-space:normal;font:600 12px/1.35 Arial,Helvetica,sans-serif}
+.ts .ts-era-tabs button.is-active,.ts .ts-era-tabs button[aria-pressed="true"]{background:#e6c587;color:#141210}
+.ts .ts-era-body{max-width:100%;min-height:0;padding:22px 0 0}
+.ts .ts-era-title{color:#f3e5c8;font:700 clamp(27px,3vw,36px)/1.25 Georgia,serif;margin:0 0 24px}
+.ts .ts-dated-timeline{position:relative;max-width:830px;padding:0 0 0 20px;border-left:1px solid #6d5739}
+.ts .ts-dated-milestone{position:relative;padding:0 0 28px 25px}
+.ts .ts-dated-milestone:before{content:"";position:absolute;left:-25px;top:10px;border:2px solid #e6c587;background:#141210;width:9px;height:9px;border-radius:50%}
+.ts .ts-dated-year{display:block;color:#e6c587;font:700 17px/1.5 Georgia,serif;margin:0 0 8px}
+.ts .ts-dated-description{font:700 16px/1.65 Arial,Helvetica,sans-serif;color:#e2dad1;margin:0}
+.ts .ts-second-story{display:grid;gap:38px}
+.ts .ts-exhibit-lead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(230px,.75fr);gap:clamp(26px,4vw,52px);align-items:start}
+.ts .ts-second-story-text{min-width:0}
+.ts .ts-exhibit-figure{display:flex;align-items:start;justify-content:center;min-width:0;max-width:100%;margin:0}
+.ts .ts-exhibit-inline-photo{display:block;width:100%;max-height:560px;object-fit:contain;object-position:center top}
+.ts .ts-story-block{border-top:1px solid #30291f;padding-top:26px;max-width:100%}
+.ts .ts-second-story .ts-content-heading,.ts .ts-melchora-feature .ts-content-heading,.ts .ts-melchora-chapters .ts-content-heading{font:700 clamp(24px,2.6vw,32px)/1.28 Georgia,serif;color:#f3e5c8;margin:0 0 16px}
+.ts .ts-content-kicker{font:700 12px/1.5 Arial,Helvetica,sans-serif;color:#e6c587;letter-spacing:.12em;margin:0 0 16px}
+.ts .ts-exhibit-poem{margin:24px 0;padding:4px 0 4px 24px;border-left:2px solid #e6c587;color:#f3e5c8;font:700 18px/1.55 Georgia,serif}
+.ts .ts-exhibit-poem p{font:inherit;color:inherit;margin:0 0 6px}
+.ts .ts-second-story .ts-source-note{font-size:13px;color:#c6b8a0;margin:12px 0;line-height:1.5}
+.ts .ts-melchora-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,1.2fr) minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:center;margin-bottom:54px}
+.ts .ts-melchora-intro .ts-article-paragraph{font-size:15px}
+.ts .ts-melchora-chapters{border-top:1px solid #30291f;padding-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.ts .ts-melchora-chapters>.ts-content-kicker{grid-column:1/-1}
+.ts .ts-melchora-chapter{border-top:1px solid #4a3b29;padding-top:22px}
+.ts .ts-melchora-chapter:last-child{grid-column:1/-1}
+.ts .ts-chapter-label{font:700 13px/1.5 Arial,Helvetica,sans-serif;color:#e6c587;letter-spacing:.08em;margin:0 0 12px}
+.ts .ts-chapter-showcase{max-width:none;padding-top:clamp(32px,4vw,52px);margin-top:clamp(28px,4vw,48px)}
+.ts .ts-chapter-plate{min-height:0}
+.ts .ts-chapter-editorial{justify-content:flex-start;padding:40px clamp(26px,3vw,48px)}
+.ts .ts-chapter-matte{padding:clamp(20px,3vw,42px)}
+.ts .ts-chapter-photo{max-height:600px}
+@media(max-width:980px){
+ .ts .ts-melchora-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .ts .ts-melchora-feature .ts-exhibit-figure{grid-column:2;grid-row:1/span 2}
+ .ts .ts-exhibit-lead{grid-template-columns:minmax(0,1fr) minmax(200px,.7fr)}
+}
+@media(max-width:700px){
+ .ts .ts-editorial-grid:not(.ts-editorial-solo),.ts .ts-exhibit-lead,.ts .ts-melchora-feature,.ts .ts-melchora-chapters{grid-template-columns:minmax(0,1fr)}
+ .ts .ts-melchora-feature .ts-exhibit-figure{grid-row:auto;grid-column:auto}
+ .ts .ts-melchora-chapters>.ts-content-kicker,.ts .ts-melchora-chapter:last-child{grid-column:auto}
+ .ts .ts-editorial-main .ts-article-paragraph,.ts .ts-dated-description{font-size:14px}
+ .ts .ts-exhibit-inline-photo{max-height:380px}
+ .ts .ts-detail-index{height:60px}
+ .ts .ts-chapter-editorial{padding:28px 22px}
+}
