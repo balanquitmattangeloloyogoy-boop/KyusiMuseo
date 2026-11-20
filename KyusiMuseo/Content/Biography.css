@@ -1,0 +1,1197 @@
+﻿/* Biography Step 1. All page styling is scoped to this page. */
+.km-biography {
+    --km-bio-background: #0E0D0B;
+    --km-bio-gold: #E5C285;
+    --km-bio-cream: #F3E5C8;
+    --km-bio-body: #E2DAD1;
+    --km-bio-muted: #A09A93;
+    background: var(--km-bio-background);
+    color: var(--km-bio-cream);
+}
+
+    .km-biography .km-bio-stage {
+        position: relative;
+        isolation: isolate;
+        transform-origin: center center;
+    }
+
+    .km-biography .km-bio-panel {
+        position: relative;
+        min-height: 832px;
+        padding: 342px 6.25% 64px;
+        isolation: isolate;
+        overflow: hidden;
+    }
+
+        .km-biography .km-bio-panel[hidden] {
+            display: none;
+        }
+
+    .km-biography .km-bio-switcher {
+        position: absolute;
+        top: 112px;
+        left: 6.25%;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .km-biography .km-bio-choice {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--km-bio-cream);
+        font: 500 14px/20px "Inter", Arial, sans-serif;
+        text-align: left;
+        cursor: pointer;
+    }
+
+        .km-biography .km-bio-choice img {
+            display: block;
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            object-fit: cover;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            opacity: .55;
+            transition: transform 250ms ease, border-color 250ms ease, opacity 250ms ease, box-shadow 250ms ease;
+        }
+
+        .km-biography .km-bio-choice span {
+            display: none;
+        }
+
+        .km-biography .km-bio-choice.is-active span {
+            display: inline;
+        }
+
+        .km-biography .km-bio-choice.is-active img {
+            border-color: var(--km-bio-gold);
+            opacity: 1;
+            transform: scale(1.04);
+            box-shadow: 0 0 14px rgba(229, 194, 133, .12);
+        }
+
+        .km-biography .km-bio-choice:hover img {
+            opacity: 1;
+        }
+
+        .km-biography .km-bio-choice:focus-visible {
+            outline: 2px solid var(--km-bio-gold);
+            outline-offset: 6px;
+            border-radius: 4px;
+        }
+
+    .km-biography .km-bio-portrait {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        margin: 0;
+        pointer-events: none;
+    }
+
+        .km-biography .km-bio-portrait::before {
+            content: "";
+            position: absolute;
+            top: -19px;
+            right: 0;
+            width: 64.0625%;
+            height: 820px;
+            background: radial-gradient(ellipse at center, rgba(174, 127, 66, .27), rgba(106, 77, 41, .12) 43%, transparent 72%);
+        }
+
+    .km-biography .km-bio-portrait-art {
+        position: absolute;
+        top: 84px;
+        right: 0;
+        bottom: 0;
+        width: 59.84375%;
+        pointer-events: auto;
+    }
+
+        .km-biography .km-bio-portrait-art::before {
+            content: "";
+            position: absolute;
+            inset: -3%;
+            background: radial-gradient(ellipse at 58% 45%, rgba(229, 194, 133, .23), transparent 68%);
+            opacity: 0;
+            transition: opacity .4s ease;
+            pointer-events: none;
+        }
+
+    .km-biography .km-bio-cutout {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: contain;
+        object-position: right bottom;
+        transform-origin: center bottom;
+        transition: filter .4s ease, transform .4s ease;
+    }
+
+@media (hover: hover) and (pointer: fine) {
+    .km-biography .km-bio-portrait-art:hover::before {
+        opacity: 1;
+    }
+
+    .km-biography .km-bio-portrait-art:hover .km-bio-cutout {
+        filter: drop-shadow(0 0 28px rgba(229, 194, 133, .35));
+        transform: scale(1.02);
+    }
+}
+
+.km-biography .km-bio-portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(14, 13, 11, .95), rgba(14, 13, 11, .45) 34%, transparent 62%), linear-gradient(0deg, #0E0D0B, transparent 20%);
+    pointer-events: none;
+}
+
+.km-biography .km-bio-portrait figcaption {
+    position: absolute;
+    right: 6.25%;
+    bottom: 24px;
+    z-index: 1;
+    width: min(600px, 47%);
+    margin: 0;
+    color: var(--km-bio-muted);
+    font: 400 13px/20px "Inter", Arial, sans-serif;
+    text-align: right;
+}
+
+.km-biography .km-bio-details {
+    position: relative;
+    width: 480px;
+    max-width: 45%;
+}
+
+    .km-biography .km-bio-details h1 {
+        margin: 0;
+        color: var(--km-bio-cream);
+        font: 400 52px/60px "Playfair Display", Georgia, serif;
+        letter-spacing: 0;
+    }
+
+.km-biography .km-bio-subtitle {
+    margin: 8px 0 0;
+    color: var(--km-bio-body);
+    font: 400 18px/26px "Inter", Arial, sans-serif;
+}
+
+.km-biography .km-bio-dates {
+    display: grid;
+    grid-template-columns: minmax(0, 200fr) 28px minmax(0, 200fr);
+    gap: 20px;
+    margin: 28px 0;
+}
+
+.km-biography .km-bio-date-label {
+    margin: 0 0 6px;
+    color: var(--km-bio-muted);
+    font: 600 11px/16px "Inter", Arial, sans-serif;
+    letter-spacing: .1em;
+}
+
+.km-biography .km-bio-date time {
+    display: block;
+    color: var(--km-bio-cream);
+    font: 300 24px/30px "Inter", Arial, sans-serif;
+    white-space: nowrap;
+}
+
+.km-biography .km-bio-place {
+    margin: 6px 0 0;
+    color: var(--km-bio-body);
+    font: 400 13px/18px "Inter", Arial, sans-serif;
+}
+
+.km-biography .km-bio-date-line {
+    height: 1px;
+    margin-top: 37px;
+    background: rgba(229, 194, 133, .4);
+}
+
+.km-biography .km-bio-description {
+    margin: 0;
+    color: var(--km-bio-body);
+    font: 400 16px/26px "Inter", Arial, sans-serif;
+}
+
+.km-biography .km-bio-panel-sora {
+    padding-top: 368px;
+}
+
+    .km-biography .km-bio-panel-sora .km-bio-portrait-art {
+        top: 119px;
+        right: 1.796875%;
+        width: 57.03125%;
+    }
+
+/* Only the Biography link receives this state; shared navigation remains intact. */
+.site-header .main-nav > a.km-biography-nav-active {
+    color: #F3E5C8;
+    box-shadow: inset 0 -1px 0 #E5C285;
+}
+
+@media (min-width: 1600px) {
+    .km-biography .km-bio-panel {
+        min-height: 940px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .km-biography .km-bio-details {
+        max-width: 52%;
+    }
+
+        .km-biography .km-bio-details h1 {
+            font-size: 46px;
+            line-height: 54px;
+        }
+
+    .km-biography .km-bio-dates {
+        gap: 12px;
+        grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr);
+    }
+
+    .km-biography .km-bio-date time {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .km-biography .km-bio-panel,
+    .km-biography .km-bio-panel-sora {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 540px 6.25% 32px;
+    }
+
+    .km-biography .km-bio-switcher {
+        top: 108px;
+    }
+
+    .km-biography .km-bio-portrait {
+        display: contents;
+    }
+
+        .km-biography .km-bio-portrait::before {
+            width: 100%;
+            height: 550px;
+            z-index: -1;
+        }
+
+    .km-biography .km-bio-portrait-art,
+    .km-biography .km-bio-panel-sora .km-bio-portrait-art {
+        top: 100px;
+        right: 0;
+        width: 85%;
+        height: 450px;
+        bottom: auto;
+        z-index: -1;
+    }
+
+    .km-biography .km-bio-portrait::after {
+        height: 550px;
+        bottom: auto;
+        z-index: -1;
+        background: linear-gradient(0deg, #0E0D0B, transparent 32%), linear-gradient(90deg, rgba(14, 13, 11, .5), transparent 65%);
+    }
+
+    .km-biography .km-bio-portrait figcaption {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        order: 2;
+        width: 100%;
+        margin-top: 24px;
+    }
+
+    .km-biography .km-bio-details {
+        width: 100%;
+        max-width: none;
+        order: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .km-biography .km-bio-details h1 {
+        font-size: 40px;
+        line-height: 48px;
+    }
+
+    .km-biography .km-bio-dates {
+        gap: 10px;
+        grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1fr);
+    }
+
+    .km-biography .km-bio-date time {
+        font-size: 18px;
+        line-height: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-biography .km-bio-choice img,
+    .km-biography .km-bio-cutout,
+    .km-biography .km-bio-portrait-art::before {
+        transition: none;
+    }
+
+    .km-biography .km-bio-portrait-art:hover .km-bio-cutout {
+        transform: none;
+    }
+}
+
+/* Biography Step 2: overview, metadata cards, and chapter navigation. */
+.km-biography [data-bio-panel][hidden] {
+    display: none;
+}
+
+.km-biography .km-bio-overview {
+    padding: 72px 6.25% 32px;
+}
+
+.km-biography .km-bio-overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 616fr) minmax(0, 440fr);
+    gap: 64px;
+    align-items: start;
+}
+
+.km-biography .km-bio-synopsis {
+    min-width: 0;
+}
+
+    .km-biography .km-bio-synopsis h2 {
+        margin: 0 0 24px;
+        color: var(--km-bio-cream);
+        font: 700 28px/36px "Playfair Display", Georgia, serif;
+    }
+
+.km-biography .km-bio-overview-paragraph {
+    margin: 0;
+    color: var(--km-bio-body);
+    font: 400 18px/30px "Inter", Arial, sans-serif;
+}
+
+    .km-biography .km-bio-overview-paragraph + .km-bio-overview-paragraph {
+        margin-top: 24px;
+    }
+
+.km-biography .km-bio-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-bottom: 28px;
+}
+
+    .km-biography .km-bio-metadata p {
+        margin: 0;
+        color: var(--km-bio-body);
+        font: 400 15px/22px "Inter", Arial, sans-serif;
+    }
+
+        .km-biography .km-bio-metadata p + p {
+            padding-left: 16px;
+            border-left: 1px solid rgba(229, 194, 133, .2);
+        }
+
+        .km-biography .km-bio-metadata p > span,
+        .km-biography .km-bio-pill > span,
+        .km-biography .km-bio-known-as > span {
+            color: var(--km-bio-muted);
+        }
+
+.km-biography .km-bio-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: -12px 0 24px;
+}
+
+.km-biography .km-bio-pill {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid rgba(229, 194, 133, .6);
+    border-radius: 999px;
+    background: #12110F;
+    color: var(--km-bio-cream);
+    font: 400 15px/22px "Inter", Arial, sans-serif;
+}
+
+.km-biography .km-bio-known-as {
+    margin: 0 0 16px;
+    color: var(--km-bio-cream);
+    font: 500 18px/28px "Inter", Arial, sans-serif;
+}
+
+.km-biography .km-bio-featured-badge-row {
+    margin-bottom: 28px;
+}
+
+.km-biography .km-bio-featured-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid rgba(229, 194, 133, .45);
+    border-radius: 4px;
+    background: rgba(229, 194, 133, .07);
+    color: var(--km-bio-gold);
+    font: 500 14px/20px "Inter", Arial, sans-serif;
+}
+
+.km-biography .km-bio-info-card {
+    min-width: 0;
+    padding: 9px 28px;
+    border: 1px solid rgba(229, 194, 133, .6);
+    border-radius: 12px;
+    background: #12110F;
+}
+
+    .km-biography .km-bio-info-card dl {
+        margin: 0;
+    }
+
+.km-biography .km-bio-info-row {
+    display: grid;
+    grid-template-columns: minmax(0, 128fr) minmax(0, 238fr);
+    gap: 16px;
+    padding: 18px 0;
+}
+
+    .km-biography .km-bio-info-row + .km-bio-info-row {
+        border-top: 1px solid rgba(229, 194, 133, .12);
+    }
+
+    .km-biography .km-bio-info-row dt {
+        margin: 0;
+        color: var(--km-bio-muted);
+        font: 500 14px/24px "Inter", Arial, sans-serif;
+    }
+
+    .km-biography .km-bio-info-row dd {
+        min-width: 0;
+        margin: 0;
+        color: var(--km-bio-cream);
+        font: 400 16px/24px "Inter", Arial, sans-serif;
+        overflow-wrap: anywhere;
+    }
+
+    .km-biography .km-bio-info-row .km-bio-pill {
+        padding: 4px 12px;
+        font-size: 14px;
+    }
+
+.km-biography .km-bio-scroll-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 48px;
+}
+
+.km-biography .km-bio-scroll-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(229, 194, 133, .6);
+    border-radius: 50%;
+    background: #12110F;
+    color: var(--km-bio-gold);
+    font: 400 24px/1 "Inter", Arial, sans-serif;
+    text-decoration: none;
+    transition: border-color 250ms ease, box-shadow 250ms ease;
+}
+
+    .km-biography .km-bio-scroll-arrow:hover {
+        border-color: var(--km-bio-gold);
+        box-shadow: 0 0 22px rgba(229, 194, 133, .18);
+    }
+
+    .km-biography .km-bio-scroll-arrow:focus-visible {
+        outline: 2px solid var(--km-bio-gold);
+        outline-offset: 5px;
+    }
+
+.km-biography .km-bio-chapters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 40px 6.25% 28px;
+    scroll-margin-top: 24px;
+}
+
+    .km-biography .km-bio-chapters-header h2 {
+        margin: 0;
+        color: var(--km-bio-cream);
+        font: 400 40px/48px "Playfair Display", Georgia, serif;
+    }
+
+    .km-biography .km-bio-chapters-header p {
+        margin: 0;
+        color: var(--km-bio-muted);
+        font: 400 14px/20px "Inter", Arial, sans-serif;
+    }
+
+    .km-biography .km-bio-chapters-header:focus-visible {
+        outline: 1px solid var(--km-bio-gold);
+        outline-offset: -8px;
+    }
+
+@media (max-width: 1050px) {
+    .km-biography .km-bio-overview-grid {
+        gap: 32px;
+    }
+
+    .km-biography .km-bio-info-card {
+        padding: 9px 20px;
+    }
+
+    .km-biography .km-bio-info-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+}
+
+@media (max-width: 768px) {
+    .km-biography .km-bio-overview {
+        padding-top: 48px;
+    }
+
+    .km-biography .km-bio-overview-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .km-biography .km-bio-info-row {
+        grid-template-columns: minmax(0, 128fr) minmax(0, 238fr);
+        gap: 16px;
+    }
+
+    .km-biography .km-bio-overview-paragraph {
+        font-size: 16px;
+        line-height: 28px;
+    }
+
+    .km-biography .km-bio-synopsis h2 {
+        font-size: 26px;
+        line-height: 34px;
+    }
+
+    .km-biography .km-bio-metadata {
+        flex-direction: column;
+    }
+
+        .km-biography .km-bio-metadata p + p {
+            padding-left: 0;
+            border-left: 0;
+        }
+
+    .km-biography .km-bio-chapters-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .km-biography .km-bio-info-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .km-biography .km-bio-scroll-arrow:hover span {
+        animation: kmBioArrowBounce 900ms ease-in-out infinite;
+    }
+}
+
+@keyframes kmBioArrowBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-biography .km-bio-scroll-arrow {
+        transition: none;
+    }
+}
+
+/* Biography Step 3: chapter series, expansion, and references. */
+.km-biography .km-bio-chapter-list {
+    padding: 0 6.25% 72px;
+}
+
+.km-biography .km-bio-chapter-entry + .km-bio-chapter-entry {
+    margin-top: 24px;
+}
+
+.km-biography .km-bio-chapter-row {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 32px;
+    padding: 32px;
+    border: 1px solid rgba(229, 194, 133, .25);
+    border-radius: 12px;
+    background: #12110F;
+}
+
+.km-biography .km-bio-episode-art {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    min-width: 0;
+}
+
+.km-biography .km-bio-roman {
+    flex: 0 0 76px;
+    color: var(--km-bio-gold);
+    font: 400 52px/72px "Playfair Display", Georgia, serif;
+}
+
+.km-biography .km-bio-chapter-content {
+    min-width: 0;
+}
+
+.km-biography .km-bio-chapter-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+    .km-biography .km-bio-chapter-heading h3 {
+        margin: 0;
+        color: var(--km-bio-cream);
+        font: 400 28px/36px "Playfair Display", Georgia, serif;
+    }
+
+.km-biography .km-bio-period {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border: 1px solid rgba(229, 194, 133, .3);
+    border-radius: 999px;
+    color: var(--km-bio-gold);
+    font: 400 14px/20px "Inter", Arial, sans-serif;
+}
+
+.km-biography .km-bio-chapter-body {
+    position: relative;
+}
+
+.km-biography .km-bio-chapter-inner {
+    display: flow-root;
+}
+
+    .km-biography .km-bio-chapter-inner p,
+    .km-biography .km-bio-chapter-inner ul,
+    .km-biography .km-bio-chapter-inner ol {
+        margin: 0 0 16px;
+        color: var(--km-bio-body);
+        font: 400 16px/28px "Inter", Arial, sans-serif;
+    }
+
+    .km-biography .km-bio-chapter-inner li + li {
+        margin-top: 8px;
+    }
+
+    .km-biography .km-bio-chapter-inner ul,
+    .km-biography .km-bio-chapter-inner ol {
+        padding-left: 24px;
+    }
+
+    .km-biography .km-bio-chapter-inner li::marker {
+        color: var(--km-bio-gold);
+    }
+
+    .km-biography .km-bio-chapter-inner h4 {
+        margin: 28px 0 16px;
+        color: var(--km-bio-cream);
+        font: 400 24px/30px "Playfair Display", Georgia, serif;
+    }
+
+    .km-biography .km-bio-chapter-inner blockquote {
+        margin: 24px 0;
+        padding: 20px 24px;
+        border-left: 2px solid var(--km-bio-gold);
+        background: rgba(229, 194, 133, .035);
+        color: var(--km-bio-cream);
+        font: 400 24px/34px "Playfair Display", Georgia, serif;
+    }
+
+.km-biography .km-bio-historical-note {
+    margin: 24px 0 16px;
+    padding: 20px 24px;
+    border: 1px solid rgba(229, 194, 133, .25);
+    border-radius: 8px;
+    background: rgba(229, 194, 133, .04);
+}
+
+    .km-biography .km-bio-historical-note p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 26px;
+    }
+
+.km-biography .km-bio-closing-lead,
+.km-biography .km-bio-closing-start {
+    border-top: 1px solid rgba(229, 194, 133, .2);
+    padding-top: 24px;
+    margin-top: 28px;
+}
+
+.km-biography .km-bio-chapter-inner > :last-child {
+    margin-bottom: 0;
+}
+
+/* Content stays fully visible unless JavaScript successfully initializes it. */
+.km-biography .km-bio-chapter-row.is-expandable .km-bio-chapter-body {
+    overflow: hidden;
+    transition: max-height 500ms cubic-bezier(.22, 1, .36, 1);
+}
+
+    .km-biography .km-bio-chapter-row.is-expandable .km-bio-chapter-body::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 72px;
+        background: linear-gradient(0deg, #12110F, rgba(18, 17, 15, 0));
+        pointer-events: none;
+        opacity: 1;
+        transition: opacity 300ms ease;
+    }
+
+.km-biography .km-bio-chapter-row.is-expanded .km-bio-chapter-body::after {
+    opacity: 0;
+}
+
+.km-biography .km-bio-chapter-row.is-expandable .km-bio-chapter-inner > :not(:first-child) {
+    opacity: .7;
+    transition: opacity 400ms ease;
+}
+
+.km-biography .km-bio-chapter-row.is-expanded .km-bio-chapter-inner > :not(:first-child) {
+    opacity: 1;
+}
+
+.km-biography .km-bio-chapter-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 16px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--km-bio-gold);
+    font: 500 14px/22px "Inter", Arial, sans-serif;
+    cursor: pointer;
+    transition: text-shadow 250ms ease;
+}
+
+    .km-biography .km-bio-chapter-toggle[hidden] {
+        display: none;
+    }
+
+    .km-biography .km-bio-chapter-toggle:hover {
+        text-shadow: 0 0 16px rgba(229, 194, 133, .4);
+    }
+
+    .km-biography .km-bio-chapter-toggle:focus-visible {
+        outline: 2px solid var(--km-bio-gold);
+        outline-offset: 4px;
+    }
+
+.km-biography .km-bio-references {
+    padding: 24px 6.25% 88px;
+}
+
+.km-biography .km-bio-references-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 280fr) minmax(0, 776fr);
+    gap: 64px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(229, 194, 133, .2);
+}
+
+.km-biography .km-bio-references h2 {
+    margin: 0;
+    color: var(--km-bio-cream);
+    font: 400 30px/38px "Playfair Display", Georgia, serif;
+}
+
+.km-biography .km-bio-reference-item {
+    padding: 20px 0;
+}
+
+    .km-biography .km-bio-reference-item + .km-bio-reference-item {
+        border-top: 1px solid rgba(229, 194, 133, .12);
+    }
+
+    .km-biography .km-bio-reference-item p {
+        margin: 0 0 6px;
+        color: var(--km-bio-body);
+        font: 400 16px/26px "Inter", Arial, sans-serif;
+    }
+
+    .km-biography .km-bio-reference-item a {
+        color: var(--km-bio-gold);
+        font: 400 15px/24px "Inter", Arial, sans-serif;
+        text-underline-offset: 4px;
+        overflow-wrap: anywhere;
+    }
+
+@media (prefers-reduced-motion: no-preference) {
+    .km-biography .km-bio-chapter-entry > .km-bio-chapter-row {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 650ms ease, transform 750ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .km-biography .km-bio-chapter-entry.is-chapter-pending > .km-bio-chapter-row {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+
+@media (max-width: 1100px) {
+    .km-biography .km-bio-chapter-row {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 24px;
+        padding: 24px;
+    }
+
+    .km-biography .km-bio-episode-art {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .km-biography .km-bio-roman {
+        flex-basis: auto;
+    }
+
+    .km-biography .km-bio-chapter-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .km-biography .km-bio-chapter-row {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .km-biography .km-bio-episode-art {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .km-biography .km-bio-roman {
+        flex-basis: 76px;
+        font-size: 44px;
+    }
+
+    .km-biography .km-bio-chapter-heading h3 {
+        font-size: 26px;
+        line-height: 34px;
+    }
+
+    .km-biography .km-bio-chapter-list {
+        padding-bottom: 48px;
+    }
+
+    .km-biography .km-bio-references-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-top: 32px;
+    }
+
+    .km-biography .km-bio-references {
+        padding-bottom: 56px;
+    }
+}
+
+@media (max-width: 380px) {
+    .km-biography .km-bio-chapter-row {
+        padding: 18px;
+    }
+
+    .km-biography .km-bio-episode-art {
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-biography .km-bio-chapter-row,
+    .km-biography .km-bio-chapter-body,
+    .km-biography .km-bio-chapter-body::after,
+    .km-biography .km-bio-chapter-inner > *,
+    .km-biography .km-bio-chapter-toggle {
+        transition: none !important;
+    }
+}
+
+/* Figure controls sit outside the animated stage and above its artwork. */
+.km-biography {
+    position: relative;
+    isolation: isolate;
+}
+
+    .km-biography, .km-biography * {
+        box-sizing: border-box;
+    }
+
+        .km-biography .km-bio-switcher {
+            z-index: 200;
+            width: max-content;
+            max-width: 87.5%;
+            pointer-events: auto;
+            isolation: isolate;
+        }
+
+        .km-biography .km-bio-choice {
+            position: relative;
+            z-index: 1;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+            .km-biography .km-bio-choice img,
+            .km-biography .km-bio-choice span {
+                pointer-events: none;
+            }
+
+        .km-biography .km-bio-stage {
+            z-index: 0;
+            transform-origin: center center;
+        }
+
+        .km-biography [data-bio-panel][hidden] {
+            display: none !important;
+        }
+
+        .km-biography [data-bio-panel] {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        /* Only numerals and typography appear in chapter rows. */
+        .km-biography .km-bio-chapter-entry,
+        .km-biography .km-bio-chapter-row,
+        .km-biography .km-bio-chapter-content,
+        .km-biography .km-bio-chapter-heading,
+        .km-biography .km-bio-chapter-body,
+        .km-biography .km-bio-chapter-inner {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .km-biography .km-bio-episode-art {
+            display: block;
+        }
+
+        .km-biography .km-bio-chapter-heading {
+            flex-wrap: wrap;
+        }
+
+            .km-biography .km-bio-chapter-heading h3,
+            .km-biography .km-bio-chapter-inner p,
+            .km-biography .km-bio-chapter-inner h4,
+            .km-biography .km-bio-chapter-inner li,
+            .km-biography .km-bio-chapter-inner blockquote,
+            .km-biography .km-bio-historical-note {
+                max-width: 100%;
+                min-width: 0;
+                word-wrap: break-word;
+                overflow-wrap: anywhere;
+                word-break: normal;
+            }
+
+        .km-biography .km-bio-period {
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+
+        .km-biography .km-bio-roman {
+            display: block;
+        }
+
+@media (max-width: 480px) {
+    .km-biography .km-bio-chapter-row {
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .km-biography .km-bio-roman {
+        font-size: 30px;
+        line-height: 40px;
+    }
+
+    .km-biography .km-bio-chapter-heading h3 {
+        font-size: 23px;
+        line-height: 31px;
+    }
+
+    .km-biography .km-bio-chapter-inner blockquote {
+        padding: 16px 12px;
+        font-size: 21px;
+        line-height: 30px;
+    }
+
+    .km-biography .km-bio-historical-note {
+        padding: 16px 12px;
+    }
+}
+
+/* Sticky chapter deck. Sticky positioning belongs to the sibling entries,
+   so every card shares the entire list as its containing block. */
+.km-biography .km-bio-chapter-list {
+    --km-deck-card-max: max(180px, calc(100svh - 96px - var(--km-deck-last-index, 6) * 14px - 28px));
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    padding-bottom: clamp(100px, 28vh, 280px);
+}
+
+.km-biography .km-bio-chapter-entry {
+    position: sticky;
+    top: calc(96px + var(--index, 0) * 14px);
+    z-index: calc(1 + var(--index, 0));
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+    .km-biography .km-bio-chapter-entry > .km-bio-chapter-row {
+        --km-deck-scale: 1;
+        --km-deck-opacity: 1;
+        --km-reveal-opacity: 1;
+        --km-reveal-y: 0px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        max-height: var(--km-deck-card-max);
+        box-sizing: border-box;
+        border: 1px solid rgba(229, 194, 133, .22);
+        border-radius: 20px;
+        background: #12110F;
+        box-shadow: 0 -12px 32px rgba(0, 0, 0, .65);
+        transform-origin: center top;
+        transform: translateY(var(--km-reveal-y)) scale(var(--km-deck-scale));
+        opacity: calc(var(--km-deck-opacity) * var(--km-reveal-opacity));
+        transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .km-biography .km-bio-chapter-entry.is-chapter-pending > .km-bio-chapter-row {
+        --km-reveal-opacity: 0;
+        --km-reveal-y: 24px;
+    }
+
+.km-biography .km-bio-chapter-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    max-height: calc(var(--km-deck-card-max) - 66px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(229, 194, 133, .5) #12110F;
+    scrollbar-gutter: stable;
+    padding-right: 8px;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    scroll-padding-block: 12px;
+}
+
+    .km-biography .km-bio-chapter-content:focus-visible {
+        outline: 1px solid var(--km-bio-gold);
+        outline-offset: -2px;
+    }
+
+.km-biography .km-bio-chapter-heading,
+.km-biography .km-bio-chapter-body,
+.km-biography .km-bio-chapter-inner {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+    .km-biography .km-bio-chapter-heading h3,
+    .km-biography .km-bio-chapter-inner p,
+    .km-biography .km-bio-chapter-inner h4,
+    .km-biography .km-bio-chapter-inner ul,
+    .km-biography .km-bio-chapter-inner ol,
+    .km-biography .km-bio-chapter-inner li,
+    .km-biography .km-bio-chapter-inner blockquote {
+        max-width: 100%;
+        box-sizing: border-box;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-wrap: break-word;
+    }
+
+@media (max-width: 1100px) {
+    .km-biography .km-bio-chapter-content {
+        max-height: calc(var(--km-deck-card-max) - 50px);
+    }
+}
+
+@media (max-width: 480px) {
+    .km-biography .km-bio-chapter-content {
+        max-height: calc(var(--km-deck-card-max) - 38px);
+        padding-right: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-biography .km-bio-chapter-entry {
+        position: relative;
+        top: auto;
+    }
+
+        .km-biography .km-bio-chapter-entry > .km-bio-chapter-row {
+            max-height: none;
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+
+    .km-biography .km-bio-chapter-content {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .km-biography .km-bio-chapter-list {
+        padding-bottom: 72px;
+    }
+}

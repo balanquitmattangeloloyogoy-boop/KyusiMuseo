@@ -1,28 +1,309 @@
 ﻿@model KyusiMuseo.Models.HomeViewModel
 
 @{
-    ViewBag.Title = "About Us";
+    ViewBag.Title = "About Kyusi Museo";
 }
 
-<section class="info-page">
-    <div class="info-page-content">
-        <span class="info-eyebrow">GET TO KNOW US</span>
+<link rel="stylesheet" href="@Url.Content("~/Content/About.css")" />
 
-        <h1>About <em>Kyusi Museo</em></h1>
+<div class="km-about" id="kmAbout">
+    <section class="km-about-hero" aria-labelledby="kmAboutTitle">
+        <div class="km-about-heading" data-km-about-reveal>
+            <div class="km-about-mask">
+                <p class="km-about-eyebrow km-about-load km-about-load-eyebrow">
+                    DISCOVER KYUSI MUSEO
+                </p>
+            </div>
 
-        <p>
-            Kyusi Museo is a website dedicated to showcasing
-            museums and historical places in Quezon City.
-        </p>
-
-        <p>
-            Our goal is to help visitors discover the history,
-            culture, and stories behind these places.
-        </p>
-
-        <div class="info-placeholder">
-            More information about our team, purpose, and
-            project will be added soon.
+            <div class="km-about-mask">
+                <h1 class="km-about-title km-about-load km-about-load-title" id="kmAboutTitle">
+                    About Kyusi Museo
+                </h1>
+            </div>
         </div>
-    </div>
-</section>
+
+        <div class="km-about-strip" role="group" aria-label="Five museums of Quezon City">
+            <figure class="km-about-photo km-about-photo-1" data-km-about-reveal>
+                <img src="@Url.Content("~/Content/images/landing/heritage.png")"
+                     alt="Tahanan ni Manuel L. Quezon heritage house"
+                     decoding="async" loading="eager" />
+            </figure>
+
+            <figure class="km-about-photo km-about-photo-2" data-km-about-reveal>
+                <img src="@Url.Content("~/Content/images/landing/tomb.png")"
+                     alt="Quezon Memorial Shrine / Museo ni Manuel L. Quezon"
+                     decoding="async" loading="eager" />
+            </figure>
+
+            <figure class="km-about-photo km-about-photo-3" data-km-about-reveal>
+                <img src="@Url.Content("~/Content/images/landing/CarMuseum.png")"
+                     alt="Presidential Car Museum"
+                     decoding="async" loading="eager" />
+            </figure>
+
+            <figure class="km-about-photo km-about-photo-4" data-km-about-reveal>
+                <img src="@Url.Content("~/Content/images/landing/Modernismo.png")"
+                     alt="Bahay Modernismo"
+                     decoding="async" loading="eager" />
+            </figure>
+
+            <figure class="km-about-photo km-about-photo-5" data-km-about-reveal>
+                <img src="@Url.Content("~/Content/images/landing/womenMuseum.png")"
+                     alt="Tandang Sora Women's Museum"
+                     decoding="async" loading="eager" />
+            </figure>
+        </div>
+    </section>
+
+    <section class="km-about-intro" aria-label="About the site">
+        <div class="km-about-intro-grid" data-km-about-reveal>
+            <div class="km-about-rail km-about-rail-left" aria-hidden="true">
+                <span>ABOUT</span>
+            </div>
+
+            <p class="km-about-statement">
+                Kyusi Museo is a digital museum dedicated to celebrating the history,
+                culture, and heritage of Quezon City. Born from the belief that the
+                stories of a city belong to everyone, our website is open to students,
+                teachers, researchers, families, residents, and visitors from anywhere
+                in the world. With just a few clicks, anyone can step into the past
+                and explore the people, places, and moments that shaped Kyusi into
+                the vibrant city it is today.
+            </p>
+
+            <div class="km-about-rail km-about-rail-right" aria-hidden="true">
+                <span>THE SITE</span>
+            </div>
+        </div>
+    </section>
+    <section class="km-about-illumination" aria-label="Five museums, one city story">
+        <div class="km-about-roster">
+            <p class="km-about-illuminated-text" data-km-museum-glow>
+                Our website brings together five distinct spaces around Quezon City:
+                the <span class="museum-highlight">Quezon Heritage House</span>,
+                the <span class="museum-highlight">Quezon Memorial Museum</span>,
+                the <span class="museum-highlight">Presidential Car Museum</span>,
+                <span class="museum-highlight">Bahay Modernismo</span>,
+                and the <span class="museum-highlight">Tandang Sora Women's Museum</span>.
+                Each exhibit offers its own window into Quezon City's story,
+                from the leaders who helped shape the nation, to the architecture
+                and design that define its character, to the women whose courage
+                and contributions left a lasting mark on history.
+            </p>
+        </div>
+
+        <div class="km-about-narrative" data-km-about-reveal>
+            <p class="km-about-caption">
+                Each museum is part of a larger narrative, preserved here in digital form.
+                Whether you are here to learn something new, to gather information for
+                research or a school project, to reconnect with your roots, or simply
+                to wander through history out of curiosity, we want you to leave with
+                something worth remembering.
+            </p>
+        </div>
+    </section>
+
+    <section class="km-about-goal" aria-labelledby="kmAboutGoalTitle">
+        <div class="km-about-goal-intro" data-km-about-reveal>
+            <div class="km-about-goal-heading">
+                <p class="km-about-goal-eyebrow">OUR GOAL</p>
+                <h2 id="kmAboutGoalTitle">Making Quezon City's History Accessible to Everyone</h2>
+            </div>
+
+            <div class="km-about-goal-copy">
+                <p>
+                    Our goal is to make the history and culture of Quezon City
+                    accessible, engaging, and meaningful to everyone through
+                    a digital museum experience.
+                </p>
+                <p>
+                    We believe that heritage is most powerful when it is shared.
+                    By bringing Quezon City’s landmarks, stories, and figures into
+                    one easy-to-explore platform, we hope to spark curiosity, deepen
+                    understanding, and strengthen the connection between people
+                    and the city they call home, or the city they are discovering
+                    for the first time.
+                </p>
+            </div>
+        </div>
+
+        <p class="km-about-goal-lead">To achieve this, we aim to:</p>
+
+        <ol class="km-about-objectives" aria-label="Our six objectives">
+            <li class="km-about-objective" tabindex="0" data-km-about-reveal style="--km-about-row-delay: 0ms;">
+                <span class="km-about-objective-number" aria-hidden="true">01</span>
+                <h3 class="km-about-objective-title">EDUCATE PEOPLE</h3>
+                <p class="km-about-objective-description">
+                    of all ages and backgrounds by presenting clear, well-organized,
+                    and reliable content about Quezon City’s heritage.
+                </p>
+            </li>
+
+            <li class="km-about-objective" tabindex="0" data-km-about-reveal style="--km-about-row-delay: 60ms;">
+                <span class="km-about-objective-number" aria-hidden="true">02</span>
+                <h3 class="km-about-objective-title">PROVIDE AN ENGAGING DIGITAL EXPERIENCE</h3>
+                <p class="km-about-objective-description">
+                    that lets anyone explore the museums and exhibits anytime
+                    and anywhere, without needing to visit in person.
+                </p>
+            </li>
+
+            <li class="km-about-objective" tabindex="0" data-km-about-reveal style="--km-about-row-delay: 120ms;">
+                <span class="km-about-objective-number" aria-hidden="true">03</span>
+                <h3 class="km-about-objective-title">SERVE AS A TRUSTED REFERENCE</h3>
+                <p class="km-about-objective-description">
+                    for learning, research, and discussion, supporting students,
+                    educators, and the general public alike.
+                </p>
+            </li>
+
+            <li class="km-about-objective" tabindex="0" data-km-about-reveal style="--km-about-row-delay: 180ms;">
+                <span class="km-about-objective-number" aria-hidden="true">04</span>
+                <h3 class="km-about-objective-title">INSPIRE PRIDE IN LOCAL HERITAGE</h3>
+                <p class="km-about-objective-description">
+                    by connecting people with the stories, places, and figures
+                    that define Quezon City’s identity.
+                </p>
+            </li>
+
+            <li class="km-about-objective" tabindex="0" data-km-about-reveal style="--km-about-row-delay: 240ms;">
+                <span class="km-about-objective-number" aria-hidden="true">05</span>
+                <h3 class="km-about-objective-title">PROMOTE CULTURAL APPRECIATION</h3>
+                <p class="km-about-objective-description">
+                    by highlighting the diversity of Quezon City’s history, from its
+                    leaders and landmarks to its architecture and the women who
+                    shaped its legacy.
+                </p>
+            </li>
+
+            <li class="km-about-objective" tabindex="0" data-km-about-reveal style="--km-about-row-delay: 300ms;">
+                <span class="km-about-objective-number" aria-hidden="true">06</span>
+                <h3 class="km-about-objective-title">PRESERVE THE HISTORY AND CULTURE OF QC</h3>
+                <p class="km-about-objective-description">
+                    in a lasting digital form so that future generations can
+                    continue to learn from it.
+                </p>
+            </li>
+        </ol>
+    </section>
+
+    <section class="km-about-nhcp" aria-label="National Historical Commission of the Philippines mission and vision">
+        <div class="km-about-nhcp-name" data-km-about-reveal aria-hidden="true">
+            <span>NATIONAL</span>
+            <span>HISTORICAL</span>
+            <span>COMMISSION</span>
+            <span>OF THE</span>
+            <span>PHILIPPINES</span>
+        </div>
+
+        <div class="km-about-nhcp-split">
+            <div class="km-about-nhcp-mission" data-km-about-reveal>
+                <h2 class="km-about-nhcp-eyebrow">NHCP MISSION</h2>
+                <p class="km-about-nhcp-mission-text">
+                    The mission of National Historical Commission of the Philippines is the promotion of Philippine 
+                    history and cultural heritage through research, dissemination, conservation, sites management 
+                    and heraldry works. </p>
+
+                <p class="km-about-nhcp-note">
+                    It aims to inculcate awareness and appreciation of the noble deeds and ideals of our heroes and
+                    other illustrious Filipinos, to instill pride in the Filipino race and to rekindle the Filipino
+                    spirit through lessons of history.
+
+                </p>
+            </div>
+
+            <div class="km-about-nhcp-vision" data-km-about-reveal>
+                <h2 class="km-about-nhcp-eyebrow">NHCP VISION</h2>
+                <p class="km-about-nhcp-vision-text">
+                    A Filipino society with citizens informed of their history,
+                    who love their country and are proud of their cultural heritage.
+                </p>
+                
+            </div>
+        </div>
+
+        <div class="km-about-nhcp-reference" data-km-about-reveal>
+            <span class="km-about-nhcp-badge">INSTITUTIONAL MANDATE • NHCP</span>
+        </div>
+    </section>
+
+    <section class="km-about-team" aria-labelledby="kmAboutTeamTitle">
+        <h2 class="km-about-team-label" id="kmAboutTeamTitle" data-km-about-reveal>THE TEAM</h2>
+        <div class="km-about-team-members">
+            <article class="km-about-member" data-km-about-reveal aria-labelledby="kmTeamMember1">
+                <figure class="km-about-member-photo">
+                    <img src="@Url.Content("~/Content/images/about/cariza.png")"
+                         alt="Portrait of Cariza A. Gallos Gail"
+                         width="340" height="440" loading="lazy" decoding="async" />
+                </figure>
+                <div class="km-about-member-info">
+                    <span class="km-about-member-number">01</span>
+                    <h3 class="km-about-member-name" id="kmTeamMember1">Cariza A. Gallos Gail</h3>
+                    <p class="km-about-member-role">PROJECT MANAGER</p>
+                    <p class="km-about-member-bio">Leads project planning, timeline coordination, and cross-functional alignment for the Kyusi Museo digital experience.</p>
+                </div>
+            </article>
+
+            <article class="km-about-member" data-km-about-reveal aria-labelledby="kmTeamMember2">
+                <figure class="km-about-member-photo">
+                    <img src="@Url.Content("~/Content/images/about/darlene.png")"
+                         alt="Portrait of Darlene Sofia L. Marquez"
+                         width="340" height="440" loading="lazy" decoding="async" />
+                </figure>
+                <div class="km-about-member-info">
+                    <span class="km-about-member-number">02</span>
+                    <h3 class="km-about-member-name" id="kmTeamMember2">Darlene Sofia L. Marquez</h3>
+                    <p class="km-about-member-role">CONTENT WRITER</p>
+                    <p class="km-about-member-bio">Curates, structures, and verifies historical narratives and museum exhibit copy across all five Quezon City spaces.</p>
+                </div>
+            </article>
+
+            <article class="km-about-member" data-km-about-reveal aria-labelledby="kmTeamMember3">
+                <figure class="km-about-member-photo">
+                    <img src="@Url.Content("~/Content/images/about/daryl.png")"
+                         alt="Portrait of Daryl Jane F. Nucos"
+                         width="340" height="440" loading="lazy" decoding="async" />
+                </figure>
+                <div class="km-about-member-info">
+                    <span class="km-about-member-number">03</span>
+                    <h3 class="km-about-member-name" id="kmTeamMember3">Daryl Jane F. Nucos</h3>
+                    <p class="km-about-member-role">DESIGNER</p>
+                    <p class="km-about-member-bio">Crafts the visual identity, editorial layouts, interactive user flows, and responsive Figma interface of Kyusi Museo.</p>
+                </div>
+            </article>
+
+            <article class="km-about-member" data-km-about-reveal aria-labelledby="kmTeamMember4">
+                <figure class="km-about-member-photo">
+                    <img src="@Url.Content("~/Content/images/about/Matt.png")"
+                         alt="Portrait of Matt Angelo L. Balanquit"
+                         width="340" height="440" loading="lazy" decoding="async" />
+                </figure>
+                <div class="km-about-member-info">
+                    <span class="km-about-member-number">04</span>
+                    <h3 class="km-about-member-name" id="kmTeamMember4">Matt Angelo L. Balanquit</h3>
+                    <p class="km-about-member-role">DEVELOPER</p>
+                    <p class="km-about-member-bio">Builds and integrates the interactive web platform, navigation architecture, and digital museum features.</p>
+                </div>
+            </article>
+
+            <article class="km-about-member" data-km-about-reveal aria-labelledby="kmTeamMember5">
+                <figure class="km-about-member-photo">
+                    <img src="@Url.Content("~/Content/images/about/cath.png")"
+                         alt="Portrait of Cathyrine C. Gragasin"
+                         width="340" height="440" loading="lazy" decoding="async" />
+                </figure>
+                <div class="km-about-member-info">
+                    <span class="km-about-member-number">05</span>
+                    <h3 class="km-about-member-name" id="kmTeamMember5">Cathyrine C. Gragasin</h3>
+                    <p class="km-about-member-role">TESTER / ACCESSIBILITY CHECKER</p>
+                    <p class="km-about-member-bio">Conducts quality assurance, usability testing, and WCAG accessibility verification to ensure an inclusive experience for all visitors.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+</div>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/about.js")"></script>
+}

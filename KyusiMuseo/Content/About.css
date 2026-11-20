@@ -1,0 +1,995 @@
+﻿/* About page, Step 1. Every component selector is scoped to .km-about. */
+.km-about {
+    --km-about-bg: #0F0E0C;
+    --km-about-gold: #E6C587;
+    --km-about-text: #F3E5C8;
+    --km-about-rule: #2A251E;
+    background: var(--km-about-bg);
+    color: var(--km-about-text);
+    padding-top: 80px;
+    width: 100%;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+    .km-about .km-about-hero {
+        padding-top: 88px;
+    }
+
+    .km-about .km-about-heading {
+        padding: 0 6.25% 64px;
+    }
+
+    .km-about .km-about-mask {
+        overflow: hidden;
+        overflow: clip;
+    }
+
+    .km-about .km-about-eyebrow {
+        margin: 0 0 20px;
+        color: var(--km-about-gold);
+        font: 600 12px/16px "Inter", Arial, sans-serif;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+    }
+
+    .km-about .km-about-title {
+        margin: 0;
+        color: var(--km-about-text);
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(42px, 6.5625vw, 96px);
+        font-weight: 400;
+        line-height: 1.095238;
+        letter-spacing: 0;
+    }
+
+    .km-about .km-about-strip {
+        display: grid;
+        grid-template-columns: 224fr 272fr 224fr 272fr 224fr;
+        align-items: center;
+        gap: 16px;
+        height: clamp(240px, 25vw, 400px);
+        width: 100%;
+    }
+
+    .km-about .km-about-photo {
+        margin: 0;
+        min-width: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #191714;
+        border-radius: 0;
+    }
+
+        .km-about .km-about-photo:nth-child(even) {
+            height: 68.75%;
+        }
+
+        .km-about .km-about-photo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+    .km-about .km-about-intro {
+        border-top: 1px solid var(--km-about-rule);
+        border-bottom: 1px solid var(--km-about-rule);
+        padding: 80px 6.25%;
+    }
+
+    .km-about .km-about-intro-grid {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 110px minmax(0, 820px) 110px;
+        align-items: start;
+    }
+
+    .km-about .km-about-statement {
+        margin: 0;
+        color: var(--km-about-text);
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 28px;
+        font-weight: 400;
+        line-height: 1.45;
+        text-align: center;
+    }
+
+    .km-about .km-about-rail {
+        padding-top: 10px;
+        color: var(--km-about-gold);
+        font: 600 11px/16px "Inter", Arial, sans-serif;
+        letter-spacing: .14em;
+        white-space: nowrap;
+    }
+
+        .km-about .km-about-rail::before {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 1px;
+            margin-bottom: 12px;
+            background: var(--km-about-rule);
+        }
+
+    .km-about .km-about-rail-right {
+        text-align: right;
+    }
+
+        .km-about .km-about-rail-right::before {
+            margin-left: auto;
+        }
+
+@media (max-width: 900px) {
+    .km-about .km-about-intro-grid {
+        grid-template-columns: 80px minmax(0, 1fr) 80px;
+    }
+
+    .km-about .km-about-statement {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    .km-about .km-about-hero {
+        padding-top: 56px;
+    }
+
+    .km-about .km-about-heading {
+        padding-bottom: 40px;
+    }
+
+    .km-about .km-about-title {
+        font-size: clamp(36px, 9vw, 58px);
+        line-height: 1.15;
+    }
+
+    .km-about .km-about-eyebrow {
+        font-size: 10px;
+        letter-spacing: .14em;
+    }
+
+    .km-about .km-about-strip {
+        gap: 6px;
+        height: 210px;
+    }
+
+    .km-about .km-about-intro {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    .km-about .km-about-intro-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 16px;
+    }
+
+    .km-about .km-about-rail {
+        padding-top: 0;
+    }
+
+    .km-about .km-about-rail-left {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .km-about .km-about-rail-right {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .km-about .km-about-statement {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-size: 22px;
+        line-height: 1.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-about .km-about-load,
+    .km-about .km-about-photo,
+    .km-about [data-km-about-reveal] {
+        animation: none;
+        transition: none;
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+    }
+}
+
+/* About Step 2: editorial museum statement. */
+.km-about .km-about-roster {
+    padding: 72px 6.25% 48px;
+}
+
+.km-about .km-about-illuminated-text {
+    max-width: 1020px;
+    margin: 0;
+    color: #F5EFE6;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: 0;
+    text-align: left;
+}
+
+.km-about .km-about-narrative {
+    padding: 24px 6.25% 80px;
+}
+
+.km-about .km-about-caption {
+    max-width: 680px;
+    margin: 0;
+    color: #E2DAD1;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+    .km-about .km-about-illuminated-text {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 650px) {
+    .km-about .km-about-roster {
+        padding-top: 48px;
+        padding-bottom: 24px;
+    }
+
+    .km-about .km-about-illuminated-text {
+        font-size: 28px;
+        line-height: 1.35;
+    }
+
+    .km-about .km-about-narrative {
+        padding-top: 16px;
+        padding-bottom: 48px;
+    }
+
+    .km-about .km-about-caption {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+}
+
+/* About Step 3: Our Goal and six numbered objectives. */
+.km-about .km-about-goal {
+    margin: 0 6.25%;
+    padding: 0 0 96px;
+    border-top: 1px solid rgba(229, 194, 133, .15);
+}
+
+.km-about .km-about-goal-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    padding: 80px 0 56px;
+}
+
+.km-about .km-about-goal-eyebrow {
+    margin: 0 0 20px;
+    color: var(--km-about-gold);
+    font: 600 12px/16px "Inter", Arial, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.km-about .km-about-goal-heading h2 {
+    margin: 0;
+    color: var(--km-about-text);
+    font: 700 44px/1.181818 "Playfair Display", Georgia, serif;
+    letter-spacing: 0;
+}
+
+.km-about .km-about-goal-copy {
+    padding-top: 34px;
+}
+
+    .km-about .km-about-goal-copy p {
+        margin: 0 0 18px;
+        color: #E2DAD1;
+        font: 400 16px/1.65 "Inter", Arial, sans-serif;
+    }
+
+        .km-about .km-about-goal-copy p:last-child {
+            margin-bottom: 0;
+        }
+
+.km-about .km-about-goal-lead {
+    margin: 0 0 48px;
+    color: var(--km-about-text);
+    font: 600 15px/22px "Inter", Arial, sans-serif;
+}
+
+.km-about .km-about-objectives {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.km-about .km-about-objective {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 15fr) minmax(0, 45fr) minmax(0, 40fr);
+    align-items: start;
+    padding: 32px 0;
+    border-top: 1px solid rgba(229, 194, 133, .15);
+}
+
+    .km-about .km-about-objective::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(229, 194, 133, .15);
+        pointer-events: none;
+        z-index: 1;
+        transition: background 300ms ease;
+    }
+
+.km-about .km-about-objective-number {
+    color: rgba(243, 229, 200, .45);
+    font: 400 18px/28px "Inter", Arial, sans-serif;
+    transition: color 300ms ease, text-shadow 300ms ease;
+}
+
+.km-about .km-about-objective-title {
+    margin: 0;
+    padding-right: 32px;
+    color: rgba(243, 229, 200, .45);
+    font: 700 30px/1.15 "Playfair Display", Georgia, serif;
+    text-transform: uppercase;
+    transition: color 300ms ease, text-shadow 300ms ease, transform 350ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.km-about .km-about-objective-description {
+    margin: 0;
+    color: #E2DAD1;
+    font: 400 15px/24px "Inter", Arial, sans-serif;
+}
+
+.km-about .km-about-objective:is(:hover, :focus-visible, :active) {
+    border-top-color: rgba(229, 194, 133, .65);
+}
+
+    .km-about .km-about-objective:is(:hover, :focus-visible, :active)::after {
+        background: rgba(229, 194, 133, .65);
+    }
+
+    .km-about .km-about-objective:is(:hover, :focus-visible, :active) .km-about-objective-number,
+    .km-about .km-about-objective:is(:hover, :focus-visible, :active) .km-about-objective-title {
+        color: #E5C285;
+        text-shadow: 0 0 18px rgba(229, 194, 133, .3);
+    }
+
+    .km-about .km-about-objective:is(:hover, :focus-visible, :active) .km-about-objective-title {
+        transform: translateX(8px);
+    }
+
+.km-about .km-about-objective:focus-visible {
+    outline: 1px solid #E5C285;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .km-about .km-about-objective[data-km-about-reveal] {
+        transition: opacity 700ms ease, transform 700ms cubic-bezier(.22, 1, .36, 1), border-color 300ms ease;
+        transition-delay: var(--km-about-row-delay, 0ms), var(--km-about-row-delay, 0ms), 0ms;
+    }
+}
+
+@media (max-width: 900px) {
+    .km-about .km-about-goal-intro {
+        gap: 32px;
+    }
+
+    .km-about .km-about-goal-heading h2 {
+        font-size: 36px;
+    }
+
+    .km-about .km-about-objective-title {
+        font-size: 25px;
+        padding-right: 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .km-about .km-about-goal {
+        padding-bottom: 56px;
+    }
+
+    .km-about .km-about-goal-intro {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 48px 0 32px;
+    }
+
+    .km-about .km-about-goal-heading h2 {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .km-about .km-about-goal-copy {
+        padding-top: 0;
+    }
+
+    .km-about .km-about-goal-lead {
+        margin-bottom: 28px;
+    }
+
+    .km-about .km-about-objective {
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 12px 16px;
+        padding: 28px 0;
+    }
+
+    .km-about .km-about-objective-number {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 16px;
+    }
+
+    .km-about .km-about-objective-title {
+        grid-column: 2;
+        font-size: 24px;
+        padding-right: 8px;
+    }
+
+    .km-about .km-about-objective-description {
+        grid-column: 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-about .km-about-objective,
+    .km-about .km-about-objective::after,
+    .km-about .km-about-objective-number,
+    .km-about .km-about-objective-title {
+        transition: none;
+    }
+
+        .km-about .km-about-objective:is(:hover, :focus-visible, :active) .km-about-objective-title {
+            transform: none;
+        }
+}
+
+/* About Step 4: five-member team showcase. */
+.km-about .km-about-team {
+    margin: 0 6.25%;
+    padding: 80px 0 96px;
+    border-top: 1px solid var(--km-about-rule);
+    display: grid;
+    grid-template-columns: minmax(0, 15fr) minmax(0, 85fr);
+    align-items: start;
+}
+
+.km-about .km-about-team-label {
+    margin: 0;
+    padding-right: 16px;
+    color: var(--km-about-gold);
+    font: 600 12px/16px "Inter", Arial, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.km-about .km-about-team-members {
+    min-width: 0;
+}
+
+.km-about .km-about-member {
+    display: grid;
+    grid-template-columns: minmax(0, 340fr) minmax(0, 572fr);
+    gap: 40px;
+    align-items: start;
+}
+
+    .km-about .km-about-member + .km-about-member {
+        margin-top: 32px;
+        padding-top: 32px;
+        border-top: 1px solid var(--km-about-rule);
+    }
+
+.km-about .km-about-member-photo {
+    margin: 0;
+    min-width: 0;
+    width: 100%;
+    aspect-ratio: 340 / 440;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--km-about-rule);
+}
+
+    .km-about .km-about-member-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+.km-about .km-about-member-info {
+    min-width: 0;
+}
+
+.km-about .km-about-member-number {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--km-about-gold);
+    font: 600 13px/18px "Inter", Arial, sans-serif;
+    letter-spacing: .16em;
+}
+
+.km-about .km-about-member-name {
+    margin: 0 0 12px;
+    color: var(--km-about-text);
+    font: 700 48px/1.05 "Playfair Display", Georgia, serif;
+    letter-spacing: 0;
+    overflow-wrap: break-word;
+}
+
+.km-about .km-about-member-role {
+    margin: 0;
+    color: var(--km-about-gold);
+    font: 600 12px/16px "Inter", Arial, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.km-about .km-about-member-bio {
+    max-width: 380px;
+    margin: 40px 0 0;
+    color: #E2DAD1;
+    font: 400 15px/24px "Inter", Arial, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* The observer toggles the parent; animate the photo and copy independently. */
+    .km-about .km-about-member[data-km-about-reveal],
+    .km-about .km-about-member[data-km-about-reveal].km-about-pending {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .km-about .km-about-member-photo img {
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 900ms ease, transform 1200ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .km-about .km-about-member-number,
+    .km-about .km-about-member-name,
+    .km-about .km-about-member-role,
+    .km-about .km-about-member-bio {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 800ms ease, transform 900ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .km-about .km-about-member-number {
+        transition-delay: 80ms;
+    }
+
+    .km-about .km-about-member-name {
+        transition-delay: 140ms;
+    }
+
+    .km-about .km-about-member-role {
+        transition-delay: 200ms;
+    }
+
+    .km-about .km-about-member-bio {
+        transition-delay: 260ms;
+    }
+
+    .km-about .km-about-member.km-about-pending .km-about-member-photo img {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+
+    .km-about .km-about-member.km-about-pending .km-about-member-number,
+    .km-about .km-about-member.km-about-pending .km-about-member-name,
+    .km-about .km-about-member.km-about-pending .km-about-member-role,
+    .km-about .km-about-member.km-about-pending .km-about-member-bio {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+
+@media (max-width: 1050px) {
+    .km-about .km-about-member {
+        gap: 28px;
+    }
+
+    .km-about .km-about-member-name {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 900px) {
+    .km-about .km-about-team {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-top: 56px;
+    }
+}
+
+@media (max-width: 650px) {
+    .km-about .km-about-team {
+        padding: 48px 0 56px;
+    }
+
+    .km-about .km-about-member {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .km-about .km-about-member-photo {
+        max-width: 340px;
+    }
+
+    .km-about .km-about-member-name {
+        font-size: 36px;
+        line-height: 1.12;
+    }
+
+    .km-about .km-about-member-bio {
+        margin-top: 24px;
+    }
+
+    .km-about .km-about-member + .km-about-member {
+        margin-top: 40px;
+        padding-top: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-about .km-about-member-photo img,
+    .km-about .km-about-member-number,
+    .km-about .km-about-member-name,
+    .km-about .km-about-member-role,
+    .km-about .km-about-member-bio {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Repeating reveals: hidden states are applied only by JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+    .km-about [data-km-about-reveal] {
+        transition: opacity 800ms ease, transform 900ms cubic-bezier(.22, 1, .36, 1), clip-path 900ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+        .km-about [data-km-about-reveal].km-about-pending {
+            opacity: 0;
+            transform: translateY(28px);
+        }
+
+        .km-about [data-km-about-reveal].km-about-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+    .km-about .km-about-heading[data-km-about-reveal],
+    .km-about .km-about-heading[data-km-about-reveal].km-about-pending {
+        opacity: 1;
+        transform: none;
+    }
+
+    .km-about .km-about-load {
+        transition: opacity 700ms ease, transform 850ms cubic-bezier(.22, 1, .36, 1), clip-path 850ms ease;
+    }
+
+    .km-about .km-about-load-eyebrow {
+        transition-delay: 60ms;
+    }
+
+    .km-about .km-about-load-title {
+        transition-delay: 180ms;
+    }
+
+    .km-about .km-about-heading.km-about-pending .km-about-load {
+        opacity: 0;
+        transform: translateY(105%);
+        clip-path: inset(100% 0 0 0);
+        transition-delay: 0ms;
+    }
+
+    .km-about .km-about-heading.km-about-visible .km-about-load {
+        opacity: 1;
+        transform: none;
+        clip-path: inset(0);
+    }
+
+    .km-about .km-about-photo[data-km-about-reveal] {
+        transition: opacity 900ms ease, transform 1000ms cubic-bezier(.22, 1, .36, 1), clip-path 1000ms ease;
+        transition-delay: var(--km-about-photo-delay, 0ms);
+    }
+
+    .km-about .km-about-photo-1 {
+        --km-about-photo-delay: 0ms;
+    }
+
+    .km-about .km-about-photo-2 {
+        --km-about-photo-delay: 100ms;
+    }
+
+    .km-about .km-about-photo-3 {
+        --km-about-photo-delay: 200ms;
+    }
+
+    .km-about .km-about-photo-4 {
+        --km-about-photo-delay: 300ms;
+    }
+
+    .km-about .km-about-photo-5 {
+        --km-about-photo-delay: 400ms;
+    }
+
+    .km-about .km-about-photo.km-about-pending {
+        clip-path: inset(10% 0 0 0);
+        transition-delay: 0ms;
+    }
+
+    .km-about .km-about-photo.km-about-visible {
+        clip-path: inset(0);
+    }
+
+    .km-about .km-about-objective[data-km-about-reveal] {
+        transition: opacity 700ms ease, transform 700ms cubic-bezier(.22, 1, .36, 1), border-color 300ms ease;
+        transition-delay: var(--km-about-row-delay, 0ms), var(--km-about-row-delay, 0ms), 0ms;
+    }
+
+    .km-about .km-about-objective.km-about-pending {
+        transition-delay: 0ms;
+    }
+
+    .km-about .km-about-member[data-km-about-reveal],
+    .km-about .km-about-member[data-km-about-reveal].km-about-pending {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .km-about .km-about-member.km-about-pending .km-about-member-number,
+    .km-about .km-about-member.km-about-pending .km-about-member-name,
+    .km-about .km-about-member.km-about-pending .km-about-member-role,
+    .km-about .km-about-member.km-about-pending .km-about-member-bio {
+        transition-delay: 0ms;
+    }
+}
+
+/* Surrounding text always stays muted; only these five spans illuminate. */
+.km-about .km-about-illuminated-text {
+    color: rgba(255, 255, 255, .25);
+}
+
+    .km-about .km-about-illuminated-text .museum-highlight {
+        color: rgba(255, 255, 255, .25);
+        text-shadow: 0 0 18px rgba(229, 194, 133, 0);
+        transition: color 160ms linear, text-shadow 200ms linear;
+    }
+
+        .km-about .km-about-illuminated-text .museum-highlight.is-lit {
+            color: rgba( calc(255 - 10 * var(--km-museum-strength, 0)), calc(255 - 16 * var(--km-museum-strength, 0)), calc(255 - 25 * var(--km-museum-strength, 0)), calc(.25 + .75 * var(--km-museum-strength, 0)) );
+            text-shadow: 0 0 18px rgba(229, 194, 133, calc(.55 * var(--km-museum-strength, 0)));
+        }
+
+@media (prefers-reduced-motion: reduce) {
+    .km-about [data-km-about-reveal],
+    .km-about [data-km-about-reveal].km-about-pending,
+    .km-about .km-about-load,
+    .km-about .km-about-photo {
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+        animation: none;
+        transition: none;
+    }
+
+    .km-about .km-about-illuminated-text .museum-highlight,
+    .km-about .km-about-illuminated-text .museum-highlight.is-lit {
+        color: #F5EFE6;
+        text-shadow: none;
+        transition: none;
+    }
+}
+
+/* NHCP Mission & Vision: new section only. */
+.km-about .km-about-nhcp {
+    padding: 0 6.25% 96px;
+}
+
+.km-about .km-about-nhcp-name {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    isolation: isolate;
+}
+
+    .km-about .km-about-nhcp-name::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(229, 194, 133, .2);
+        z-index: -1;
+    }
+
+    .km-about .km-about-nhcp-name span {
+        display: block;
+        padding: 0 20px;
+        background: var(--km-about-bg);
+        color: var(--km-about-gold);
+        font: 600 12px/16px "Inter", Arial, sans-serif;
+        letter-spacing: .24em;
+        white-space: nowrap;
+    }
+
+        .km-about .km-about-nhcp-name span:first-child {
+            padding-left: 0;
+        }
+
+        .km-about .km-about-nhcp-name span:last-child {
+            padding-right: 0;
+        }
+
+.km-about .km-about-nhcp-split {
+    display: grid;
+    grid-template-columns: minmax(0, 608fr) minmax(0, 432fr);
+    gap: 80px;
+    margin-top: 64px;
+    align-items: start;
+}
+
+.km-about .km-about-nhcp-eyebrow {
+    margin: 0;
+    color: var(--km-about-gold);
+    font: 600 12px/16px "Inter", Arial, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.km-about .km-about-nhcp-mission-text {
+    margin: 28px 0 0;
+    color: var(--km-about-text);
+    font: 400 36px/50px "Playfair Display", Georgia, serif;
+    letter-spacing: 0;
+}
+
+.km-about .km-about-nhcp-vision {
+    padding-top: 96px;
+}
+
+.km-about .km-about-nhcp-vision-text {
+    margin: 24px 0 0;
+    color: var(--km-about-text);
+    font: 400 26px/38px "Playfair Display", Georgia, serif;
+    letter-spacing: 0;
+}
+
+.km-about .km-about-nhcp-note {
+    margin: 24px 0 0;
+    color: #A09A93;
+    font: 400 16px/1.65 "Inter", Arial, sans-serif;
+}
+
+.km-about .km-about-nhcp-reference {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 64px;
+}
+
+    .km-about .km-about-nhcp-reference::before,
+    .km-about .km-about-nhcp-reference::after {
+        content: "";
+        flex: 1 1 0;
+        height: 1px;
+        background: rgba(229, 194, 133, .2);
+    }
+
+.km-about .km-about-nhcp-badge {
+    flex: 0 1 auto;
+    padding: 10px 22px;
+    border: 1px solid rgba(229, 194, 133, .6);
+    border-radius: 999px;
+    color: var(--km-about-gold);
+    background: #181614;
+    font: 600 12px/16px "Inter", Arial, sans-serif;
+    letter-spacing: .16em;
+    text-align: center;
+}
+
+@media (max-width: 1050px) {
+    .km-about .km-about-nhcp-split {
+        gap: 48px;
+    }
+
+    .km-about .km-about-nhcp-name span {
+        padding-inline: 12px;
+        font-size: 10px;
+    }
+
+    .km-about .km-about-nhcp-mission-text {
+        font-size: 32px;
+        line-height: 1.4;
+    }
+
+    .km-about .km-about-nhcp-vision-text {
+        font-size: 24px;
+        line-height: 1.45;
+    }
+}
+
+@media (max-width: 768px) {
+    .km-about .km-about-nhcp-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+        margin-top: 48px;
+    }
+
+    .km-about .km-about-nhcp-vision {
+        padding-top: 0;
+    }
+
+    .km-about .km-about-nhcp-reference {
+        margin-top: 48px;
+    }
+}
+
+@media (max-width: 650px) {
+    .km-about .km-about-nhcp {
+        padding-bottom: 56px;
+    }
+
+    .km-about .km-about-nhcp-name {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 8px;
+    }
+
+        .km-about .km-about-nhcp-name span {
+            padding-inline: 8px;
+            font-size: 9px;
+            letter-spacing: .16em;
+        }
+
+            .km-about .km-about-nhcp-name span:first-child {
+                padding-left: 8px;
+            }
+
+            .km-about .km-about-nhcp-name span:last-child {
+                padding-right: 8px;
+            }
+
+    .km-about .km-about-nhcp-mission-text {
+        font-size: 28px;
+        line-height: 1.4;
+    }
+
+    .km-about .km-about-nhcp-vision-text {
+        font-size: 23px;
+    }
+
+    .km-about .km-about-nhcp-badge {
+        padding: 10px 14px;
+        font-size: 9px;
+        letter-spacing: .12em;
+    }
+}

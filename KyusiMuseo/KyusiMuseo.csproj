@@ -3,6 +3,18 @@
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <ItemGroup>
+    <Content Include="Content\About.css" />
+    <Content Include="Content\Biography.css" />
+    <Content Include="Content\Contacts.css" />
+    <Content Include="Content\images\about\cariza.png" />
+    <Content Include="Content\images\about\cath.png" />
+    <Content Include="Content\images\about\darlene.png" />
+    <Content Include="Content\images\about\daryl.png" />
+    <Content Include="Content\images\about\Matt.png" />
+    <Content Include="Content\images\Bio\MelchoraBg.png" />
+    <Content Include="Content\images\Bio\MelchoraPortrait.png" />
+    <Content Include="Content\images\Bio\QuezonPortrait.png" />
+    <Content Include="Content\images\Bio\QuezonPortraitBg.png" />
     <Content Include="Content\images\modernismo.jpg" />
     <Content Include="Content\images\granf.jpg" />
     <Content Include="Content\images\circle.jpg" />
@@ -174,6 +186,7 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
+    <Content Include="Scripts\about.js" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -181,6 +194,7 @@
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\contacts.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.js" />
@@ -191,7 +205,9 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\services.js" />
     <Content Include="Scripts\site.js" />
+    <Content Include="Views\biography.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -207,7 +223,8 @@
     <Content Include="Views\Home\Contacts.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Museums\Details.cshtml" />
-    <Content Include="Views\Home\Bibliography.cshtml" />
+    <Content Include="Views\Home\Biography.cshtml" />
+    <Content Include="Views\Home\Services.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -2,22 +2,155 @@
 
 @{
     ViewBag.Title = "Contacts";
+    ViewBag.UseGmailCompose = true;
 }
 
-<section class="info-page">
-    <div class="info-page-content">
-        <span class="info-eyebrow">CONNECT WITH US</span>
+@section styles {
+    <link rel="stylesheet" href="@Url.Content("~/Content/Contacts.css")" />
+}
 
-        <h1>Contact <em>Us</em></h1>
-
-        <p>
-            Have questions or suggestions about Kyusi Museo?
-            We would love to hear from you.
-        </p>
-
-        <div class="info-placeholder">
-            Our contact information and social media details
-            will be available soon.
+<div class="km-contacts" id="kmContactsPage">
+    <section class="km-contacts-hero" aria-labelledby="kmContactsTitle">
+        <div class="km-contacts-heading" data-km-contact-reveal>
+            <h1 id="kmContactsTitle">Get in touch.</h1>
         </div>
-    </div>
-</section>
+
+        <dl class="km-contacts-list" data-km-contact-reveal>
+            <div class="km-contacts-item">
+                <dt>
+                    <span class="km-contacts-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" />
+                            <circle cx="12" cy="10" r="2.5" />
+                        </svg>
+                    </span>
+                    Address
+                </dt>
+                <dd>Quezon City, Metro Manila, Philippines</dd>
+            </div>
+
+            <div class="km-contacts-item">
+                <dt>
+                    <span class="km-contacts-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L9 10.9a16 16 0 0 0 4.1 4.1l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 2.7 3Z" />
+                        </svg>
+                    </span>
+                    Phone
+                </dt>
+                <dd><a href="tel:+6398726454863">+63 987 264 54863</a></dd>
+            </div>
+
+            <div class="km-contacts-item">
+                <dt>
+                    <span class="km-contacts-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="m3 7 9 6 9-6" />
+                        </svg>
+                    </span>
+                    Mail
+                </dt>
+                <dd>
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kyusiMuseo@gmail.com"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Compose an email to kyusiMuseo@gmail.com in Gmail (opens in a new tab)">
+                        kyusiMuseo@gmail.com
+                    </a>
+                </dd>
+            </div>
+
+            <div class="km-contacts-item km-contacts-item-social">
+                <dt>
+                    <span class="km-contacts-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <path d="M7 10H3v11h4V10Zm0 10h10a2 2 0 0 0 2-1.6l1.5-7A2 2 0 0 0 18.5 9H14l.8-4A2.5 2.5 0 0 0 12.3 2L7 10v10Z" />
+                        </svg>
+                    </span>
+                    Follow Us
+                </dt>
+                <dd>
+                    <a class="km-contacts-social"
+                       href="https://www.facebook.com/QCTourismDepartment"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="QC Tourism &amp; Promotions on Facebook (opens in a new tab)">
+                        <span class="km-contacts-facebook" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                                <path d="M14 22v-9h3l.5-4H14V6.5c0-1.2.4-2 2-2H18V1.2A24 24 0 0 0 15.1 1C12.2 1 10 2.8 10 6v3H7v4h3v9h4Z" />
+                            </svg>
+                        </span>
+                        <span>QC Tourism &amp; Promotions</span>
+                    </a>
+                </dd>
+            </div>
+        </dl>
+    </section>
+    <section class="km-directory" id="kmContactDirectory" aria-labelledby="kmDirectoryHeading">
+        <svg class="km-directory-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <defs>
+                <symbol id="kmDirectoryIconPin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></symbol>
+                <symbol id="kmDirectoryIconPhone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L9 10.9a16 16 0 0 0 4.1 4.1l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 2.7 3Z" /></symbol>
+                <symbol id="kmDirectoryIconMail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></symbol>
+                <symbol id="kmDirectoryIconClock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+                <symbol id="kmDirectoryIconFacebook" viewBox="0 0 24 24" fill="currentColor"><path d="M14 22v-9h3l.5-4H14V6.5c0-1.2.4-2 2-2H18V1.2A24 24 0 0 0 15.1 1C12.2 1 10 2.8 10 6v3H7v4h3v9h4Z" /></symbol>
+            </defs>
+        </svg>
+        <div class="km-directory-selector" data-km-contact-reveal>
+            <p class="km-directory-eyebrow">DIRECT DIRECTORY</p>
+            <h2 class="km-directory-heading" id="kmDirectoryHeading">Which museum would you like to reach?</h2>
+            <div class="km-directory-pills" role="group" aria-label="Choose a museum or tourism contact">
+                <button type="button" class="km-directory-pill is-selected" data-directory-key="car" aria-pressed="true" aria-controls="kmDirectoryPanel">Presidential Car Museum</button>
+                <button type="button" class="km-directory-pill" data-directory-key="modernismo" aria-pressed="false" aria-controls="kmDirectoryPanel">Bahay Modernismo</button>
+                <button type="button" class="km-directory-pill" data-directory-key="heritage" aria-pressed="false" aria-controls="kmDirectoryPanel">Quezon Heritage House</button>
+                <button type="button" class="km-directory-pill" data-directory-key="shrine" aria-pressed="false" aria-controls="kmDirectoryPanel">Quezon Memorial Shrine</button>
+                <button type="button" class="km-directory-pill" data-directory-key="tandang" aria-pressed="false" aria-controls="kmDirectoryPanel">Tandang Sora Women&#x27;s Museum</button>
+                <button type="button" class="km-directory-pill" data-directory-key="tourism" aria-pressed="false" aria-controls="kmDirectoryPanel">QC Tourism &amp; Promotions</button>
+                <button type="button" class="km-directory-pill" data-directory-key="kyusi" aria-pressed="false" aria-controls="kmDirectoryPanel">Kyusi Museo</button>
+            </div>
+        </div>
+        <p class="km-directory-sr-only" id="kmDirectoryStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="km-directory-panel-wrap" data-km-contact-reveal>
+            <div class="km-directory-panel" id="kmDirectoryPanel">
+                <div class="km-directory-map-shell">
+                    <iframe class="km-directory-map" id="kmDirectoryMap"
+                            title="Google Map — Presidential Car Museum"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.1009781109174!2d121.04849117487423!3d14.650208985842122!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7d22284f8fd%3A0x76a218460d042f38!2sPresidential%20Car%20Museum!5e0!3m2!1sen!2sph!4v1795052617339!5m2!1sen!2sph"
+                            width="520" height="440" loading="lazy" allowfullscreen
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <details class="km-directory-details" id="kmDirectoryDetails" open>
+                    <summary class="km-directory-summary" id="kmDirectorySummary" aria-controls="kmDirectoryBody" aria-expanded="true">
+                        <h3 class="km-directory-title" id="kmDirectoryTitle">Presidential Car Museum</h3>
+                        <span class="km-directory-toggle" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+                        </span>
+                    </summary>
+                    <dl class="km-directory-body" id="kmDirectoryBody">
+                        <div class="km-directory-row" id="kmDirectoryAddressRow">
+                            <dt><span class="km-directory-icon" aria-hidden="true"><svg width="20" height="20" focusable="false"><use href="#kmDirectoryIconPin" /></svg></span><span id="kmDirectoryAddressLabel">Address</span></dt>
+                            <dd id="kmDirectoryAddress">Quezon Memorial Circle, Elliptical Rd, Diliman, Quezon City</dd>
+                        </div>
+                        <div class="km-directory-row" id="kmDirectoryPhoneRow">
+                            <dt><span class="km-directory-icon" aria-hidden="true"><svg width="20" height="20" focusable="false"><use href="#kmDirectoryIconPhone" /></svg></span><span id="kmDirectoryPhoneLabel">Phone</span></dt>
+                            <dd id="kmDirectoryPhone">09194696987</dd>
+                        </div>
+                        <div class="km-directory-row" id="kmDirectoryMailRow">
+                            <dt><span class="km-directory-icon" aria-hidden="true"><svg width="20" height="20" focusable="false"><use href="#kmDirectoryIconMail" /></svg></span><span id="kmDirectoryMailLabel">Mail</span></dt>
+                            <dd id="kmDirectoryEmails"><div class="km-directory-email"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=presidentialcarmuseum@gmail.com" target="_blank" rel="noopener noreferrer">presidentialcarmuseum@gmail.com</a></div><div class="km-directory-email"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pcm@nhcp.gov.ph" target="_blank" rel="noopener noreferrer">pcm@nhcp.gov.ph</a></div></dd>
+                        </div>
+                        <div class="km-directory-row" id="kmDirectoryExtraRow">
+                            <dt><span class="km-directory-icon" aria-hidden="true"><svg width="20" height="20" focusable="false"><use id="kmDirectoryExtraIcon" href="#kmDirectoryIconClock" /></svg></span><span id="kmDirectoryExtraLabel">Operating hours</span></dt>
+                            <dd id="kmDirectoryExtra">Tue–Sun, 8:00 AM – 4:00 PM</dd>
+                        </div>
+                    </dl>
+                </details>
+            </div>
+            <noscript><p class="km-directory-no-script">Enable JavaScript to switch directory entries. Presidential Car Museum details are shown above.</p></noscript>
+        </div>
+    </section>
+</div>
+
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/contacts.js")"></script>
+}

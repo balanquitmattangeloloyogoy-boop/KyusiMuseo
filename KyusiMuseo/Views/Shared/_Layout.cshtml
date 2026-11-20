@@ -8,6 +8,7 @@
 
     <link rel="stylesheet"
           href="@Url.Content("~/Content/Site.css")" />
+    @RenderSection("styles", required: false)
 </head>
 <body>
     <header class="site-header">
@@ -60,8 +61,8 @@
             </div>
 
             <a href="@Url.Action("About", "Home")">About</a>
-            <a href="@Url.Action("Bibliography", "Home")">Bibliography</a>
-            <a href="@Url.Action("Index", "Home")#services">Services</a>
+            <a href="@Url.Action("Biography", "Home")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Biography" ? "km-biography-nav-active" : null)" aria-current="@(ViewContext.RouteData.Values["action"].ToString() == "Biography" ? "page" : null)">Biography</a>
+            <a href="@Url.Action("Services", "Home")">Services</a>
             <a href="@Url.Action("Contacts", "Home")">Contacts</a>
         </nav>
     </header>
@@ -84,7 +85,7 @@
 
             <div class="footer-contact">
                 <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/phone.svg")" alt="" width="20" height="20" /> <a href="tel:+6398726454863">+63 987 264 54863</a></p>
-                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/email.svg")" alt="" width="20" height="20" /> <a href="mailto:kyusiMuseo@gmail.com">kyusiMuseo@gmail.com</a></p>
+                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/email.svg")" alt="" width="20" height="20" /> <a href="@(ViewBag.UseGmailCompose == true ? "https://mail.google.com/mail/?view=cm&fs=1&to=kyusiMuseo@gmail.com" : "mailto:kyusiMuseo@gmail.com")" target="@(ViewBag.UseGmailCompose == true ? "_blank" : null)" rel="@(ViewBag.UseGmailCompose == true ? "noopener noreferrer" : null)">kyusiMuseo@gmail.com</a></p>
                 <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/location.svg")" alt="" width="20" height="20" /> Located in Quezon City, Philippines</p>
             </div>
         </div>
@@ -95,5 +96,3 @@
     @RenderSection("scripts", required: false)
 </body>
 </html>
-
-
