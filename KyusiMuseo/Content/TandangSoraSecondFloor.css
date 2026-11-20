@@ -24,7 +24,19 @@
 .ts.ts-second-page .ts-detail-index{scrollbar-width:none}
 .ts.ts-second-page .ts-detail-index::-webkit-scrollbar{display:none}
 .ts.ts-second-page .ts-detail-index button{min-width:34px;justify-content:center;text-align:center;padding-left:8px;padding-right:8px}
-.ts.ts-second-page .ts-editorial-grid.ts-editorial-solo{display:block;max-width:1120px;margin:0 auto}
+/* Figma's detail-content frame uses the complete page inset (80px per
+   side at 1280px), not an extra 1120px column centered inside that inset.
+   This affects the timeline and exhibits 03–08; Melchora 02 has its own
+   deliberately constrained, left-aligned layout below. */
+.ts.ts-second-page .ts-editorial-grid.ts-editorial-solo{
+ display:block;
+ box-sizing:border-box;
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ margin:0;
+ text-align:left;
+}
 .ts.ts-second-page .ts-editorial-grid.ts-editorial-solo .ts-editorial-main{width:100%;max-width:none;min-width:0}
 .ts.ts-second-page .ts-article-paragraph{max-width:none;font-weight:400;font-size:clamp(14px,1.15vw,16px);line-height:1.78;color:#e2dad1;white-space:pre-line}
 .ts.ts-second-page .ts-source-note{color:#bdb1a2;font:400 12px/1.6 "Inter",Arial,sans-serif}
