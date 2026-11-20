@@ -565,6 +565,7 @@
           radio.addEventListener("change",()=>{
             if(quizState.answers[i]!==null)return;
             quizState.answers[i]=choice;saveQuiz();renderQuiz();
+            q("#bm-quiz-submit").focus({preventScroll:true});
           });
           label.append(radio,E("span","bm-quiz-option-text",option));
           field.append(label);
@@ -611,6 +612,15 @@
       }
       quizState.score=quizQuestions.reduce((sum,question,index)=>sum+(quizState.answers[index]===question.a?1:0),0);
       quizState.submitted=true;saveQuiz();renderQuiz();
+    });
+    // Enter moves to the next question only after an answer is locked.
+    // Completing question five shows results; claiming remains a separate step.
+    quizDialog.addEventListener("keydown",e=>{
+      if(e.key!=="Enter"||e.repeat||e.defaultPrevented||quizForm.hidden||quizState.submitted)return;
+      if(quizState.answers[quizState.current]===null)return;
+      if(e.target.closest("button")&&e.target.id!=="bm-quiz-submit")return;
+      e.preventDefault();
+      quizForm.requestSubmit();
     });
     q("#bm-quiz-retake").addEventListener("click",resetQuiz);
     earnedRetake.addEventListener("click",resetQuiz);
