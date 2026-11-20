@@ -1,4 +1,44 @@
-﻿
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonts/inter-regular.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url(fonts/inter-medium.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(fonts/inter-semibold.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonts/playfair-regular.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(fonts/playfair-bold.ttf) format('truetype');
+}
+
+
 /* =========================
    KYUSI MUSEO COLOR PALETTE
 ========================= */
@@ -166,7 +206,7 @@ img {
     align-items: center;
     padding: 140px 6.4% 95px;
     background-color: #33291D;
-    background-image: url("/Content/images/hero-shrine.jpg");
+    background-image: url("images/landing/Libingan Bg.jpg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -456,50 +496,6 @@ img {
         color: var(--graphite);
     }
 
-/* =========================
-   ABOUT US
-========================= */
-
-.about-section {
-    padding: 65px 5.5%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    gap: 45px;
-    background: #100F0D;
-    border-bottom: 1px solid var(--border);
-}
-
-.about-copy h2,
-.goal-card h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    text-transform: uppercase;
-    font-weight: normal;
-    color: #E9D9B9;
-    letter-spacing: 1px;
-}
-
-.about-copy h2 {
-    font-size: 36px;
-    line-height: 1.2;
-    margin: 0 0 10px;
-}
-
-.about-copy h3 {
-    font-size: 16px;
-    font-weight: normal;
-    color: #E1D9CD;
-    margin: 0 0 20px;
-}
-
-.about-copy > p:not(.eyebrow) {
-    max-width: 550px;
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.9;
-    margin: 0 0 16px;
-}
-
 .text-link {
     display: inline-block;
     color: #E9C783;
@@ -514,27 +510,6 @@ img {
 
     .text-link:hover {
         color: var(--bone);
-    }
-
-.goal-card {
-    padding: 32px;
-    background: #191714;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-}
-
-    .goal-card h2 {
-        font-size: 27px;
-        line-height: 1.3;
-        margin: 0 0 18px;
-    }
-
-    .goal-card > p:not(.eyebrow) {
-        font-size: 13px;
-        line-height: 1.9;
-        color: #D4CCC0;
-        margin: 0 0 14px;
     }
 
 /* =========================
@@ -590,16 +565,6 @@ img {
     color: #D2C9BC;
     margin: 9px 0;
     overflow-wrap: anywhere;
-}
-
-.footer-bottom {
-    border-top: 1px solid var(--border);
-    padding: 18px 6.4%;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    color: var(--muted);
-    font-size: 11px;
 }
 
 /* =========================
@@ -682,11 +647,6 @@ img {
 
     .museum-card.is-featured {
         flex-basis: 480px;
-    }
-
-    .about-section {
-        padding: 50px 5%;
-        gap: 28px;
     }
 
     .footer-main {
@@ -810,20 +770,6 @@ img {
         height: 35px;
     }
 
-    .about-section {
-        grid-template-columns: 1fr;
-        padding: 45px 7%;
-        gap: 30px;
-    }
-
-    .about-copy h2 {
-        font-size: 32px;
-    }
-
-    .goal-card {
-        padding: 25px;
-    }
-
     .footer-main {
         grid-template-columns: 1fr;
         gap: 25px;
@@ -840,12 +786,6 @@ img {
         border-top: 1px solid var(--border);
         border-bottom: 1px solid var(--border);
         border-right: none;
-    }
-
-    .footer-bottom {
-        padding: 18px 7%;
-        flex-direction: column;
-        gap: 5px;
     }
 }
 
@@ -920,10 +860,6 @@ img {
     .museum-card.is-featured {
         flex-basis: 480px;
     }
-
-    .about-section {
-        gap: 28px;
-    }
 }
 
 /* Mobile phones */
@@ -972,10 +908,6 @@ img {
     .museum-card.is-featured {
         flex: 0 0 82vw;
         max-width: 360px;
-    }
-
-    .about-section {
-        grid-template-columns: 1fr;
     }
 
     .footer-main {
@@ -1129,36 +1061,43 @@ img {
         padding-top: 12px;
         padding-bottom: 18px;
     }
-    .museum-track .museum-card,
-    .museum-track .museum-card.is-featured {
-        flex: 0 0 280px;
-        height: 410px;
-        transition: flex-basis .38s ease, border-color .25s ease, box-shadow .38s ease;
-    }
-    .museum-track .museum-card:hover,
-    .museum-track .museum-card:focus-within {
-        flex-basis: 500px;
-        border-color: #e9c783;
-        box-shadow: 0 12px 34px rgba(0,0,0,.35);
-        z-index: 2;
-    }
-    .museum-track .museum-card .museum-image {
-        transition: transform .45s ease;
-    }
-    .museum-track .museum-card:hover .museum-image,
-    .museum-track .museum-card:focus-within .museum-image {
-        transform: scale(1.07);
-    }
-    .museum-track .museum-card .museum-arrow {
-        opacity: 0;
-        transform: translateX(-5px);
-    }
-    .museum-track .museum-card:hover .museum-arrow,
-    .museum-track .museum-card:focus-within .museum-arrow {
-        opacity: 1;
-        transform: translateX(0);
-    }
+
+        .museum-track .museum-card,
+        .museum-track .museum-card.is-featured {
+            flex: 0 0 280px;
+            height: 410px;
+            transition: flex-basis .38s ease, border-color .25s ease, box-shadow .38s ease;
+        }
+
+            .museum-track .museum-card:hover,
+            .museum-track .museum-card:focus-within {
+                flex-basis: 500px;
+                border-color: #e9c783;
+                box-shadow: 0 12px 34px rgba(0,0,0,.35);
+                z-index: 2;
+            }
+
+            .museum-track .museum-card .museum-image {
+                transition: transform .45s ease;
+            }
+
+            .museum-track .museum-card:hover .museum-image,
+            .museum-track .museum-card:focus-within .museum-image {
+                transform: scale(1.07);
+            }
+
+            .museum-track .museum-card .museum-arrow {
+                opacity: 0;
+                transform: translateX(-5px);
+            }
+
+            .museum-track .museum-card:hover .museum-arrow,
+            .museum-track .museum-card:focus-within .museum-arrow {
+                opacity: 1;
+                transform: translateX(0);
+            }
 }
+
 @media (prefers-reduced-motion: reduce) {
     .museum-track .museum-card,
     .museum-track .museum-card .museum-image {
@@ -1175,75 +1114,766 @@ img {
 }
 
 /* Homepage photo slideshow and scroll animations */
-.hero { isolation:isolate; }
-.hero-slideshow { position:absolute; inset:0; z-index:0; overflow:hidden; }
-.hero-slide { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1s ease; }
-.hero-slide.is-active { opacity:1; }
-.hero .hero-overlay { z-index:1; pointer-events:none; }
-.hero-content, .hero-caption, .hero-slide-controls { position:relative; z-index:2; }
-.hero-content { animation:kyusi-appear .8s ease both; }
-.hero-slide-controls { position:absolute; bottom:20px; right:6.4%; display:flex; align-items:center; gap:9px; }
-.hero-slide-controls button { padding:6px 11px; border:1px solid #bca77e; border-radius:5px; background:rgba(0,0,0,.6); color:#f1e2c5; cursor:pointer; }
-.hero-slide-controls button:hover { background:#4b1e23; }
-.hero-slide-controls span { font-size:12px; color:#f1e2c5; }
-.kyusi-reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
-.kyusi-reveal.is-visible { opacity:1; transform:none; }
-@keyframes kyusi-appear { from {opacity:0;transform:translateY(20px)} to {opacity:1;transform:translateY(0)} }
-@media(max-width:650px) { .hero-slide-controls { right:7%; bottom:50px; } .hero-caption { bottom:16px; position:absolute; } }
-@media(prefers-reduced-motion:reduce) { .hero-slide,.hero-content,.kyusi-reveal {animation:none!important;transition:none!important;transform:none!important;} .kyusi-reveal {opacity:1;} }
-
-
-/* Compact Figma footer: centered logo column and balanced spacing */
-.site-footer{background:#171513;border-top:1px solid #29251f}
-.site-footer .footer-main{box-sizing:border-box;width:min(1120px,calc(100% - 80px));max-width:1120px;margin:0 auto;padding:26px 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr) minmax(0,1fr);gap:0;align-items:center}
-.site-footer .footer-description{box-sizing:border-box;height:110px;min-height:0;padding:0 30px 0 0;border-right:1px solid #312b24;display:flex;align-items:center}
-.site-footer .footer-description p{margin:0;max-width:315px;color:#d5cfc6;font-size:12px;font-weight:400;line-height:1.65}
-.site-footer .footer-brand{box-sizing:border-box;height:110px;min-height:0;padding:0 16px;border-right:1px solid #312b24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.site-footer .footer-emblem{display:block;width:52px;height:52px;max-width:100%;object-fit:contain}
-.site-footer .footer-wordmark{display:block;width:108px;height:18px;max-width:100%;object-fit:contain}
-.site-footer .footer-contact{padding:0 0 0 32px;min-width:0}
-.site-footer .footer-contact p{display:flex;align-items:center;gap:10px;margin:0 0 9px;color:#d5cfc6;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
-.site-footer .footer-contact p:last-child{margin-bottom:0}
-.site-footer .footer-contact-icon{flex:0 0 15px;color:#e9d9b9;font-size:15px;line-height:1.2;text-align:center}
-@media(max-width:850px){.site-footer .footer-main{width:calc(100% - 48px);grid-template-columns:1fr 1fr;row-gap:18px}.site-footer .footer-description{grid-column:1/-1;height:auto;border-right:0;border-bottom:1px solid #312b24;padding:0 0 18px}.site-footer .footer-brand{border-right:1px solid #312b24}.site-footer .footer-contact{padding-left:24px}}
-@media(max-width:540px){.site-footer .footer-main{width:calc(100% - 40px);grid-template-columns:1fr;gap:16px;padding:24px 0}.site-footer .footer-description{grid-column:auto}.site-footer .footer-brand{height:auto;padding:0 0 18px;border-right:0;border-bottom:1px solid #312b24}.site-footer .footer-contact{padding:0}}
-
-
-/* KyusiMuseo: subtle gold interactive glow */
-.museum-track .museum-card {
-    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+.hero {
+    isolation: isolate;
 }
-.museum-track .museum-card:hover,
-.museum-track .museum-card:focus-within {
-    border-color: rgba(225, 185, 109, .75);
-    box-shadow: 0 0 0 1px rgba(225, 185, 109, .35), 0 10px 30px rgba(0, 0, 0, .3), 0 0 22px rgba(225, 185, 109, .24);
+
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
 }
-.museum-track .museum-card-link:focus-visible {
-    outline: 2px solid #e7c88a;
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+    .hero-slide.is-active {
+        opacity: 1;
+    }
+
+.hero .hero-overlay {
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-content {
+    animation: kyusi-appear .8s ease both;
+}
+
+.kyusi-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+    .kyusi-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+@keyframes kyusi-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@media(max-width:650px) {
+
+    .hero-caption {
+        bottom: 16px;
+        position: absolute;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .hero-slide, .hero-content, .kyusi-reveal {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .kyusi-reveal {
+        opacity: 1;
+    }
+}
+
+
+/* Landing design: Figma hero 842:819, museums 842:753, footer 862:745. */
+body {
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.site-header {
+    min-height: 80px;
+    padding: 18px 6.25%;
+}
+
+    .site-header .brand {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 20px;
+        color: #F4E8C1;
+    }
+
+.main-nav {
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+    .main-nav > a, .main-nav .nav-dropdown-toggle {
+        font: 500 15px/18px "Inter", Arial, sans-serif;
+        letter-spacing: .5px;
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+
+.hero {
+    min-height: 832px;
+    height: 100svh;
+    max-height: 1000px;
+    padding: 80px 6.25%;
+    background-image: url("images/landing/Libingan Bg.jpg");
+    overflow: hidden;
+}
+
+    .hero .hero-overlay {
+        background: linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.5) 48%,rgba(0,0,0,.1));
+    }
+
+    .hero .hero-content {
+        max-width: 680px;
+        margin: 0;
+        padding: 0 0 80px;
+    }
+
+        .hero .hero-content h1 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: normal;
+            color: #F3E5C8;
+            margin: 0 0 24px;
+        }
+
+    .hero .hero-description {
+        max-width: 560px;
+        font-size: 20px;
+        line-height: 1.5;
+        color: #EFECE6;
+        margin: 0 0 24px;
+    }
+
+    .hero .hero-button {
+        gap: 12px;
+        padding: 16px 32px;
+        font-size: 16px;
+        line-height: 22px;
+        font-weight: 600;
+        background: #E5C285;
+        color: #0F172A;
+        border-radius: 8px;
+    }
+
+        .hero .hero-button:hover, .hero .hero-button:focus-visible {
+            background: #F3D7A6;
+            transform: translateY(-2px);
+        }
+
+.featured-section {
+    background: #0E0D0B;
+    padding: 64px 0;
+}
+
+    .featured-section .section-heading {
+        margin-bottom: 40px;
+        padding: 0 6.25%;
+    }
+
+        .featured-section .section-heading h2 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 40px;
+            line-height: 48px;
+            letter-spacing: 2.4px;
+            margin-bottom: 12px;
+        }
+
+        .featured-section .section-heading > p {
+            color: #A09A93;
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+.museum-carousel {
+    padding: 0 6.25%;
+}
+
+.museum-track {
+    gap: 24px;
+    justify-content: flex-start;
+    padding: 27px 0;
+    scroll-padding-inline: 0;
+}
+
+.museum-card-content {
+    padding: 24px;
+}
+
+.museum-category {
+    background: rgba(18,18,18,.5);
+    border: 1px solid rgba(243,229,200,.15);
+    padding: 8px 12px;
+    font-size: 9px;
+    line-height: 11px;
+    text-transform: uppercase;
+}
+
+.museum-card-text {
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.museum-card h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 24px;
+    line-height: 1.16;
+    margin-bottom: 10px;
+}
+
+.museum-location {
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.museum-description {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.museum-arrow {
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    background: #fff;
+}
+
+.museum-card.is-featured .museum-card-text, .museum-card:hover .museum-card-text, .museum-card:focus-within .museum-card-text {
+    padding-right: 60px;
+}
+
+.carousel-controls {
+    padding: 28px 6.25% 0;
+}
+
+.carousel-progress {
+    gap: 20px;
+    font: 12px "Inter", Arial, sans-serif;
+}
+
+.progress-track {
+    width: 180px;
+}
+
+.carousel-button {
+    width: 44px;
+    height: 44px;
+}
+
+.carousel-buttons {
+    gap: 12px;
+}
+
+.carousel-button img {
+    pointer-events: none;
+}
+
+.site-footer {
+    background: #12110F;
+    border-top: 1px solid #2A251E;
+}
+
+    .site-footer .footer-main {
+        padding: 32px 6.25%;
+        display: grid;
+        grid-template-columns: minmax(0,393fr) minmax(0,320fr) minmax(0,400fr);
+        gap: 0;
+        align-items: center;
+    }
+
+    .site-footer .footer-description {
+        padding: 8px 40px 8px 0;
+        border: 0;
+    }
+
+        .site-footer .footer-description h2 {
+            font: 700 24px/32px "Playfair Display", Georgia, serif;
+            color: #E5C285;
+            margin: 0 0 12px;
+        }
+
+        .site-footer .footer-description p {
+            font-size: 14px;
+            line-height: 22.4px;
+            color: #E2DAD1;
+        }
+
+    .site-footer .footer-brand {
+        min-height: 116px;
+        padding: 8px 24px;
+        border-left: 1px solid #2A251E;
+        border-right: 1px solid #2A251E;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+.footer-emblem {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.footer-wordmark {
+    width: 114px;
+    height: 21px;
+    object-fit: contain;
+}
+
+.site-footer .footer-contact {
+    padding-left: 32px;
+}
+
+    .site-footer .footer-contact p {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        line-height: 20px;
+        margin: 0 0 16px;
+    }
+
+        .site-footer .footer-contact p:last-child {
+            margin-bottom: 0;
+        }
+
+.site-footer .footer-contact-icon {
+    flex: 0 0 20px;
+}
+
+.site-footer .footer-contact a {
+    text-decoration: none;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid #E5C285;
     outline-offset: 4px;
 }
-.site-header a,
-.site-header button,
-.main-nav a,
-.main-nav button {
-    transition: color .25s ease, text-shadow .25s ease, border-color .25s ease, box-shadow .25s ease;
+
+@media (min-width: 651px) {
+    .museum-track .museum-card, .museum-track .museum-card.is-featured {
+        flex-basis: 280px;
+        height: 450px;
+    }
+
+        .museum-track .museum-card.is-featured, .museum-track .museum-card:hover, .museum-track .museum-card:focus-within {
+            flex-basis: min(700px,65vw);
+        }
+
+            .museum-track .museum-card.is-featured .museum-arrow {
+                opacity: 1;
+                transform: none;
+            }
+
+    .museum-card.is-featured h3 {
+        font-size: 32px;
+    }
+
+    .museum-card.is-featured .museum-description {
+        font-size: 13px;
+    }
 }
-.site-header a:hover,
-.site-header a:focus-visible,
-.main-nav a:hover,
-.main-nav a:focus-visible {
-    color: #f4d79c;
-    text-shadow: 0 0 12px rgba(230, 187, 105, .55);
+
+@media (max-width: 1050px) {
+    .main-nav > a, .main-nav .nav-dropdown-toggle {
+        padding-inline: 7px;
+        font-size: 13px;
+    }
+
+    .site-footer .footer-main {
+        grid-template-columns: 1.1fr .7fr 1.1fr;
+    }
+
+    .site-footer .footer-contact {
+        padding-left: 20px;
+    }
+
+    .site-footer .footer-description {
+        padding-right: 20px;
+    }
 }
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 680px;
+    }
+
+        .hero .hero-content h1 {
+            font-size: clamp(40px,7.6vw,64px);
+        }
+
+        .hero .hero-description {
+            font-size: 17px;
+        }
+
+    .featured-section .section-heading h2 {
+        font-size: 30px;
+        line-height: 1.3;
+    }
+
+    .site-footer .footer-main {
+        grid-template-columns: 1fr;
+        padding-block: 32px;
+    }
+
+    .site-footer .footer-description, .site-footer .footer-contact {
+        padding: 24px 0;
+    }
+
+    .site-footer .footer-brand {
+        padding: 24px;
+        border-inline: 0;
+        border-block: 1px solid #2A251E;
+    }
+}
+
+@media (max-width: 650px) {
+    .site-header {
+        padding: 16px 6.25%;
+    }
+
+    .main-nav {
+        gap: 5px;
+    }
+
+        .main-nav > a, .main-nav .nav-dropdown-toggle {
+            padding: 10px;
+        }
+
+    .hero {
+        min-height: 650px;
+        padding-top: 100px;
+    }
+
+        .hero .hero-content {
+            padding-bottom: 30px;
+        }
+
+            .hero .hero-content h1 {
+                font-size: clamp(36px,8.5vw,52px);
+            }
+
+    .museum-track {
+        gap: 16px;
+    }
+
+        .museum-track .museum-card, .museum-track .museum-card.is-featured {
+            flex: 0 0 82vw;
+            height: 450px;
+        }
+
+    .museum-card-content {
+        padding: 20px;
+    }
+
+    .progress-track {
+        width: 90px;
+    }
+
+    .carousel-progress {
+        gap: 10px;
+    }
+
+    .featured-section {
+        padding-block: 48px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .museum-track .museum-card,
-    .site-header a, .site-header button,
-    .main-nav a, .main-nav button {
+    html, .museum-track {
+        scroll-behavior: auto;
+    }
+}
+
+.carousel-button {
+    padding: 0;
+    border: 0;
+}
+
+/* Task 1: navigation and museum dropdown */
+.site-header {
+    min-height: 80px;
+    padding: 0 6.25%;
+    flex-wrap: nowrap;
+    gap: 24px;
+}
+
+    .site-header .brand {
+        font: 700 20px/27px "Playfair Display",Georgia,serif;
+        color: #F4E8C1;
+    }
+
+    .site-header .main-nav {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        width: auto;
+        flex-wrap: nowrap;
+    }
+
+        .site-header .main-nav > a,
+        .site-header .nav-dropdown-toggle {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 12px;
+            font: 500 15px/18px "Inter",Arial,sans-serif;
+            letter-spacing: .5px;
+            color: #E6E0D6;
+            white-space: nowrap;
+            text-decoration: none;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            transition: color .2s ease;
+        }
+
+            .site-header .main-nav > a:hover,
+            .site-header .nav-dropdown-toggle:hover,
+            .site-header .nav-dropdown.open > .nav-dropdown-toggle {
+                color: #E5C285;
+            }
+
+    .site-header .nav-dropdown {
+        position: relative;
+        width: auto;
+    }
+
+    .site-header .nav-dropdown-toggle::after {
+        content: none;
+    }
+
+    .site-header .dropdown-menu {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: auto;
+        width: 360px;
+        max-width: calc(100vw - 32px);
+        margin: 0;
+        padding: 8px;
+        background: #12110F;
+        border: 1px solid rgba(229,194,133,.25);
+        border-radius: 12px;
+        box-shadow: 0 18px 44px rgba(0,0,0,.4);
+        z-index: 101;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: opacity .2s ease,transform .2s ease,visibility .2s;
+    }
+
+    .site-header .nav-dropdown.open > .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .site-header .dropdown-menu a {
+        display: block;
+        padding: 12px 14px;
+        border-radius: 7px;
+        color: #E6E0D6;
+        font: 400 13px/1.6 "Inter",Arial,sans-serif;
+        white-space: normal;
+        text-decoration: none;
+        transition: background .2s ease,color .2s ease;
+    }
+
+        .site-header .dropdown-menu a:hover,
+        .site-header .dropdown-menu a:focus-visible {
+            color: #E5C285;
+            background: rgba(229,194,133,.09);
+        }
+
+    .site-header .mobile-menu-toggle {
+        display: none;
+    }
+
+@media (max-width:1050px) and (min-width:651px) {
+    .site-header .main-nav > a,
+    .site-header .nav-dropdown-toggle {
+        padding-inline: 7px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width:650px) {
+    .site-header {
+        padding: 16px 6.25%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+        .site-header .mobile-menu-toggle {
+            display: block;
+        }
+
+        .site-header .main-nav {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 4px;
+            padding: 8px;
+            background: #12110F;
+            border: 1px solid rgba(229,194,133,.25);
+            border-radius: 12px;
+        }
+
+            .site-header .main-nav.mobile-open {
+                display: flex;
+            }
+
+            .site-header .main-nav > a,
+            .site-header .nav-dropdown-toggle {
+                width: 100%;
+                padding: 12px;
+            }
+
+        .site-header .nav-dropdown {
+            width: 100%;
+        }
+
+        .site-header .dropdown-menu {
+            position: static;
+            width: 100%;
+            max-width: none;
+            display: none;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .site-header .nav-dropdown.open > .dropdown-menu {
+            display: block;
+        }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .site-header .dropdown-menu,
+    .site-header .dropdown-menu a,
+    .site-header .nav-dropdown-toggle {
+        transition: none;
+    }
+}
+
+/* Open the Museums dropdown directly on mouse hover. */
+@media (hover: hover) and (pointer: fine) {
+    .site-header .nav-dropdown:hover > .nav-dropdown-toggle {
+        color: #E5C285;
+    }
+
+    .site-header .nav-dropdown:hover > .dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+}
+
+/* Keep the dropdown accessible while tabbing through its links. */
+.site-header .nav-dropdown:focus-within > .nav-dropdown-toggle {
+    color: #E5C285;
+}
+
+.site-header .nav-dropdown:focus-within > .dropdown-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* Task 2: Hero museum slideshow dots. */
+.hero .hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-slide-dots {
+    position: absolute;
+    right: 6.25%;
+    bottom: 28px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+    .hero-slide-dots .hero-dot {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+    }
+
+        .hero-slide-dots .hero-dot::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border: 1px solid rgba(243,229,200,.8);
+            border-radius: 50%;
+            background: rgba(18,17,15,.45);
+            transition: background .25s ease, border-color .25s ease, transform .25s ease;
+        }
+
+        .hero-slide-dots .hero-dot.is-active::before,
+        .hero-slide-dots .hero-dot[aria-pressed="true"]::before {
+            background: #E5C285;
+            border-color: #E5C285;
+            transform: scale(1.2);
+        }
+
+        .hero-slide-dots .hero-dot:hover::before {
+            border-color: #E5C285;
+            background: #E5C285;
+        }
+
+        .hero-slide-dots .hero-dot:focus-visible {
+            outline: 2px solid #E5C285;
+            outline-offset: 1px;
+        }
+
+@media (max-width: 650px) {
+    .hero-slide-dots {
+        right: 6.25%;
+        bottom: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide-dots .hero-dot::before {
         transition: none;
     }
 }
 
 
+/* Responsive and accessibility safeguards retained from master. */
 /* Cross-device scrolling and responsive refinements */
 html {
     scroll-behavior: smooth;
@@ -1291,10 +1921,5 @@ button, input, select, textarea { max-width: 100%; }
     .kyusi-reveal { opacity: 1; transform: none; }
 }
 
-/* Keep the shared footer consistent when navigating museum galleries. */
-.site-footer { width:100%; min-width:0; box-sizing:border-box; flex-shrink:0; }
-.site-footer .footer-main { max-width:1120px; box-sizing:border-box; }
-.site-footer .footer-description, .site-footer .footer-brand, .site-footer .footer-contact { min-width:0; }
-.site-footer .footer-emblem { width:52px; height:52px; object-fit:contain; flex-shrink:0; }
-.site-footer .footer-wordmark { width:108px; height:18px; object-fit:contain; flex-shrink:0; }
-@media(min-width:851px) { .site-footer .footer-main { grid-template-columns:minmax(0,1fr) minmax(0,.72fr) minmax(0,1fr); } }
+
+.museum-track .museum-card-link:focus-visible { outline: 2px solid #e7c88a; outline-offset: 4px; }

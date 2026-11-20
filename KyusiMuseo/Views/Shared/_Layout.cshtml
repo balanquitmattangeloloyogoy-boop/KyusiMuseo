@@ -1,4 +1,3 @@
-﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,8 +7,8 @@
     <title>@ViewBag.Title - Kyusi Museo</title>
 
     <link rel="stylesheet"
-          href="@Url.Content("~/Content/site.css")" />
-    <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-museum-ux.css?v=20261120-counter-source-clean")" />
+          href="@Url.Content("~/Content/Site.css?v=20261120-landing-merged")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-museum-ux.css?v=20261120-heritage-no-glow")" / />
 </head>
 <body>
     <header class="site-header">
@@ -21,19 +20,21 @@
                 type="button"
                 aria-label="Toggle navigation"
                 aria-expanded="false"
+                aria-controls="mainNav"
                 id="mobileMenuToggle">
-            &#9776;
+            ☰
         </button>
 
-        <nav class="main-nav" id="mainNav">
+        <nav class="main-nav" id="mainNav" aria-label="Main navigation">
             <a href="@Url.Action("Index", "Home")">Home</a>
 
             <div class="nav-dropdown">
                 <button type="button"
                         class="nav-dropdown-toggle"
                         id="museumDropdownToggle"
+                        aria-controls="museumDropdownMenu"
                         aria-expanded="false">
-                    Museums <span>&#8964;</span>
+                    Museums
                 </button>
 
                 <div class="dropdown-menu" id="museumDropdownMenu">
@@ -61,6 +62,7 @@
 
             <a href="@Url.Action("About", "Home")">About</a>
             <a href="@Url.Action("Bibliography", "Home")">Bibliography</a>
+            <a href="@Url.Action("Index", "Home")#services">Services</a>
             <a href="@Url.Action("Contacts", "Home")">Contacts</a>
         </nav>
     </header>
@@ -72,22 +74,28 @@
     <footer class="site-footer">
         <div class="footer-main">
             <div class="footer-description">
-                <p>Discover the history, art, and cultural heritage of Quezon City through its museums and landmarks.</p>
+                <h2>“Discover Kyusi. Remember Kyusi”</h2>
+                <p>Kyusi Museo, a digital museum celebrating the history, culture, and heritage of Quezon City, open to everyone, anytime, anywhere.</p>
             </div>
+
             <div class="footer-brand">
-                <img class="footer-emblem" src="@Url.Content("~/Content/images/kyusi-footer-wordmark.png")" alt="Kyusi Museo circular emblem" />
-                <img class="footer-wordmark" src="@Url.Content("~/Content/images/kyusi-footer-emblem.png")" alt="Kyusi Museo wordmark" />
+                <img class="footer-emblem" src="@Url.Content("~/Content/images/landing/emblem.png")" alt="Kyusi Museo emblem" width="72" height="72" />
+                <img class="footer-wordmark" src="@Url.Content("~/Content/images/landing/wordmark.png")" alt="Kyusi Museo" width="114" height="21" />
             </div>
+
             <div class="footer-contact">
-                <p><span class="footer-contact-icon" aria-hidden="true">&#9742;</span><span>+63 987 264 54863</span></p>
-                <p><span class="footer-contact-icon" aria-hidden="true">&#9993;</span><span>kyusiMuseo@gmail.com</span></p>
-                <p><span class="footer-contact-icon" aria-hidden="true">&#9678;</span><span>Located in Quezon City, Philippines</span></p>
+                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/phone.svg")" alt="" width="20" height="20" /> <a href="tel:+6398726454863">+63 987 264 54863</a></p>
+                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/email.svg")" alt="" width="20" height="20" /> <a href="mailto:kyusiMuseo@gmail.com">kyusiMuseo@gmail.com</a></p>
+                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/location.svg")" alt="" width="20" height="20" /> Located in Quezon City, Philippines</p>
             </div>
         </div>
+
     </footer>
 
-    <script src="@Url.Content("~/Scripts/site.js")"></script>
+    <script src="@Url.Content("~/Scripts/site.js?v=20261120-landing-merged")"></script>
     @RenderSection("scripts", required: false)
     <script defer src="@Url.Content("~/Scripts/kyusi-museum-ux.js?v=20261120-museum-motion")"></script>
 </body>
 </html>
+
+
