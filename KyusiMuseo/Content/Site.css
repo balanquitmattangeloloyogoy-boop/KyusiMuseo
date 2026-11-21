@@ -1500,116 +1500,86 @@ body.km-feature-museum-page .site-header .nav-dropdown:focus-within > .dropdown-
  }
 }
 
-/* Feature-museum navigation: full navigation at the top, compact sticky
-   hamburger after scrolling. Scoped to Bahay Modernismo and Tandang Sora only. */
-body.km-feature-museum-page .site-header {
-    z-index: 1100;
-}
-body.km-feature-museum-page .site-header .nav-dropdown-toggle::after {
-    content: "";
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    margin-left: 9px;
-    margin-top: -4px;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(45deg);
-    transition: transform .2s ease;
-}
-body.km-feature-museum-page .site-header .nav-dropdown.open .nav-dropdown-toggle::after {
-    transform: translateY(3px) rotate(225deg);
-}
+/* Feature museums reuse the master horizontal navbar. When scrolled,
+   collapse to a sticky hamburger; clicking it restores that SAME horizontal row. */
+body.km-feature-museum-page .site-header { z-index:1100; }
+body.km-feature-museum-page .site-header .nav-dropdown-toggle::after { content:none; }
+body.km-feature-museum-page .site-header .nav-dropdown-toggle span { margin-left:6px; }
 body.km-feature-museum-page.km-nav-scrolled .site-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    min-height: 64px;
-    padding: 10px 6.25%;
-    flex-wrap: nowrap;
-    background: rgba(17, 15, 12, .96);
-    border-bottom: 1px solid rgba(229, 194, 133, .2);
-    box-shadow: 0 8px 26px rgba(0, 0, 0, .27);
-    backdrop-filter: blur(12px);
+  position:fixed;inset:0 0 auto;width:100%;min-height:64px;
+  padding:10px 6.25%;gap:24px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:nowrap;
+  background:rgba(17,15,12,.96);border-bottom:1px solid rgba(229,194,133,.2);
+  box-shadow:0 8px 26px rgba(0,0,0,.27);backdrop-filter:blur(12px);
 }
 body.km-feature-museum-page.km-nav-scrolled .site-header .mobile-menu-toggle {
-    display: block;
-    margin-left: auto;
-    position: relative;
-    z-index: 2;
+  display:block;margin-left:auto;flex:none;
 }
-body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav {
-    display: none;
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 6.25%;
-    left: auto;
-    width: min(360px, calc(100vw - 24px));
-    max-height: calc(100dvh - 84px);
-    overflow-x: hidden;
-    overflow-y: auto;
-    flex-direction: column;
-    align-items: stretch;
-    flex-wrap: nowrap;
-    gap: 4px;
-    padding: 10px;
-    background: #12110f;
-    border: 1px solid rgba(229, 194, 133, .3);
-    border-radius: 12px;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, .45);
-}
-body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open {
-    display: flex;
-}
-body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav > a,
-body.km-feature-museum-page.km-nav-scrolled .site-header .nav-dropdown-toggle {
-    display: flex;
-    width: 100%;
-    padding: 12px;
-    text-align: left;
-    justify-content: flex-start;
-    white-space: normal;
-}
-body.km-feature-museum-page.km-nav-scrolled .site-header .nav-dropdown {
-    width: 100%;
-}
-body.km-feature-museum-page.km-nav-scrolled .site-header .dropdown-menu {
-    position: static;
-    display: none;
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    box-shadow: none;
-    transform: none;
-}
-body.km-feature-museum-page.km-nav-scrolled .site-header .nav-dropdown.open > .dropdown-menu,
-body.km-feature-museum-page.km-nav-scrolled .site-header .nav-dropdown:focus-within > .dropdown-menu {
-    display: block;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-@media (max-width: 760px) {
-    body.km-feature-museum-page.km-nav-scrolled .site-header {
-        padding: 10px 20px;
-    }
-    body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav {
-        right: 12px;
-    }
-}
-
-/* After-scroll compact menu must win over earlier page-specific nav rules. */
 body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav:not(.mobile-open) {
-    display: none;
+  display:none;
 }
-body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open {
-    display: flex;
+/* Restore the master nav beside the brand, never a right-side vertical popup. */
+@media (min-width:761px) {
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open {
+    display:flex;position:static;flex:0 1 auto;width:auto;min-width:0;
+    max-height:none;overflow:visible;flex-direction:row;align-items:center;
+    flex-wrap:nowrap;gap:8px;padding:0;background:transparent;border:0;
+    border-radius:0;box-shadow:none;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open > a,
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown-toggle {
+    display:inline-flex;width:auto;white-space:nowrap;
+    align-items:center;padding:8px 12px;text-align:left;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown {
+    width:auto;position:relative;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .dropdown-menu {
+    position:absolute;top:100%;left:0;right:auto;display:block;
+    width:360px;max-width:calc(100vw - 32px);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transform:translateY(8px);box-shadow:0 18px 44px rgba(0,0,0,.4);
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown.open > .dropdown-menu,
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown:focus-within > .dropdown-menu,
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown:hover > .dropdown-menu {
+    opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header:has(.main-nav.mobile-open) .mobile-menu-toggle {
+    order:2;margin-left:0;
+  }
 }
-body.km-feature-museum-page.km-nav-scrolled .site-header .nav-dropdown.open > .dropdown-menu {
-    display: block;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+@media (min-width:761px) and (max-width:1050px) {
+  body.km-feature-museum-page.km-nav-scrolled .site-header {gap:10px;padding-inline:3%}
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open {gap:3px}
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open > a,
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown-toggle {
+    padding:8px 6px;font-size:12px;
+  }
+}
+@media (max-width:760px) {
+  body.km-feature-museum-page.km-nav-scrolled .site-header {
+    padding:10px 20px;flex-wrap:wrap;gap:10px;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open {
+    display:flex;position:static;order:3;flex:0 0 100%;
+    width:100%;max-height:calc(100dvh - 90px);overflow-y:auto;
+    flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;
+    padding:8px;background:#12110f;border:1px solid rgba(229,194,133,.25);
+    border-radius:12px;box-shadow:none;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open > a,
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown-toggle {
+    display:inline-flex;width:auto;white-space:nowrap;padding:9px;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown {width:auto}
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .dropdown-menu {
+    position:absolute;top:100%;left:0;right:auto;
+    width:min(320px,calc(100vw - 44px));max-width:calc(100vw - 44px);
+    display:none;z-index:1200;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown.open > .dropdown-menu {
+    display:block;opacity:1;visibility:visible;pointer-events:auto;
+  }
 }
