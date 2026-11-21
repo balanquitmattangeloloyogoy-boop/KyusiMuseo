@@ -1078,3 +1078,153 @@
 .ts.ts-second-page .ts-f2-16-institutions li:first-child{
   white-space:pre-line;
 }
+
+/* Figma Second Floor: alignment is specified per TEXT block, not per page.
+   Keep editorial narratives left aligned; center only the indicated cards. */
+
+/* 04: Constitution and Sister Mary John image captions are centered. */
+.ts.ts-second-page .ts-f2-faith-spread:nth-of-type(2) .ts-f2-faith-photo figcaption,
+.ts.ts-second-page .ts-f2-faith-small-portrait figcaption{
+    text-align:center;
+}
+
+/* 05: gallery item titles, captions and credits are centered in Figma. */
+.ts.ts-second-page .ts-f2-freedom-gallery>.ts-f2-freedom-item{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f2-freedom-item>.ts-content-heading,
+.ts.ts-second-page .ts-f2-freedom-item>figcaption,
+.ts.ts-second-page .ts-f2-freedom-item>.ts-source-note{
+    text-align:center;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* 07: only Casiana Nacionales' image subcaption is center-aligned. */
+.ts.ts-second-page .ts-f2-portrait-caption{
+    display:block;
+    text-align:center;
+    align-self:center;
+    font-size:12px;
+    line-height:1.4;
+    font-weight:500;
+    max-width:100%;
+}
+
+/* 19: science and sports gallery labels/credits, not the "Also Featured"
+   paragraph, are centered in the Figma 3-column portrait cards. */
+.ts.ts-second-page .ts-f3-people-grid>.ts-f3-person{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-person>.ts-content-heading,
+.ts.ts-second-page .ts-f3-person>.ts-f3-date,
+.ts.ts-second-page .ts-f3-person>.ts-source-note,
+.ts.ts-second-page .ts-f3-person>.ts-article-paragraph{
+    text-align:center;
+    margin-left:auto;
+    margin-right:auto;
+}
+.ts.ts-second-page .ts-f3-person>.ts-f3-readmore{
+    display:inline-flex;
+    margin:12px auto 0;
+}
+.ts.ts-second-page .ts-f3-people-grid>.ts-f3-also-featured{
+    text-align:left;
+}
+
+/* 20: the Leona Florentino editorial plate and poetry gallery are centered. */
+.ts.ts-second-page .ts-f3-art-intro{
+    align-items:center;
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-art-intro>.ts-content-heading,
+.ts.ts-second-page .ts-f3-art-intro>.ts-f3-date,
+.ts.ts-second-page .ts-f3-art-intro>.ts-article-paragraph,
+.ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo>.ts-source-note{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-art-intro>.ts-f3-gold-line{
+    margin-left:auto;
+    margin-right:auto;
+}
+.ts.ts-second-page .ts-f3-arts-poem{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-poem>.ts-content-heading,
+.ts.ts-second-page .ts-f3-arts-poem>.ts-article-paragraph{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-poem>.ts-f3-gold-line{
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* 20: Tattooed Woman and Pelagia's photo-side text is centered beneath
+   the image; weaving and sculpture explanations remain left-aligned right. */
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo{
+    align-items:center;
+    justify-content:flex-start;
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>img{
+    width:100%;
+    max-width:360px;
+    height:auto;
+    max-height:440px;
+    flex:0 1 auto;
+    object-fit:contain;
+    object-position:center top;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-content-heading,
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-article-paragraph,
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-source-note{
+    width:min(100%,360px);
+    text-align:center;
+    margin-left:auto;
+    margin-right:auto;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-content-heading{
+    margin-top:18px;
+    margin-bottom:10px;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-article-paragraph{
+    margin-bottom:14px;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-arts-feature-text{
+    align-self:center;
+    text-align:left;
+}
+.ts.ts-second-page .ts-f3-arts-feature-text>.ts-article-paragraph{
+    text-align:left;
+}
+
+/* 21: the two 'Also Celebrated' paragraphs sit centered in 760px frames. */
+.ts.ts-second-page .ts-f3-music-notable{
+    width:min(100%,760px);
+    margin-left:auto;
+    margin-right:auto;
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-music-notable>.ts-article-paragraph{
+    text-align:center;
+}
+
+/* 22: Maria Ressa and Women Writers image-card text is centered;
+   the separate pioneers' column and the Filipino Firsts remain left. */
+.ts.ts-second-page .ts-f3-media-gallery>.ts-f3-media-card{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-content-heading,
+.ts.ts-second-page .ts-f3-media-card>.ts-article-paragraph,
+.ts.ts-second-page .ts-f3-media-card>.ts-source-note{
+    text-align:center;
+    margin-left:auto;
+    margin-right:auto;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-f3-readmore{
+    display:inline-flex;
+    margin:10px auto 0;
+}
+.ts.ts-second-page .ts-f3-media-pioneers{
+    text-align:left;
+}
