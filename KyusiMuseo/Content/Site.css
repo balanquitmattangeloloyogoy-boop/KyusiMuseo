@@ -1583,3 +1583,72 @@ body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav:not(.mobile-o
     display:block;opacity:1;visibility:visible;pointer-events:auto;
   }
 }
+
+/* Sticky feature-museum navigation: collapsed = hamburger; expanded desktop =
+   the SAME clean horizontal navigation as the master landing page.
+   Avoid showing two navigation systems at once. */
+body.km-feature-museum-page .site-header .nav-dropdown-toggle::after{
+  content:none;
+}
+@media(min-width:761px){
+  /* A clicked hamburger fully restores the normal desktop header shape. */
+  body.km-feature-museum-page.km-nav-scrolled .site-header:has(.main-nav.mobile-open){
+    min-height:80px;
+    padding:0 6.25%;
+    gap:24px;
+    justify-content:space-between;
+    flex-wrap:nowrap;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header:has(.main-nav.mobile-open) .brand{
+    flex:0 0 auto;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open{
+    display:flex;
+    position:static;
+    flex:0 1 auto;
+    width:auto;
+    margin-left:auto;
+    padding:0;
+    gap:8px;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    align-items:center;
+    justify-content:flex-end;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    overflow:visible;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open > a,
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown-toggle{
+    display:inline-flex;
+    align-items:center;
+    width:auto;
+    padding:8px 12px;
+    color:#e6e0d6;
+    font:500 15px/18px "Inter",Arial,sans-serif;
+    letter-spacing:.5px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  /* The menu is already expanded. Hiding the second hamburger avoids the
+     ugly duplicated controls; click outside or press Escape to collapse. */
+  body.km-feature-museum-page.km-nav-scrolled .site-header:has(.main-nav.mobile-open) .mobile-menu-toggle{
+    display:none;
+  }
+}
+@media(min-width:761px) and (max-width:1050px){
+  body.km-feature-museum-page.km-nav-scrolled .site-header:has(.main-nav.mobile-open){
+    padding-inline:3%;
+    gap:10px;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open{
+    gap:3px;
+  }
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open > a,
+  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown-toggle{
+    padding:8px 6px;
+    font-size:13px;
+  }
+}
