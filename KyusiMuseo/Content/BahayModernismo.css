@@ -1223,8 +1223,8 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
   }
 }
 
-/* Match Figma Quezon City overview framing without upscaling the 607×828 cut-out.
-   Previous 135% scale enlarged pixels and cropped too much of the tower. */
+/* Keep the existing monument footprint and framing while using a sharper 3x Figma export.
+   The export retains extra transparent space at right, cropped inside the original 607:828 footprint. */
 @media (min-width: 761px) {
   .bm #bm-city .bm-city-visual {
     position: relative;
@@ -1239,11 +1239,12 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
     right: auto;
     height: 96%;
     width: auto;
+    aspect-ratio: 607 / 828;
     max-width: 100%;
     max-height: none;
     transform: translateX(-50%);
-    object-fit: contain;
-    object-position: center top;
+    object-fit: cover;
+    object-position: left top;
     image-rendering: auto;
   }
 }
@@ -1256,10 +1257,11 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
     right: auto;
     height: 100%;
     width: auto;
+    aspect-ratio: 607 / 828;
     max-width: 100%;
     max-height: none;
     transform: translateX(-50%);
-    object-fit: contain;
-    object-position: center top;
+    object-fit: cover;
+    object-position: left top;
   }
 }
