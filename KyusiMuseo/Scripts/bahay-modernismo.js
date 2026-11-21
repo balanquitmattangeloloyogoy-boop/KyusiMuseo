@@ -424,79 +424,118 @@
     data.years.forEach(item=>{const node=E("article","bm-year-node"),card=E("div","bm-year-card");card.append(E("h3","",item.year),E("p","",item.body));node.append(card);q("#bm-year-nodes").append(node);});
 
     const timeline=q("#bm-timeline-scroll");
-    let timelineHoverFrame=0,timelineHoverDir=0,timelineHoverLast=0;
-    function stopTimelineHover(){if(timelineHoverFrame)cancelAnimationFrame(timelineHoverFrame);timelineHoverFrame=0;timelineHoverDir=0;timelineHoverLast=0;}
-    function scrollTimelineFrame(now){
-        const elapsed=timelineHoverLast?Math.min(45,now-timelineHoverLast):16;timelineHoverLast=now;
-        timeline.scrollLeft+=timelineHoverDir*elapsed*.11;
-        if(!timelineHoverDir||timeline.scrollLeft<=0&&timelineHoverDir<0||timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-1&&timelineHoverDir>0){stopTimelineHover();return;}
-        timelineHoverFrame=requestAnimationFrame(scrollTimelineFrame);
-    }
-    timeline.addEventListener("pointermove",e=>{
-        if(reduced||e.pointerType!=="mouse")return;
-        const r=timeline.getBoundingClientRect(),x=e.clientX-r.left,edge=Math.min(170,r.width*.18);
-        const dir=x<edge?-1:x>r.width-edge?1:0;
-        if(dir===timelineHoverDir)return;
-        stopTimelineHover();timelineHoverDir=dir;
-        if(dir)timelineHoverFrame=requestAnimationFrame(scrollTimelineFrame);
-    });
-    ["pointerleave","pointerdown","touchstart","wheel"].forEach(evt=>timeline.addEventListener(evt,stopTimelineHover,{passive:true}));
-    function timelineBy(dir){timeline.scrollBy({left:dir*Math.max(360,timeline.clientWidth*.72),behavior:motion});}
-    q("#bm-timeline-prev").addEventListener("click",()=>timelineBy(-1));q("#bm-timeline-next").addEventListener("click",()=>timelineBy(1));
-
-    // Auto-pan horizontally on phones only while the actual date line is in
-    // view. A tall timeline container entering view is NOT the trigger.
     const mobileTimeline=window.matchMedia("(max-width: 760px)");
     const yearNodes=q("#bm-year-nodes");
-    let timelineAutoFrame=0,timelineAutoLast=0,timelineAutoStopped=false,timelineVisible=false;
+    let timelineHoverFrame=0,timelineHoverDir=0,timelineHoverLast=0;
+    function stopTimelineHover(){
+        if(timelineHoverFrame)cancelAnimationFrame(timelineHoverFrame);
+        timelineHoverFrame=0;timelineHoverDir=0;timelineHoverLast=0;
+    }
+    function scrollTimelineFrame(now){
+        if(mobileTimeline.matches||!timelineHoverDir){stopTimelineHover();return;}
+        const elapsed=timelineHoverLast?Math.min(45,now-timelineHoverLast):16;
+        timelineHoverLast=now;
+        timeline.scrollLeft+=timelineHoverDir*elapsed*.11;
+        if(timeline.scrollLeft<=0&&timelineHoverDir<0||
+           timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-1&&timelineHoverDir>0){
+            stopTimelineHover();return;
+        }
+        timelineHoverFrame=requestAnimationFrame(scrollTimelineFrame);
+    }
+    // Hover-edge navigation belongs to desktop only. Never use the simulator
+    // mouse position as a mobile auto-scroll trigger.
+    function handleTimelineHover(e){
+        if(reduced||mobileTimeline.matches||e.pointerType!=="mouse")return;
+        const r=timeline.getBoundingClientRect(),x=e.clientX-r.left;
+        const edge=Math.min(170,r.width*.18);
+        const dir=x<edge?-1:x>r.width-edge?1:0;
+        if(dir===timelineHoverDir)return;
+        stopTimelineHover();
+        timelineHoverDir=dir;
+        if(dir)timelineHoverFrame=requestAnimationFrame(scrollTimelineFrame);
+    }
+    timeline.addEventListener("pointerenter",handleTimelineHover);
+    timeline.addEventListener("pointermove",handleTimelineHover);
+    ["pointerleave","pointerdown","touchstart","wheel"].forEach(evt=>
+        timeline.addEventListener(evt,stopTimelineHover,{passive:true})
+    );
+    function timelineBy(dir){
+        timeline.scrollBy({left:dir*Math.max(360,timeline.clientWidth*.72),behavior:motion});
+    }
+    q("#bm-timeline-prev").addEventListener("click",()=>timelineBy(-1));
+    q("#bm-timeline-next").addEventListener("click",()=>timelineBy(1));
+
+    // On narrow screens the date line itself, not mouse hover, controls auto-pan.
+    // A manual swipe pauses only for the CURRENT visit. Scrolling away resets
+    // that pause, so returning to the line restarts auto-pan automatically.
+    let timelineAutoFrame=0,timelineAutoLast=0;
+    let timelineAutoVisible=false,timelineAutoPaused=false;
     function pauseTimelineAuto(){
         if(timelineAutoFrame)cancelAnimationFrame(timelineAutoFrame);
         timelineAutoFrame=0;timelineAutoLast=0;
         timeline.classList.remove("is-auto-scrolling");
     }
-    function stopTimelineAuto(){
-        timelineAutoStopped=true;
-        pauseTimelineAuto();
-    }
-    function dateLineInView(){
-        if(!mobileTimeline.matches||document.hidden||document.querySelector("dialog[open]"))return false;
-        const rect=yearNodes.getBoundingClientRect();
-        const lineY=rect.top+rect.height/2;
+    function lineVisibleOnMobile(){
+        if(!mobileTimeline.matches||document.hidden||reduced||
+           document.querySelector("dialog[open]"))return false;
+        const line=yearNodes.getBoundingClientRect();
+        if(!line.width||!line.height)return false;
+        const y=line.top+line.height/2;
         const h=window.innerHeight||document.documentElement.clientHeight;
-        return lineY>=h*.13&&lineY<=h*.87&&rect.bottom>0&&rect.top<h;
+        return y>=h*.08&&y<=h*.92;
     }
     function tickTimelineAuto(now){
         timelineAutoFrame=0;
-        if(timelineAutoStopped||!timelineVisible||!dateLineInView()||
-           timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-3){
+        if(!timelineAutoVisible||timelineAutoPaused||!lineVisibleOnMobile()){
             pauseTimelineAuto();return;
         }
-        const delta=timelineAutoLast?Math.min(now-timelineAutoLast,50):16;
+        const max=Math.max(0,timeline.scrollWidth-timeline.clientWidth);
+        if(timeline.scrollLeft>=max-2){pauseTimelineAuto();return;}
+        const elapsed=timelineAutoLast?Math.min(50,now-timelineAutoLast):16;
         timelineAutoLast=now;
-        timeline.scrollLeft=Math.min(
-            timeline.scrollWidth-timeline.clientWidth,
-            timeline.scrollLeft+delta*.12
-        );
+        timeline.scrollLeft=Math.min(max,timeline.scrollLeft+elapsed*.12);
         timelineAutoFrame=requestAnimationFrame(tickTimelineAuto);
     }
     function updateTimelineAutoVisibility(){
-        timelineVisible=dateLineInView();
-        if(timelineVisible&&!timelineAutoStopped&&!reduced&&
-           timeline.scrollLeft+timeline.clientWidth<timeline.scrollWidth-3){
-            timeline.classList.add("is-auto-scrolling");
-            if(!timelineAutoFrame)timelineAutoFrame=requestAnimationFrame(tickTimelineAuto);
-        }else{
+        const visible=lineVisibleOnMobile();
+        if(!visible){
+            timelineAutoVisible=false;
+            timelineAutoPaused=false;
             pauseTimelineAuto();
+            return;
         }
+        if(!timelineAutoVisible){
+            timelineAutoVisible=true;
+            // Allow another viewing to replay even if the previous one finished.
+            if(timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-2){
+                timeline.scrollLeft=0;
+            }
+        }
+        if(timelineAutoPaused)return;
+        if(timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-2){
+            pauseTimelineAuto();return;
+        }
+        timeline.classList.add("is-auto-scrolling");
+        if(!timelineAutoFrame)timelineAutoFrame=requestAnimationFrame(tickTimelineAuto);
     }
-    ["touchstart","pointerdown","wheel","keydown"].forEach(type=>
-        timeline.addEventListener(type,stopTimelineAuto,{passive:true})
+    function pauseForManualTimelineInteraction(){
+        if(!mobileTimeline.matches)return;
+        timelineAutoPaused=true;
+        pauseTimelineAuto();
+    }
+    // Scrolling vertically through the page must NOT permanently disable
+    // the mobile auto-pan; only interacting directly with the carousel pauses it.
+    ["touchstart","pointerdown","keydown"].forEach(type=>
+        timeline.addEventListener(type,pauseForManualTimelineInteraction,{passive:true})
     );
     [q("#bm-timeline-prev"),q("#bm-timeline-next")].forEach(btn=>
-        btn.addEventListener("pointerdown",stopTimelineAuto,{passive:true})
+        btn.addEventListener("pointerdown",pauseForManualTimelineInteraction,{passive:true})
     );
     window.addEventListener("scroll",updateTimelineAutoVisibility,{passive:true});
-    window.addEventListener("resize",updateTimelineAutoVisibility,{passive:true});
+    window.addEventListener("resize",()=>{
+        stopTimelineHover();
+        updateTimelineAutoVisibility();
+    },{passive:true});
     document.addEventListener("visibilitychange",updateTimelineAutoVisibility);
     updateTimelineAutoVisibility();
     const updateTimeline=()=>{q("#bm-timeline-prev").disabled=timeline.scrollLeft<3;q("#bm-timeline-next").disabled=timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-3;};
