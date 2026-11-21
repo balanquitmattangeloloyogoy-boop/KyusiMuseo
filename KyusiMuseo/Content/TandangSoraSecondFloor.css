@@ -1440,3 +1440,441 @@
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+/* Figma reviewed: Tandang Sora Second Floor exhibits 09–16.
+   These are section-local styles: do not change 01–08, 17–24 or the navbar. */
+
+/* 09 — left-aligned 760px introduction, full-width 1120px editorial blocks. */
+.ts.ts-second-page .ts-f2-9-work > .ts-article-paragraph{
+  max-width:760px;
+  margin:0 0 54px;
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-9-work-entry{
+  display:block;
+  grid-template-columns:none;
+  width:100%;
+  margin:0;
+  padding:54px 0 42px;
+  border-top:1px solid #30281f;
+}
+.ts.ts-second-page .ts-f2-9-work-copy{max-width:1120px;width:100%}
+.ts.ts-second-page .ts-f2-9-work-copy>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 30px/1.27 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0;
+}
+.ts.ts-second-page .ts-f2-9-work-copy>.ts-f2-gold-rule{
+  width:48px;height:2px;margin:17px 0 20px;
+}
+.ts.ts-second-page .ts-f2-9-work-copy>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  max-width:1120px;
+  margin:0 0 20px;
+}
+
+/* 10 — Figma has one full-width Salud Algabre text panel, not an empty right column. */
+.ts.ts-second-page .ts-f2-10-editorial{
+  display:block;
+  width:100%;
+}
+.ts.ts-second-page .ts-f2-10-editorial>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  max-width:760px;
+  margin:0 0 55px;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-10-spread{
+  display:block;
+  grid-template-columns:none;
+  width:100%;
+  padding:62px 0 0;
+  border-top:1px solid #30281f;
+}
+.ts.ts-second-page .ts-f2-10-copy{
+  width:100%;
+  max-width:1120px;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-10-copy>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 clamp(31px,3.2vw,40px)/1.3 "Playfair Display",Georgia,serif;
+  text-transform:uppercase;
+  margin:0;
+}
+.ts.ts-second-page .ts-f2-10-copy>.ts-f2-gold-rule{
+  width:306px;
+  max-width:100%;
+  margin:10px 0 22px;
+  height:2px;
+}
+.ts.ts-second-page .ts-f2-10-copy>.ts-f2-10-lead{
+  color:#f3e5c8;
+  font:700 21px/1.5 "Playfair Display",Georgia,serif;
+  width:100%;max-width:1120px;
+  margin:0 0 20px;
+}
+.ts.ts-second-page .ts-f2-10-copy>.ts-f2-10-body{
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  width:100%;max-width:1120px;
+  margin:0;
+}
+
+/* 11 — portrait grid stays asymmetric; its text is left-aligned, never centered. */
+.ts.ts-second-page .ts-f2-11-gallery{
+  border-top:1px solid #30281f;
+  padding-top:52px;
+}
+.ts.ts-second-page .ts-f2-11-card .ts-content-heading{
+  color:#f3e5c8;
+  font:700 clamp(22px,2.2vw,28px)/1.25 "Playfair Display",Georgia,serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-11-card .ts-f2-date{
+  color:#e6c587;
+  font:600 12px/1.4 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-11-card .ts-f2-readmore{
+  color:#e6c587;
+  font:600 12px/1.5 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-11-card .ts-f2-11-credit{
+  color:#e2dad1;
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-11-list-section{
+  margin-top:45px;
+  padding-top:42px;
+  border-top:1px solid #30281f;
+}
+.ts.ts-second-page .ts-f2-11-list-section>.ts-content-heading{
+  font:700 30px/1.3 "Playfair Display",Georgia,serif;
+  color:#f3e5c8;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-11-list-section>.ts-article-paragraph:not(.ts-source-note){
+  max-width:760px;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-11-names li{
+  color:#e2dad1;
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-11-list-section>.ts-source-note{
+  color:#e2dad1;
+  font:700 12px/1.6 "Inter",Arial,sans-serif;
+}
+
+/* 12 — three columns, two rows; distinct 18px lead vs 15px body text. */
+.ts.ts-second-page .ts-f2-12-suffrage>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  max-width:760px;
+  text-align:left;
+  margin:0 0 30px;
+}
+.ts.ts-second-page .ts-f2-12-card .ts-content-heading{
+  font:700 clamp(22px,2.25vw,28px)/1.28 "Playfair Display",Georgia,serif;
+  color:#f3e5c8;
+  text-align:left;
+  margin:0 0 8px;
+}
+.ts.ts-second-page .ts-f2-12-card .ts-f2-date{
+  color:#e6c587;
+  font:600 12px/1.45 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 9px;
+}
+.ts.ts-second-page .ts-f2-12-card .ts-f2-gold-rule{
+  width:48px;height:2px;
+  margin:13px 0 15px;
+}
+.ts.ts-second-page .ts-f2-12-card>.ts-f2-12-lead{
+  font:700 18px/1.55 "Playfair Display",Georgia,serif;
+  color:#f3e5c8;
+  text-align:left;
+  margin:0 0 18px;
+}
+.ts.ts-second-page .ts-f2-12-card>.ts-f2-12-body{
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+  margin:0 0 17px;
+}
+.ts.ts-second-page .ts-f2-12-card>.ts-source-note{
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-12-suffrage>.ts-article-paragraph:last-child{
+  max-width:760px;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  padding-top:35px;
+  border-top:1px solid #30281f;
+}
+
+/* 13 — one Figma-ordered narrow reading timeline; no redundant heading
+   under each organization or an extra generated divider line. */
+.ts.ts-second-page .ts-f2-13-movement{
+  max-width:100%;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-13-movement>.ts-f2-13-intro{
+  max-width:760px;
+  color:#e2dad1;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 19px;
+}
+.ts.ts-second-page .ts-f2-13-timeline{
+  width:min(100%,760px);
+  max-width:760px;
+  margin-top:52px;
+}
+.ts.ts-second-page .ts-f2-13-stack{
+  width:100%;
+  max-width:704px;
+  padding-bottom:45px;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-org,
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-date{
+  color:#e6c587;
+  font:700 14px/1.5 "Inter",Arial,sans-serif;
+  text-align:left;
+  letter-spacing:.045em;
+  margin:0 0 12px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-person{
+  color:#f3e5c8;
+  font:700 28px/1.32 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 14px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-body{
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 18px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-caption-title{
+  color:#e6c587;
+  font:600 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:20px 0 8px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-caption{
+  color:#e2dad1;
+  font:700 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 16px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-photo{
+  width:100%;max-width:704px;
+  margin:22px 0 26px;
+  padding:0;
+}
+.ts.ts-second-page .ts-f2-13-photo>img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  object-position:left top;
+}
+.ts.ts-second-page .ts-f2-13-figcaption{
+  margin-top:11px;
+}
+.ts.ts-second-page .ts-f2-13-figcaption>.ts-f2-13-caption{
+  color:#e2dad1;
+  font:700 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 7px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-slogan{
+  color:#e6c587;
+  font:700 20px/1.48 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:20px 0 0;
+}
+
+/* 14 — 672px left narrative, 352px right credits. Only one line between
+   the credit items; one separate rule above the 3-column slogan grid. */
+.ts.ts-second-page .ts-f2-14-split{
+  display:grid;
+  grid-template-columns:minmax(0,672fr) minmax(0,352fr);
+  gap:clamp(24px,4.5vw,64px);
+  align-items:start;
+}
+.ts.ts-second-page .ts-f2-14-narrative>.ts-article-paragraph{
+  max-width:672px;
+  color:#e2dad1;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 22px;
+}
+.ts.ts-second-page .ts-f2-14-credits{
+  width:100%;
+  padding:0;
+  border:0;
+}
+.ts.ts-second-page .ts-f2-14-credits>.ts-f2-14-credit{
+  border-top:0;
+  border-bottom:1px solid #30281f;
+  padding:7px 0 18px;
+  margin-bottom:10px;
+}
+.ts.ts-second-page .ts-f2-14-credits>.ts-f2-14-credit + .ts-f2-14-credit{
+  border-top:0;
+}
+.ts.ts-second-page .ts-f2-14-credits>.ts-f2-14-credit:last-child{
+  border-bottom:0;
+}
+.ts.ts-second-page .ts-f2-14-credit>.ts-content-kicker{
+  font:600 12px/1.5 "Inter",Arial,sans-serif;
+  color:#e6c587;
+  letter-spacing:0;
+  text-transform:none;
+  margin:0 0 8px;
+}
+.ts.ts-second-page .ts-f2-14-credit>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 14px/1.6 "Inter",Arial,sans-serif;
+  margin:0;
+}
+.ts.ts-second-page .ts-f2-14-slogans{
+  border-top:1px solid #30281f;
+  margin:40px 0 0;
+  padding:32px 0 0;
+  gap:28px 32px;
+}
+.ts.ts-second-page .ts-f2-14-slogans li{
+  color:#f3e5c8;
+  font:700 20px/1.38 "Playfair Display",Georgia,serif;
+  text-align:left;
+}
+
+/* 15 — Figma's full-height artwork left; title and four paragraphs have
+   exactly one subtle divider after each block, not two borders touching. */
+.ts.ts-second-page .ts-f2-15-feature{
+  display:grid;
+  grid-template-columns:minmax(0,480fr) minmax(0,590fr);
+  gap:clamp(24px,5vw,64px);
+  align-items:start;
+  margin-bottom:44px;
+}
+.ts.ts-second-page .ts-f2-15-art img{
+  object-fit:contain;
+  object-position:center top;
+}
+.ts.ts-second-page .ts-f2-15-copy>.ts-content-heading{
+  font:700 clamp(46px,5vw,64px)/1.22 "Playfair Display",Georgia,serif;
+  color:#f3e5c8;
+  margin:0;
+  padding:0 0 22px;
+  border-bottom:1px solid #30281f;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-15-copy>.ts-article-paragraph{
+  font:700 17px/1.55 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+  margin:0;
+  padding:24px 0;
+  border-bottom:1px solid #30281f;
+}
+.ts.ts-second-page .ts-f2-15-copy>.ts-article-paragraph:nth-child(2){
+  font-size:20px;
+  line-height:1.5;
+}
+.ts.ts-second-page .ts-f2-15-copy>.ts-article-paragraph:last-child{
+  border-bottom:0;
+}
+.ts.ts-second-page .ts-f2-15-credits{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+  width:100%;
+  padding-top:23px;
+  margin:0;
+  border-top:1px solid #30281f;
+}
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit{
+  border:0;
+  padding:0;
+  min-width:0;
+}
+.ts.ts-second-page .ts-f2-15-credit>.ts-content-kicker{
+  font:600 12px/1.55 "Inter",Arial,sans-serif;
+  color:#e6c587;
+  margin:0 0 9px;
+}
+.ts.ts-second-page .ts-f2-15-credit>.ts-article-paragraph{
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  margin:0;
+}
+
+/* 16 — 22px cream Playfair introduction, 118px gold stroke; five entries
+   left-aligned and only the fifth centered per Figma. */
+.ts.ts-second-page .ts-f2-16-knowledge{
+  width:100%;
+  max-width:1120px;
+  padding:15px 0 45px;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-16-statement{
+  max-width:1008px;
+  color:#f3e5c8;
+  font:700 22px/1.5 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 23px;
+}
+.ts.ts-second-page .ts-f2-16-statement::after{
+  display:block;
+  width:118px;height:1px;
+  background:#d6b77e;
+  margin:24px 0 0;
+}
+.ts.ts-second-page .ts-f2-16-institutions{
+  max-width:1008px;
+  gap:22px;
+  margin:28px 0 36px;
+}
+.ts.ts-second-page .ts-f2-16-institutions li{
+  color:#e2dad1;
+  font:700 16px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-16-institutions li:nth-child(5){
+  text-align:center;
+}
+.ts.ts-second-page .ts-f2-16-closing{
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  color:#f3e5c8;
+  text-align:left;
+  margin:0;
+}
+
+@media(max-width:700px){
+  .ts.ts-second-page .ts-f2-14-split,
+  .ts.ts-second-page .ts-f2-15-feature{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .ts.ts-second-page .ts-f2-15-credits{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit:last-child{
+    grid-column:1/-1;
+  }
+  .ts.ts-second-page .ts-f2-16-statement{font-size:20px}
+  .ts.ts-second-page .ts-f2-13-movement>.ts-f2-13-intro{font-size:15px}
+}
