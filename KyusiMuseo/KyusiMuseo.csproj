@@ -198,7 +198,6 @@
     <Content Include="Scripts\tandang-sora-landing.js" />
     <Content Include="Scripts\tandang-sora-ground-floor.js" />
     <Content Include="Scripts\tandang-sora-second-floor.js" />
-    <Content Include="Scripts\tandang-sora-passport.js" />
     <Content Include="Content\images\tandang-sora\**\*.*" />
     <Content Include="Views\Home\Bibliography.cshtml" />
   </ItemGroup>
