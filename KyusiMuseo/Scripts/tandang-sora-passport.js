@@ -33,11 +33,28 @@ try{const saved=JSON.parse(localStorage.getItem(quizKey)||"null");if(saved&&Arra
  // Previously claimed stamps remain earned. A new pass must wait for the Claim button.
  state.stamp=!!saved.stamp;
 }}catch(_){}
+// Use master's five-stamp passport key while preserving older earned stamps.
+const passportKey="kyusimuseo-eqc-stamps-v1";
+const passportIds=["presidential","modernismo","heritage","tandang","shrine"];
+function readPassportStamps(){
+ const read=key=>{try{return JSON.parse(localStorage.getItem(key)||"null")||{};}catch(_){return {};}};
+ const master=read(passportKey),stamps={};
+ passportIds.forEach(id=>stamps[id]=master[id]===true);
+ if(read("kyusi-museo/bahay-modernismo/figma-quiz-v2").stamp===true||
+    read("kyusi-museo/bahay-modernismo/quiz-v1").stamp===true)stamps.modernismo=true;
+ if(read("kyusi-museo/tandang-sora/quiz-v1").stamp===true)stamps.tandang=true;
+ return stamps;
+}
+function claimPassportStamp(id){
+ const stamps=readPassportStamps();
+ stamps[id]=true;
+ try{localStorage.setItem(passportKey,JSON.stringify(stamps));}catch(_){}
+}
+if(readPassportStamps().tandang)state.stamp=true;
 const save=()=>{try{localStorage.setItem(quizKey,JSON.stringify(state));}catch(_){}};
 function earned(){
- let bahay=false;
- try{for(const key of ["kyusi-museo/bahay-modernismo/figma-quiz-v2","kyusi-museo/bahay-modernismo/quiz-v1"]){if(JSON.parse(localStorage.getItem(key)||"null")?.stamp)bahay=true;}}catch(_){}
- return [false,bahay,false,state.stamp,false];
+ const stamps=readPassportStamps();
+ return passportIds.map(id=>!!stamps[id]);
 }
 const names=["Presidential Car Museum","Bahay Modernismo","Quezon Heritage House","Tandang Sora Women's Museum","Libingan ni Manuel L. Quezon"];
 const icons=[
@@ -161,6 +178,7 @@ $("#ts-quiz-form").addEventListener("submit",e=>{
  if(state.submitted){
   if(state.score>=4){
    if(!state.stamp){state.stamp=true;save();}
+   claimPassportStamp("tandang");
    quizDialog.close();openPassport();
   }
   return;
