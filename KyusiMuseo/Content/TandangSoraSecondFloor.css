@@ -2461,3 +2461,98 @@
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+/* User-approved layout exceptions (Second Floor only).
+   Unlike the Figma defaults, these four sections use the requested framing. */
+
+/* 1: Tattooed Woman remains a side-by-side editorial layout.
+   Keep the heading, gold underline and explanations BESIDE the image. */
+@media(min-width:701px){
+  .ts.ts-second-page .ts-f3-arts-feature:has(img[src*="second-20-tattooed-woman"]){
+    display:grid;
+    grid-template-columns:minmax(0,38fr) minmax(0,62fr);
+    align-items:center;
+    gap:clamp(28px,5vw,60px);
+  }
+}
+.ts.ts-second-page .ts-f3-arts-feature:has(img[src*="second-20-tattooed-woman"])>.ts-f3-arts-feature-text{
+  text-align:left;
+  align-self:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature:has(img[src*="second-20-tattooed-woman"])>.ts-f3-arts-feature-text>.ts-content-heading{
+  text-align:left;
+  color:#f3e5c8;
+  font:700 clamp(28px,2.8vw,40px)/1.3 "Playfair Display",Georgia,serif;
+  margin:0 0 16px;
+}
+.ts.ts-second-page .ts-f3-arts-feature:has(img[src*="second-20-tattooed-woman"])>.ts-f3-arts-feature-text>.ts-f3-gold-line{
+  margin:0 0 23px;
+}
+.ts.ts-second-page .ts-f3-arts-feature:has(img[src*="second-20-tattooed-woman"])>.ts-f3-arts-feature-text>.ts-article-paragraph{
+  color:#e2dad1;
+  text-align:left;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  margin:0 0 19px;
+}
+
+/* 2: "Center for Women's Studies" is the institution NAME.
+   Align it with the other left-aligned institution entries. */
+.ts.ts-second-page .ts-f2-16-institutions li:nth-child(5){
+  text-align:left;
+}
+
+/* 3: Peace-building introduction may use all available reading width. */
+.ts.ts-second-page .ts-f2-peace>.ts-f2-peace-intro{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  text-align:left;
+  margin:0 0 34px;
+}
+
+/* 4: Only ONE divider above Ipaglaban's credit row, never one per
+   credit in addition to the full-width rule. */
+.ts.ts-second-page .ts-f2-15-feature{
+  border:0;
+}
+.ts.ts-second-page .ts-f2-15-copy>.ts-article-paragraph:last-child{
+  border-bottom:0;
+}
+.ts.ts-second-page .ts-f2-15-credits{
+  border-top:1px solid #30281f;
+  border-bottom:0;
+  padding-top:22px;
+}
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit,
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit::before,
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit::after{
+  border:0;
+  box-shadow:none;
+}
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit{
+  margin:0;
+  padding:0;
+}
+
+/* 5: The source's sports summary belongs under Hidilyn's photo,
+   rather than taking up an unrelated third gallery column. */
+@media(min-width:701px){
+  .ts.ts-second-page .ts-f3-sports-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+.ts.ts-second-page .ts-f3-hidilyn-card>.ts-f3-hidilyn-summary{
+  color:#e2dad1;
+  text-align:left;
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+  width:100%;
+  max-width:100%;
+  margin:20px 0 0;
+}
+@media(max-width:700px){
+  .ts.ts-second-page .ts-f3-sports-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
