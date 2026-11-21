@@ -532,7 +532,10 @@ function renderSecondThirteen(main,item){
   fig.append(tsImage(file,"Second Floor women's movement photograph"));
   if(indices.length){
    const label=E("figcaption","ts-f2-13-figcaption");
-   indices.forEach(idx=>label.append(caption(idx)));
+   indices.forEach(idx=>{
+    const name=idx===30||idx===41?"ts-f2-13-caption-title":idx===33?"ts-f2-13-photo-credit":"ts-f2-13-caption";
+    label.append(tsF2Para(tsRow(item,idx),name));
+   });
    fig.append(label);
   }
   return fig;
@@ -597,7 +600,10 @@ function renderSecondSixteen(main,item){
  const section=E("section","ts-f2-16-knowledge");
  section.append(tsF2Para(tsRow(item,1),"ts-f2-16-statement"));
  const institutes=E("ul","ts-f2-16-institutions");
- for(let i=2;i<=7;i++)institutes.append(tsText("li","",tsRow(item,i)));
+ for(let i=2;i<=7;i++){
+  const label=tsRow(item,i);
+  institutes.append(tsText("li","",i===2?label.replace(", 1981, ",", 1981,\n"):label));
+ }
  section.append(institutes,tsF2Para(tsRow(item,8),"ts-f2-16-closing"));
  main.append(section);
 }
