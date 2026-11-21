@@ -1599,3 +1599,17 @@ body.km-feature-museum-page.km-nav-scrolled .site-header .nav-dropdown:focus-wit
         right: 12px;
     }
 }
+
+/* After-scroll compact menu must win over earlier page-specific nav rules. */
+body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav:not(.mobile-open) {
+    display: none;
+}
+body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open {
+    display: flex;
+}
+body.km-feature-museum-page.km-nav-scrolled .site-header .nav-dropdown.open > .dropdown-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
