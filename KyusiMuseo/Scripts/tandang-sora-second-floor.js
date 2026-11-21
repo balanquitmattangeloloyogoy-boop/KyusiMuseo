@@ -506,9 +506,9 @@ function renderSecondThirteen(main,item){
   {name:tsRow(item,8),body:[tsRow(item,10),tsRow(item,11)],photos:[
    ["second-13-rally-mendiola.png",tsRow(item,12)],
    ["second-13-rally-liwasang-boni.png",tsRow(item,13)]],caption:tsRow(item,9)},
-  {name:tsRow(item,14),body:[tsRow(item,16),tsRow(item,17),tsRow(item,18)],label:tsRow(item,15)},
-  {name:tsRow(item,19),body:[tsRow(item,21),tsRow(item,23),tsRow(item,25),tsRow(item,27)],
-   photos:[["second-13-pilipina.png",tsRow(item,20)]],label:tsRow(item,22)},
+  {name:tsRow(item,14),body:[tsRow(item,17),tsRow(item,18)],label:tsRow(item,15),caption:tsRow(item,16)},
+  {name:tsRow(item,19),photos:[["second-13-pilipina.png",tsRow(item,20)]],
+   narrativeParts:[[21],[22,23],[24,25],[26,27]]},
   {name:tsRow(item,28),body:[tsRow(item,29),tsRow(item,31),tsRow(item,32),tsRow(item,34),tsRow(item,36),tsRow(item,37)],
    photos:[["second-13-kalayaan.png",tsRow(item,33)]],slogan:tsRow(item,38)},
   {name:tsRow(item,39),body:[tsRow(item,40),tsRow(item,42),tsRow(item,43)],
@@ -522,10 +522,16 @@ function renderSecondThirteen(main,item){
   if(m.date)stack.append(tsF2Para(m.date,"ts-f2-date"));
   stack.append(tsText("h2","ts-content-heading",m.name));
   stack.append(E("span","ts-f2-gold-rule"));
-  if(m.caption)stack.append(tsF2Para(m.caption,"ts-source-note"));
   if(m.label)stack.append(tsF2Para(m.label,"ts-content-kicker"));
+  if(m.caption)stack.append(tsF2Para(m.caption,"ts-source-note"));
   (m.photos||[]).forEach(([file,caption])=>stack.append(tsF2ArticlePicture(file,caption,"ts-f2-13-photo")));
-   (m.body||[]).filter(Boolean).forEach(t=>stack.append(tsF2Para(t.replace(/\),\s*,/g,"),"))));
+  if(m.narrativeParts){
+   m.narrativeParts.forEach(part=>{
+    if(part.length>1)stack.append(tsF2Para(tsRow(item,part[0]),"ts-content-kicker"));
+    const text=tsRow(item,part[part.length-1]);
+    if(text)stack.append(tsF2Para(text));
+   });
+  }else (m.body||[]).filter(Boolean).forEach(text=>stack.append(tsF2Para(text.replace(/\),\s*,/g,"),"))));
   if(m.slogan)stack.append(tsF2Para(m.slogan,"ts-f2-13-slogan"));
   entry.append(spine,stack);timeline.append(entry);
  });
