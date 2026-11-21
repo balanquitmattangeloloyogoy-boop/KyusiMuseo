@@ -316,6 +316,7 @@ function secondPortraitCards(main,item){
    const info=E("span","ts-f2-portrait-label");
    info.append(tsText("span","ts-f2-date",date),tsText("strong","ts-f2-portrait-name",name));
    if(name==="Agueda Kahabagan")info.append(tsText("span","ts-f2-portrait-subtitle","The Tagalog Joan of Arc"));
+   if(name==="Casiana Nacionales"&&profiles[name]?.[0])info.append(tsText("span","ts-f2-portrait-subtitle ts-f2-portrait-caption",profiles[name][0]));
    info.append(tsText("span","ts-f2-readmore","Read more →"));
    card.append(tsImage(file,name),info);
    card.addEventListener("click",()=>showSecondBiography({name,date:name==="Agueda Kahabagan"?"DATES UNKNOWN · TAGALOG JOAN OF ARC":date,file,paragraphs:profiles[name]||[name],textOnly:true}));
@@ -714,15 +715,15 @@ function renderSecondTwenty(main,item){
  wrap.append(poems,tsF3Section(tsRow(item,15)));
  const tattoo=E("section","ts-f3-arts-feature");
  const tattooText=E("div","ts-f3-arts-feature-text");
- tattooText.append(tsF3Title(tsRow(item,16)),tsF3Line(),tsF2Para(tsRow(item,17)),tsF2Para(tsRow(item,18)),tsF2Para(tsRow(item,20)),tsF2Para(tsRow(item,21)));
+ tattooText.append(tsF3Line(),tsF2Para(tsRow(item,20)),tsF2Para(tsRow(item,21)));
  const tattooPhoto=tsF3CardImage("second-20-tattooed-woman.png",tsRow(item,16));
- tattooPhoto.append(tsF2Para(tsRow(item,19),"ts-source-note"));
+ tattooPhoto.append(tsF3Title(tsRow(item,16)),tsF2Para(tsRow(item,17)),tsF2Para(tsRow(item,18)),tsF2Para(tsRow(item,19),"ts-source-note"));
  tattoo.append(tattooPhoto,tattooText);wrap.append(tattoo,tsF3Section(tsRow(item,22)));
  const visual=E("section","ts-f3-arts-feature");
  const visualText=E("div","ts-f3-arts-feature-text");
- visualText.append(tsF3Title(tsRow(item,23)),tsF3Line(),tsF2Para(tsRow(item,24)),tsF2Para(tsRow(item,26)));
+ visualText.append(tsF3Line(),tsF2Para(tsRow(item,26)));
  const visualPhoto=tsF3CardImage("second-20-pelagia-mendoza.png",tsRow(item,23));
- visualPhoto.append(tsF2Para(tsRow(item,25),"ts-source-note"));
+ visualPhoto.append(tsF3Title(tsRow(item,23)),tsF2Para(tsRow(item,24)),tsF2Para(tsRow(item,25),"ts-source-note"));
  visual.append(visualPhoto,visualText);wrap.append(visual);main.append(wrap);
 }
 
