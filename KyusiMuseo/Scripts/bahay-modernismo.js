@@ -475,9 +475,6 @@
     });
     renderEra();
 
-    // Quiz/passport runs in its own script, like the shared quiz code on master.
-    window.BahayModernismoQuizContext={q,E,button,lockBackground,unlockBackground,scheduleAutoIdle};
-
     // Activate the footer's existing contact details only on this museum page.
     const footer=document.querySelector(".site-footer .footer-contact");
     if(footer){
