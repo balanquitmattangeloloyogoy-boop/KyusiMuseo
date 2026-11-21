@@ -612,3 +612,47 @@
 @media(max-width:600px){
   .ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-profile-body{font-size:15px}
 }
+
+/* Use the available desktop frame for text-only Second Floor exhibits.
+   Keep Figma's text alignment, fonts, image placements and chapter designs. */
+@media (min-width: 1001px) {
+  /* Exhibit 02: Figma's unused right-hand column is not needed on wide screens. */
+  .ts.ts-second-page .ts-melchora-feature {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 64px);
+    min-height: 0;
+  }
+  .ts.ts-second-page .ts-editorial-grid.ts-editorial-solo:has(.ts-melchora-feature) {
+    width: 100%;
+    max-width: 100%;
+  }
+  .ts.ts-second-page .ts-melchora-feature .ts-melchora-intro {
+    width: 100%;
+    max-width: none;
+  }
+  /* Text with no accompanying art can flow across the actual content frame. */
+  .ts.ts-second-page .ts-exhibit-lead:has(> .ts-second-story-text:only-child) .ts-second-story-text {
+    max-width: none;
+    width: 100%;
+  }
+  .ts.ts-second-page .ts-editorial-grid.ts-editorial-solo .ts-editorial-main {
+    width: 100%;
+    max-width: none;
+  }
+  /* Exhibits 13 and 17: preserve timeline markers but allow longer entries
+     to use the same readable width as other desktop paragraphs. */
+  .ts.ts-second-page .ts-f2-13-movement > p,
+  .ts.ts-second-page .ts-f2-13-timeline,
+  .ts.ts-second-page .ts-f3-legislations,
+  .ts.ts-second-page .ts-f3-legislation-timeline {
+    max-width: 100%;
+    width: 100%;
+  }
+  /* Exhibit 16: retain the original presentation with less unused margin. */
+  .ts.ts-second-page .ts-f2-16-knowledge,
+  .ts.ts-second-page .ts-f2-16-statement,
+  .ts.ts-second-page .ts-f2-16-institutions {
+    max-width: 100%;
+    width: 100%;
+  }
+}
