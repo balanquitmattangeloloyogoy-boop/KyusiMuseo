@@ -372,7 +372,7 @@ function renderSecondFour(main,item){
  banner.append(tsImage("second-04-ciudad-mistica.png","Ciudad Mistica gathering"));
  const copy=E("div","ts-f2-faith-banner-copy");
  copy.append(tsText("p","ts-content-kicker",tsRow(item,10)),tsText("h2","ts-content-heading",tsRow(item,11)),E("span","ts-f2-gold-rule"),tsText("p","ts-article-paragraph",tsRow(item,12)));
- banner.append(copy);block.append(banner,tsText("p","ts-article-paragraph",tsRow(item,13)));
+ banner.append(copy);block.append(banner,tsText("p","ts-article-paragraph ts-f2-faith-outro",tsRow(item,13)));
  main.append(block);
 }
 function renderSecondFive(main,item){
