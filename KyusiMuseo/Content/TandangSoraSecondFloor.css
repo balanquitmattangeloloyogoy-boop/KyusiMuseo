@@ -915,3 +915,149 @@
    max-width:100%;
  }
 }
+
+/* Final Figma layout measurements: per-block alignment instead of a blanket
+   left alignment, and a single intentional rule at each credits section. */
+.ts.ts-second-page .ts-f2-faith-banner-copy{
+  box-sizing:border-box;
+  width:min(620px,100%);
+  max-width:620px;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-faith-banner-copy>.ts-f2-gold-rule{
+  width:100%;
+  max-width:508px;
+  height:1px;
+  margin:20px 0 24px;
+  background:rgba(230,197,135,.48);
+}
+.ts.ts-second-page .ts-f2-14-credits{
+  border-top:0;
+  padding-top:0;
+}
+.ts.ts-second-page .ts-f2-14-credits>.ts-f2-14-credit{
+  border-top:0;
+  padding:12px 0 18px;
+}
+.ts.ts-second-page .ts-f2-14-credits>.ts-f2-14-credit + .ts-f2-14-credit{
+  border-top:1px solid #413527;
+}
+/* Figma Exhibit 15: the artwork/text split ends before the credits begin. */
+.ts.ts-second-page .ts-f2-15-feature{
+  margin-bottom:22px;
+}
+.ts.ts-second-page .ts-f2-15-credits{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,3vw,42px);
+  width:100%;
+  margin:0;
+  padding:20px 0 0;
+  border-top:1px solid #413527;
+}
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit{
+  min-width:0;
+  padding:0;
+  border:0;
+}
+.ts.ts-second-page .ts-f2-15-credit:nth-child(3)>.ts-content-kicker{
+  display:none;
+}
+.ts.ts-second-page .ts-f2-15-credit>.ts-content-kicker{
+  color:#e6c587;
+  text-transform:none;
+  letter-spacing:normal;
+  font-size:14px;
+}
+.ts.ts-second-page .ts-f2-15-credit>.ts-article-paragraph{
+  line-height:1.55;
+}
+/* Exhibit 16: Figma's title is serif, and only institution #5 is centered. */
+.ts.ts-second-page .ts-f2-16-knowledge{
+  text-align:left;
+  padding-top:10px;
+}
+.ts.ts-second-page .ts-f2-16-statement{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(20px,1.7vw,25px);
+  font-weight:700;
+  line-height:1.5;
+  color:#f3e5c8;
+  max-width:1120px;
+  margin:0 0 30px;
+}
+.ts.ts-second-page .ts-f2-16-statement::after{
+  content:"";
+  display:block;
+  width:118px;
+  height:1px;
+  background:#d6b77e;
+  margin:24px 0 0;
+}
+.ts.ts-second-page .ts-f2-16-institutions{
+  max-width:1120px;
+  gap:19px;
+  margin-bottom:42px;
+}
+.ts.ts-second-page .ts-f2-16-institutions li{
+  text-align:left;
+  color:#e2dad1;
+  font-size:16px;
+  line-height:1.6;
+  font-weight:600;
+}
+.ts.ts-second-page .ts-f2-16-institutions li:nth-child(5){
+  text-align:center;
+}
+.ts.ts-second-page .ts-f2-16-closing{
+  color:#f3e5c8;
+  font-weight:600;
+}
+/* Figma Exhibit 22: two photo cards and a third text-only pioneers column. */
+@media (min-width:701px){
+  .ts.ts-second-page .ts-f3-media-gallery{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(18px,2.5vw,32px);
+    align-items:start;
+  }
+}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo{
+  width:100%;
+  height:auto;
+  aspect-ratio:352/235;
+  background:#171310;
+  margin-bottom:22px;
+}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo>img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.ts.ts-second-page .ts-f3-media-pioneers{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.ts.ts-second-page .ts-f3-media-pioneers>.ts-article-paragraph{
+  margin:0;
+  font-size:15px;
+  line-height:1.75;
+  text-align:left;
+}
+@media (max-width:700px){
+  .ts.ts-second-page .ts-f2-15-credits{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+  }
+  .ts.ts-second-page .ts-f2-15-credit:last-child{
+    grid-column:1/-1;
+  }
+  .ts.ts-second-page .ts-f2-16-institutions li:nth-child(5){
+    text-align:center;
+  }
+  .ts.ts-second-page .ts-f3-media-gallery{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
