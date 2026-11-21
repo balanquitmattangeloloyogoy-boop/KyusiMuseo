@@ -1061,3 +1061,15 @@
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+/* Exhibit 14 credit labels use the mixed-case Figma treatment; the last
+   credit is only the year number, with no redundant "YEAR" heading. */
+.ts.ts-second-page .ts-f2-14-credit .ts-content-kicker{
+  text-transform:none;
+  letter-spacing:0;
+  font-size:14px;
+  font-weight:600;
+}
+.ts.ts-second-page .ts-f2-14-credit:last-child>.ts-content-kicker{
+  display:none;
+}
