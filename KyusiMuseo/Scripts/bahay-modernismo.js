@@ -444,53 +444,61 @@
     function timelineBy(dir){timeline.scrollBy({left:dir*Math.max(360,timeline.clientWidth*.72),behavior:motion});}
     q("#bm-timeline-prev").addEventListener("click",()=>timelineBy(-1));q("#bm-timeline-next").addEventListener("click",()=>timelineBy(1));
 
-    // Desktop has hover-edge scrolling; touchscreens have no hover. On phones,
-    // gently pan the timeline while it is visible so dates become discoverable.
-    // Stop autoplay on any deliberate interaction and honor reduced motion.
+    // Auto-pan horizontally on phones only while the actual date line is in
+    // view. A tall timeline container entering view is NOT the trigger.
     const mobileTimeline=window.matchMedia("(max-width: 760px)");
+    const yearNodes=q("#bm-year-nodes");
     let timelineAutoFrame=0,timelineAutoLast=0,timelineAutoStopped=false,timelineVisible=false;
-    function stopTimelineAuto(){
-        timelineAutoStopped=true;
+    function pauseTimelineAuto(){
         if(timelineAutoFrame)cancelAnimationFrame(timelineAutoFrame);
         timelineAutoFrame=0;timelineAutoLast=0;
         timeline.classList.remove("is-auto-scrolling");
     }
+    function stopTimelineAuto(){
+        timelineAutoStopped=true;
+        pauseTimelineAuto();
+    }
+    function dateLineInView(){
+        if(!mobileTimeline.matches||document.hidden||document.querySelector("dialog[open]"))return false;
+        const rect=yearNodes.getBoundingClientRect();
+        const lineY=rect.top+rect.height/2;
+        const h=window.innerHeight||document.documentElement.clientHeight;
+        return lineY>=h*.13&&lineY<=h*.87&&rect.bottom>0&&rect.top<h;
+    }
     function tickTimelineAuto(now){
         timelineAutoFrame=0;
-        if(timelineAutoStopped||!mobileTimeline.matches||!timelineVisible||document.hidden||
+        if(timelineAutoStopped||!timelineVisible||!dateLineInView()||
            timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-3){
-            timeline.classList.remove("is-auto-scrolling");return;
+            pauseTimelineAuto();return;
         }
         const delta=timelineAutoLast?Math.min(now-timelineAutoLast,50):16;
         timelineAutoLast=now;
-        timeline.scrollLeft+=delta*.035;
+        timeline.scrollLeft=Math.min(
+            timeline.scrollWidth-timeline.clientWidth,
+            timeline.scrollLeft+delta*.12
+        );
         timelineAutoFrame=requestAnimationFrame(tickTimelineAuto);
     }
-    function maybeStartTimelineAuto(){
-        if(timelineAutoStopped||!mobileTimeline.matches||!timelineVisible||document.hidden||
-           window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-        if(timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-3)return;
-        timeline.classList.add("is-auto-scrolling");
-        if(!timelineAutoFrame)timelineAutoFrame=requestAnimationFrame(tickTimelineAuto);
+    function updateTimelineAutoVisibility(){
+        timelineVisible=dateLineInView();
+        if(timelineVisible&&!timelineAutoStopped&&!reduced&&
+           timeline.scrollLeft+timeline.clientWidth<timeline.scrollWidth-3){
+            timeline.classList.add("is-auto-scrolling");
+            if(!timelineAutoFrame)timelineAutoFrame=requestAnimationFrame(tickTimelineAuto);
+        }else{
+            pauseTimelineAuto();
+        }
     }
-    ["touchstart","pointerdown","wheel","keydown"].forEach(type=>timeline.addEventListener(type,stopTimelineAuto,{passive:true}));
-    [q("#bm-timeline-prev"),q("#bm-timeline-next")].forEach(btn=>btn.addEventListener("pointerdown",stopTimelineAuto,{passive:true}));
-    if("IntersectionObserver" in window){
-        const timelineObserver=new IntersectionObserver(entries=>{
-            timelineVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.2;
-            if(timelineVisible)maybeStartTimelineAuto();
-            else{
-                if(timelineAutoFrame)cancelAnimationFrame(timelineAutoFrame);
-                timelineAutoFrame=0;timelineAutoLast=0;
-                timeline.classList.remove("is-auto-scrolling");
-            }
-        },{threshold:[0,.2,.4]});
-        timelineObserver.observe(timeline);
-    }
-    document.addEventListener("visibilitychange",()=>{
-        if(document.hidden){if(timelineAutoFrame)cancelAnimationFrame(timelineAutoFrame);timelineAutoFrame=0;timelineAutoLast=0;timeline.classList.remove("is-auto-scrolling");}
-        else maybeStartTimelineAuto();
-    });
+    ["touchstart","pointerdown","wheel","keydown"].forEach(type=>
+        timeline.addEventListener(type,stopTimelineAuto,{passive:true})
+    );
+    [q("#bm-timeline-prev"),q("#bm-timeline-next")].forEach(btn=>
+        btn.addEventListener("pointerdown",stopTimelineAuto,{passive:true})
+    );
+    window.addEventListener("scroll",updateTimelineAutoVisibility,{passive:true});
+    window.addEventListener("resize",updateTimelineAutoVisibility,{passive:true});
+    document.addEventListener("visibilitychange",updateTimelineAutoVisibility);
+    updateTimelineAutoVisibility();
     const updateTimeline=()=>{q("#bm-timeline-prev").disabled=timeline.scrollLeft<3;q("#bm-timeline-next").disabled=timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-3;};
     timeline.addEventListener("scroll",updateTimeline,{passive:true});window.addEventListener("resize",updateTimeline);updateTimeline();
     timeline.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();timelineBy(e.key==="ArrowRight"?1:-1);}});
@@ -500,7 +508,26 @@
     ["pointerup","pointercancel","lostpointercapture"].forEach(event=>timeline.addEventListener(event,()=>{drag=null;timeline.style.cursor="";}));
     let mode="overview",eraIndex=0;
     data.eras.forEach((item,i)=>{const b=button("",item.title,item.title);b.dataset.era=i;b.addEventListener("click",()=>{eraIndex=i;if(mode==="overview")mode="read";renderEra();b.focus({preventScroll:true});});q("#bm-era-track").append(b);const card=button("", "Read "+item.title);card.append(E("h3","",item.title),E("p","",item.body));card.addEventListener("click",()=>{eraIndex=i;mode="read";renderEra();revealEraRead();});q("#bm-era-overview").append(card);});
-    function renderEra(){const overview=mode==="overview";all("[data-mode]").forEach(b=>{const checked=b.dataset.mode===mode;b.classList.toggle("is-active",checked);b.setAttribute("aria-pressed",String(checked));});all("[data-era]").forEach((b,i)=>{b.classList.toggle("is-active",i===eraIndex&&!overview);b.classList.toggle("is-overview",overview);b.setAttribute("aria-pressed",String(i===eraIndex&&!overview));});q("#bm-era-overview").hidden=!overview;q("#bm-era-detail").hidden=overview;q("#bm-era-nav").hidden=overview;if(overview){q("#bm-era-overview").scrollTop=0;return;}const item=data.eras[eraIndex];q("#bm-era-count").textContent=String(eraIndex+1).padStart(2,"0")+" / 05";q("#bm-era-title").textContent=item.title;q("#bm-era-title").classList.toggle("is-long-title",item.title.length>10);const body=q("#bm-era-body");body.replaceChildren();if(mode==="read")body.append(E("p","",item.body));else{(item.sentences||[item.body]).forEach((sentence,i)=>{const card=E("div","bm-sentence");card.append(E("span","",String(i+1)),E("p","",sentence));body.append(card);});}body.classList.remove("bm-animate");void body.offsetWidth;body.scrollTop=0;body.classList.add("bm-animate");q("#bm-era-prev").disabled=eraIndex===0;q("#bm-era-next").disabled=eraIndex===data.eras.length-1;}
+    function renderEra(){const overview=mode==="overview";all("[data-mode]").forEach(b=>{const checked=b.dataset.mode===mode;b.classList.toggle("is-active",checked);b.setAttribute("aria-pressed",String(checked));});all("[data-era]").forEach((b,i)=>{b.classList.toggle("is-active",i===eraIndex&&!overview);b.classList.toggle("is-overview",overview);b.setAttribute("aria-pressed",String(i===eraIndex&&!overview));});q("#bm-era-overview").hidden=!overview;q("#bm-era-detail").hidden=overview;q("#bm-era-nav").hidden=overview;if(overview){q("#bm-era-overview").scrollTop=0;return;}const item=data.eras[eraIndex];q("#bm-era-count").textContent=String(eraIndex+1).padStart(2,"0")+" / 05";q("#bm-era-title").textContent=item.title;q("#bm-era-title").classList.toggle("is-long-title",item.title.length>10);const body=q("#bm-era-body");body.setAttribute("role",mode==="read"?"button":"region");body.setAttribute("aria-label",mode==="read"?"View "+item.title+" as numbered Story":item.title+" story");body.classList.toggle("bm-read-to-story",mode==="read");body.replaceChildren();if(mode==="read")body.append(E("p","",item.body));else{(item.sentences||[item.body]).forEach((sentence,i)=>{const card=E("div","bm-sentence");card.append(E("span","",String(i+1)),E("p","",sentence));body.append(card);});}body.classList.remove("bm-animate");void body.offsetWidth;body.scrollTop=0;body.classList.add("bm-animate");q("#bm-era-prev").disabled=eraIndex===0;q("#bm-era-next").disabled=eraIndex===data.eras.length-1;}
+    // The same era content is available in progressively more detailed views:
+    // Overview card -> Read paragraph -> numbered Story cards.
+    const readPanel=q("#bm-era-detail");
+    const readContent=q("#bm-era-body");
+    function openStoryFromRead(){
+        if(mode!=="read")return;
+        mode="story";
+        renderEra();
+    }
+    readPanel.addEventListener("click",e=>{
+        if(mode!=="read"||e.target.closest("a,button,input,select,textarea"))return;
+        openStoryFromRead();
+    });
+    readContent.addEventListener("keydown",e=>{
+        if(mode==="read"&&(e.key==="Enter"||e.key===" ")){
+            e.preventDefault();
+            openStoryFromRead();
+        }
+    });
     function stepEra(direction){
         const next=eraIndex+direction;
         if(next<0||next>=data.eras.length)return;
