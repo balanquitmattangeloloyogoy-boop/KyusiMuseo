@@ -321,8 +321,10 @@
         const rect=stage.getBoundingClientRect();
         const viewportHeight=window.innerHeight||document.documentElement.clientHeight;
         const visible=Math.max(0,Math.min(viewportHeight,rect.bottom)-Math.max(0,rect.top));
-        const center=viewportHeight/2;
-        exhibitKeyboardActive=!document.hidden&&visible>=Math.min(160,viewportHeight*.25)&&rect.top<=center&&rect.bottom>=center;
+        // The carousel is keyboard-active whenever enough of it is on screen,
+        // even when its middle has not reached the middle of the viewport.
+        // No thumbnail click or manual focus is needed to activate navigation.
+        exhibitKeyboardActive=!document.hidden&&visible>=Math.min(120,viewportHeight*.16);
     }
     function scheduleExhibitKeyboardViewport(){
         if(keyboardViewportFrame!==null)return;
@@ -348,7 +350,8 @@
         // the user presses an arrow at the end of a smooth scroll.
         updateExhibitKeyboardViewport();
         if(!exhibitKeyboardActive)return;
-        if(e.target.closest("a,button,[role='button']")&&!stage.contains(e.target))return;
+        // Ignore stale focus on a link/button outside the carousel: the visible
+        // exhibit, not the last clicked control, decides where arrows navigate.
         e.preventDefault();
         if(thumbs.contains(document.activeElement))document.activeElement.blur();
         stepSlide(direction);
