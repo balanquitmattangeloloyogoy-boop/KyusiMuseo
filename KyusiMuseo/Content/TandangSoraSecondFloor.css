@@ -871,3 +871,47 @@
   .ts.ts-second-page .ts-f3-media-gallery{grid-template-columns:minmax(0,1fr)}
   .ts.ts-second-page .ts-f2-10-copy{width:100%}
 }
+
+/* Exhibit 13: Figma uses a 760px reading column even on desktop.
+   Do not stretch timeline narratives and captions across the whole screen. */
+.ts.ts-second-page .ts-f2-13-movement > .ts-article-paragraph,
+.ts.ts-second-page .ts-f2-13-timeline{
+  width:100%;
+  max-width:760px;
+}
+.ts.ts-second-page .ts-f2-13-stack{
+  max-width:704px;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-content-heading{
+  color:#f3e5c8;
+  margin-bottom:12px;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-content-kicker{
+  display:block;
+  margin:20px 0 12px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.09em;
+  color:#e6c587;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-source-note{
+  font-size:13px;
+  line-height:1.6;
+}
+/* Exhibit 10 is a long-form reading column rather than a stretched card. */
+.ts.ts-second-page .ts-f2-10-copy{
+  max-width:800px;
+}
+.ts.ts-second-page .ts-f2-10-copy .ts-article-paragraph{
+  font-size:clamp(15px,1.05vw,17px);
+  font-weight:400;
+  line-height:1.75;
+  margin:16px 0 24px;
+}
+@media(max-width:760px){
+ .ts.ts-second-page .ts-f2-10-copy,
+ .ts.ts-second-page .ts-f2-13-timeline,
+ .ts.ts-second-page .ts-f2-13-movement > .ts-article-paragraph{
+   max-width:100%;
+ }
+}
