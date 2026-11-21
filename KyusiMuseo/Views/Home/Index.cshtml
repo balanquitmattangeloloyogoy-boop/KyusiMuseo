@@ -1,3 +1,4 @@
+@* Home page content. *@
 @model KyusiMuseo.Models.HomeViewModel
 
 @{
@@ -15,6 +16,7 @@
 
 <!-- HERO SECTION -->
 <section class="hero" aria-label="Discover Quezon City museums">
+    <!-- Automatically changes the large background photo. -->
     <div class="hero-slideshow"
          id="heroSlideshow"
          aria-label="Quezon City museum photo slideshow">
@@ -62,6 +64,7 @@
 
     <div class="hero-overlay"></div>
 
+    <!-- Main welcome message and museum link. -->
     <div class="hero-content">
         <h1>Step Into Quezon<br />City’s Story</h1>
 
@@ -123,6 +126,7 @@
         </p>
     </div>
 
+    <!-- Museum cards move only with the previous and next buttons. -->
     <div class="museum-carousel">
         <div class="museum-track" id="museumTrack">
 
@@ -189,6 +193,7 @@
         </div>
     </div>
 
+    <!-- Slide number, progress line, and arrow buttons. -->
     <div class="carousel-controls">
         <div class="carousel-progress">
             <span id="slideNumber">01</span>
