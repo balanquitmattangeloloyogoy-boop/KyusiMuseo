@@ -524,8 +524,8 @@ function renderSecondThirteen(main,item){
   stack.append(E("span","ts-f2-gold-rule"));
   if(m.caption)stack.append(tsF2Para(m.caption,"ts-source-note"));
   if(m.label)stack.append(tsF2Para(m.label,"ts-content-kicker"));
-  (m.body||[]).filter(Boolean).forEach(t=>stack.append(tsF2Para(t)));
   (m.photos||[]).forEach(([file,caption])=>stack.append(tsF2ArticlePicture(file,caption,"ts-f2-13-photo")));
+   (m.body||[]).filter(Boolean).forEach(t=>stack.append(tsF2Para(t)));
   if(m.slogan)stack.append(tsF2Para(m.slogan,"ts-f2-13-slogan"));
   entry.append(spine,stack);timeline.append(entry);
  });
@@ -571,7 +571,7 @@ function renderSecondSixteen(main,item){
 /* Second floor 17–24: each title maps to its actual Figma screen. Source
    paragraphs and biography details are copied from the museum CONTENT doc. */
 const ts17Biography=["Was a suffragist and the first female senator of the Philippines. As a senator, she championed education through legislation, including the Free and Compulsory Education Act of 1953 and the Vocational Education Act.","Authored the first draft of the Convention on the Elimination of Discrimination Against Women (CEDAW), chaired the UN Commission on the Status of Women (CSW), and pushed for the establishment of the National Commission on the Role of Filipino Women (NCRFW). As a senator, Shahani authored landmark legislation such as the Strengthening the Prohibition of Discrimination Against Women in the Workplace Act and the Anti-Rape Law and Rape Victim Assistance and Protection Act.","Was the first Muslim woman senator of the Philippines, serving from 1987 to 1995. In the Senate, she authored eight laws and chaired the committees on Civil Service and Government Recognition and Women and Family Relations. She was conferred the Tandang Sora Award in 2019.","Dubbed as the \"Iron Lady of Asia,\" became the youngest presiding judge of the Regional Trial Court in Quezon City and the first Filipino and Asian from a developing country elected as a judge at the International Criminal Court (ICC). She was awarded the Ramon Magsaysay Award, Asia's highest honor for transformative leadership.","Was the first woman to top the Philippine Bar Exams in 1930. She served in the Department of Justice before being elected to Congress in 1955 and later became a senator during the Sixth Congress. Ziga was a strong advocate for women's and children's rights and played a key role in regulating the practice of dietetics in the Philippines."];
-const ts19Biography=["Was a pioneering Filipino historian, educator and suffragist. The first Filipino woman to obtain a Ph.D. She was conferred in 1985 the rank and title of National Scientist of the Philippines.","Was a food technologist, pharmaceutical chemist, humanitarian, and war heroine during World War II. Born in Taal, Batangas and an Orosa Palayok Fe del Mundo (doctor who founded the first pediatric hospital in the Philippines and the first woman to study at Harvard Medical School), Maria Ylagan Orosa (inventor and food scientist), Honoria Acosta-Sison (first Filipino woman medical doctor), Luz Oliveros-Belardo (pharmaceutical chemist, National Scientist)"];
+const ts19Biography=["Was a pioneering Filipino historian, educator and suffragist. The first Filipino woman to obtain a Ph.D. She was conferred in 1985 the rank and title of National Scientist of the Philippines.","Maria Ylagan Orosa was a food technologist, humanitarian, and war heroine during World War II."];
 const ts22Biography=["A journalist and author, was awarded the Nobel Peace Prize in 2021 for her efforts to safeguard freedom of speech and expression.","Seated L-R: Sheila S Coronel, Fanny Garcia, Sol Juvida, Rochit Tañedo. Standing L-R: Paulynn Sicam,  Ma. Ceres P. Doyo, JoAnn Q. Maglipon, Marites D. Vitug, Karina A. Bolasco, Marra PL Lanot, Neni SR Cruz (Not in the photo are Leonor Aureus Briscoe, Arlene Babst-Vokey, Mila Astorga-Garcia, Fe Panaligan Koons, Sylvia L. Mayuga, Gemma Nemenzo, Lilia Quindoza Santiago, Marites Dañguilan Vitug, and Criselda Yabes)"];
 function tsF3Title(text){return tsText("h2","ts-content-heading",text)}
 function tsF3Line(){return E("span","ts-f3-gold-line")}
@@ -585,7 +585,18 @@ function tsF3CardImage(file,alt){
  box.append(tsImage(file,alt));return box;
 }
 function tsF3OpenBiography(name,date,file,bio,caption,textOnly){
- showSecondBiography({name,date,file,bio,caption:caption||"",textOnly:!!textOnly});
+ showSecondBiography({name,date,file,bio,caption:textOnly?"":(caption||""),textOnly:!!textOnly});
+}
+function tsF3ClickableCard(card,openBiography){
+ card.classList.add("ts-f3-clickable");
+ card.tabIndex=0;
+ card.setAttribute("role","button");
+ card.setAttribute("aria-label","Read more about "+(card.querySelector("h2")?.textContent||"this person"));
+ card.addEventListener("click",e=>{if(!e.target.closest("button,a"))openBiography();});
+ card.addEventListener("keydown",e=>{
+  if(e.target!==card||!(e.key==="Enter"||e.key===" "))return;
+  e.preventDefault();openBiography();
+ });
 }
 function renderSecondSeventeen(main,item){
  const root17=E("div","ts-f3-governance");
@@ -609,8 +620,9 @@ function renderSecondSeventeen(main,item){
   const link=E("button","ts-f3-readmore","Read more →");
   link.type="button";
   link.setAttribute("aria-label","Read more about "+name);
-  link.addEventListener("click",()=>tsF3OpenBiography(name,date,file,ts17Biography[i],credit,false));
-  info.append(link);card.append(image,info);gallery.append(card);
+  const read=()=>tsF3OpenBiography(name,date,file,ts17Biography[i],"",true);
+   link.addEventListener("click",read);
+  info.append(link);card.append(image,info);tsF3ClickableCard(card,read);gallery.append(card);
  });
  root17.append(gallery);main.append(root17);
 }
@@ -656,8 +668,9 @@ function renderSecondNineteen(main,item){
   card.append(tsF3CardImage(file,name),tsF3Title(name),tsF2Para(date,"ts-f3-date"),tsF2Para(credit,"ts-source-note"));
   if(i<2){
    const button=E("button","ts-f3-readmore","Read more →");button.type="button";
-   button.addEventListener("click",()=>tsF3OpenBiography(name,date,file,ts19Biography[i],"",true));
-   card.append(button);
+   const read=()=>tsF3OpenBiography(name,date,file,ts19Biography[i],"",true);
+    button.addEventListener("click",read);
+    card.append(button);tsF3ClickableCard(card,read);
   }
   science.append(card);
  });
@@ -739,10 +752,11 @@ function renderSecondTwentyTwo(main,item){
   const card=E("article","ts-f3-media-card");
   card.append(tsF3CardImage(entry.file,entry.name),tsF3Title(entry.name),tsF2Para(entry.description),tsF2Para(entry.credit,"ts-source-note"));
   const button=E("button","ts-f3-readmore","Read more →");button.type="button";
-  button.addEventListener("click",()=>tsF3OpenBiography(entry.name,"",entry.file,entry.bio,"",true));
-  card.append(button);grid.append(card);
+  const read=()=>tsF3OpenBiography(entry.name,"",entry.file,entry.bio,"",true);
+  button.addEventListener("click",read);
+  card.append(button);tsF3ClickableCard(card,read);grid.append(card);
  });
- article.append(grid,tsF2Para(tsRow(item,9)));
+ article.append(grid,tsF2Para(tsRow(item,9)),tsF2Para(tsRow(item,10)));
  const groupHeaders=new Set(["GOVERNMENT (EXECUTIVE)","GOVERNMENT (LEGISLATIVE)","GOVERNMENT (JUDICIAL)","MILITARY","BUSINESS","HEALTH","EDUCATION","LAW","SCIENCE","ARTS","SPORTS"]);
  const all=item.details||[];
  const lead=all.findIndex(x=>x.text==="Filipino Firsts");
