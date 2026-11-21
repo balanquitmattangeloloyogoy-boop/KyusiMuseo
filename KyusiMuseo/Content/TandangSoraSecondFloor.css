@@ -762,3 +762,112 @@
         text-align:center;
     }
 }
+
+/* Second Floor exhibit 10–22 editorial refinements, aligned with Figma. */
+.ts.ts-second-page .ts-f2-10-editorial > .ts-article-paragraph,
+.ts.ts-second-page .ts-f2-10-copy .ts-article-paragraph,
+.ts.ts-second-page .ts-f2-13-stack .ts-article-paragraph,
+.ts.ts-second-page .ts-f3-governance-intro .ts-article-paragraph,
+.ts.ts-second-page .ts-f3-firsts-subtitle{
+  font-weight:400;
+  line-height:1.7;
+}
+.ts.ts-second-page .ts-f2-10-spread{
+  grid-template-columns:minmax(0,1fr);
+  border-top:0;
+  padding-top:12px;
+}
+.ts.ts-second-page .ts-f2-10-copy{width:min(100%,1050px)}
+.ts.ts-second-page .ts-f2-13-stack .ts-f2-13-photo{
+  width:100%;
+  margin:18px 0 24px;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-f2-13-photo img{
+  width:100%;
+  max-height:480px;
+  object-fit:contain;
+  object-position:left center;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-f2-13-photo figcaption{
+  max-width:1000px;
+  font-size:13px;
+  line-height:1.6;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-content-kicker,
+.ts.ts-second-page .ts-f2-13-stack .ts-f2-13-slogan{
+  color:#e6c587;
+}
+.ts.ts-second-page .ts-f2-14-credit{
+  border-top:0;
+}
+.ts.ts-second-page .ts-f2-14-credits{
+  border-top:1px solid #413527;
+}
+.ts.ts-second-page .ts-f2-14-credit + .ts-f2-14-credit{
+  border-top:0;
+}
+.ts.ts-second-page .ts-f2-15-credits{
+  border-top:0;
+}
+.ts.ts-second-page .ts-f2-15-credit{
+  border-top:1px solid #413527;
+  padding-top:20px;
+}
+.ts.ts-second-page .ts-f2-15-credit .ts-content-kicker{
+  color:#e6c587;
+}
+.ts.ts-second-page .ts-f2-16-statement{
+  font-weight:500;
+}
+.ts.ts-second-page .ts-f3-governance-card.ts-f3-clickable,
+.ts.ts-second-page .ts-f3-person.ts-f3-clickable,
+.ts.ts-second-page .ts-f3-media-card.ts-f3-clickable{
+  cursor:pointer;
+  border-radius:6px;
+}
+.ts.ts-second-page .ts-f3-clickable:focus-visible{
+  outline:2px solid #e6c587;
+  outline-offset:5px;
+}
+.ts.ts-second-page .ts-f3-clickable:hover .ts-f3-readmore{
+  text-decoration:underline;
+  color:#f4d9a6;
+}
+.ts.ts-second-page .ts-f3-media-gallery{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-readmore,
+.ts.ts-second-page .ts-f3-person .ts-f3-readmore,
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-readmore{
+  color:#e6c587;
+  border-color:transparent;
+  font-weight:600;
+}
+.ts.ts-second-page .ts-f3-firsts-group{
+  border-top:0;
+  padding-top:8px;
+}
+.ts.ts-second-page .ts-f3-firsts-entry{
+  border-bottom:0;
+  padding-bottom:8px;
+}
+.ts.ts-second-page .ts-f3-firsts-group > .ts-f3-section-heading{
+  border:0;
+}
+.ts.ts-second-page .ts-f3-firsts-group .ts-f3-rule{
+  height:1px;
+}
+.ts.ts-second-page .ts-f3-firsts-grid{
+  row-gap:24px;
+}
+.ts.ts-second-page .ts-f3-arts-feature-text .ts-content-heading,
+.ts.ts-second-page .ts-f3-arts-feature-text > .ts-f3-gold-line{
+  color:#e6c587;
+}
+.ts.ts-second-page .ts-f3-arts-feature-text > .ts-f3-gold-line{
+  background:#e6c587;
+}
+@media(max-width:700px){
+  .ts.ts-second-page .ts-f3-media-gallery{grid-template-columns:minmax(0,1fr)}
+  .ts.ts-second-page .ts-f2-10-copy{width:100%}
+}
