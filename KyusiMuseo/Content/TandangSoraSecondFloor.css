@@ -1893,3 +1893,571 @@
   text-align:left;
   margin:6px 0 0;
 }
+
+/* Full Figma audit — Tandang Sora Women's Museum Second Floor 17–24.
+   These rules are scoped to each exhibit renderer, not shared page elements. */
+
+/* 17 — Women in Governance: three bold editorial paragraphs, then 3/2
+   left-aligned portraits and text (date, name, credit, Read more). */
+.ts.ts-second-page .ts-f3-governance-intro{
+  display:grid;
+  gap:19px;
+  margin:0 0 56px;
+  width:100%;
+}
+.ts.ts-second-page .ts-f3-governance-intro>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 17px/1.66 "Inter",Arial,sans-serif;
+  margin:0;
+  text-align:left;
+  max-width:1120px;
+}
+.ts.ts-second-page .ts-f3-governance-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:54px 32px;
+}
+.ts.ts-second-page .ts-f3-governance-card{
+  text-align:left;
+  align-items:flex-start;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-photo{
+  background:transparent;
+  margin-bottom:17px;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-photo>img{
+  object-fit:contain;
+  object-position:center bottom;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-date{
+  display:block;
+  color:#e6c587;
+  font:700 13px/1.5 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-content-heading{
+  font:700 28px/1.25 "Playfair Display",Georgia,serif;
+  color:#f3e5c8;
+  text-align:left;
+  margin:0 0 12px;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-source-note{
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-readmore{
+  font:700 14px/1.5 "Inter",Arial,sans-serif;
+  color:#e6c587;
+  padding:4px 0;
+}
+
+/* 18 — Landmark Legislations: a centered 760px reading width; the law
+   numbers are gold, explanations bold white, chapter headings cream serif. */
+.ts.ts-second-page .ts-f3-legislations{
+  width:min(100%,760px);
+  max-width:760px;
+  margin:0 auto;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f3-legislations>.ts-f3-law-intro{
+  color:#e2dad1;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 55px;
+}
+.ts.ts-second-page .ts-f3-law-chapter{
+  color:#f3e5c8;
+  font:700 24px/1.4 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:32px 0 40px;
+}
+.ts.ts-second-page .ts-f3-legislation-group{
+  margin:0 0 35px;
+  border:0;
+}
+.ts.ts-second-page .ts-f3-legislation-timeline{
+  max-width:760px;
+  padding-left:56px;
+}
+.ts.ts-second-page .ts-f3-legislation-event .ts-f3-date{
+  color:#e6c587;
+  font:700 14px/1.5 "Inter",Arial,sans-serif;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-align:left;
+  margin:0 0 7px;
+}
+.ts.ts-second-page .ts-f3-legislation-event .ts-article-paragraph{
+  color:#e2dad1;
+  font:700 16px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0;
+}
+.ts.ts-second-page .ts-f3-legislation-node{
+  background:#17130f;
+  border:2px solid #e6c587;
+}
+.ts.ts-second-page .ts-f3-legislation-event:first-child .ts-f3-legislation-node,
+.ts.ts-second-page .ts-f3-legislation-event:last-child .ts-f3-legislation-node{
+  background:#e6c587;
+}
+
+/* 19 — Science and Sport: centered photo/name/date/caption cards, with
+   the third sports column a left-aligned text-only list. */
+.ts.ts-second-page .ts-f3-science-sports>.ts-f3-section-heading{
+  margin:0 0 35px;
+}
+.ts.ts-second-page .ts-f3-people-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:30px 32px;
+  align-items:start;
+  margin:0 0 45px;
+}
+.ts.ts-second-page .ts-f3-people-grid>.ts-f3-person{
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-person>.ts-f3-photo{
+  background:transparent;
+  margin-bottom:15px;
+}
+.ts.ts-second-page .ts-f3-person>.ts-f3-photo>img{
+  object-fit:contain;
+  object-position:center bottom;
+}
+.ts.ts-second-page .ts-f3-person>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 22px/1.28 "Playfair Display",Georgia,serif;
+  text-align:center;
+  margin:0 0 7px;
+}
+.ts.ts-second-page .ts-f3-person>.ts-f3-date{
+  color:#e6c587;
+  font:600 13px/1.45 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-person>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-person>.ts-source-note{
+  color:#e2dad1;
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 5px;
+}
+.ts.ts-second-page .ts-f3-person>.ts-f3-readmore{
+  display:inline-flex;
+  color:#e6c587;
+  font:600 14px/1.45 "Inter",Arial,sans-serif;
+  margin:0 auto;
+}
+.ts.ts-second-page .ts-f3-also-featured{
+  border:0;
+  padding:0;
+  margin:0;
+}
+.ts.ts-second-page .ts-f3-also-featured>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0;
+}
+
+/* 20 — Arts: centered Leona card, three centered poetry blocks, and
+   picture-side captions centered while the explanations stay left. */
+.ts.ts-second-page .ts-f3-arts>.ts-f3-section-heading{
+  margin:0 0 28px;
+}
+.ts.ts-second-page .ts-f3-art-intro{
+  text-align:center;
+  align-items:center;
+}
+.ts.ts-second-page .ts-f3-art-intro .ts-content-heading{
+  color:#f3e5c8;
+  font:700 32px/1.3 "Playfair Display",Georgia,serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-art-intro>.ts-f3-date{
+  color:#e6c587;
+  font:600 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-art-intro>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 17px/1.6 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0;
+}
+.ts.ts-second-page .ts-f3-art-diptych .ts-source-note{
+  color:#e2dad1;
+  font:700 12px/1.5 "Inter",Arial,sans-serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts>.ts-article-paragraph{
+  max-width:760px;
+  margin:18px auto 24px;
+  color:#e2dad1;
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f3-arts-poems{
+  border-bottom:0;
+  margin:0 0 34px;
+  padding:12px 0 38px;
+}
+.ts.ts-second-page .ts-f3-arts-poem{
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-poem>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 22px/1.35 "Playfair Display",Georgia,serif;
+  text-align:center;
+  margin:0 0 12px;
+}
+.ts.ts-second-page .ts-f3-arts-poem>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-arts-feature{
+  border-bottom:0;
+  padding:24px 0 36px;
+  margin:0 0 30px;
+  grid-template-columns:minmax(0,38fr) minmax(0,62fr);
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo{
+  text-align:center;
+  align-items:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>img{
+  object-fit:contain;
+  object-position:center top;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 22px/1.3 "Playfair Display",Georgia,serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-source-note{
+  color:#e2dad1;
+  font:700 12px/1.5 "Inter",Arial,sans-serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature-text>.ts-f3-gold-line{
+  width:48px;
+  height:2px;
+  margin:0 0 20px;
+}
+.ts.ts-second-page .ts-f3-arts-feature-text>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 17px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 20px;
+}
+
+/* 21 — each short gold accent is ABOVE its name; no full-width duplicate
+   borders on individual music, dance and theater entries. */
+.ts.ts-second-page .ts-f3-music-person,
+.ts.ts-second-page .ts-f3-music-spread{
+  border:0;
+  margin:0;
+  padding:18px 0 22px;
+}
+.ts.ts-second-page .ts-f3-music-person>.ts-f3-gold-line,
+.ts.ts-second-page .ts-f3-music-spread>.ts-f3-gold-line{
+  display:block;
+  width:44px;height:2px;
+  background:#e6c587;
+  margin:0 0 18px;
+}
+.ts.ts-second-page .ts-f3-music-person>.ts-content-heading,
+.ts.ts-second-page .ts-f3-music-spread>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 32px/1.3 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 17px;
+}
+.ts.ts-second-page .ts-f3-music-person>.ts-f3-date{
+  color:#e6c587;
+  font:600 13px/1.5 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 14px;
+}
+.ts.ts-second-page .ts-f3-music-person>.ts-article-paragraph,
+.ts.ts-second-page .ts-f3-music-spread>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 16px;
+}
+.ts.ts-second-page .ts-f3-music-notable{
+  width:min(100%,760px);
+  max-width:760px;
+  border:0;
+  padding:14px 0 35px;
+  margin:26px auto;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-music-notable>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-music-spread>.ts-source-note{
+  color:#e2dad1;
+  font:700 17px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0;
+}
+
+/* 22 — centered 2-photo media cards plus left-aligned third text column.
+   Firsts is one serif title followed by categorical line-labels; no stacked
+   horizontal rules under every individual pioneer. */
+.ts.ts-second-page .ts-f3-media>.ts-article-paragraph{
+  max-width:760px;
+  color:#e2dad1;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 35px;
+}
+.ts.ts-second-page .ts-f3-media-gallery{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:32px;
+  align-items:start;
+  margin:35px 0 70px;
+}
+.ts.ts-second-page .ts-f3-media-card{
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo{
+  height:auto;
+  aspect-ratio:352/235;
+  background:transparent;
+  margin:0 0 18px;
+}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo>img{
+  width:100%;height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 22px/1.3 "Playfair Display",Georgia,serif;
+  text-align:center;
+  margin:0 0 8px;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-article-paragraph:not(.ts-source-note){
+  color:#e6c587;
+  font:600 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 12px;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-source-note{
+  color:#e2dad1;
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-f3-readmore{
+  font:600 14px/1.5 "Inter",Arial,sans-serif;
+  color:#e6c587;
+  margin:0 auto;
+}
+.ts.ts-second-page .ts-f3-media-pioneers{
+  display:block;
+  text-align:left;
+  padding:0;
+}
+.ts.ts-second-page .ts-f3-media-pioneers>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 15px/1.7 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 23px;
+}
+.ts.ts-second-page .ts-f3-firsts{
+  border-top:1px solid #30281f;
+  margin:25px 0 0;
+  padding:43px 0 0;
+}
+.ts.ts-second-page .ts-f3-firsts-main-title{
+  color:#f3e5c8;
+  font:700 32px/1.3 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-firsts-subtitle{
+  color:#e6c587;
+  font:600 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 38px;
+}
+.ts.ts-second-page .ts-f3-firsts-group{
+  border-top:0;
+  margin:0 0 32px;
+  padding:0;
+}
+.ts.ts-second-page .ts-f3-firsts-group>.ts-f3-section-heading{
+  border:0;
+  padding:0;
+  margin:0 0 28px;
+}
+.ts.ts-second-page .ts-f3-firsts-group>.ts-f3-section-heading h2{
+  color:#e6c587;
+  font:600 12px/1.5 "Inter",Arial,sans-serif;
+  letter-spacing:.08em;
+}
+.ts.ts-second-page .ts-f3-firsts-group .ts-f3-rule{
+  height:1px;
+  background:#30281f;
+}
+.ts.ts-second-page .ts-f3-firsts-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  column-gap:28px;row-gap:28px;
+}
+.ts.ts-second-page .ts-f3-firsts-entry{
+  border:0;
+  padding:0;
+  min-width:0;
+}
+.ts.ts-second-page .ts-f3-firsts-name{
+  color:#f3e5c8;
+  font:700 18px/1.32 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 7px;
+}
+.ts.ts-second-page .ts-f3-firsts-entry>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0;
+}
+
+/* 23 — a 41/59 image-feature, left-aligned bold quotation, right byline. */
+.ts.ts-second-page .ts-f3-babaylan-feature-copy>.ts-f3-gold-line{
+  width:48px;height:2px;
+  margin:0 0 22px;
+}
+.ts.ts-second-page .ts-f3-babaylan-feature-copy>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 40px/1.25 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 20px;
+}
+.ts.ts-second-page .ts-f3-babaylan-feature-copy>.ts-source-note{
+  color:#e2dad1;
+  font:700 14px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f3-babaylan-visual>img{
+  object-fit:cover;
+  object-position:center center;
+}
+.ts.ts-second-page .ts-f3-babaylan-quote{
+  margin-top:52px;
+}
+.ts.ts-second-page .ts-f3-babaylan-verse>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 18px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 22px;
+}
+.ts.ts-second-page .ts-f3-babaylan-signature{
+  border-left:2px solid #e6c587;
+  padding:5px 0 5px 28px;
+}
+.ts.ts-second-page .ts-f3-babaylan-signature>.ts-article-paragraph{
+  color:#f3e5c8;
+  font:700 24px/1.4 "Playfair Display",Georgia,serif;
+  text-align:left;
+}
+
+/* 24 — centered text block and image at native ratio (no photo crop). */
+.ts.ts-second-page .ts-f3-syabit-copy{
+  text-align:center;
+  align-items:center;
+}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 40px/1.28 "Playfair Display",Georgia,serif;
+  text-align:center;
+  margin:0;
+}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-f3-gold-line{
+  width:120px;height:1px;
+  margin:22px auto 28px;
+  background:#d6b77e;
+}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 17px/1.6 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 24px;
+}
+.ts.ts-second-page .ts-f3-syabit-art>img{
+  object-fit:contain;
+  object-position:center;
+}
+
+/* Preserve previously defined responsive grid behavior below tablet width. */
+@media(max-width:900px){
+  .ts.ts-second-page .ts-f3-governance-grid,
+  .ts.ts-second-page .ts-f3-people-grid,
+  .ts.ts-second-page .ts-f3-media-gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .ts.ts-second-page .ts-f3-firsts-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .ts.ts-second-page .ts-f3-arts-feature{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+@media(max-width:700px){
+  .ts.ts-second-page .ts-f3-legislations{
+    max-width:100%;
+  }
+  .ts.ts-second-page .ts-f3-governance-grid,
+  .ts.ts-second-page .ts-f3-people-grid,
+  .ts.ts-second-page .ts-f3-media-gallery{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .ts.ts-second-page .ts-f3-firsts-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .ts.ts-second-page .ts-f3-arts-feature,
+  .ts.ts-second-page .ts-f3-art-diptych,
+  .ts.ts-second-page .ts-f3-babaylan-feature,
+  .ts.ts-second-page .ts-f3-babaylan-quote,
+  .ts.ts-second-page .ts-f3-syabit{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .ts.ts-second-page .ts-f3-babaylan-feature{
+    height:auto;
+  }
+  .ts.ts-second-page .ts-f3-music-person>.ts-content-heading,
+  .ts.ts-second-page .ts-f3-music-spread>.ts-content-heading{
+    font-size:26px;
+  }
+  .ts.ts-second-page .ts-f3-babaylan-feature-copy>.ts-content-heading{
+    font-size:30px;
+  }
+}
+@media(max-width:430px){
+  .ts.ts-second-page .ts-f3-firsts-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
