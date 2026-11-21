@@ -454,7 +454,7 @@ function renderSecondTen(main,item){
  article.append(tsF2Para(tsRow(item,1)));
  const spread=E("section","ts-f2-10-spread");
  const text=E("div","ts-f2-10-copy");
- text.append(tsText("h2","ts-content-heading",tsRow(item,2)),E("span","ts-f2-gold-rule"),tsF2Para(tsRow(item,3)),tsF2Para(tsRow(item,4)));
+ text.append(tsText("h2","ts-content-heading",tsRow(item,2)),E("span","ts-f2-gold-rule"),tsF2Para(tsRow(item,3),"ts-f2-10-lead"),tsF2Para(tsRow(item,4),"ts-f2-10-body"));
  spread.append(text);article.append(spread);main.append(article);
 }
 function renderSecondEleven(main,item){
@@ -504,7 +504,7 @@ function renderSecondTwelve(main,item){
   card.append(tsText("h2","ts-content-heading",entry.name));
   if(entry.date)card.append(tsF2Para(entry.date,"ts-f2-date"));
   card.append(E("span","ts-f2-gold-rule"));
-  entry.text.filter(Boolean).forEach(t=>card.append(tsF2Para(t)));
+  entry.text.filter(Boolean).forEach((t,j)=>card.append(tsF2Para(t,i===2?"ts-f2-12-body":(j===0?"ts-f2-12-lead":"ts-f2-12-body"))));
   if(entry.credit)card.append(tsF2Para(entry.credit,"ts-source-note"));
   grid.append(card);
  });
@@ -512,41 +512,51 @@ function renderSecondTwelve(main,item){
 }
 function renderSecondThirteen(main,item){
  const article=E("div","ts-f2-13-movement");
- [1,2,3].forEach(i=>article.append(tsF2Para(tsRow(item,i))));
- const milestones=[
-  {date:tsRow(item,4),name:tsRow(item,5),body:[tsRow(item,6),tsRow(item,7)]},
-  {name:tsRow(item,8),body:[tsRow(item,10),tsRow(item,11)],photos:[
-   ["second-13-rally-mendiola.png",tsRow(item,12)],
-   ["second-13-rally-liwasang-boni.png",tsRow(item,13)]],caption:tsRow(item,9)},
-  {name:tsRow(item,14),body:[tsRow(item,17),tsRow(item,18)],label:tsRow(item,15),caption:tsRow(item,16)},
-  {name:tsRow(item,19),photos:[["second-13-pilipina.png",tsRow(item,20)]],
-   narrativeParts:[[21],[22,23],[24,25],[26,27]]},
-  {name:tsRow(item,28),body:[tsRow(item,29),tsRow(item,31),tsRow(item,32),tsRow(item,34),tsRow(item,36),tsRow(item,37)],
-   photos:[["second-13-kalayaan.png",tsRow(item,33)]],slogan:tsRow(item,38)},
-  {name:tsRow(item,39),body:[tsRow(item,40),tsRow(item,42),tsRow(item,43)],
-   photos:[["second-13-gabriela.png",tsRow(item,41)]],slogan:tsRow(item,44)}
- ];
+ [1,2,3].forEach(i=>article.append(tsF2Para(tsRow(item,i),"ts-f2-13-intro")));
  const timeline=E("div","ts-f2-13-timeline");
- milestones.forEach((m,i)=>{
+ function milestone(header,date,parts){
   const entry=E("section","ts-f2-13-milestone");
   const spine=E("div","ts-f2-13-spine");spine.append(E("span","ts-f2-13-dot"));
   const stack=E("div","ts-f2-13-stack");
-  if(m.date)stack.append(tsF2Para(m.date,"ts-f2-date"));
-  stack.append(tsText("h2","ts-content-heading",m.name));
-  stack.append(E("span","ts-f2-gold-rule"));
-  if(m.label)stack.append(tsF2Para(m.label,"ts-content-kicker"));
-  if(m.caption)stack.append(tsF2Para(m.caption,"ts-source-note"));
-  (m.photos||[]).forEach(([file,caption])=>stack.append(tsF2ArticlePicture(file,caption,"ts-f2-13-photo")));
-  if(m.narrativeParts){
-   m.narrativeParts.forEach(part=>{
-    if(part.length>1)stack.append(tsF2Para(tsRow(item,part[0]),"ts-content-kicker"));
-    const text=tsRow(item,part[part.length-1]);
-    if(text)stack.append(tsF2Para(text));
-   });
-  }else (m.body||[]).filter(Boolean).forEach(text=>stack.append(tsF2Para(text.replace(/\),\s*,/g,"),"))));
-  if(m.slogan)stack.append(tsF2Para(m.slogan,"ts-f2-13-slogan"));
+  if(date)stack.append(tsF2Para(date,"ts-f2-13-date"));
+  stack.append(header.startsWith("Lorena")?tsText("h2","ts-f2-13-person",header):tsF2Para(header,"ts-f2-13-org"));
+  for(const part of parts)stack.append(part);
   entry.append(spine,stack);timeline.append(entry);
- });
+ }
+ const body=(idx)=>tsF2Para(tsRow(item,idx),"ts-f2-13-body");
+ const small=(idx)=>tsF2Para(tsRow(item,idx),"ts-f2-13-caption-title");
+ const caption=(idx)=>tsF2Para(tsRow(item,idx),"ts-f2-13-caption");
+ const slogan=(idx)=>tsF2Para(tsRow(item,idx),"ts-f2-13-slogan");
+ const picture=(file,indices)=>{
+  const fig=E("figure","ts-f2-13-photo");
+  fig.append(tsImage(file,"Second Floor women's movement photograph"));
+  if(indices.length){
+   const label=E("figcaption","ts-f2-13-figcaption");
+   indices.forEach(idx=>label.append(caption(idx)));
+   fig.append(label);
+  }
+  return fig;
+ };
+ milestone(tsRow(item,5),tsRow(item,4),[body(6),body(7)]);
+ milestone(tsRow(item,8),"",[
+  caption(9),body(10),body(11),
+  picture("second-13-rally-mendiola.png",[12]),
+  picture("second-13-rally-liwasang-boni.png",[13])
+ ]);
+ milestone(tsRow(item,14),"",[
+  small(15),caption(16),body(17),body(18)
+ ]);
+ milestone(tsRow(item,19),"",[
+  picture("second-13-pilipina.png",[20]),body(21),
+  small(22),body(23),small(24),body(25),small(26),caption(27)
+ ]);
+ milestone(tsRow(item,28),"",[
+  body(29),picture("second-13-kalayaan.png",[30,31,32,33]),
+  body(34),small(35),caption(36),body(37),slogan(38)
+ ]);
+ milestone(tsRow(item,39),"",[
+  body(40),picture("second-13-gabriela.png",[41]),body(42),body(43),slogan(44)
+ ]);
  article.append(timeline);main.append(article);
 }
 function renderSecondFourteen(main,item){
@@ -557,8 +567,12 @@ function renderSecondFourteen(main,item){
  [
   ["Concept and Design",tsRow(item,5)],
   ["Production",tsRow(item,6)],
-  ["Year",tsRow(item,7)]
- ].forEach(([key,val])=>credits.append(tsF2Element("div","ts-f2-14-credit",tsF2Para(key,"ts-content-kicker"),tsF2Para(val))));
+  ["",tsRow(item,7)]
+ ].forEach(([key,val])=>{
+  const row=E("div","ts-f2-14-credit");
+  if(key)row.append(tsF2Para(key,"ts-content-kicker"));
+  row.append(tsF2Para(val));credits.append(row);
+ });
  split.append(narrative,credits);
  const slogans=E("ul","ts-f2-14-slogans");
  (item.details||[]).filter(x=>x.name==="Call Text").forEach(row=>slogans.append(tsText("li","",row.text.trim())));
@@ -571,8 +585,10 @@ function renderSecondFifteen(main,item){
  content.append(tsText("h2","ts-content-heading",tsRow(item,1)));
  for(let i=2;i<=5;i++)content.append(tsF2Para(tsRow(item,i)));
  const credits=E("div","ts-f2-15-credits");
- [["Concept and Design",tsRow(item,6)],["Production",tsRow(item,7)],["Year",tsRow(item,8)]].forEach(([key,val])=>{
-  credits.append(tsF2Element("div","ts-f2-15-credit",tsF2Para(key,"ts-content-kicker"),tsF2Para(val)));
+ [["Concept and Design",tsRow(item,6)],["Production",tsRow(item,7)],["",tsRow(item,8)]].forEach(([key,val])=>{
+  const col=E("div","ts-f2-15-credit");
+  if(key)col.append(tsF2Para(key,"ts-content-kicker"));
+  col.append(tsF2Para(val));credits.append(col);
  });
  // Figma places one three-column credit row below the whole image/text feature.
   feature.append(picture,content);main.append(feature,credits);
