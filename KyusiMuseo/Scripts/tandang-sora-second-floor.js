@@ -99,14 +99,14 @@ function contentLines(item){
 }
 
 function timeline(main){
- main.append(E("h2","ts-article-heading","HERSTORICAL PHILIPPINE TIMELINE"));
+ // Figma includes this heading in the hero; it does not repeat in the body.
  const tabs=E("div","ts-era-tabs"),section=E("section","ts-era-body");
  tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Historical eras");
  section.setAttribute("aria-live","polite");main.append(tabs,section);
  const eras=secondFloorDocumentTimeline;
  function select(i){
   const era=eras[i],track=E("div","ts-dated-timeline");
-  section.replaceChildren(E("h3","ts-era-title",era.title));
+  section.replaceChildren();
   (era.content||[]).forEach(row=>{
    if(!row.text?.trim())return;
    const event=E("div","ts-dated-milestone");
@@ -305,10 +305,12 @@ function secondPortraitCards(main,item){
  const files=figmaMedia[item.num]||[],profiles=secondFloorDocumentBiographies[item.num]||{};
  const renderRange=(from,to,title)=>{
   const sec=E("section","ts-f2-portrait-section");
+  if(item.num===7)sec.classList.add("ts-f2-portrait-section-four");
   if(title)sec.append(tsText("h2","ts-f2-portrait-group-title",title));
   const grid=E("div","ts-f2-portrait-grid");
   files.slice(from,to).forEach(([file,name],i)=>{
    const fullIndex=from+i;
+   const cell=E("div","ts-f2-portrait-cell");
    const card=E("button","ts-f2-portrait-card");card.type="button";card.setAttribute("aria-label","Read more about "+name);
    const d=item.details||[];
    const at=d.findIndex(x=>x.text.trim().toLowerCase()===name.toLowerCase());
@@ -316,15 +318,24 @@ function secondPortraitCards(main,item){
    const info=E("span","ts-f2-portrait-label");
    info.append(tsText("span","ts-f2-date",date),tsText("strong","ts-f2-portrait-name",name));
    if(name==="Agueda Kahabagan")info.append(tsText("span","ts-f2-portrait-subtitle","The Tagalog Joan of Arc"));
-   if(name==="Casiana Nacionales"&&profiles[name]?.[0])info.append(tsText("span","ts-f2-portrait-subtitle ts-f2-portrait-caption",profiles[name][0]));
+   // Casiana’s illustration caption is below her portrait in Figma.
    info.append(tsText("span","ts-f2-readmore","Read more →"));
    card.append(tsImage(file,name),info);
    card.addEventListener("click",()=>showSecondBiography({name,date:name==="Agueda Kahabagan"?"DATES UNKNOWN · TAGALOG JOAN OF ARC":date,file,paragraphs:profiles[name]||[name],textOnly:true}));
-   grid.append(card);
+   cell.append(card);
+   if(item.num===7&&name==="Casiana Nacionales"){
+    const caption=d.find(x=>x.name==="Sub-caption")?.text||profiles[name]?.[0]||"";
+    if(caption)cell.append(tsText("p","ts-f2-portrait-outside-caption",caption));
+   }
+   if(item.num===7&&from===4){
+    const credit=d.find(x=>x.name==="Photo Credit — "+name)?.text||"";
+    if(credit)cell.append(tsText("p","ts-f2-portrait-outside-credit",credit));
+   }
+   grid.append(cell);
   });
   sec.append(grid);main.append(sec);
  };
- if(item.num===7){renderRange(0,4,"PHILIPPINE-AMERICAN WAR");renderRange(4,8,"JAPANESE OCCUPATION");}
+ if(item.num===7){renderRange(0,4,"");renderRange(4,8,"JAPANESE OCCUPATION");}
  else renderRange(0,6,"");
 }
 function renderSecondThree(main,item){
@@ -386,24 +397,24 @@ function renderSecondFive(main,item){
  });
  body.append(gallery);main.append(body);
 }
-const tsPeacePetraRole="Founding member of the Cordillera People's Alliance";
 function renderSecondEight(main,item){
  const wrapper=E("div","ts-f2-peace");
- wrapper.append(tsText("p","ts-article-paragraph",tsRow(item,1)));
+ wrapper.append(tsText("p","ts-article-paragraph ts-f2-peace-intro",tsRow(item,1)));
  const files=figmaMedia[8]||[];
  files.forEach(([file],i)=>{
   const offset=2+i*5;
   const name=tsRow(item,offset),date=tsRow(item,offset+1),lead=tsRow(item,offset+2),body=tsRow(item,offset+3),credit=tsRow(item,offset+4);
   const spread=E("section","ts-f2-peace-spread"+(i===1?" is-reversed":""));
   const art=E("div","ts-f2-peace-art");art.append(tsImage(file,name));
-  const copy=E("div","ts-f2-peace-copy");copy.append(tsText("h2","ts-content-heading",name),tsText("p","ts-f2-date",date));
-  if(i===0)copy.append(tsF2Para(tsPeacePetraRole,"ts-source-note"));
-  copy.append(tsText("p","ts-article-paragraph",lead),tsText("p","ts-article-paragraph",body),tsText("p","ts-source-note",credit));
+  const copy=E("div","ts-f2-peace-copy");
+  copy.append(tsText("h2","ts-content-heading",name),tsText("p","ts-f2-date",date),E("span","ts-f2-peace-rule"));
+  if(lead)copy.append(tsText("p","ts-f2-peace-lead",lead));
+  if(body)copy.append(tsText("p","ts-f2-peace-narrative",body));
+  if(credit)copy.append(tsText("p","ts-f2-peace-credit",credit));
   spread.append(art,copy);wrapper.append(spread);
  });
  main.append(wrapper);
 }
-
 
 /* Second floor exhibits 09–16. Narrative follows the museum CONTENT document;
    geometry follows the corresponding high-fidelity Figma detail frames. */
