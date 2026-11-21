@@ -1073,3 +1073,8 @@
 .ts.ts-second-page .ts-f2-14-credit:last-child>.ts-content-kicker{
   display:none;
 }
+
+/* The first institution has a deliberate two-line break in Figma. */
+.ts.ts-second-page .ts-f2-16-institutions li:first-child{
+  white-space:pre-line;
+}
