@@ -1878,3 +1878,18 @@
   .ts.ts-second-page .ts-f2-16-statement{font-size:20px}
   .ts.ts-second-page .ts-f2-13-movement>.ts-f2-13-intro{font-size:15px}
 }
+
+/* Exhibit 13 Figma captions separate small organization/photo labels
+   from the related source credit; they are not all ordinary paragraphs. */
+.ts.ts-second-page .ts-f2-13-figcaption>.ts-f2-13-caption-title{
+  color:#e6c587;
+  font:600 13px/1.5 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 6px;
+}
+.ts.ts-second-page .ts-f2-13-figcaption>.ts-f2-13-photo-credit{
+  color:#e2dad1;
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:6px 0 0;
+}
