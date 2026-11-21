@@ -716,17 +716,19 @@ function renderSecondNineteen(main,item){
   science.append(card);
  });
  wrap.append(science,tsF3Section("SPORTS"));
- const sport=E("div","ts-f3-people-grid");
+ const sport=E("div","ts-f3-people-grid ts-f3-sports-grid");
  const sports=[
   ["second-19-hidilyn.png",14,15,16],
   ["second-19-lydia-de-vega.png",17,18,19]
  ];
- sports.forEach(([file,nm,caption,credit])=>{
+ sports.forEach(([file,nm,caption,credit],i)=>{
   const name=tsRow(item,nm),card=E("article","ts-f3-person");
+  if(i===0)card.classList.add("ts-f3-hidilyn-card");
   card.append(tsF3CardImage(file,name),tsF3Title(name),tsF2Para(tsRow(item,caption)),tsF2Para(tsRow(item,credit),"ts-source-note"));
+  // Keep all original sports-summary wording, displayed BELOW Hidilyn's picture.
+  if(i===0)card.append(tsF2Para(tsRow(item,20),"ts-f3-hidilyn-summary"));
   sport.append(card);
  });
- sport.append(tsF2Element("aside","ts-f3-also-featured",tsF2Para(tsRow(item,20))));
  wrap.append(sport);main.append(wrap);
 }
 function renderSecondTwenty(main,item){
@@ -748,9 +750,10 @@ function renderSecondTwenty(main,item){
  wrap.append(poems,tsF3Section(tsRow(item,15)));
  const tattoo=E("section","ts-f3-arts-feature");
  const tattooText=E("div","ts-f3-arts-feature-text");
- tattooText.append(tsF3Line(),tsF2Para(tsRow(item,20)),tsF2Para(tsRow(item,21)));
+ // Custom layout: photo on the left; title, captions and explanations on the right.
+ tattooText.append(tsF3Title(tsRow(item,16)),tsF3Line(),tsF2Para(tsRow(item,17)),tsF2Para(tsRow(item,18)),tsF2Para(tsRow(item,20)),tsF2Para(tsRow(item,21)));
  const tattooPhoto=tsF3CardImage("second-20-tattooed-woman.png",tsRow(item,16));
- tattooPhoto.append(tsF3Title(tsRow(item,16)),tsF2Para(tsRow(item,17)),tsF2Para(tsRow(item,18)),tsF2Para(tsRow(item,19),"ts-source-note"));
+ tattooPhoto.append(tsF2Para(tsRow(item,19),"ts-source-note"));
  tattoo.append(tattooPhoto,tattooText);wrap.append(tattoo,tsF3Section(tsRow(item,22)));
  const visual=E("section","ts-f3-arts-feature");
  const visualText=E("div","ts-f3-arts-feature-text");
