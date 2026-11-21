@@ -1265,3 +1265,42 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
     object-position: left top;
   }
 }
+
+/* Mobile housing timeline: keep the rule behind the dated nodes, never the introduction. */
+@media (max-width: 760px) {
+  .bm #bm-housing .bm-timeline-track::before { display: none; }
+  .bm #bm-housing .bm-year-nodes {
+    position: relative;
+    min-height: 560px;
+    align-self: center;
+  }
+  .bm #bm-housing .bm-year-nodes::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #a09a93;
+    pointer-events: none;
+  }
+  .bm #bm-housing .bm-year-node {
+    width: min(82vw, 300px);
+  }
+  .bm #bm-housing .bm-year-card {
+    width: min(72vw, 266px);
+    max-width: calc(100% - 18px);
+  }
+  .bm #bm-housing .bm-year-card h3 {
+    font-size: clamp(25px, 7vw, 31px);
+    white-space: nowrap;
+  }
+  .bm #bm-housing .bm-timeline-scroll {
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--bm-pad);
+  }
+  .bm #bm-housing .bm-timeline-intro,
+  .bm #bm-housing .bm-year-node {
+    scroll-snap-align: start;
+  }
+}
