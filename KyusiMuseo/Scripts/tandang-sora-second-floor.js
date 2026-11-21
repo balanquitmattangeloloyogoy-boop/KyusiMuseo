@@ -673,7 +673,7 @@ function renderSecondEighteen(main,item){
  let group=null,timeline=null,lastDate=null;
  const newSection=(label)=>{
    const sec=E("section","ts-f3-legislation-group");
-   if(label)sec.append(tsF3Section(label));
+   if(label)sec.append(tsText("h2","ts-f3-law-chapter",label));
    const tl=E("div","ts-f3-legislation-timeline");
    sec.append(tl);wrap.append(sec);group=sec;timeline=tl;
  };
@@ -715,7 +715,7 @@ function renderSecondNineteen(main,item){
   }
   science.append(card);
  });
- wrap.append(science,tsF2Para(tsScienceBackground,"ts-source-note ts-f3-science-background"),tsF3Section("SPORTS"));
+ wrap.append(science,tsF3Section("SPORTS"));
  const sport=E("div","ts-f3-people-grid");
  const sports=[
   ["second-19-hidilyn.png",14,15,16],
@@ -726,7 +726,7 @@ function renderSecondNineteen(main,item){
   card.append(tsF3CardImage(file,name),tsF3Title(name),tsF2Para(tsRow(item,caption)),tsF2Para(tsRow(item,credit),"ts-source-note"));
   sport.append(card);
  });
- sport.append(tsF2Element("aside","ts-f3-also-featured",tsText("h3","ts-content-heading","Also Featured"),tsF2Para(tsRow(item,20))));
+ sport.append(tsF2Element("aside","ts-f3-also-featured",tsF2Para(tsRow(item,20))));
  wrap.append(sport);main.append(wrap);
 }
 function renderSecondTwenty(main,item){
@@ -734,14 +734,14 @@ function renderSecondTwenty(main,item){
  wrap.append(tsF3Section(tsRow(item,1)));
  const first=E("section","ts-f3-art-diptych");
  const biography=E("div","ts-f3-art-intro");
- biography.append(tsF3Title(tsRow(item,2)),tsF2Para(tsRow(item,3),"ts-f3-date"),tsF3Line(),tsF2Para(tsRow(item,4)));
+ biography.append(tsF3Title(tsRow(item,2)),tsF2Para(tsRow(item,3),"ts-f3-date"),tsF2Para(tsRow(item,4)));
  const portrait=tsF3CardImage("second-20-leona-florentino.png",tsRow(item,2));
  portrait.append(tsF2Para(tsRow(item,5),"ts-source-note"));
  first.append(biography,portrait);wrap.append(first,tsF2Para(tsRow(item,6)));
  const poems=E("div","ts-f3-arts-poems");
  [[7,8,9],[10,11],[12,13,14]].forEach(indexes=>{
   const card=E("section","ts-f3-arts-poem");
-  card.append(tsF3Title(tsRow(item,indexes[0])),tsF3Line());
+  card.append(tsF3Title(tsRow(item,indexes[0])));
   indexes.slice(1).forEach(i=>card.append(tsF2Para(tsRow(item,i))));
   poems.append(card);
  });
@@ -766,7 +766,7 @@ function renderSecondTwentyOne(main,item){
  const profiles=E("div","ts-f3-music-profiles");
  [[1,2,3],[4,null,5],[6,null,7]].forEach(([title,dates,body])=>{
   const section=E("section","ts-f3-music-person");
-  section.append(tsF3Title(tsRow(item,title)),tsF3Line());
+  section.append(tsF3Line(),tsF3Title(tsRow(item,title)));
   if(dates!==null)section.append(tsF2Para(tsRow(item,dates),"ts-f3-date"));
   section.append(tsF2Para(tsRow(item,body)));profiles.append(section);
  });
@@ -775,7 +775,7 @@ function renderSecondTwentyOne(main,item){
  const musical=E("div","ts-f3-music-spreads");
  [[9,10,null],[11,12,null],[13,14,15],[16,17,18]].forEach(([title,body,credit])=>{
   const sec=E("section","ts-f3-music-spread");
-  sec.append(tsF3Title(tsRow(item,title)),tsF3Line(),tsF2Para(tsRow(item,body)));
+  sec.append(tsF3Line(),tsF3Title(tsRow(item,title)),tsF2Para(tsRow(item,body)));
   if(credit!==null)sec.append(tsF2Para(tsRow(item,credit),"ts-source-note"));
   musical.append(sec);
  });
@@ -807,7 +807,7 @@ function renderSecondTwentyTwo(main,item){
  const all=item.details||[];
  const lead=all.findIndex(x=>x.text==="Filipino Firsts");
  const directory=E("div","ts-f3-firsts");
- directory.append(tsF3Section("FILIPINO FIRSTS"));
+ directory.append(tsText("h2","ts-f3-firsts-main-title","Filipino Firsts"));
  directory.append(tsF2Para("A Salute to One Hundred Women Pioneers 1898-1998","ts-f3-firsts-subtitle"));
  let sec=null,cards=null;
  for(let i=Math.max(lead+1,0);i<all.length;i++){
