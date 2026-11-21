@@ -186,14 +186,11 @@
     <Content Include="Views\Museums\_TandangSoraSecondFloorSection.cshtml" />
     <Content Include="Views\Museums\TandangSoraGroundFloor.cshtml" />
     <Content Include="Views\Museums\TandangSoraSecondFloor.cshtml" />
-    <Content Include="Content\TandangSora.css" />
     <Content Include="Content\TandangSoraWomensMuseum.css" />
     <Content Include="Content\TandangSoraLanding.css" />
     <Content Include="Content\TandangSoraGroundFloor.css" />
     <Content Include="Content\TandangSoraSecondFloor.css" />
     <Content Include="Scripts\tandang-sora-data.js" />
-    <Content Include="Scripts\tandang-sora.js" />
-    <Content Include="Scripts\tandang-sora-museum.js" />
     <Content Include="Scripts\tandang-sora-chapters.js" />
     <Content Include="Scripts\tandang-sora-landing.js" />
     <Content Include="Scripts\tandang-sora-ground-floor.js" />
