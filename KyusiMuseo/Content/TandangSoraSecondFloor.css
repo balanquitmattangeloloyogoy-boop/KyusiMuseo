@@ -2535,6 +2535,14 @@
   margin:0;
   padding:0;
 }
+/* The global .ts-content-kicker adds a top border and 16px top padding.
+   In Exhibit 15 these create a second line above two credit headings.
+   Keep only the credits row's full-width top border, as in Figma. */
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit>.ts-content-kicker{
+  border-top:0;
+  padding-top:0;
+  margin-top:0;
+}
 
 /* 5: The source's sports summary belongs under Hidilyn's photo,
    rather than taking up an unrelated third gallery column. */
