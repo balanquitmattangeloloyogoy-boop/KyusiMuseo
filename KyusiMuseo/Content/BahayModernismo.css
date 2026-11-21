@@ -1379,3 +1379,17 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
     scroll-snap-type: none;
   }
 }
+/* Read content also opens the numbered Story view when tapped or clicked. */
+.bm #bm-era-body.bm-read-to-story {
+    cursor: pointer;
+}
+.bm #bm-era-body.bm-read-to-story:focus-visible {
+    outline: 2px solid var(--bm-gold);
+    outline-offset: 3px;
+}
+@media (max-width: 760px) {
+    .bm #bm-timeline-scroll.is-auto-scrolling {
+        scroll-behavior: auto !important;
+        scroll-snap-type: none !important;
+    }
+}
