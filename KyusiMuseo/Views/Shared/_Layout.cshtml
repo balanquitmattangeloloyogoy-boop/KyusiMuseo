@@ -32,7 +32,7 @@
             &#9776;
         </button>
 
-        <nav class="main-nav" id="mainNav">
+        <nav class="main-nav" id="mainNav" aria-label="Main navigation">
             <a href="@Url.Action("Index", "Home")">Home</a>
 
             <div class="nav-dropdown">
@@ -68,7 +68,8 @@
             </div>
 
             <a href="@Url.Action("About", "Home")">About</a>
-            <a href="@Url.Action("Bibliography", "Home")">Bibliography</a>
+            <a href="@Url.Action("Biography", "Home")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Biography" ? "km-biography-nav-active" : null)" aria-current="@(ViewContext.RouteData.Values["action"].ToString() == "Biography" ? "page" : null)">Biography</a>
+            <a href="@Url.Action("Services", "Home")">Services</a>
             <a href="@Url.Action("Contacts", "Home")">Contacts</a>
         </nav>
     </header>
