@@ -443,6 +443,54 @@
     ["pointerleave","pointerdown","touchstart","wheel"].forEach(evt=>timeline.addEventListener(evt,stopTimelineHover,{passive:true}));
     function timelineBy(dir){timeline.scrollBy({left:dir*Math.max(360,timeline.clientWidth*.72),behavior:motion});}
     q("#bm-timeline-prev").addEventListener("click",()=>timelineBy(-1));q("#bm-timeline-next").addEventListener("click",()=>timelineBy(1));
+
+    // Desktop has hover-edge scrolling; touchscreens have no hover. On phones,
+    // gently pan the timeline while it is visible so dates become discoverable.
+    // Stop autoplay on any deliberate interaction and honor reduced motion.
+    const mobileTimeline=window.matchMedia("(max-width: 760px)");
+    let timelineAutoFrame=0,timelineAutoLast=0,timelineAutoStopped=false,timelineVisible=false;
+    function stopTimelineAuto(){
+        timelineAutoStopped=true;
+        if(timelineAutoFrame)cancelAnimationFrame(timelineAutoFrame);
+        timelineAutoFrame=0;timelineAutoLast=0;
+        timeline.classList.remove("is-auto-scrolling");
+    }
+    function tickTimelineAuto(now){
+        timelineAutoFrame=0;
+        if(timelineAutoStopped||!mobileTimeline.matches||!timelineVisible||document.hidden||
+           timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-3){
+            timeline.classList.remove("is-auto-scrolling");return;
+        }
+        const delta=timelineAutoLast?Math.min(now-timelineAutoLast,50):16;
+        timelineAutoLast=now;
+        timeline.scrollLeft+=delta*.035;
+        timelineAutoFrame=requestAnimationFrame(tickTimelineAuto);
+    }
+    function maybeStartTimelineAuto(){
+        if(timelineAutoStopped||!mobileTimeline.matches||!timelineVisible||document.hidden||
+           window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+        if(timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-3)return;
+        timeline.classList.add("is-auto-scrolling");
+        if(!timelineAutoFrame)timelineAutoFrame=requestAnimationFrame(tickTimelineAuto);
+    }
+    ["touchstart","pointerdown","wheel","keydown"].forEach(type=>timeline.addEventListener(type,stopTimelineAuto,{passive:true}));
+    [q("#bm-timeline-prev"),q("#bm-timeline-next")].forEach(btn=>btn.addEventListener("pointerdown",stopTimelineAuto,{passive:true}));
+    if("IntersectionObserver" in window){
+        const timelineObserver=new IntersectionObserver(entries=>{
+            timelineVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.2;
+            if(timelineVisible)maybeStartTimelineAuto();
+            else{
+                if(timelineAutoFrame)cancelAnimationFrame(timelineAutoFrame);
+                timelineAutoFrame=0;timelineAutoLast=0;
+                timeline.classList.remove("is-auto-scrolling");
+            }
+        },{threshold:[0,.2,.4]});
+        timelineObserver.observe(timeline);
+    }
+    document.addEventListener("visibilitychange",()=>{
+        if(document.hidden){if(timelineAutoFrame)cancelAnimationFrame(timelineAutoFrame);timelineAutoFrame=0;timelineAutoLast=0;timeline.classList.remove("is-auto-scrolling");}
+        else maybeStartTimelineAuto();
+    });
     const updateTimeline=()=>{q("#bm-timeline-prev").disabled=timeline.scrollLeft<3;q("#bm-timeline-next").disabled=timeline.scrollLeft+timeline.clientWidth>=timeline.scrollWidth-3;};
     timeline.addEventListener("scroll",updateTimeline,{passive:true});window.addEventListener("resize",updateTimeline);updateTimeline();
     timeline.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();timelineBy(e.key==="ArrowRight"?1:-1);}});
