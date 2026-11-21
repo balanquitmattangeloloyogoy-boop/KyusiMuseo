@@ -501,19 +501,41 @@
         }
         if(old&&old.stamp===true)quizState.stamp=true;
     }catch(_){}
+    // Use master's five-stamp passport key while preserving older earned stamps.
+    const passportKey="kyusimuseo-eqc-stamps-v1";
+    const passportIds=["presidential","modernismo","heritage","tandang","shrine"];
+    function readPassportStamps(){
+     const read=key=>{try{return JSON.parse(localStorage.getItem(key)||"null")||{};}catch(_){return {};}};
+     const master=read(passportKey),stamps={};
+     passportIds.forEach(id=>stamps[id]=master[id]===true);
+     if(read("kyusi-museo/bahay-modernismo/figma-quiz-v2").stamp===true||
+        read("kyusi-museo/bahay-modernismo/quiz-v1").stamp===true)stamps.modernismo=true;
+     if(read("kyusi-museo/tandang-sora/quiz-v1").stamp===true)stamps.tandang=true;
+     return stamps;
+    }
+    function claimPassportStamp(id){
+     const stamps=readPassportStamps();
+     stamps[id]=true;
+     try{localStorage.setItem(passportKey,JSON.stringify(stamps));}catch(_){}
+    }
+    
+    if(readPassportStamps().modernismo)quizState.stamp=true;
     function saveQuiz(){try{localStorage.setItem(quizKey,JSON.stringify(quizState));}catch(_){}}
     const quizDialog=q("#bm-quiz-dialog"),passportDialog=q("#bm-passport-dialog"),questionsArea=q("#bm-quiz-questions"),quizResult=q("#bm-quiz-result");
     function showStamp(){
-        const earned=quizState.stamp;
-        q("#bm-passport-count").textContent=(earned?"1":"0")+"/5";
-        q("#bm-passport-fill").style.width=earned?"20%":"0%";
-        q("#bm-passport-summary").textContent=(earned?"1":"0")+" of 5 stamps collected";
-        const slot=q("#bm-modernismo-stamp");
-        slot.classList.toggle("is-earned",earned);
-        slot.querySelector(".bm-stamp-state").textContent=earned?"Stamp earned":"Not collected";
-        slot.setAttribute("aria-label","Bahay Modernismo, "+(earned?"stamp earned":"not collected"));
+        const stamps=readPassportStamps(),count=passportIds.filter(id=>stamps[id]).length;
+        q("#bm-passport-count").textContent=count+"/5";
+        q("#bm-passport-fill").style.width=(count*20)+"%";
+        q("#bm-passport-summary").textContent=count+" of 5 stamps collected";
+        q(".bm-stamp-grid").querySelectorAll(".bm-stamp-slot").forEach((slot,i)=>{
+            const earned=!!stamps[passportIds[i]];
+            slot.classList.toggle("is-earned",earned);
+            const name=slot.querySelector("strong")?.textContent||passportIds[i];
+            slot.setAttribute("aria-label",name+", "+(earned?"stamp earned":"not collected"));
+            const state=slot.querySelector(".bm-stamp-state")||slot.querySelector(".bm-visually-hidden");
+            if(state)state.textContent=earned?"Stamp earned":"Not collected";
+        });
     }
-
     // Master-branch sequence: select -> instant feedback -> Next -> results -> Claim.
     const quizForm=q("#bm-quiz-form");
     const quizKicker=quizDialog.querySelector(".bm-quiz-shell > .bm-kicker");
@@ -601,6 +623,7 @@
         if(quizState.score>=4){
           // Award only on a separate Claim click on the completed result.
           if(!quizState.stamp){quizState.stamp=true;saveQuiz();}
+          claimPassportStamp("modernismo");
           quizDialog.close();openQuizPassport();
         }
         return;
