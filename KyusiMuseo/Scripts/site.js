@@ -171,11 +171,29 @@ document.addEventListener("DOMContentLoaded", function () {
     if (mobileButton && mainNav) {
         mobileButton.addEventListener("click", function () {
             const isOpen = mainNav.classList.toggle("mobile-open");
-
-            mobileButton.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
+            mobileButton.setAttribute("aria-expanded", String(isOpen));
+            if (!isOpen && museumDropdown && museumButton) {
+                museumDropdown.classList.remove("open");
+                museumButton.setAttribute("aria-expanded", "false");
+            }
+        });
+        document.addEventListener("click", function (event) {
+            if (mainNav.classList.contains("mobile-open") &&
+                !mainNav.contains(event.target) && !mobileButton.contains(event.target)) {
+                mainNav.classList.remove("mobile-open");
+                mobileButton.setAttribute("aria-expanded", "false");
+                if (museumDropdown && museumButton) {
+                    museumDropdown.classList.remove("open");
+                    museumButton.setAttribute("aria-expanded", "false");
+                }
+            }
+        });
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && mainNav.classList.contains("mobile-open")) {
+                mainNav.classList.remove("mobile-open");
+                mobileButton.setAttribute("aria-expanded", "false");
+                mobileButton.focus();
+            }
         });
     }
 
@@ -185,7 +203,12 @@ document.addEventListener("DOMContentLoaded", function () {
         let navScrollFrame = null;
         function updateMuseumStickyNav() {
             navScrollFrame = null;
-            document.body.classList.toggle("km-nav-scrolled", window.scrollY > 80);
+            const scrolled = window.scrollY > 80;
+            document.body.classList.toggle("km-nav-scrolled", scrolled);
+            if (!scrolled && mainNav && mobileButton && window.innerWidth > 760) {
+                mainNav.classList.remove("mobile-open");
+                mobileButton.setAttribute("aria-expanded", "false");
+            }
         }
         function scheduleMuseumStickyNav() {
             if (navScrollFrame !== null) return;
