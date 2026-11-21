@@ -451,7 +451,7 @@
     timeline.addEventListener("pointermove",e=>{if(!drag)return;timeline.scrollLeft=drag.left+drag.x-e.clientX;});
     ["pointerup","pointercancel","lostpointercapture"].forEach(event=>timeline.addEventListener(event,()=>{drag=null;timeline.style.cursor="";}));
     let mode="overview",eraIndex=0;
-    data.eras.forEach((item,i)=>{const b=button("",item.title,item.title);b.dataset.era=i;b.addEventListener("click",()=>{eraIndex=i;if(mode==="overview")mode="read";renderEra();b.focus({preventScroll:true});});q("#bm-era-track").append(b);const card=button("", "Read "+item.title);card.append(E("h3","",item.title),E("p","",item.body));card.addEventListener("click",()=>{eraIndex=i;mode="read";renderEra();});q("#bm-era-overview").append(card);});
+    data.eras.forEach((item,i)=>{const b=button("",item.title,item.title);b.dataset.era=i;b.addEventListener("click",()=>{eraIndex=i;if(mode==="overview")mode="read";renderEra();b.focus({preventScroll:true});});q("#bm-era-track").append(b);const card=button("", "Read "+item.title);card.append(E("h3","",item.title),E("p","",item.body));card.addEventListener("click",()=>{eraIndex=i;mode="read";renderEra();revealEraRead();});q("#bm-era-overview").append(card);});
     function renderEra(){const overview=mode==="overview";all("[data-mode]").forEach(b=>{const checked=b.dataset.mode===mode;b.classList.toggle("is-active",checked);b.setAttribute("aria-pressed",String(checked));});all("[data-era]").forEach((b,i)=>{b.classList.toggle("is-active",i===eraIndex&&!overview);b.classList.toggle("is-overview",overview);b.setAttribute("aria-pressed",String(i===eraIndex&&!overview));});q("#bm-era-overview").hidden=!overview;q("#bm-era-detail").hidden=overview;q("#bm-era-nav").hidden=overview;if(overview){q("#bm-era-overview").scrollTop=0;return;}const item=data.eras[eraIndex];q("#bm-era-count").textContent=String(eraIndex+1).padStart(2,"0")+" / 05";q("#bm-era-title").textContent=item.title;q("#bm-era-title").classList.toggle("is-long-title",item.title.length>10);const body=q("#bm-era-body");body.replaceChildren();if(mode==="read")body.append(E("p","",item.body));else{(item.sentences||[item.body]).forEach((sentence,i)=>{const card=E("div","bm-sentence");card.append(E("span","",String(i+1)),E("p","",sentence));body.append(card);});}body.classList.remove("bm-animate");void body.offsetWidth;body.scrollTop=0;body.classList.add("bm-animate");q("#bm-era-prev").disabled=eraIndex===0;q("#bm-era-next").disabled=eraIndex===data.eras.length-1;}
     function stepEra(direction){
         const next=eraIndex+direction;
@@ -462,6 +462,18 @@
     q("#bm-era-prev").addEventListener("click",()=>stepEra(-1));
     q("#bm-era-next").addEventListener("click",()=>stepEra(1));
     const eraSection=q("#bm-era");
+    // After a mobile overview-card selection, reveal the newly rendered Read
+    // panel instead of leaving the visitor at the old overview scroll position.
+    function revealEraRead(){
+        if(!window.matchMedia("(max-width: 760px)").matches)return;
+        requestAnimationFrame(()=>{
+            q("#bm-era-detail").scrollIntoView({
+                behavior:reduced?"instant":"smooth",
+                block:"start"
+            });
+        });
+    }
+
     document.addEventListener("keydown",e=>{
         if(mode==="overview"||modal.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,textarea,select,[contenteditable=true]"))return;
         const direction=e.key==="ArrowLeft"||e.key==="<"?-1:e.key==="ArrowRight"||e.key===">"?1:0;
