@@ -178,4 +178,22 @@ document.addEventListener("DOMContentLoaded", function () {
             );
         });
     }
+
+    // Keep the header available after scrolling through either feature museum.
+    // The landing page and the three master museums retain their own navigation.
+    if (document.body.classList.contains("km-feature-museum-page")) {
+        let navScrollFrame = null;
+        function updateMuseumStickyNav() {
+            navScrollFrame = null;
+            document.body.classList.toggle("km-nav-scrolled", window.scrollY > 80);
+        }
+        function scheduleMuseumStickyNav() {
+            if (navScrollFrame !== null) return;
+            navScrollFrame = window.requestAnimationFrame(updateMuseumStickyNav);
+        }
+        window.addEventListener("scroll", scheduleMuseumStickyNav, { passive: true });
+        window.addEventListener("resize", scheduleMuseumStickyNav, { passive: true });
+        updateMuseumStickyNav();
+    }
+
 });
