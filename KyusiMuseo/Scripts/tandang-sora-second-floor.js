@@ -176,7 +176,7 @@ function renderChapterShowcase(parent,rows){
 }
 
 /* Original image assets exported from the corresponding Figma content frames. */
-const figmaMedia={"4":[["second-04-mother-ignacia.png","Mother Ignacia del Espiritu Santo"],["second-04-beaterio-constitution.png","Beaterio Constitution"],["second-04-sister-mary-mananzan.png","Sister Mary John Mananzan"],["second-04-ciudad-mistica.png","CIUDAD MISTICA"]],"5":[["second-05-katipunan-flag.png","Katipunan Flag"],["second-05-philippine-flag.png","Philippine Flag"],["second-05-balangiga.png","Balangiga"],["second-05-marcela-certificate.png","Marcela Marcelo Certificate"],["second-05-oraciones.png","Oraciones"],["second-05-gumamela-celis.png","Gumamela Celis"]],"6":[["second-06-gabriela-silang.png","Gabriela Silang"],["second-06-marina-dizon.png","Marina Dizon"],["second-06-trinidad-tecson.png","Trinidad Tecson"],["second-06-gregoria-de-jesus.png","Gregoria de Jesus"],["second-06-marcela-marcelo.png","Marcela Marcelo"],["second-06-rosa-sevilla-florentina-arellano.png","Rosa Sevilla Alvero & Florentina Arellano"]],"7":[["second-07-hilaria-aguinaldo.png","Hilaria del Rosario de Aguinaldo"],["second-07-agueda-kahabagan.png","Agueda Kahabagan"],["second-07-teresa-magbanua.png","Teresa Magbanua"],["second-07-casiana-nacionales.png","Casiana Nacionales"],["second-07-remedios-gomez.png","Remedios Gomez"],["second-07-nieves-fernandez.png","Nieves Fernandez"],["second-07-josefina-guerrero.png","Josefina Guerrero"],["second-07-maria-rosa-henson.png","Maria Rosa Henson"]],"8":[["second-08-petra-macliing.png","PETRA MACLI-ING"],["second-08-bai-hadja-fatima.png","BAI HADJA FATIMA MATABAY PLANG"],["second-08-princess-tarhata.png","PRINCESS TARHATA ALONTO LUCMAN"]],"11":[["second-11-mercedes.png","Mercedes Tiongson"],["second-11-girls-school.png","Girls' school in Manila"]],"12":[["second-12-concepcion.png","Concepcion Felix de Calderon"],["second-12-josefa-llanes-escoda.png","Josefa Llanes Escoda"],["second-12-trinidad-rizal.png","Trinidad Rizal"],["second-12-pura-kalaw.png","Pura Villanueva Kalaw"],["second-12-aurora-quezon.png","Aurora Antonia Aragon Quezon"]],"13":[["second-13-rally-mendiola.png","MAKIBAKA"],["second-13-gabriela.png","GABRIELA rally"],["second-13-kalayaan.png","KALAYAAN"],["second-13-pilipina.png","PILIPINA"],["second-13-rally-liwasang-boni.png","MAKIBAKA"]],"15":[["second-15-ipaglaban.png","Ipaglaban!"]],"17":[["second-17-geronima.png","Geronima T. Pecson"],["second-17-leticia-shahani.png","Leticia Ramos-Shahani"],["second-17-santanina-rasul.png","Santanina Tillah Rasu"],["second-17-miriam-santiago.png","Miriam Defensor Santiago"],["second-17-tecla-ziga.png","Tecla San Andres Ziga"]],"19":[["second-19-hidilyn.png","Hidilyn Diaz"],["second-19-encarnacion-alzona.png","Encarnación Amoranto Alzona"],["second-19-maria-orosa.png","Maria Ylagan Orosa"],["second-19-honoria-sison.png","Dr. Honoria Acosta Sison"],["second-19-lydia-de-vega.png","Lydia de Vega"]],"20":[["second-20-tattooed-woman.png","Tattooed Woman"],["second-20-leona-florentino.png","Leona Josefa Florentino"],["second-20-pelagia-mendoza.png","Pelagia Mendoza"]],"22":[["second-22-maria-ressa.png","Maria Ressa"],["second-22-women-writers.png","Women Writers in Media Now"]]};
+const figmaMedia={"4":[["second-04-mother-ignacia.png","Mother Ignacia del Espiritu Santo"],["second-04-beaterio-constitution.png","Beaterio Constitution"],["second-04-sister-mary-mananzan.png","Sister Mary John Mananzan"],["second-04-ciudad-mistica.png","CIUDAD MISTICA"]],"5":[["second-05-katipunan-flag.png","Katipunan Flag"],["second-05-philippine-flag.png","Philippine Flag"],["second-05-balangiga.png","Balangiga"],["second-05-marcela-certificate.png","Marcela Marcelo Certificate"],["second-05-oraciones.png","Oraciones"],["second-05-gumamela-celis.png","Gumamela Celis"]],"6":[["second-06-gabriela-silang.png","Gabriela Silang"],["second-06-marina-dizon.png","Marina Dizon"],["second-06-marcela-marcelo.png","Marcela Marcelo"],["second-06-trinidad-tecson.png","Trinidad Tecson"],["second-06-gregoria-de-jesus.png","Gregoria de Jesus"],["second-06-rosa-sevilla-florentina-arellano.png","Rosa Sevilla Alvero & Florentina Arellano"]],"7":[["second-07-hilaria-aguinaldo.png","Hilaria del Rosario de Aguinaldo"],["second-07-agueda-kahabagan.png","Agueda Kahabagan"],["second-07-teresa-magbanua.png","Teresa Magbanua"],["second-07-casiana-nacionales.png","Casiana Nacionales"],["second-07-remedios-gomez.png","Remedios Gomez"],["second-07-nieves-fernandez.png","Nieves Fernandez"],["second-07-josefina-guerrero.png","Josefina Guerrero"],["second-07-maria-rosa-henson.png","Maria Rosa Henson"]],"8":[["second-08-petra-macliing.png","PETRA MACLI-ING"],["second-08-bai-hadja-fatima.png","BAI HADJA FATIMA MATABAY PLANG"],["second-08-princess-tarhata.png","PRINCESS TARHATA ALONTO LUCMAN"]],"11":[["second-11-mercedes.png","Mercedes Tiongson"],["second-11-girls-school.png","Girls' school in Manila"]],"12":[["second-12-concepcion.png","Concepcion Felix de Calderon"],["second-12-josefa-llanes-escoda.png","Josefa Llanes Escoda"],["second-12-trinidad-rizal.png","Trinidad Rizal"],["second-12-pura-kalaw.png","Pura Villanueva Kalaw"],["second-12-aurora-quezon.png","Aurora Antonia Aragon Quezon"]],"13":[["second-13-rally-mendiola.png","MAKIBAKA"],["second-13-gabriela.png","GABRIELA rally"],["second-13-kalayaan.png","KALAYAAN"],["second-13-pilipina.png","PILIPINA"],["second-13-rally-liwasang-boni.png","MAKIBAKA"]],"15":[["second-15-ipaglaban.png","Ipaglaban!"]],"17":[["second-17-geronima.png","Geronima T. Pecson"],["second-17-leticia-shahani.png","Leticia Ramos-Shahani"],["second-17-santanina-rasul.png","Santanina Tillah Rasu"],["second-17-miriam-santiago.png","Miriam Defensor Santiago"],["second-17-tecla-ziga.png","Tecla San Andres Ziga"]],"19":[["second-19-hidilyn.png","Hidilyn Diaz"],["second-19-encarnacion-alzona.png","Encarnación Amoranto Alzona"],["second-19-maria-orosa.png","Maria Ylagan Orosa"],["second-19-honoria-sison.png","Dr. Honoria Acosta Sison"],["second-19-lydia-de-vega.png","Lydia de Vega"]],"20":[["second-20-tattooed-woman.png","Tattooed Woman"],["second-20-leona-florentino.png","Leona Josefa Florentino"],["second-20-pelagia-mendoza.png","Pelagia Mendoza"]],"22":[["second-22-maria-ressa.png","Maria Ressa"],["second-22-women-writers.png","Women Writers in Media Now"]]};
 function secondHeading(row){
  const n=row.name,t=row.t;
  return ["Heading","Sub-heading","Title","Chapter Title","Name","Date / Org Header","HONORS & LEGACY","Caption Title","Year","Section Title","T’boli Babaylan","Iraya Mangyan Ritual"].includes(n)
@@ -318,7 +318,7 @@ function secondPortraitCards(main,item){
    if(name==="Agueda Kahabagan")info.append(tsText("span","ts-f2-portrait-subtitle","The Tagalog Joan of Arc"));
    info.append(tsText("span","ts-f2-readmore","Read more →"));
    card.append(tsImage(file,name),info);
-   card.addEventListener("click",()=>showSecondBiography({name,date,file,paragraphs:profiles[name]||[name],textOnly:true}));
+   card.addEventListener("click",()=>showSecondBiography({name,date:name==="Agueda Kahabagan"?"DATES UNKNOWN · TAGALOG JOAN OF ARC":date,file,paragraphs:profiles[name]||[name],textOnly:true}));
    grid.append(card);
   });
   sec.append(grid);main.append(sec);
@@ -562,7 +562,8 @@ function renderSecondFifteen(main,item){
  [["Concept and Design",tsRow(item,6)],["Production",tsRow(item,7)],["Year",tsRow(item,8)]].forEach(([key,val])=>{
   credits.append(tsF2Element("div","ts-f2-15-credit",tsF2Para(key,"ts-content-kicker"),tsF2Para(val)));
  });
- content.append(credits);feature.append(picture,content);main.append(feature);
+ // Figma places one three-column credit row below the whole image/text feature.
+  feature.append(picture,content);main.append(feature,credits);
 }
 function renderSecondSixteen(main,item){
  const section=E("section","ts-f2-16-knowledge");
@@ -753,16 +754,21 @@ function renderSecondTwentyTwo(main,item){
  const grid=E("div","ts-f3-media-gallery");
  [
   {name:tsRow(item,2),description:tsRow(item,3),credit:tsRow(item,4),file:"second-22-maria-ressa.png",bio:ts22Biography[0]},
-  {name:tsRow(item,6),description:tsRow(item,8),credit:tsRow(item,7),file:"second-22-women-writers.png",bio:ts22Biography[1]}
+  {name:tsRow(item,6),description:"",credit:tsRow(item,7),file:"second-22-women-writers.png",bio:ts22Biography[1]}
  ].forEach((entry,i)=>{
   const card=E("article","ts-f3-media-card");
-  card.append(tsF3CardImage(entry.file,entry.name),tsF3Title(entry.name),tsF2Para(entry.description),tsF2Para(entry.credit,"ts-source-note"));
+  card.append(tsF3CardImage(entry.file,entry.name),tsF3Title(entry.name));
+  if(entry.description)card.append(tsF2Para(entry.description));
+  if(entry.credit)card.append(tsF2Para(entry.credit,"ts-source-note"));
   const button=E("button","ts-f3-readmore","Read more →");button.type="button";
   const read=()=>tsF3OpenBiography(entry.name,"",entry.file,entry.bio,"",true);
   button.addEventListener("click",read);
   card.append(button);tsF3ClickableCard(card,read);grid.append(card);
  });
- article.append(grid,tsF2Para(tsRow(item,9)),tsF2Para(tsRow(item,10)));
+ // In Figma, the pioneers' two paragraphs occupy the third gallery column.
+ const pioneers=E("aside","ts-f3-media-pioneers");
+ pioneers.append(tsF2Para(tsRow(item,9)),tsF2Para(tsRow(item,10)));
+ grid.append(pioneers);article.append(grid);
  const groupHeaders=new Set(["GOVERNMENT (EXECUTIVE)","GOVERNMENT (LEGISLATIVE)","GOVERNMENT (JUDICIAL)","MILITARY","BUSINESS","HEALTH","EDUCATION","LAW","SCIENCE","ARTS","SPORTS"]);
  const all=item.details||[];
  const lead=all.findIndex(x=>x.text==="Filipino Firsts");
