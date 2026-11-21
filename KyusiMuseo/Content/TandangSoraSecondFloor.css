@@ -656,3 +656,87 @@
     width: 100%;
   }
 }
+
+/* Second Floor Figma corrections: dividers, gallery hierarchy and readable biographies. */
+.ts.ts-second-page .ts-f2-faith-banner-copy{
+    max-width:min(840px,100%);
+}
+.ts.ts-second-page .ts-f2-faith-banner-copy>.ts-f2-gold-rule{
+    display:block;
+    width:50px;
+    height:2px;
+    margin:15px 0 20px;
+    background:#e6c587;
+}
+.ts.ts-second-page .ts-f2-faith-banner-copy>.ts-content-heading{
+    margin-bottom:0;
+}
+.ts.ts-second-page .ts-f2-faith-banner-copy>.ts-content-kicker{
+    border-top:0;
+}
+.ts.ts-second-page .ts-f2-portrait-label{
+    border-left:2px solid #e6c587;
+    padding-left:clamp(12px,1.5vw,20px);
+    gap:6px;
+    bottom:clamp(16px,2vw,28px);
+}
+.ts.ts-second-page .ts-f2-portrait-subtitle{
+    color:#e6c587;
+    font:500 12px/1.4 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-freedom-item>.ts-article-paragraph,
+.ts.ts-second-page .ts-f2-freedom-item>figcaption{
+    font-weight:400;
+    line-height:1.7;
+}
+.ts.ts-second-page .ts-f2-freedom-item>.ts-source-note{
+    margin-top:14px;
+    font-weight:500;
+    color:#d2c5b4;
+}
+.ts.ts-second-page .ts-f2-profile-dialog{
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+}
+.ts.ts-second-page .ts-f2-profile-dialog::-webkit-scrollbar{
+    display:none;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-body{
+    font:400 clamp(15px,1.15vw,17px)/1.75 "Inter",Arial,sans-serif;
+    color:#e2dad1;
+}
+.ts.ts-second-page .ts-f2-profile-body>p{
+    margin:0 0 22px;
+    font:inherit;
+    line-height:inherit;
+}
+.ts.ts-second-page .ts-f2-profile-body>p:last-child{
+    margin-bottom:0;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-profile-body{
+    font:400 clamp(15px,1.15vw,17px)/1.75 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-9-work-entry:has(>.ts-f2-9-work-copy:only-child){
+    grid-template-columns:minmax(0,1fr);
+}
+.ts.ts-second-page .ts-f2-9-work-entry:has(>.ts-f2-9-work-copy:only-child)>.ts-f2-9-work-copy{
+    width:100%;
+    max-width:none;
+}
+@media (min-width:1001px){
+    .ts.ts-second-page .ts-f2-portrait-grid{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:clamp(18px,2.5vw,34px);
+    }
+    .ts.ts-second-page .ts-f2-9-work-entry:has(>.ts-f2-9-work-copy:only-child) .ts-article-paragraph{
+        max-width:none;
+    }
+    .ts.ts-second-page .ts-f2-13-timeline,
+    .ts.ts-second-page .ts-f3-legislation-timeline{
+        max-width:min(100%,1180px);
+    }
+}
+@media (max-width:700px){
+    .ts.ts-second-page .ts-f2-faith-banner-copy{max-width:100%}
+    .ts.ts-second-page .ts-f2-portrait-label{padding-left:10px}
+}
