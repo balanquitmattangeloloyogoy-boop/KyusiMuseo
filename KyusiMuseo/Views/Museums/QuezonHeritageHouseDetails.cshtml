@@ -4,673 +4,207 @@
     var floor = (Request.QueryString["floor"] ?? "upper").ToLowerInvariant() == "lower" ? "lower" : "upper";
     var isUpper = floor == "upper";
 }
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261120-no-stripe")" />
+
 <main class="qh-detail-page">
-    <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")#qh-gallery" class="qh-floating-back" aria-label="Back to Heritage House">&larr; Back</a>
-    @if (isUpper) {
+    @if (isUpper)
+    {
         <div class="qh-detail-stories">
-            <article class="qh-story-slide qh-figma-intro qh-scroll-story" id="story-1" data-steps="3"><div class="qh-intro-photo" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div><div class="qh-intro-shade"></div>
-  <div class="qh-figma-inner qh-scroll-stage"><div class="qh-intro-label">01 THE QUEZON HERITAGE HOUSE</div>
-    <div class="qh-figma-heading">
-      <h2>A Place of Refuge and Comfort</h2>
-      <h2>The Weekend House</h2>
-      <h2>Architecture</h2>
-    </div>
-    <div class="qh-figma-columns">
-      <div class="qh-figma-panel qh-figma-primary"><p>Acquired in 1927, the Quezon Heritage House at 45 Gilmore Street, New Manila, served as the family's beloved &#8220;Lucky House&#8221; and weekend retreat. Located on land formerly owned by Do&#241;a Magdalena Hemady, its peaceful surroundings helped President Manuel L. Quezon recover from tuberculosis. The two-story, American Colonial-style residence is the only surviving home associated with the Quezon family, preserving their personal history and connection to Philippine independence.</p></div>
-      <div class="qh-figma-panel qh-figma-muted"><p>The Quezon House, located at 45 Gilmore Street, Barangay Mariana, New Manila, was the centerpiece of the Quezon-Avance&#241;a residential compound. Barangay Mariana, named after Do&#241;a Hemady&#8217;s daughter, covered 166 hectares. Known as the family&#8217;s &#8220;Lucky House,&#8221; it served as their peaceful weekend retreat, while they lived on Roberts Street in Pasay during weekdays, having previously rented a home in Santa Ana, Manila. The family later acquired three adjoining lots to expand their property.</p></div>
-      <div class="qh-figma-panel qh-figma-muted"><p>The Quezon house is a two story beige and white concrete affair originally built in the northeast part of New Manila. American Colonial style architecture dominated the stretch of mansions in the area.</p></div>
-    </div>
-  </div>
-</article>
-<article class="qh-story-slide qh-staircase-story qh-scroll-story">
- <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
- <div class="qh-story-overlay"></div>
- <div class="qh-story-content qh-scroll-stage"><div class="qh-story-top"><h2>THE STAIRCASE</h2><h3>The Curve of Life</h3><h3></h3></div>
- <div class="qh-story-body"><div></div><div class="qh-story-main"><p>Certain architectural elements of a house carry visible semblance from nature's forceful aesthetics creating sheer elegance and uncompromised functionality. A spiral staircase can be drawn from the twisted visual form of the shell of a snail. This technology, which was once called 'The Curve of Life', displays a unique radial arrangement of the steps where the flight curls around itself which in turn occupies a minimum amount of space. The charm of spiral staircases endures in modern architecture long after its birth in the classical period.</p></div><div></div></div></div>
-</article>
-<article class="qh-story-slide qh-scroll-story" id="story-2">
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content qh-scroll-stage"><div class="qh-story-top"><h2>02 FAMILY TIME</h2><h3>Family Time</h3><h3 class="qh-story-muted">Ilong, Ilong, Ilong</h3></div>
-<div class="qh-story-body"><div></div><div class="qh-story-main"><p>Despite his busy life, President Manuel L. Quezon was a loving yet sometimes strict father who valued family time. Once a car enthusiast, he developed a deeper appreciation for home after marrying Do&#241;a Aurora. He enjoyed listening to his daughters read, playing with his son Nonong, and dancing the rhumba, which lifted his spirits during his illness. Although strict, the couple avoided physical punishment. Quezon also showed affection for his wife by regularly asking about her day.</p></div><div class="qh-story-secondary"><section class="qh-story-subtopic"><h4>Ilong, Ilong, Ilong</h4><p>Despite his presidential duties, Manuel L. Quezon valued family time, as recalled by his daughter Maria Zeneida Quezon-Avance&#241;a. During official trips and weekend getaways, the family enjoyed playing &#8220;Ilong, Ilong, Ilong,&#8221; a game where players touched their noses before quickly pointing to a named facial feature, with the last to respond losing. This became a family tradition during their frequent travels on dusty roads.</p></section></div></div></div>
-</article>
-<article class="qh-story-slide qh-scroll-story" id="story-3">
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content qh-scroll-stage"><div class="qh-story-top"><h2>03 DO&#209;A AURORA</h2><h3>Do&#241;a Aurora</h3><h3 class="qh-story-muted"></h3></div>
-<div class="qh-story-body"><div></div><div class="qh-story-main"><p>Do&#241;a Aurora Aragon Quezon, the Philippines&#8217; First Lady, played an important role in the country&#8217;s journey toward independence. Known as &#8220;Our Noble Lady of Strong Patience&#8221; and &#8220;The Lady of Great Courage,&#8221; she embodied Spanish elegance, American modernity, and Filipina modesty while devotedly supporting President Quezon during his illness. Beyond her roles as wife and mother, she enjoyed embroidery, literature, music, and teaching her children piano. She was also fascinated by Japanese culture, particularly ikebana (flower arrangement) and cha-no-yu (tea ceremony).</p></div><div class="qh-story-secondary"></div></div></div>
-</article>
-<article class="qh-story-slide qh-scroll-story" id="story-4">
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content qh-scroll-stage"><div class="qh-story-top"><h2>04 NEW MANILA: THEN &amp; NOW</h2><h3>New Manila: Then &amp; Now</h3><h3 class="qh-story-muted">The Commonwealth</h3></div>
-<div class="qh-story-body"><div></div><div class="qh-story-main"><p>In 1927, the Quezon family acquired a house on Gilmore Street in New Manila, one of the earliest subdivisions outside Manila. Originally part of Do&#241;a Magdalena Hemady&#8217;s estate, it was offered to President Quezon after his tuberculosis diagnosis. Its peaceful, breezy, and forested surroundings aided his recovery and reminded him of his hometown in Tayabas. Although urban development later transformed the area, the remaining mango trees along Gilmore Avenue preserve traces of its suburban past.</p></div><div class="qh-story-secondary"><section class="qh-story-subtopic"><h4>The Commonwealth</h4><p>President Manuel L. Quezon, the Philippines&#8217; first nationally elected president, championed independence through the Tydings-McDuffie Act, which he lobbied for in the U.S. Congress in 1933. The Philippine Commonwealth, inaugurated on November 13, 1935, served as a transition toward independence from American rule. However, Quezon died of tuberculosis in Saranac Lake, New York, two years before the Philippines gained independence on July 4, 1946.</p></section></div></div></div>
-</article>
-<article class="qh-story-slide qh-scroll-story" id="story-5">
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content qh-scroll-stage"><div class="qh-story-top"><h2>05 KITCHEN &amp; FOOD TRADITION</h2><h3>Kitchen &amp; Food Tradition</h3><h3 class="qh-story-muted">Cocido Espa&#241;ol</h3></div>
-<div class="qh-story-body"><div></div><div class="qh-story-main"><p>Despite being president, Manuel L. Quezon preferred simple Filipino meals. His favorite dish was Cocido Espa&#241;ol, but he also enjoyed salted eggs with tomatoes, grilled fish, adobo, sinigang, paksiw, and tinute (taro-like leaves cooked in coconut milk). Reflecting his Tayabe&#241;o roots, he also favored fried deer meat with champorado. His daily drinks included coffee, Spanish-style hot chocolate, and afternoon tea with cream, while desserts were usually fruits or occasional ice cream. During his illness, his diet was limited to eggs, milk, and coffee.</p></div><div class="qh-story-secondary"><section class="qh-story-subtopic"><h4>Cocido Espa&#241;ol</h4><p>Cocido is a rich and thick stew cooked with different meats and vegetables. It is a traditional Spanish and Portuguese dish popularly consumed at lunchtime. Every region in the Iberian Peninsula is said to have its own variation of this heavy meal.</p></section></div></div></div>
-</article>
-<article class="qh-story-slide qh-scroll-story" id="story-6">
-<div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')"></div>
-<div class="qh-story-overlay"></div>
-<div class="qh-story-content qh-scroll-stage"><div class="qh-story-top"><h2>06 TUBERCULOSIS AND ITS AGE</h2><h3>Tuberculosis and Its Age</h3><h3 class="qh-story-muted">MLQ and His Sickness</h3></div>
-<div class="qh-story-body"><div></div><div class="qh-story-main"><p>Tuberculosis (TB) is a serious infectious disease caused by Mycobacterium tuberculosis, spreading through the air when an infected person coughs. Symptoms include chest pain and coughing blood, while severe cases may affect other organs. Before antibiotics, rest, proper nutrition, and fresh air were common treatments. TB claimed the life of President Manuel L. Quezon at a sanatorium in Saranac Lake, New York. The Quezon Institute, a major Philippine tuberculosis treatment center, was named in his honor.</p></div><div class="qh-story-secondary"><section class="qh-story-subtopic"><h4>MLQ and His Sickness</h4><p>President Manuel L. Quezon was known for his dedication to work, beginning his day with a 5 AM walk and business discussions over breakfast. Despite his active lifestyle, he reportedly smoked over 60 cigarettes daily before quitting smoking and drinking wine following his tuberculosis diagnosis. During his illness, he drew strength from his family's support and prayers, renewing his Catholic faith through the Sermon on the Mount. His wife, Do&#241;a Aurora, also prayed for his recovery before an image of the Purisima Concepcion.</p></section></div></div></div>
-</article>
+            <article class="qh-story-slide qh-figma-intro qh-scroll-story" id="story-1" data-steps="3">
+                <div class="qh-intro-photo" style="background-image:url('@Url.Content("~/Content/images/qh-house.png")')"></div><div class="qh-intro-shade"></div>
+                <div class="qh-figma-inner qh-scroll-stage">
+                    <div class="qh-intro-label">01 THE QUEZON HERITAGE HOUSE</div>
+                    <div class="qh-figma-heading">
+                        <h2>A Place of Refuge and Comfort</h2>
+                        <h2>The Weekend House</h2>
+                        <h2>Architecture</h2>
+                    </div>
+                    <div class="qh-figma-columns">
+                        <div class="qh-figma-panel qh-figma-primary"><p>Acquired in 1927, the Quezon Heritage House at 45 Gilmore Street, New Manila, served as the family's beloved &#8220;Lucky House&#8221; and weekend retreat. Located on land formerly owned by Do&#241;a Magdalena Hemady, its peaceful surroundings helped President Manuel L. Quezon recover from tuberculosis. The two-story, American Colonial-style residence is the only surviving home associated with the Quezon family, preserving their personal history and connection to Philippine independence.</p></div>
+                        <div class="qh-figma-panel qh-figma-muted"><p>The Quezon House, located at 45 Gilmore Street, Barangay Mariana, New Manila, was the centerpiece of the Quezon-Avance&#241;a residential compound. Barangay Mariana, named after Do&#241;a Hemady&#8217;s daughter, covered 166 hectares. Known as the family&#8217;s &#8220;Lucky House,&#8221; it served as their peaceful weekend retreat, while they lived on Roberts Street in Pasay during weekdays, having previously rented a home in Santa Ana, Manila. The family later acquired three adjoining lots to expand their property.</p></div>
+                        <div class="qh-figma-panel qh-figma-muted"><p>The Quezon house is a two story beige and white concrete affair originally built in the northeast part of New Manila. American Colonial style architecture dominated the stretch of mansions in the area.</p></div>
+                    </div>
+                </div>
+            </article>
+            <article class="qh-story-slide qh-staircase-story qh-scroll-story">
+                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-staircase.jpg")')"></div>
+                <div class="qh-story-overlay"></div>
+                <div class="qh-story-content qh-scroll-stage">
+                    <div class="qh-story-top"><h2>THE STAIRCASE</h2><h3>The Curve of Life</h3><h3></h3></div>
+                    <div class="qh-story-body"><div></div><div class="qh-story-main"><p>Certain architectural elements of a house carry visible semblance from nature's forceful aesthetics creating sheer elegance and uncompromised functionality. A spiral staircase can be drawn from the twisted visual form of the shell of a snail. This technology, which was once called 'The Curve of Life', displays a unique radial arrangement of the steps where the flight curls around itself which in turn occupies a minimum amount of space. The charm of spiral staircases endures in modern architecture long after its birth in the classical period.</p></div><div></div></div>
+                </div>
+            </article>
+            <article class="qh-story-slide qh-scroll-story" id="story-2">
+                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-family-time.png")')"></div>
+                <div class="qh-story-overlay"></div>
+                <div class="qh-story-content qh-scroll-stage">
+                    <div class="qh-story-top"><h2>02 FAMILY TIME</h2><h3>Family Time</h3><h3 class="qh-story-muted">Ilong, Ilong, Ilong</h3></div>
+                    <div class="qh-story-body"><div></div><div class="qh-story-main"><p>Despite his busy life, President Manuel L. Quezon was a loving yet sometimes strict father who valued family time. Once a car enthusiast, he developed a deeper appreciation for home after marrying Do&#241;a Aurora. He enjoyed listening to his daughters read, playing with his son Nonong, and dancing the rhumba, which lifted his spirits during his illness. Although strict, the couple avoided physical punishment. Quezon also showed affection for his wife by regularly asking about her day.</p></div><div class="qh-story-secondary"><section class="qh-story-subtopic"><h4>Ilong, Ilong, Ilong</h4><p>Despite his presidential duties, Manuel L. Quezon valued family time, as recalled by his daughter Maria Zeneida Quezon-Avance&#241;a. During official trips and weekend getaways, the family enjoyed playing &#8220;Ilong, Ilong, Ilong,&#8221; a game where players touched their noses before quickly pointing to a named facial feature, with the last to respond losing. This became a family tradition during their frequent travels on dusty roads.</p></section></div></div>
+                </div>
+            </article>
+            <article class="qh-story-slide qh-scroll-story" id="story-3">
+                <div class="qh-story-background qh-aurora-upper-art"><img class="qh-aurora-upper-portrait" src="@Url.Content("~/Content/images/qh-aurora-painted.png?v=20261117-painted1")" alt="Portrait of Doña Aurora Quezon" /></div>
+                <div class="qh-story-overlay"></div>
+                <div class="qh-story-content qh-scroll-stage">
+                    <div class="qh-story-top"><h2>03 DO&#209;A AURORA</h2><h3>Do&#241;a Aurora</h3><h3 class="qh-story-muted"></h3></div>
+                    <div class="qh-story-body"><div></div><div class="qh-story-main"><p>Do&#241;a Aurora Aragon Quezon, the Philippines&#8217; First Lady, played an important role in the country&#8217;s journey toward independence. Known as &#8220;Our Noble Lady of Strong Patience&#8221; and &#8220;The Lady of Great Courage,&#8221; she embodied Spanish elegance, American modernity, and Filipina modesty while devotedly supporting President Quezon during his illness. Beyond her roles as wife and mother, she enjoyed embroidery, literature, music, and teaching her children piano. She was also fascinated by Japanese culture, particularly ikebana (flower arrangement) and cha-no-yu (tea ceremony).</p></div><div class="qh-story-secondary"></div></div>
+                </div>
+            </article>
+            <article class="qh-story-slide qh-scroll-story" id="story-4">
+                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-new-manila.png")')"></div>
+                <div class="qh-story-overlay"></div>
+                <div class="qh-story-content qh-scroll-stage">
+                    <div class="qh-story-top"><h2>04 NEW MANILA: THEN &amp; NOW</h2><h3>New Manila: Then &amp; Now</h3><h3 class="qh-story-muted">The Commonwealth</h3></div>
+                    <div class="qh-story-body"><div></div><div class="qh-story-main"><p>In 1927, the Quezon family acquired a house on Gilmore Street in New Manila, one of the earliest subdivisions outside Manila. Originally part of Do&#241;a Magdalena Hemady&#8217;s estate, it was offered to President Quezon after his tuberculosis diagnosis. Its peaceful, breezy, and forested surroundings aided his recovery and reminded him of his hometown in Tayabas. Although urban development later transformed the area, the remaining mango trees along Gilmore Avenue preserve traces of its suburban past.</p></div><div class="qh-story-secondary"><section class="qh-story-subtopic"><h4>The Commonwealth</h4><p>President Manuel L. Quezon, the Philippines&#8217; first nationally elected president, championed independence through the Tydings-McDuffie Act, which he lobbied for in the U.S. Congress in 1933. The Philippine Commonwealth, inaugurated on November 13, 1935, served as a transition toward independence from American rule. However, Quezon died of tuberculosis in Saranac Lake, New York, two years before the Philippines gained independence on July 4, 1946.</p></section></div></div>
+                </div>
+            </article>
+            <article class="qh-story-slide qh-scroll-story" id="story-5">
+                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-kitchen.png")')"></div>
+                <div class="qh-story-overlay"></div>
+                <div class="qh-story-content qh-scroll-stage">
+                    <div class="qh-story-top"><h2>05 KITCHEN &amp; FOOD TRADITION</h2><h3>Kitchen &amp; Food Tradition</h3><h3 class="qh-story-muted">Cocido Espa&#241;ol</h3></div>
+                    <div class="qh-story-body"><div></div><div class="qh-story-main"><p>Despite being president, Manuel L. Quezon preferred simple Filipino meals. His favorite dish was Cocido Espa&#241;ol, but he also enjoyed salted eggs with tomatoes, grilled fish, adobo, sinigang, paksiw, and tinute (taro-like leaves cooked in coconut milk). Reflecting his Tayabe&#241;o roots, he also favored fried deer meat with champorado. His daily drinks included coffee, Spanish-style hot chocolate, and afternoon tea with cream, while desserts were usually fruits or occasional ice cream. During his illness, his diet was limited to eggs, milk, and coffee.</p></div><div class="qh-story-secondary"><section class="qh-story-subtopic"><h4>Cocido Espa&#241;ol</h4><p>Cocido is a rich and thick stew cooked with different meats and vegetables. It is a traditional Spanish and Portuguese dish popularly consumed at lunchtime. Every region in the Iberian Peninsula is said to have its own variation of this heavy meal.</p></section></div></div>
+                </div>
+            </article>
+            <article class="qh-story-slide qh-scroll-story" id="story-6">
+                <div class="qh-story-background" style="background-image:url('@Url.Content("~/Content/images/qh-tuberculosis.png")')"></div>
+                <div class="qh-story-overlay"></div>
+                <div class="qh-story-content qh-scroll-stage">
+                    <div class="qh-story-top"><h2>06 TUBERCULOSIS AND ITS AGE</h2><h3>Tuberculosis and Its Age</h3><h3 class="qh-story-muted">MLQ and His Sickness</h3></div>
+                    <div class="qh-story-body"><div></div><div class="qh-story-main"><p>Tuberculosis (TB) is a serious infectious disease caused by Mycobacterium tuberculosis, spreading through the air when an infected person coughs. Symptoms include chest pain and coughing blood, while severe cases may affect other organs. Before antibiotics, rest, proper nutrition, and fresh air were common treatments. TB claimed the life of President Manuel L. Quezon at a sanatorium in Saranac Lake, New York. The Quezon Institute, a major Philippine tuberculosis treatment center, was named in his honor.</p></div><div class="qh-story-secondary"><section class="qh-story-subtopic"><h4>MLQ and His Sickness</h4><p>President Manuel L. Quezon was known for his dedication to work, beginning his day with a 5 AM walk and business discussions over breakfast. Despite his active lifestyle, he reportedly smoked over 60 cigarettes daily before quitting smoking and drinking wine following his tuberculosis diagnosis. During his illness, he drew strength from his family's support and prayers, renewing his Catholic faith through the Sermon on the Mount. His wife, Do&#241;a Aurora, also prayed for his recovery before an image of the Purisima Concepcion.</p></section></div></div>
+                </div>
+            </article>
         </div>
-    } else {
-        <section class="qh-lower-story">
-            <div class="qh-lower-photo" role="img" aria-label="Quezon Heritage House lower floor interior"></div>
-            <div class="qh-lower-copy"><span class="qh-eyebrow">THE QUEZON HERITAGE HOUSE</span><h2>Explore the Lower Floor</h2><p>The lower floor introduces visitors to the preserved spaces, furniture, and everyday life of the Quezon family. Explore the interior and learn more about the family's history at the heritage house.</p><a href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "upper" })">Continue to the Upper Floor &rarr;</a></div>
+    }
+    else
+    {
+        <section class="qh-ethics-section" aria-labelledby="qh-ethics-title">
+            <div class="qh-ethics-layout">
+                <header class="qh-ethics-intro"><span class="qh-ethics-eyebrow">LOWER FLOOR</span><h1 id="qh-ethics-title">MANUEL L. QUEZON<br />CODE OF ETHICS</h1><span class="qh-ethics-accent"></span></header>
+                <ol class="qh-ethics-list">
+                    <li class="qh-ethics-item qh-ethics-active qh-ethics-visible" aria-hidden="false"><span class="qh-ethics-number" aria-hidden="true">01</span><p>Have faith in Divine Providence that guides the destinies of men and nations.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">02</span><p>Love your country for it is the home of your people, the seat of your affections, and the source of your happiness and well-being. Its defense is your primary duty. Be ready at all times to sacrifice and die for it if necessary.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">03</span><p>Respect the Constitution which is the expression of your sovereign will. The government is your government. It has been established for your safety and welfare. Obey the laws and see that they are observed by all and that public officials comply with their duties.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">04</span><p>Pay your taxes willingly and promptly. Citizenship implies not only rights but also obligations.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">05</span><p>Safeguard the purity of suffrage and abide by the decisions of the majority.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">06</span><p>Love and respect your parents. It is your duty to serve them gratefully and well.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">07</span><p>Value your honor as you value your life. Poverty with honor is preferable to wealth with dishonor.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">08</span><p>Be truthful and be honest in thought and in action. Be just and charitable, courteous but dignified in your dealings with your fellow men.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">09</span><p>Lead a clean and frugal life. Do not indulge in frivolity or pretense. Be simple in your dress and modest in your behavior.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">10</span><p>Live up to the noble traditions of our people. Venerate the memory of our heroes. Their lives point the way to duty and honor.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">11</span><p>Be industrious. Be not afraid or ashamed to do manual labor. Productive toil is conducive to economic security and adds to the wealth of the nation.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">12</span><p>Rely on your own efforts for your progress and happiness. Be not easily discouraged. Persevere in the pursuit of your legitimate ambitions.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">13</span><p>Do your work cheerfully, thoroughly, and well. Work badly done is worse than work undone. Do not leave for tomorrow what you can do today.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">14</span><p>Contribute to the welfare of your community and promote social justice. You do not live for yourselves and your families alone. You are a part of society to which you owe definite responsibilities.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">15</span><p>Cultivate the habit of using goods made in the Philippines. Patronize the products and trades of your countrymen.</p></li>
+                    <li class="qh-ethics-item"><span class="qh-ethics-number" aria-hidden="true">16</span><p>Use and develop our natural resources and conservation for posterity. They are the inalienable heritage of our people. Do not traffic with your citizenship.</p></li>
+                </ol>
+                <div class="qh-ethics-controls" aria-label="Code of Ethics navigation"><button type="button" class="qh-ethics-prev" aria-label="Previous principle">&larr; Previous</button><span class="qh-ethics-counter" aria-live="polite">01 / 16</span><button type="button" class="qh-ethics-next" aria-label="Next principle">Next &rarr;</button></div>
+            </div>
+        </section>
+
+        <section class="qh-lower-exhibits" aria-label="Lower floor heritage exhibits">
+            <article class="qh-lower-house qh-exhibit-reveal">
+                <div class="qh-house-photo" style="background-image:url('@Url.Content("~/Content/images/qh-lower-house.png")')" role="img" aria-label="Interior of the Quezon Heritage House"></div>
+                <div class="qh-house-copy"><span class="qh-exhibit-kicker">LOWER FLOOR</span><h2>THE QUEZON HOUSE AT THE QMC</h2><span class="qh-gold-rule"></span><p class="qh-exhibit-lead">Houses symbolize family memories, security, stability, and progress, offering comfort during difficult times.</p><div class="qh-exhibit-prose"><p>The relocation of President Manuel L. Quezon's Gilmore residence to Quezon Memorial Circle commemorated Quezon City's 75th anniversary and preserved its historical significance.</p><p>Once a family retreat and a place associated with Do&#241;a Aurora's humanitarian work, the house stands as a lasting symbol of love for family, patriotism, and Filipino heritage, inspiring future generations.</p></div></div>
+            </article>
+            <article class="qh-aurora-feature qh-exhibit-reveal"><div class="qh-aurora-art"><img class="qh-aurora-portrait" src="@Url.Content("~/Content/images/qh-lower-aurora.png?v=20261117-portrait2")" alt="Portrait of Doña Aurora Quezon" /></div><div><span class="qh-exhibit-kicker">01</span><h2>AURORA QUEZON:<br />RADIANCE REMEMBERED</h2><span class="qh-exhibit-kicker">LIGHT OF SERVICE AND LEGACY OF COMPASSION</span><span class="qh-gold-rule"></span><p class="qh-exhibit-lead">Do&#241;a Aurora Quezon helped define the role of First Lady as a trusted adviser and advocate for the underprivileged, focusing on public education, widows and orphans, and women's empowerment.</p><p>As a leading member of the National Federation of Women's Clubs, she campaigned for women's voting rights.</p><blockquote>One of her proudest moments was witnessing President Quezon sign the Women's Suffrage Act on September 7, 1937, following a successful plebiscite, marking a milestone in Filipina political participation.</blockquote></div></article>
+            <article class="qh-exhibit-split qh-exhibit-reveal"><div><span class="qh-exhibit-kicker">02</span><h2>THREE FIRST LADIES</h2><span class="qh-gold-rule"></span><p>In Malaca&#241;ang Palace, Trinidad de Leon Roxas, Esperanza Limjap Osme&#241;a, and Aurora A. Quezon sew the three stars for the Philippine flag to be used in the Independence Ceremony for the Philippines on July 4, 1946.</p></div><div class="qh-exhibit-photo" style="background-image:url('@Url.Content("~/Content/images/qh-three-first-ladies.png")')" role="img" aria-label="Three First Ladies museum exhibit"></div></article>
+            <article class="qh-exhibit-split qh-exhibit-reveal"><div><span class="qh-exhibit-kicker">03</span><h2>RECORDING: 1948 ANNUAL FUND CAMPAIGN PHILIPPINE NATIONAL RED CROSS, MALACA&#209;AN PALACE</h2><span class="qh-gold-rule"></span></div><div><p class="qh-exhibit-lead">Do&#241;a Aurora Quezon delivered a radio broadcast from Malaca&#241;ang Palace during the inauguration of the Philippine National Red Cross.</p><p>Beginning in 1946, she led annual fundraising campaigns through posters and radio broadcasts, including the 1948 Red Cross fund drive. These efforts supported humanitarian programs, including the Red Cross blood bank, which she established in 1946.</p></div></article>
+            <article class="qh-stamps qh-exhibit-reveal">
+                <span class="qh-exhibit-kicker">04</span><h2>Commemorative Stamps &amp; Covers</h2><span class="qh-gold-rule"></span><div class="qh-stamp-grid">
+                    <div><strong>1952</strong><h3>FRUIT TREE MEMORIAL FUND STAMP &amp; FIRST DAY COVER</h3><p>The stamps were issued to honour the memory of Aurora Quezon and were designed to raise funds for the rehabilitation of fruit tree orchards and for prizes to elementary school children who planted fruit trees.</p></div>
+                    <div><strong>1959</strong><h3>ANTI TB SEMI POSTAL STAMP &amp; FIRST DAY COVER</h3><p>The stamp features the Bohol Sanatorium built in 1956.</p></div>
+                    <div><strong>1952</strong><h3>FRUIT TREE MEMORIAL FUND FIRST DAY COVER</h3></div>
+                    <div><strong>1979</strong><h3>MUSSAENDA DO&#209;A AURORA STAMP</h3></div>
+                    <div><strong>1988</strong><h3>CENTENARY OF THE BIRTH OF AURORA ARAGON QUEZON STAMP</h3></div>
+                    <div><strong>1972</strong><h3>PHILIPPINE RED CROSS 25TH ANNIVERSARY FIRST DAY COVER</h3><p>The stamp features President Manuel A. Roxas and Mrs. Aurora Quezon during the Proclamation Ceremonies.</p></div>
+                </div>
+            </article>
+            <article class="qh-exhibit-narrative qh-exhibit-reveal"><span class="qh-exhibit-kicker">05</span><span class="qh-gold-rule"></span><p>When Mrs. Quezon returned to the Philippines in 1945, she was offered a slot in the Liberal Party slate for the May 1945 elections, as a senator, but she declined.</p><p>She however campaigned actively for Manuel Roxas who became the first president of the independent Philippine Republic.</p><blockquote><strong>JULY 4, 1946:</strong> The achievement of her husband's dream of Philippine Independence. President and Mrs. Roxas arrive together with Mrs. Quezon.</blockquote></article>
+            <article class="qh-exhibit-split qh-exhibit-reveal"><div><span class="qh-exhibit-kicker">06</span><h2>THE LIGHT OF LEARNING</h2><span class="qh-gold-rule"></span><p>Do&#241;a Aurora Quezon's humanitarian work earned her an honorary nursing diploma from Philippine General Hospital (1935), a humanitarian law doctorate from Marygrove College (1937), the Ateneo de Manila Ozanam Award (1938), and honorary doctorates from Philippine Women's University and the University of Santo Tomas (1940).</p><p>An annex to her Gilmore residence served as her Red Cross home office, where she held meetings and radio broadcasts while also working at Rizal Memorial Stadium.</p></div><blockquote>Today, the room recreates her modest workspace, preserving her original bookshelves.</blockquote></article>
+            <article class="qh-exhibit-split qh-exhibit-reveal"><div><span class="qh-exhibit-kicker">07</span><h2>AURORA'S GIFT</h2><span class="qh-exhibit-kicker">THE RED CROSS AND THE HEALING OF THE NATION</span><span class="qh-gold-rule"></span><p class="qh-exhibit-lead">While still in exile, Mrs. Quezon had focused on war relief and then rehabilitation efforts.</p><p>Upon her return to the Philippines, having declined to be a candidate for her office, she accepted a different call to serve: In the Red Cross.</p><p>Mrs. Quezon was elected to replace Gen. Basilio Valdes as the Chairman of the Red Cross in the Philippines in 1946. She was thus the first female chair and the last chair of the Philippine Red Cross as part of the American Red Cross.</p></div><ul class="qh-aurora-timeline"><li><strong>On February 14, 1947,</strong> President Roxas signed the Treaty of Geneva and the Prisoner of War Convention which was ratified by the Senate four days later.</li><li><strong>On March 22, 1947,</strong> President Roxas signed the Philippine Red Cross (PRC) Charter, Republic Act 95.</li><li><strong>A week later, On March 29,</strong> Mrs. Aurora Aragon Quezon, the first PRC Chairman, received a cable from Geneva indicating that the ICRC approved the recognition of the PRC.</li><li><strong>On April 15, 1947,</strong> a humanitarian organization that serves as an arm of help during disasters and emergencies was established. The Philippine Red Cross (PRC) was inaugurated in colorful ceremonies at the Malaca&#241;ang Palace.</li><li><strong>On September 17, 1947,</strong> the PRC was admitted as a bonafide member of the League of Red Cross and Red Crescent Societies (now known as the Federation).</li></ul></article>
+            <article class="qh-exhibit-split qh-exhibit-reveal"><div><span class="qh-exhibit-kicker">08</span><h2>THE GRACE OF REFUSAL: AURORA ARAGON QUEZON DECLINES GOVERNMENT AID</h2><span class="qh-gold-rule"></span><p>In September, 1944, President Sergio Osme&#241;a offered her a government allowance. Though she was grateful for the gesture, she declined in a personal letter.</p><p>Then, the Philippine Congress enacted Commonwealth Act 693, on October 15, 1945 granting her a lifetime pension. In December, 1945 President Roxas ordered that her pension be paid, but Mrs. Quezon declined to accept it.</p></div><blockquote>&ldquo;I feel that on account of ... countless war widows and orphans ... I should waive collection of a pension...I cannot, in good conscience, receive Government assistance when so many of my less fortunate sisters and their children are not yet taken care of... I know [if I accepted] I would not be keeping faith with the memory of my beloved husband....&rdquo;</blockquote></article>
         </section>
     }
+    <nav class="qh-floor-footer" aria-label="Heritage House floor navigation">
+      <a href="@Url.Action("TahananNiManuelLQuezon", "Museums", new { floor = floor })#qh-gallery">&larr; Back to Main Gallery</a>
+      <a href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = isUpper ? "lower" : "upper" })">Explore @(isUpper ? "Lower" : "Upper") Floor &rarr;</a>
+    </nav>
 </main>
-<style>
-.qh-detail-page{background:#0d0c0b;color:#f0e2c9;font-family:Arial,Helvetica,sans-serif;overflow-x:clip}
-.qh-detail-page *{box-sizing:border-box}
-.qh-detail-header{padding:clamp(100px,11vw,155px) clamp(22px,6vw,100px) 45px;background:#16130f}
-.qh-back,.qh-detail-footer a{color:#e7c891;text-decoration:none;font-size:14px}
-.qh-eyebrow{font-size:11px;letter-spacing:2px;color:#cdb88e}
-.qh-detail-header h1{font:400 clamp(42px,6vw,82px)/1.1 Georgia,serif;margin:24px 0 12px}
-.qh-detail-header p{color:#d7c9b7;font-size:16px}
-.qh-detail-header nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.qh-detail-header nav a{border:1px solid #927b58;border-radius:24px;padding:12px 18px;color:#e8d5b6;text-decoration:none;min-height:44px}
-.qh-detail-header nav a.selected,.qh-detail-header nav a:hover{background:#e8c78f;color:#17120d}
-.qh-story-slide{position:relative;isolation:isolate;min-height:95svh;display:flex;align-items:flex-start}
-.qh-story-background,.qh-story-overlay{position:absolute;inset:0;z-index:-2}
-.qh-story-background{background-size:cover;background-position:center}
-.qh-story-overlay{z-index:-1;background:linear-gradient(90deg,rgba(7,7,7,.28),rgba(7,7,7,.84) 43%,rgba(7,7,7,.95))}
-.qh-story-content{width:100%;padding:clamp(65px,9vh,125px) clamp(22px,6vw,100px)}
-.qh-story-top,.qh-story-body{display:grid;grid-template-columns:30% minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,50px)}
-.qh-story-top{padding-bottom:25px;border-bottom:1px solid #e8d7ba80}
-.qh-story-top h2{font:600 clamp(22px,2.3vw,34px)/1.2 Georgia,serif;margin:0}
-.qh-story-top h3{font:400 clamp(20px,2vw,30px)/1.3 Georgia,serif;margin:0}
-.qh-story-body{padding-top:34px}
-.qh-story-body p{font-size:clamp(14px,1.2vw,17px);line-height:1.85;margin:0}
-.qh-story-muted{opacity:.6}
-.qh-story-main,.qh-story-secondary{min-width:0}
-.qh-story-secondary{display:grid;gap:24px}
-.qh-story-subtopic h4{font:400 clamp(18px,1.7vw,24px)/1.3 Georgia,serif;margin:0 0 10px;color:#f0e2c9}
-.qh-story-subtopic p{color:#d6cbbb}
-.qh-story-slide{min-height:95svh;height:auto}
-.qh-story-content{padding-bottom:clamp(75px,10vh,140px)}
-.qh-story-body{align-items:start}
-.qh-story-body .qh-story-main p,.qh-story-body .qh-story-secondary p{overflow-wrap:break-word}
-.qh-lower-story{min-height:90svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:55px 6vw}
-.qh-lower-photo{min-height:65svh;background:url('@Url.Content("~/Content/images/quezon-heritage-lower.png")') center/cover;border-radius:14px}
-.qh-lower-copy h2{font:400 clamp(36px,4vw,64px)/1.1 Georgia,serif}
-.qh-lower-copy p{line-height:1.9;max-width:580px}
-.qh-lower-copy a{color:#e8c78f}
-.qh-detail-footer{padding:45px 6vw;background:#16130f}
-@@media(max-width:760px){.qh-detail-header{padding:100px 22px 35px}.qh-story-slide{min-height:85svh}.qh-story-overlay{background:linear-gradient(0deg,rgba(5,5,5,.97),rgba(5,5,5,.78) 65%,rgba(5,5,5,.4))}.qh-story-content{padding:65px 22px}.qh-story-top,.qh-story-body{grid-template-columns:1fr;gap:14px}.qh-story-top h2{font-size:25px}.qh-story-top h3{font-size:23px}.qh-story-body>div{display:none}.qh-story-body p{font-size:14px}.qh-lower-story{grid-template-columns:1fr;padding:35px 22px}.qh-lower-photo{min-height:50svh}}
-
-/* Single unobtrusive back button; no extra top or bottom bars. */
-.qh-detail-page{position:relative;padding-top:90px}
-.qh-floating-back{
- position:relative;top:auto;left:auto;z-index:5;margin:14px clamp(22px,6vw,100px) 18px;
- display:inline-flex;align-items:center;justify-content:center;
- padding:9px 17px;border:1px solid rgba(232,199,143,.7);
- border-radius:24px;background:rgba(16,13,10,.82);
- color:#f0d6a7;text-decoration:none;font-size:14px;
- transition:background .2s ease,color .2s ease;
-}
-.qh-floating-back:hover,.qh-floating-back:focus-visible{background:#e8c78f;color:#17120d}
-.qh-detail-stories .qh-story-slide:first-child{min-height:100svh}
-@@media(max-width:760px){.qh-detail-page{padding-top:78px}.qh-floating-back{margin:12px 22px 16px}}
-
-/* Figma text-detail panel: three equal columns, first active and others subdued. */
-.qh-detail-page .qh-figma-intro{
- display:block;min-height:100svh;height:auto;background:#0e0d0b;
- color:#e7ddca;padding:0;isolation:auto;
-}
-.qh-figma-inner{width:100%;padding:32px clamp(22px,6vw,100px) 90px}
-.qh-figma-heading,.qh-figma-columns{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- column-gap:clamp(24px,4vw,72px);
-}
-.qh-figma-heading{border-bottom:1px solid rgba(222,213,198,.45);padding:0 0 30px}
-.qh-figma-heading h2{font:400 clamp(18px,1.65vw,25px)/1.3 Georgia,serif;margin:0}
-.qh-figma-heading h2:not(:first-child){color:#706b65}
-.qh-figma-columns{padding-top:26px}
-.qh-figma-panel{min-width:0}
-.qh-figma-panel p{font:400 clamp(13px,1vw,15px)/1.75 Arial,Helvetica,sans-serif;margin:0;overflow-wrap:break-word}
-.qh-figma-muted{color:#615e5a}
-@@media(max-width:760px){
- .qh-figma-inner{padding:25px 22px 70px}
- .qh-figma-heading,.qh-figma-columns{grid-template-columns:1fr;gap:18px}
- .qh-figma-heading{padding-bottom:20px}
- .qh-figma-heading h2:not(:first-child){display:none}
- .qh-figma-columns{padding-top:22px}
- .qh-figma-panel p{font-size:14px}
- .qh-figma-muted{color:#aaa39a}
-}
-
-/* Normal scrolling with subtle reveal animations; no scroll locking. */
-.qh-story-slide .qh-story-top,
-.qh-story-slide .qh-story-main,
-.qh-story-slide .qh-story-secondary{
-  transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
-}
-.qh-story-slide.qh-reveal-ready:not(.qh-in-view) .qh-story-top,
-.qh-story-slide.qh-reveal-ready:not(.qh-in-view) .qh-story-main,
-.qh-story-slide.qh-reveal-ready:not(.qh-in-view) .qh-story-secondary{
-  opacity:0;
-  transform:translateY(22px);
-}
-.qh-story-slide.qh-in-view .qh-story-top,
-.qh-story-slide.qh-in-view .qh-story-main,
-.qh-story-slide.qh-in-view .qh-story-secondary{
-  opacity:1;
-  transform:translateY(0);
-}
-.qh-story-slide .qh-story-main{transition-delay:.10s}
-.qh-story-slide .qh-story-secondary{transition-delay:.20s}
-@@media(prefers-reduced-motion:reduce){
-  .qh-story-slide .qh-story-top,
-  .qh-story-slide .qh-story-main,
-  .qh-story-slide .qh-story-secondary{
-    transition:none!important;opacity:1!important;transform:none!important;
-  }
-}
-
-/* Scroll-driven Figma story transitions: ordinary page scrolling, no forced snapping. */
-.qh-detail-page .qh-scroll-story{height:auto;min-height:175svh;display:block;position:relative;isolation:isolate}
-.qh-detail-page .qh-scroll-story .qh-scroll-stage{position:sticky;top:0;min-height:100svh;height:auto;z-index:1;display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(75px,12vh,130px);padding-bottom:45px}
-.qh-detail-page .qh-scroll-story .qh-story-background,
-.qh-detail-page .qh-scroll-story .qh-story-overlay{position:absolute;inset:0;pointer-events:none}
-.qh-detail-page .qh-scroll-story .qh-story-background{z-index:-2}
-.qh-detail-page .qh-scroll-story .qh-story-overlay{z-index:-1}
-.qh-detail-page .qh-figma-intro{background:#0c0b0a;min-height:205svh}
-.qh-detail-page .qh-figma-intro .qh-intro-photo,
-.qh-detail-page .qh-figma-intro .qh-intro-shade{position:absolute;inset:0;pointer-events:none}
-.qh-detail-page .qh-figma-intro .qh-intro-photo{background-position:center;background-size:cover;z-index:-2}
-.qh-detail-page .qh-figma-intro .qh-intro-shade{background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,.85) 44%,rgba(0,0,0,.96));z-index:-1}
-.qh-detail-page .qh-figma-intro .qh-figma-inner{padding-left:clamp(22px,6vw,100px);padding-right:clamp(22px,6vw,100px)}
-.qh-intro-label{font:600 clamp(17px,2vw,26px)/1.25 Georgia,serif;color:#f0d9ac;max-width:350px;margin-bottom:30px}
-.qh-detail-page .qh-figma-heading h2,
-.qh-detail-page .qh-figma-panel,
-.qh-detail-page .qh-story-top h3,
-.qh-detail-page .qh-story-main,
-.qh-detail-page .qh-story-secondary{opacity:.26;transition:opacity .65s ease,transform .65s ease;transform:translateY(8px)}
-.qh-detail-page .qh-scroll-story[data-active="0"] .qh-figma-heading h2:nth-child(1),
-.qh-detail-page .qh-scroll-story[data-active="1"] .qh-figma-heading h2:nth-child(2),
-.qh-detail-page .qh-scroll-story[data-active="2"] .qh-figma-heading h2:nth-child(3),
-.qh-detail-page .qh-scroll-story[data-active="0"] .qh-figma-panel:nth-child(1),
-.qh-detail-page .qh-scroll-story[data-active="1"] .qh-figma-panel:nth-child(2),
-.qh-detail-page .qh-scroll-story[data-active="2"] .qh-figma-panel:nth-child(3),
-.qh-detail-page .qh-scroll-story[data-active="0"] .qh-story-top h3:nth-child(2),
-.qh-detail-page .qh-scroll-story[data-active="1"] .qh-story-top h3:nth-child(3),
-.qh-detail-page .qh-scroll-story[data-active="0"] .qh-story-main,
-.qh-detail-page .qh-scroll-story[data-active="1"] .qh-story-secondary{opacity:1;transform:none;color:#f0e2c9}
-.qh-detail-page .qh-scroll-story .qh-figma-heading h2{color:inherit}
-.qh-detail-page .qh-scroll-story .qh-figma-panel{color:#f0e2c9}
-.qh-detail-page .qh-scroll-story .qh-story-top h2{opacity:1}
-.qh-detail-page .qh-scroll-story .qh-story-secondary h4{display:none}
-.qh-detail-page .qh-scroll-story .qh-story-body>div{display:block}
-.qh-detail-page .qh-scroll-story .qh-story-content{padding-left:clamp(22px,6vw,100px);padding-right:clamp(22px,6vw,100px)}
-.qh-detail-page .qh-scroll-story .qh-story-top,.qh-detail-page .qh-scroll-story .qh-story-body{grid-template-columns:30% minmax(0,1fr) minmax(0,1fr)}
-.qh-detail-page .qh-scroll-story .qh-story-body p{font-size:clamp(13px,1vw,15px);line-height:1.75}
-.qh-detail-page .qh-scroll-story .qh-story-body .qh-story-secondary p{color:inherit}
-.qh-detail-page .qh-scroll-story .qh-story-top,.qh-detail-page .qh-scroll-story .qh-story-main,.qh-detail-page .qh-scroll-story .qh-story-secondary{transition-delay:0s}
-@@media(max-width:760px){
- .qh-detail-page .qh-scroll-story{min-height:150svh}
- .qh-detail-page .qh-figma-intro{min-height:185svh}
- .qh-detail-page .qh-scroll-story .qh-scroll-stage{top:0;min-height:100svh;padding-top:90px;padding-bottom:25px}
- .qh-detail-page .qh-scroll-story .qh-story-top,.qh-detail-page .qh-scroll-story .qh-story-body{grid-template-columns:1fr 1fr;gap:16px}
- .qh-detail-page .qh-scroll-story .qh-story-top h2{grid-column:1/-1}
- .qh-detail-page .qh-scroll-story .qh-story-body>div:first-child{display:none}
- .qh-detail-page .qh-scroll-story .qh-story-top h3{font-size:18px}
- .qh-detail-page .qh-scroll-story .qh-story-body p{font-size:13px;line-height:1.6}
- .qh-detail-page .qh-figma-heading,.qh-detail-page .qh-figma-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
- .qh-detail-page .qh-figma-heading h2:not(:first-child){display:block}
- .qh-detail-page .qh-figma-heading h2{font-size:clamp(12px,3vw,17px)}
- .qh-detail-page .qh-figma-panel p{font-size:12px;line-height:1.55}
- .qh-detail-page .qh-figma-inner{padding-left:18px;padding-right:18px}
- .qh-intro-label{font-size:17px}
-}
-@@media(max-width:480px){
- .qh-detail-page .qh-scroll-story .qh-story-top,.qh-detail-page .qh-scroll-story .qh-story-body{grid-template-columns:1fr}
- .qh-detail-page .qh-scroll-story .qh-story-top h3:nth-child(3),.qh-detail-page .qh-scroll-story .qh-story-secondary{display:none}
- .qh-detail-page .qh-scroll-story[data-active="1"] .qh-story-top h3:nth-child(2),.qh-detail-page .qh-scroll-story[data-active="1"] .qh-story-main{display:none}
- .qh-detail-page .qh-scroll-story[data-active="1"] .qh-story-top h3:nth-child(3),.qh-detail-page .qh-scroll-story[data-active="1"] .qh-story-secondary{display:block}
- .qh-detail-page .qh-figma-heading,.qh-detail-page .qh-figma-columns{grid-template-columns:1fr}
- .qh-detail-page .qh-figma-heading h2,.qh-detail-page .qh-figma-panel{display:none!important}
- .qh-detail-page .qh-scroll-story[data-active="0"] .qh-figma-heading h2:nth-child(1),
- .qh-detail-page .qh-scroll-story[data-active="1"] .qh-figma-heading h2:nth-child(2),
- .qh-detail-page .qh-scroll-story[data-active="2"] .qh-figma-heading h2:nth-child(3),
- .qh-detail-page .qh-scroll-story[data-active="0"] .qh-figma-panel:nth-child(1),
- .qh-detail-page .qh-scroll-story[data-active="1"] .qh-figma-panel:nth-child(2),
- .qh-detail-page .qh-scroll-story[data-active="2"] .qh-figma-panel:nth-child(3){display:block!important}
- .qh-detail-page .qh-figma-heading h2{font-size:22px}
- .qh-detail-page .qh-figma-panel p{font-size:14px;line-height:1.7}
-}
-@@media(prefers-reduced-motion:reduce){
- .qh-detail-page .qh-scroll-story .qh-figma-heading h2,.qh-detail-page .qh-scroll-story .qh-figma-panel,
- .qh-detail-page .qh-scroll-story .qh-story-top h3,.qh-detail-page .qh-scroll-story .qh-story-main,
- .qh-detail-page .qh-scroll-story .qh-story-secondary{transition:none;transform:none}
-}
-
-/* Only one topic is revealed at a time. Keep the original three-column positions. */
-.qh-detail-page .qh-scroll-story .qh-figma-heading h2,
-.qh-detail-page .qh-scroll-story .qh-figma-panel,
-.qh-detail-page .qh-scroll-story .qh-story-top h3,
-.qh-detail-page .qh-scroll-story .qh-story-main,
-.qh-detail-page .qh-scroll-story .qh-story-secondary{
- opacity:0!important;visibility:hidden;transform:translateY(28px)!important;
- transition:opacity .75s ease,transform .75s ease,visibility 0s linear .75s!important;
-}
-.qh-detail-page .qh-scroll-story[data-active="0"] .qh-figma-heading h2:nth-child(1),
-.qh-detail-page .qh-scroll-story[data-active="1"] .qh-figma-heading h2:nth-child(2),
-.qh-detail-page .qh-scroll-story[data-active="2"] .qh-figma-heading h2:nth-child(3),
-.qh-detail-page .qh-scroll-story[data-active="0"] .qh-figma-panel:nth-child(1),
-.qh-detail-page .qh-scroll-story[data-active="1"] .qh-figma-panel:nth-child(2),
-.qh-detail-page .qh-scroll-story[data-active="2"] .qh-figma-panel:nth-child(3),
-.qh-detail-page .qh-scroll-story[data-active="0"] .qh-story-top h3:nth-child(2),
-.qh-detail-page .qh-scroll-story[data-active="1"] .qh-story-top h3:nth-child(3),
-.qh-detail-page .qh-scroll-story[data-active="0"] .qh-story-main,
-.qh-detail-page .qh-scroll-story[data-active="1"] .qh-story-secondary{
- opacity:1!important;visibility:visible;transform:translateY(0)!important;
- transition:opacity .75s ease,transform .75s ease,visibility 0s!important;
-}
-.qh-detail-page .qh-scroll-story .qh-story-top h2{opacity:1!important;visibility:visible;transform:none!important}
-.qh-detail-page .qh-scroll-story .qh-story-body .qh-story-secondary{display:block}
-.qh-detail-page .qh-scroll-story .qh-story-body .qh-story-secondary h4{display:none}
-.qh-detail-page .qh-scroll-story .qh-story-top h3:empty{display:none}
-.qh-detail-page .qh-scroll-story .qh-scroll-stage{width:100%}
-.qh-detail-page .qh-scroll-story .qh-story-background,
-.qh-detail-page .qh-scroll-story .qh-story-overlay,
-.qh-detail-page .qh-scroll-story .qh-intro-photo,
-.qh-detail-page .qh-scroll-story .qh-intro-shade{position:sticky;top:0;height:100svh;margin-bottom:-100svh;inset:auto;background-size:cover;background-position:center}
-.qh-detail-page .qh-scroll-story .qh-story-background,
-.qh-detail-page .qh-scroll-story .qh-intro-photo{z-index:-2}
-.qh-detail-page .qh-scroll-story .qh-story-overlay,
-.qh-detail-page .qh-scroll-story .qh-intro-shade{z-index:-1}
-.qh-detail-page .qh-scroll-story .qh-story-content{position:sticky}
-.qh-detail-page .qh-scroll-story{min-height:220svh}
-.qh-detail-page .qh-figma-intro.qh-scroll-story{min-height:310svh}
-.qh-detail-page .qh-staircase-story.qh-scroll-story,
-.qh-detail-page #story-3.qh-scroll-story{min-height:115svh}
-@@media(max-width:480px){
- .qh-detail-page .qh-scroll-story .qh-figma-heading h2,
- .qh-detail-page .qh-scroll-story .qh-figma-panel{display:block!important}
- .qh-detail-page .qh-scroll-story .qh-story-top h3:nth-child(3),
- .qh-detail-page .qh-scroll-story .qh-story-secondary{display:block!important}
- .qh-detail-page .qh-scroll-story .qh-story-top h3:nth-child(2),
- .qh-detail-page .qh-scroll-story .qh-story-main{display:block!important}
- .qh-detail-page .qh-scroll-story .qh-figma-heading,
- .qh-detail-page .qh-scroll-story .qh-figma-columns{grid-template-columns:1fr}
- .qh-detail-page .qh-scroll-story .qh-figma-heading h2,
- .qh-detail-page .qh-scroll-story .qh-figma-panel{grid-column:1;grid-row:1}
- .qh-detail-page .qh-scroll-story .qh-story-top h3{grid-column:1;grid-row:2}
- .qh-detail-page .qh-scroll-story .qh-story-main,
- .qh-detail-page .qh-scroll-story .qh-story-secondary{grid-column:1;grid-row:1}
-}
-@@media(prefers-reduced-motion:reduce){
- .qh-detail-page .qh-scroll-story .qh-figma-heading h2,
- .qh-detail-page .qh-scroll-story .qh-figma-panel,
- .qh-detail-page .qh-scroll-story .qh-story-top h3,
- .qh-detail-page .qh-scroll-story .qh-story-main,
- .qh-detail-page .qh-scroll-story .qh-story-secondary{transition:none!important;transform:none!important}
-}
-
-/* All historical columns visible together, with no scroll-driven fading. */
-.qh-detail-page .qh-scroll-story .qh-figma-heading h2,
-.qh-detail-page .qh-scroll-story .qh-figma-panel,
-.qh-detail-page .qh-scroll-story .qh-story-top h3,
-.qh-detail-page .qh-scroll-story .qh-story-main,
-.qh-detail-page .qh-scroll-story .qh-story-secondary{
- opacity:1!important;visibility:visible!important;transform:none!important;
- transition:none!important;color:#f0e2c9;
-}
-.qh-detail-page .qh-scroll-story .qh-story-top h3:empty{display:none}
-.qh-detail-page .qh-scroll-story .qh-story-secondary h4{display:none}
-.qh-detail-page .qh-scroll-story{min-height:100svh!important;height:auto!important}
-.qh-detail-page .qh-scroll-story .qh-scroll-stage{position:relative!important;top:auto!important;min-height:100svh;height:auto}
-.qh-detail-page .qh-scroll-story .qh-story-background,
-.qh-detail-page .qh-scroll-story .qh-story-overlay,
-.qh-detail-page .qh-scroll-story .qh-intro-photo,
-.qh-detail-page .qh-scroll-story .qh-intro-shade{position:absolute!important;inset:0!important;height:auto!important;margin:0!important}
-.qh-detail-page .qh-scroll-story .qh-story-content{position:relative!important}
-.qh-detail-page .qh-figma-intro .qh-figma-heading h2:not(:first-child),
-.qh-detail-page .qh-figma-intro .qh-figma-muted{color:#77716a!important}
-@@media(max-width:480px){
- .qh-detail-page .qh-scroll-story .qh-figma-heading h2,
- .qh-detail-page .qh-scroll-story .qh-figma-panel,
- .qh-detail-page .qh-scroll-story .qh-story-top h3,
- .qh-detail-page .qh-scroll-story .qh-story-main,
- .qh-detail-page .qh-scroll-story .qh-story-secondary{display:block!important}
- .qh-detail-page .qh-scroll-story .qh-figma-heading,
- .qh-detail-page .qh-scroll-story .qh-figma-columns{grid-template-columns:1fr;gap:18px}
- .qh-detail-page .qh-scroll-story .qh-figma-heading h2,
- .qh-detail-page .qh-scroll-story .qh-figma-panel,
- .qh-detail-page .qh-scroll-story .qh-story-top h3,
- .qh-detail-page .qh-scroll-story .qh-story-main,
- .qh-detail-page .qh-scroll-story .qh-story-secondary{grid-column:auto!important;grid-row:auto!important}
-}
-
-/* Final visibility fix: every heading and paragraph is fully readable. */
-.qh-detail-page .qh-scroll-story .qh-figma-heading h2,
-.qh-detail-page .qh-scroll-story .qh-figma-panel,
-.qh-detail-page .qh-scroll-story .qh-figma-panel p,
-.qh-detail-page .qh-scroll-story .qh-figma-muted,
-.qh-detail-page .qh-scroll-story .qh-figma-primary,
-.qh-detail-page .qh-scroll-story .qh-story-top h2,
-.qh-detail-page .qh-scroll-story .qh-story-top h3,
-.qh-detail-page .qh-scroll-story .qh-story-top .qh-story-muted,
-.qh-detail-page .qh-scroll-story .qh-story-main,
-.qh-detail-page .qh-scroll-story .qh-story-secondary,
-.qh-detail-page .qh-scroll-story .qh-story-secondary p{
- opacity:1!important;visibility:visible!important;color:#f0e2c9!important;
- filter:none!important;transform:none!important;transition:none!important;
-}
-.qh-detail-page .qh-scroll-story .qh-story-secondary h4{display:none!important}
-
-/* Force all three Figma columns to full opacity, including their headings. */
-.qh-detail-page .qh-figma-intro .qh-figma-heading > h2,
-.qh-detail-page .qh-figma-intro .qh-figma-heading > h2:not(:first-child),
-.qh-detail-page .qh-figma-intro .qh-figma-columns > .qh-figma-panel,
-.qh-detail-page .qh-figma-intro .qh-figma-columns > .qh-figma-panel p,
-.qh-detail-page .qh-figma-intro .qh-figma-muted,
-.qh-detail-page .qh-figma-intro .qh-figma-muted p{
- color:#f0e2c9!important;opacity:1!important;visibility:visible!important;
- -webkit-text-fill-color:#f0e2c9!important;filter:none!important;
- text-shadow:none!important;
-}
-
-/* Scroll entrance animation on each entire section; columns stay visible together. */
-@@media (prefers-reduced-motion: no-preference) {
- .qh-detail-page.qh-reveal-ready .qh-scroll-story:not(.qh-is-visible) > .qh-scroll-stage {
-   opacity:0;transform:translateY(38px);
- }
- .qh-detail-page.qh-reveal-ready .qh-scroll-story > .qh-scroll-stage {
-   transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);
- }
- .qh-detail-page.qh-reveal-ready .qh-scroll-story.qh-is-visible > .qh-scroll-stage {
-   opacity:1;transform:translateY(0);
- }
-}
-
-/* Normal document scrolling: remove leftover tall sticky story stages. */
-.qh-detail-page .qh-detail-stories,
-.qh-detail-page .qh-scroll-story {
- height:auto!important;
- min-height:0!important;
- max-height:none!important;
- overflow:visible!important;
- scroll-snap-align:none!important;
-}
-.qh-detail-page .qh-scroll-story {
- display:block!important;
- position:relative!important;
- padding:0!important;
-}
-.qh-detail-page .qh-scroll-story .qh-scroll-stage {
- position:relative!important;
- top:auto!important;
- height:auto!important;
- min-height:0!important;
- max-height:none!important;
- overflow:visible!important;
-}
-.qh-detail-page .qh-scroll-story .qh-story-background,
-.qh-detail-page .qh-scroll-story .qh-story-overlay,
-.qh-detail-page .qh-scroll-story .qh-intro-photo,
-.qh-detail-page .qh-scroll-story .qh-intro-shade {
- position:absolute!important;
- inset:0!important;
- height:auto!important;
- margin:0!important;
-}
-.qh-detail-page .qh-scroll-story .qh-story-content,
-.qh-detail-page .qh-scroll-story .qh-figma-inner {
- padding-top:clamp(75px,9vh,110px)!important;
- padding-bottom:clamp(85px,12vh,150px)!important;
-}
-.qh-detail-page .qh-scroll-story > .qh-scroll-stage {
- opacity:1;
-}
-
-/* Detail page: immediate, native wheel/trackpad scrolling. */
-html:has(.qh-detail-page),
-html:has(.qh-detail-page) body {
- scroll-behavior:auto!important;
- scroll-snap-type:none!important;
- overscroll-behavior-y:auto!important;
- height:auto!important;
- overflow-y:visible!important;
-}
-html:has(.qh-detail-page) body {
- overflow-x:clip!important;
-}
-html:has(.qh-detail-page) body > main,
-html:has(.qh-detail-page) .qh-detail-page,
-html:has(.qh-detail-page) .qh-detail-stories {
- height:auto!important;
- max-height:none!important;
- overflow-y:visible!important;
- scroll-snap-type:none!important;
-}
-.qh-detail-page .qh-scroll-story,
-.qh-detail-page .qh-scroll-story .qh-scroll-stage {
- scroll-behavior:auto!important;
- scroll-snap-type:none!important;
- overscroll-behavior:auto!important;
-}
-
-/* FIX: overflow-x:hidden creates a SECOND vertical scroll container.
-   clip does not create a scroll container, leaving the browser's one scrollbar. */
-.qh-detail-page,
-.qh-detail-page .qh-detail-stories,
-.qh-detail-page .qh-scroll-story,
-.qh-detail-page .qh-scroll-stage {
- overflow-x:clip!important;
- overflow-y:visible!important;
-}
-html:has(.qh-detail-page) body > main {overflow:visible!important;}
-
-/* Desktop viewport-sized story panels, without scroll locking or nested scrolling. */
-@@media (min-width: 761px) {
- .qh-detail-page .qh-scroll-story {
-   min-height: 100vh!important;
-   min-height: 100svh!important;
-   display:flex!important;
-   flex-direction:column;
-   justify-content:center;
- }
- .qh-detail-page .qh-scroll-story:first-child {
-   min-height:calc(100svh - 175px)!important;
- }
- .qh-detail-page .qh-scroll-story > .qh-scroll-stage {
-   width:100%;
-   min-height:0!important;
-   height:auto!important;
-   padding-top:clamp(36px,5vh,70px)!important;
-   padding-bottom:clamp(36px,5vh,70px)!important;
- }
- .qh-detail-page .qh-scroll-story .qh-story-content,
- .qh-detail-page .qh-scroll-story .qh-figma-inner {
-   padding-top:clamp(36px,5vh,70px)!important;
-   padding-bottom:clamp(36px,5vh,70px)!important;
- }
-}
-
-/* Responsive layout: desktop 3 columns, tablet 2, phone 1. */
-.qh-detail-page{width:100%;max-width:100%;overflow-x:clip!important}
-.qh-detail-page .qh-scroll-story{width:100%;min-width:0}
-.qh-detail-page .qh-scroll-story .qh-scroll-stage{max-width:100%;min-width:0}
-.qh-detail-page .qh-scroll-story .qh-story-top > *,
-.qh-detail-page .qh-scroll-story .qh-story-body > *,
-.qh-detail-page .qh-figma-heading > *,
-.qh-detail-page .qh-figma-columns > *{min-width:0;overflow-wrap:anywhere}
-.qh-detail-page .qh-scroll-story p{overflow-wrap:break-word;hyphens:auto}
-.qh-floating-back{min-height:44px;max-width:calc(100% - 32px)}
-@@media (min-width:761px) and (max-width:1100px){
- .qh-detail-page .qh-scroll-story .qh-story-top,
- .qh-detail-page .qh-scroll-story .qh-story-body{grid-template-columns:26% minmax(0,1fr) minmax(0,1fr);gap:22px}
- .qh-detail-page .qh-scroll-story .qh-story-top h2{font-size:clamp(19px,2.5vw,28px)}
- .qh-detail-page .qh-scroll-story .qh-story-top h3{font-size:clamp(18px,2.3vw,24px)}
- .qh-detail-page .qh-scroll-story .qh-story-body p{font-size:14px;line-height:1.7}
- .qh-detail-page .qh-figma-heading,.qh-detail-page .qh-figma-columns{gap:22px}
-}
-@@media (max-width:760px){
- .qh-detail-page{padding-top:76px!important}
- .qh-floating-back{margin:10px 18px 12px!important}
- .qh-detail-page .qh-scroll-story{min-height:100svh!important;display:flex!important;flex-direction:column;justify-content:center}
- .qh-detail-page .qh-scroll-story:first-child{min-height:calc(100svh - 145px)!important}
- .qh-detail-page .qh-scroll-story .qh-scroll-stage{
-   min-height:0!important;height:auto!important;
-   padding:38px 22px 55px!important;display:block!important
- }
- .qh-detail-page .qh-scroll-story .qh-story-content,
- .qh-detail-page .qh-scroll-story .qh-figma-inner{padding:38px 22px 55px!important}
- .qh-detail-page .qh-scroll-story .qh-story-top,
- .qh-detail-page .qh-scroll-story .qh-story-body{grid-template-columns:1fr 1fr!important;gap:18px!important}
- .qh-detail-page .qh-scroll-story .qh-story-top h2{grid-column:1/-1;font-size:clamp(22px,4vw,30px)}
- .qh-detail-page .qh-scroll-story .qh-story-top h3{font-size:clamp(18px,3vw,23px)}
- .qh-detail-page .qh-scroll-story .qh-story-body>div:first-child{display:none!important}
- .qh-detail-page .qh-scroll-story .qh-story-body p{font-size:14px;line-height:1.7}
- .qh-detail-page .qh-figma-heading,.qh-detail-page .qh-figma-columns{grid-template-columns:1fr 1fr!important;gap:18px!important}
- .qh-detail-page .qh-figma-heading h2{font-size:clamp(18px,3vw,23px)}
- .qh-detail-page .qh-figma-panel p{font-size:14px;line-height:1.7}
- .qh-detail-page .qh-figma-intro .qh-intro-shade,
- .qh-detail-page .qh-scroll-story .qh-story-overlay{background:rgba(5,5,5,.83)!important}
-}
-@@media (max-width:560px){
- .qh-detail-page{padding-top:68px!important}
- .qh-detail-page .qh-scroll-story{min-height:100svh!important;justify-content:flex-start}
- .qh-detail-page .qh-scroll-story:first-child{min-height:calc(100svh - 130px)!important}
- .qh-detail-page .qh-scroll-story .qh-story-content,
- .qh-detail-page .qh-scroll-story .qh-figma-inner,
- .qh-detail-page .qh-scroll-story .qh-scroll-stage{padding:34px 18px 54px!important}
- .qh-detail-page .qh-scroll-story .qh-story-top,
- .qh-detail-page .qh-scroll-story .qh-story-body,
- .qh-detail-page .qh-figma-heading,
- .qh-detail-page .qh-figma-columns{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
- .qh-detail-page .qh-scroll-story .qh-story-top h2,
- .qh-detail-page .qh-scroll-story .qh-story-top h3,
- .qh-detail-page .qh-scroll-story .qh-story-main,
- .qh-detail-page .qh-scroll-story .qh-story-secondary,
- .qh-detail-page .qh-figma-heading h2,
- .qh-detail-page .qh-figma-panel{
-   grid-column:auto!important;grid-row:auto!important;
-   display:block!important;opacity:1!important;visibility:visible!important;
-   transform:none!important
- }
- .qh-detail-page .qh-scroll-story .qh-story-top{gap:12px!important}
- .qh-detail-page .qh-scroll-story .qh-story-top h2{font-size:clamp(23px,6vw,30px)}
- .qh-detail-page .qh-scroll-story .qh-story-top h3,
- .qh-detail-page .qh-figma-heading h2{font-size:clamp(20px,5vw,25px)}
- .qh-detail-page .qh-scroll-story .qh-story-body{padding-top:22px;gap:22px!important}
- .qh-detail-page .qh-scroll-story .qh-story-body p,
- .qh-detail-page .qh-figma-panel p{font-size:14px;line-height:1.75}
- .qh-detail-page .qh-figma-heading{border:0;padding-bottom:0}
- .qh-detail-page .qh-figma-columns{padding-top:18px}
- .qh-detail-page .qh-figma-heading h2:not(:first-child){display:block!important}
- .qh-detail-page .qh-scroll-story .qh-story-secondary h4{display:none!important}
- .qh-detail-page .qh-scroll-story .qh-story-top h3:empty{display:none!important}
- .qh-detail-page .qh-figma-intro .qh-intro-shade,
- .qh-detail-page .qh-scroll-story .qh-story-overlay{background:rgba(5,5,5,.87)!important}
- .qh-detail-page .qh-scroll-story .qh-story-background,
- .qh-detail-page .qh-scroll-story .qh-intro-photo{background-position:center!important}
- .qh-lower-story{grid-template-columns:1fr!important;padding:30px 18px!important}
- .qh-lower-photo{min-height:45svh}
-}
 
 
-/* Full-screen story sections on every viewport; content may grow when needed. */
-.qh-detail-page .qh-detail-stories > .qh-scroll-story{
- min-height:100vh!important;
- min-height:100svh!important;
- height:auto!important;
- display:flex!important;
- flex-direction:column!important;
- justify-content:center!important;
- width:100%!important;
+@section scripts {
+    <script src="@Url.Content("~/Scripts/quezon-heritage-details.js?v=20261117-6")"></script>
+    <script>
+    (function () {
+        function setupEthics() {
+            var section = document.querySelector('.qh-ethics-section');
+            if (!section || section.dataset.ethicsReady === 'yes') return;
+            var cards = Array.prototype.slice.call(section.querySelectorAll('.qh-ethics-item'));
+            var prev = section.querySelector('.qh-ethics-prev');
+            var next = section.querySelector('.qh-ethics-next');
+            var counter = section.querySelector('.qh-ethics-counter');
+            if (!cards.length || !prev || !next) return;
+            section.dataset.ethicsReady = 'yes';
+            var index = 0, startY = 0, wheelAccum = 0, lastChange = 0;
+            var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function show(n, direction) {
+                var nextIndex = Math.max(0, Math.min(cards.length - 1, n));
+                if (nextIndex === index && section.dataset.ethicsShown === 'yes') return;
+                index = nextIndex;
+                section.dataset.ethicsShown = 'yes';
+                cards.forEach(function (card, i) {
+                    var active = i === index;
+                    card.classList.toggle('qh-ethics-active', active);
+                    card.classList.toggle('qh-ethics-visible', active);
+                    card.setAttribute('aria-hidden', active ? 'false' : 'true');
+                    card.style.setProperty('display', active ? 'grid' : 'none', 'important');
+                    card.style.setProperty('opacity', active ? '1' : '0', 'important');
+                    card.style.setProperty('visibility', active ? 'visible' : 'hidden', 'important');
+                    card.classList.remove('qh-ethics-slide-up', 'qh-ethics-slide-down');
+                    if (active && !reducedMotion && direction) {
+                        // Restart the vertical slide when a different principle appears.
+                        void card.offsetWidth;
+                        card.classList.add(direction > 0 ? 'qh-ethics-slide-up' : 'qh-ethics-slide-down');
+                    }
+                });
+                prev.disabled = index === 0;
+                next.disabled = index === cards.length - 1;
+                if (counter) counter.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
+            }
+            prev.addEventListener('click', function () { show(index - 1, -1); });
+            next.addEventListener('click', function () { show(index + 1, 1); });
+            // Scroll down/up to change one principle at a time while this section
+            // is centered in the viewport. At either end, normal page scroll resumes.
+            section.addEventListener('wheel', function (event) {
+                if (event.ctrlKey || event.metaKey || Math.abs(event.deltaY) < 1) return;
+                var rect = section.getBoundingClientRect();
+                var center = window.innerHeight / 2;
+                if (rect.top > center || rect.bottom < center) { wheelAccum = 0; return; }
+                var direction = Math.sign(event.deltaY);
+                if ((direction > 0 && index === cards.length - 1) ||
+                    (direction < 0 && index === 0)) { wheelAccum = 0; return; }
+                event.preventDefault();
+                var now = Date.now();
+                if (now - lastChange < 650) return;
+                wheelAccum = Math.sign(wheelAccum) !== direction ? event.deltaY : wheelAccum + event.deltaY;
+                if (Math.abs(wheelAccum) < 55) return;
+                wheelAccum = 0;
+                lastChange = now;
+                show(index + direction, direction);
+            }, { passive: false });
+            section.addEventListener('touchstart', function (event) {
+                startY = event.touches[0].clientY;
+            }, { passive: true });
+            section.addEventListener('touchend', function (event) {
+                var dy = startY - event.changedTouches[0].clientY;
+                if (Math.abs(dy) > 55) show(index + (dy > 0 ? 1 : -1), dy > 0 ? 1 : -1);
+            }, { passive: true });
+            show(0);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupEthics);
+        else setupEthics();
+    })();
+    </script>
 }
-.qh-detail-page .qh-detail-stories > .qh-scroll-story:first-child{
- min-height:100vh!important;
- min-height:100svh!important;
-}
-.qh-detail-page .qh-detail-stories > .qh-scroll-story > .qh-scroll-stage{
- width:100%!important;
- flex:0 0 auto;
-}
-.qh-detail-page .qh-detail-stories > .qh-scroll-story .qh-story-background,
-.qh-detail-page .qh-detail-stories > .qh-scroll-story .qh-intro-photo{
- background-size:cover!important;
- background-repeat:no-repeat!important;
- background-position:center center!important;
-}
-@@supports (height:100dvh){
- .qh-detail-page .qh-detail-stories > .qh-scroll-story,
- .qh-detail-page .qh-detail-stories > .qh-scroll-story:first-child{min-height:100dvh!important}
-}
-
-
-/* Final viewport layout correction: top-aligned text and full-height sections. */
-.qh-detail-page .qh-detail-stories > article.qh-scroll-story{
- display:block!important;
- position:relative!important;
- min-height:100vh!important;
- min-height:100svh!important;
- height:auto!important;
- padding:0!important;
-}
-.qh-detail-page .qh-detail-stories > article.qh-scroll-story > .qh-scroll-stage{
- position:relative!important;
- top:auto!important;
- display:block!important;
- width:100%!important;
- height:auto!important;
- min-height:100vh!important;
- min-height:100svh!important;
- padding:clamp(38px,6vh,65px) clamp(22px,5vw,95px) 55px!important;
- margin:0!important;
-}
-.qh-detail-page .qh-detail-stories > article.qh-scroll-story > .qh-scroll-stage .qh-story-top,
-.qh-detail-page .qh-detail-stories > article.qh-scroll-story > .qh-scroll-stage .qh-figma-heading{
- margin-top:0!important;
-}
-.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-story-background,
-.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-story-overlay,
-.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-intro-photo,
-.qh-detail-page .qh-detail-stories > article.qh-scroll-story .qh-intro-shade{
- position:absolute!important;inset:0!important;
- width:100%!important;height:100%!important;
- margin:0!important;
- background-size:cover!important;background-position:center!important;
-}
-@@media(max-width:760px){
- .qh-detail-page .qh-detail-stories > article.qh-scroll-story > .qh-scroll-stage{
-   padding:32px 20px 48px!important;
- }
-}
-
-</style>
-
-<script>
-(function () {
-  var page = document.querySelector('.qh-detail-page');
-  if (!page || !('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var sections = Array.prototype.slice.call(page.querySelectorAll('.qh-scroll-story'));
-  if (!sections.length) return;
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('qh-is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
-  sections.forEach(function(section) {
-    if (section.getBoundingClientRect().top < window.innerHeight * 0.9) {
-      section.classList.add('qh-is-visible');
-    } else {
-      observer.observe(section);
-    }
-  });
-  page.classList.add('qh-reveal-ready');
-})();
-</script>

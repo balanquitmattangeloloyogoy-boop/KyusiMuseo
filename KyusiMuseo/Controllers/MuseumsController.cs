@@ -13,6 +13,23 @@ namespace KyusiMuseo.Controllers
         }
 
 
+        public ActionResult QuezonMemorialRoom1()
+        {
+            return GetMuseum("quezon-memorial-shrine", "QuezonMemorialRoom1");
+        }
+
+        public ActionResult QuezonMemorialRoom2()
+        {
+            return GetMuseum("quezon-memorial-shrine", "QuezonMemorialRoom2");
+        }
+
+        public ActionResult TahananNiManuelLQuezon()
+        {
+            return GetMuseum(
+                "tahanan-ni-manuel-l-quezon",
+                "TahananNiManuelLQuezon"
+            );
+        }
         public ActionResult QuezonHeritageHouseDetails()
         {
             return GetMuseum(

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
@@ -121,6 +121,44 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\About.css" />
+    <Content Include="Content\Biography.css" />
+    <Content Include="Content\Contacts.css" />
+    <Content Include="Content\images\Bio\MelchoraBg.png" />
+    <Content Include="Content\images\Bio\MelchoraPortrait.png" />
+    <Content Include="Content\images\Bio\QuezonPortrait.png" />
+    <Content Include="Content\images\Bio\QuezonPortraitBg.png" />
+    <Content Include="Content\images\about\Matt.png" />
+    <Content Include="Content\images\about\cariza.png" />
+    <Content Include="Content\images\about\cath.png" />
+    <Content Include="Content\images\about\darlene.png" />
+    <Content Include="Content\images\about\daryl.png" />
+    <Content Include="Scripts\about.js" />
+    <Content Include="Scripts\contacts.js" />
+    <Content Include="Scripts\services.js" />
+    <Content Include="Views\Home\Biography.cshtml" />
+    <Content Include="Views\Home\Services.cshtml" />
+    <Content Include="Views\biography.js" />
+    <Content Include="Scripts\biography.js" />
+    <Content Include="Content\fonts\Inter-OFL.txt" />
+    <Content Include="Content\fonts\Playfair-Display-OFL.txt" />
+    <Content Include="Content\fonts\inter-medium.ttf" />
+    <Content Include="Content\fonts\inter-regular.ttf" />
+    <Content Include="Content\fonts\inter-semibold.ttf" />
+    <Content Include="Content\fonts\playfair-bold.ttf" />
+    <Content Include="Content\fonts\playfair-regular.ttf" />
+    <Content Include="Content\images\landing\CarMuseum.png" />
+    <Content Include="Content\images\landing\Modernismo.png" />
+    <Content Include="Content\images\landing\email.svg" />
+    <Content Include="Content\images\landing\emblem.png" />
+    <Content Include="Content\images\landing\heritage.png" />
+    <Content Include="Content\images\landing\location.svg" />
+    <Content Include="Content\images\landing\next.svg" />
+    <Content Include="Content\images\landing\phone.svg" />
+    <Content Include="Content\images\landing\previous.svg" />
+    <Content Include="Content\images\landing\tomb.png" />
+    <Content Include="Content\images\landing\womenMuseum.png" />
+    <Content Include="Content\images\landing\wordmark.png" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
@@ -140,6 +178,10 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
+    <Content Include="Content\quezon-heritage.css" />
+    <Content Include="Content\quezon-memorial.css" />
+    <Content Include="Content\quezon-room-details.css" />
+    <Content Include="Content\presidential-car-museum.css" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -158,6 +200,19 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Scripts\site.js" />
+    <Content Include="Scripts\quezon-heritage.js" />
+    <Content Include="Scripts\quezon-memorial.js" />
+    <Content Include="Scripts\quezon-room-details.js" />
+    <Content Include="Scripts\quezon-heritage-details.js" />
+    <Content Include="Scripts\presidential-car-museum.js" />
+    <Content Include="Content\e-qc-experience.css" />
+    <Content Include="Content\kyusi-responsive.css" />
+    <Content Include="Content\quezon-room-2.css" />
+    <Content Include="Content\kyusi-room-experience.css" />
+    <Content Include="Content\kyusi-museum-ux.css" />
+    <Content Include="Scripts\e-qc-experience.js" />
+    <Content Include="Scripts\kyusi-room-experience.js" />
+    <Content Include="Scripts\kyusi-museum-ux.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -173,15 +228,17 @@
     <Content Include="Views\Home\Contacts.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Museums\QuezonMemorialShrine.cshtml" />
+    <Content Include="Views\Museums\QuezonMemorialRoom1.cshtml" />
+    <Content Include="Views\Museums\QuezonMemorialRoom2.cshtml" />
     <Content Include="Views\Museums\TahananNiManuelLQuezon.cshtml" />
+    <Content Include="Views\Museums\QuezonHeritageHouseDetails.cshtml" />
     <Content Include="Views\Museums\PresidentialCarMuseum.cshtml" />
     <Content Include="Views\Museums\BahayModernismo.cshtml" />
-    <Content Include="Content\BahayModernismo.css" />
-    <Content Include="Content\e-qc-experience.css" />
-    <Content Include="Scripts\bahay-modernismo.js" />
-    <Content Include="Scripts\e-qc-experience.js" />
-    <Content Include="Content\images\bahay-modernismo\**\*.*" />
     <Content Include="Views\Museums\TandangSoraWomensMuseum.cshtml" />
+    <!-- Bahay Modernismo and Tandang Sora feature content -->
+    <Content Include="Content\BahayModernismo.css" />
+    <Content Include="Scripts\bahay-modernismo.js" />
+    <Content Include="Content\images\bahay-modernismo\**\*.*" />
     <Content Include="Views\Museums\_TandangSoraGroundFloorSection.cshtml" />
     <Content Include="Views\Museums\_TandangSoraSecondFloorSection.cshtml" />
     <Content Include="Views\Museums\TandangSoraGroundFloor.cshtml" />

@@ -1,39 +1,70 @@
-﻿
+
 document.addEventListener("DOMContentLoaded", function () {
-    // Homepage slideshow: auto-change, previous/next and pause
+    // Hero: five museum images with clickable dots and automatic crossfade.
     const hero = document.getElementById("heroSlideshow");
-    if (hero) {
+    const heroDots = document.getElementById("heroSlideDots");
+    if (hero && heroDots) {
         const slides = Array.from(hero.querySelectorAll(".hero-slide"));
-        const status = document.getElementById("heroSlideStatus");
-        const pause = document.getElementById("heroPause");
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        let index = 0, paused = reduced, timer = null;
-        function show(i) {
-            index = (i + slides.length) % slides.length;
+        const dots = Array.from(heroDots.querySelectorAll(".hero-dot"));
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let index = 0;
+        let timer = null;
+        let pointerInside = false;
+
+        function showSlide(nextIndex) {
+            if (!slides.length) return;
+            index = (nextIndex + slides.length) % slides.length;
             slides.forEach(function (slide, n) {
                 slide.classList.toggle("is-active", n === index);
                 slide.setAttribute("aria-hidden", String(n !== index));
             });
-            if (status) status.textContent = String(index + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+            dots.forEach(function (dot, n) {
+                dot.classList.toggle("is-active", n === index);
+                dot.setAttribute("aria-pressed", String(n === index));
+            });
         }
-        function start() {
-            if (timer) clearInterval(timer);
+
+        function restartTimer() {
+            if (timer !== null) clearInterval(timer);
             timer = null;
-            if (!paused && !document.hidden && slides.length > 1) timer = setInterval(function () { show(index + 1); }, 5000);
+            if (slides.length < 2 || motion.matches || document.hidden ||
+                pointerInside || heroDots.contains(document.activeElement)) return;
+            timer = setInterval(function () { showSlide(index + 1); }, 5000);
         }
-        const prev = document.getElementById("heroPrevious");
-        const next = document.getElementById("heroNext");
-        if (prev) prev.addEventListener("click", function () { show(index - 1); start(); });
-        if (next) next.addEventListener("click", function () { show(index + 1); start(); });
-        if (pause) pause.addEventListener("click", function () {
-            paused = !paused;
-            pause.textContent = paused ? "Play" : "Pause";
-            pause.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-            start();
+
+        dots.forEach(function (dot, n) {
+            dot.addEventListener("click", function () {
+                showSlide(n);
+                restartTimer();
+            });
+            dot.addEventListener("keydown", function (event) {
+                let target = n;
+                if (event.key === "ArrowRight") target = (n + 1) % dots.length;
+                else if (event.key === "ArrowLeft") target = (n - 1 + dots.length) % dots.length;
+                else if (event.key === "Home") target = 0;
+                else if (event.key === "End") target = dots.length - 1;
+                else return;
+                event.preventDefault();
+                showSlide(target);
+                dots[target].focus();
+                restartTimer();
+            });
         });
-        document.addEventListener("visibilitychange", start);
-        if (reduced && pause) { pause.textContent = "Play"; pause.setAttribute("aria-label", "Play slideshow"); }
-        show(0); start();
+
+        heroDots.addEventListener("mouseenter", function () {
+            pointerInside = true;
+            restartTimer();
+        });
+        heroDots.addEventListener("mouseleave", function () {
+            pointerInside = false;
+            restartTimer();
+        });
+        heroDots.addEventListener("focusin", restartTimer);
+        heroDots.addEventListener("focusout", function () { setTimeout(restartTimer, 0); });
+        document.addEventListener("visibilitychange", restartTimer);
+        motion.addEventListener("change", restartTimer);
+        showSlide(0);
+        restartTimer();
     }
 
     // Reveal homepage sections as visitors scroll
@@ -69,18 +100,25 @@ document.addEventListener("DOMContentLoaded", function () {
                 totalSlides.textContent = String(cards.length).padStart(2, "0");
             }
 
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            let positioningFrame = null;
+            function centerCurrentCard(behavior) {
+                const card = cards[currentIndex];
+                track.scrollTo({
+                    left: card.offsetLeft - track.offsetLeft - (track.clientWidth - card.offsetWidth) / 2,
+                    behavior: reducedMotion.matches ? "auto" : behavior
+                });
+            }
+            // Card widths animate; align again once their final geometry is available.
+            track.addEventListener("transitionend", function (event) {
+                if (event.propertyName === "flex-basis") centerCurrentCard("smooth");
+            });
             function updateCarousel() {
                 currentIndex = Math.max(
                     0,
                     Math.min(currentIndex, cards.length - 1)
                 );
 
-                const card = cards[currentIndex];
-
-                track.scrollTo({
-                    left: card.offsetLeft - track.offsetLeft,
-                    behavior: "smooth"
-                });
 
                 if (slideNumber) {
                     slideNumber.textContent =
@@ -97,7 +135,10 @@ document.addEventListener("DOMContentLoaded", function () {
                         "is-featured",
                         index === currentIndex
                     );
+                    item.setAttribute("aria-current", index === currentIndex ? "true" : "false");
                 });
+                if (positioningFrame) cancelAnimationFrame(positioningFrame);
+                positioningFrame = requestAnimationFrame(function () { centerCurrentCard("smooth"); });
             }
 
             if (previousButton) {
@@ -122,82 +163,63 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // =====================================
-    // MUSEUMS DROPDOWN
-    // =====================================
+    // Museums dropdown: hover, keyboard and touch
     const museumButton = document.getElementById("museumDropdownToggle");
-    const museumDropdown = museumButton
-        ? museumButton.closest(".nav-dropdown")
-        : null;
+    const museumDropdown = museumButton ? museumButton.closest(".nav-dropdown") : null;
+    const museumMenu = document.getElementById("museumDropdownMenu");
+    const mobileButton = document.getElementById("mobileMenuToggle");
+    const mainNav = document.getElementById("mainNav");
+    const hoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-    if (museumButton && museumDropdown) {
-        museumButton.addEventListener("click", function (event) {
-            event.preventDefault();
-            event.stopPropagation();
+    function setMuseumOpen(open) {
+        if (!museumButton || !museumDropdown || !museumMenu) return;
+        museumDropdown.classList.toggle("open", open);
+        museumButton.setAttribute("aria-expanded", String(open));
+        museumMenu.inert = !open;
+    }
 
-            const isOpen = museumDropdown.classList.toggle("open");
-
-            museumButton.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
+    if (museumButton && museumDropdown && museumMenu) {
+        setMuseumOpen(false);
+        museumDropdown.addEventListener("mouseenter", function () {
+            if (hoverPointer.matches) setMuseumOpen(true);
         });
-
-        // Close dropdown when clicking outside
-        document.addEventListener("click", function (event) {
-            if (!museumDropdown.contains(event.target)) {
-                museumDropdown.classList.remove("open");
-
-                museumButton.setAttribute("aria-expanded", "false");
+        museumDropdown.addEventListener("mouseleave", function () {
+            if (hoverPointer.matches && !museumDropdown.contains(document.activeElement)) setMuseumOpen(false);
+        });
+        museumDropdown.addEventListener("focusin", function (event) {
+            if (event.target !== museumButton) setMuseumOpen(true);
+        });
+        museumDropdown.addEventListener("focusout", function (event) {
+            if (!museumDropdown.contains(event.relatedTarget)) setMuseumOpen(false);
+        });
+        museumButton.addEventListener("click", function () {
+            setMuseumOpen(!museumDropdown.classList.contains("open"));
+        });
+        museumButton.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowDown") {
+                event.preventDefault();
+                setMuseumOpen(true);
+                museumMenu.querySelector("a").focus();
             }
         });
-
-        // Close dropdown when pressing Escape
+        document.addEventListener("click", function (event) {
+            if (!museumDropdown.contains(event.target)) setMuseumOpen(false);
+        });
         document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape") {
-                museumDropdown.classList.remove("open");
-
-                museumButton.setAttribute("aria-expanded", "false");
+            if (event.key === "Escape" && museumDropdown.classList.contains("open")) {
+                setMuseumOpen(false);
+                if (museumDropdown.contains(document.activeElement)) museumButton.focus();
             }
         });
     }
-
-    // =====================================
-    // MOBILE NAVIGATION
-    // =====================================
-    const mobileButton = document.getElementById("mobileMenuToggle");
-    const mainNav = document.getElementById("mainNav");
 
     if (mobileButton && mainNav) {
         mobileButton.addEventListener("click", function () {
-            const isOpen = mainNav.classList.toggle("mobile-open");
-            mobileButton.setAttribute("aria-expanded", String(isOpen));
-            if (!isOpen && museumDropdown && museumButton) {
-                museumDropdown.classList.remove("open");
-                museumButton.setAttribute("aria-expanded", "false");
-            }
-        });
-        document.addEventListener("click", function (event) {
-            if (mainNav.classList.contains("mobile-open") &&
-                !mainNav.contains(event.target) && !mobileButton.contains(event.target)) {
-                mainNav.classList.remove("mobile-open");
-                mobileButton.setAttribute("aria-expanded", "false");
-                if (museumDropdown && museumButton) {
-                    museumDropdown.classList.remove("open");
-                    museumButton.setAttribute("aria-expanded", "false");
-                }
-            }
-        });
-        document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape" && mainNav.classList.contains("mobile-open")) {
-                mainNav.classList.remove("mobile-open");
-                mobileButton.setAttribute("aria-expanded", "false");
-                mobileButton.focus();
-            }
+            const open = mainNav.classList.toggle("mobile-open");
+            mobileButton.setAttribute("aria-expanded", String(open));
+            if (!open) setMuseumOpen(false);
         });
     }
-
-
 });
 
 // Floating navigation reused from Landing, scoped to the feature museum pages.

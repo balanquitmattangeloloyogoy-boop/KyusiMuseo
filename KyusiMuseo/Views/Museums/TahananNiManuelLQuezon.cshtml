@@ -1,10 +1,13 @@
+<link rel="stylesheet" href="@Url.Content("~/Content/kyusi-responsive.css?v=20261117-1")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/e-qc-experience.css?v=1")" />
+<script defer src="@Url.Content("~/Scripts/e-qc-experience.js?v=3")"></script>
 @model KyusiMuseo.Models.Museum
 @{
     ViewBag.Title = "Quezon Heritage House";
 }
 <div class="qh-page">
     <section class="qh-hero" id="qh-home">
-        <div class="qh-hero-bg" role="img" aria-label="Quezon Heritage House interior"></div>
+        <div class="qh-hero-bg" role="img" aria-label="Quezon Heritage House interior" style="background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.2) 76%),linear-gradient(0deg,rgba(0,0,0,.72),transparent 55%),url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
         <div class="qh-hero-content">
             <p class="qh-kicker">HERITAGE HOUSE &bull; QUEZON MEMORIAL CIRCLE</p>
             <h1>THE QUEZON<br />HERITAGE HOUSE</h1>
@@ -14,7 +17,7 @@
                 <div><small>ADMISSION FEE</small><p>Admission is FREE for its visitors.</p></div>
                 <div><small>CONTACT / INQUIRIES</small><p>(02) 8988-4242, local 8841-8846</p></div>
             </div>
-            <a class="qh-scroll-cue" href="#qh-overview">Explore the house <span aria-hidden="true">&darr;</span></a>
+            <div class="qh-actions km-floating-actions"><button type="button" class="qh-passport km-pill" id="qh-passport-open" aria-label="E-QC Passport"><span class="km-pill-icon" aria-hidden="true">&#9783;</span><span>E-QC Passport</span><span class="km-pill-meter"><span></span></span><span class="km-pill-count">0/5</span></button><button type="button" class="qh-quiz-button km-pill" id="qh-quiz"><span class="km-pill-icon" aria-hidden="true">&#10022;</span>Take Quiz</button></div>
         </div>
     </section>
 
@@ -52,10 +55,11 @@
         <div class="qh-gallery-slide" data-floor="lower" style="background-image:linear-gradient(0deg,rgba(0,0,0,.68),transparent 58%),url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')">
             <div class="qh-gallery-caption"><p class="qh-kicker">02 &mdash; EXPLORE THE HOUSE</p><h2>LOWER FLOOR</h2><a class="qh-detail-button" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "lower" })">View details <span aria-hidden="true">&rarr;</span></a></div>
         </div>
-        <div class="qh-gallery-controls"><button type="button" id="qh-prev" aria-label="Previous floor">&#8592;</button><span id="qh-slide-count">01 / 02</span><button type="button" id="qh-next" aria-label="Next floor">&#8594;</button></div>
+        <div class="qh-gallery-controls" aria-label="Choose a floor"><button type="button" class="qh-floor-dot is-active" data-go="0" aria-label="Show upper floor" aria-pressed="true"></button><button type="button" class="qh-floor-dot" data-go="1" aria-label="Show lower floor" aria-pressed="false"></button><span id="qh-slide-count" aria-live="polite">01 / 02</span></div>
     </section>
 
 
+    <div class="qh-quiz-dialog" id="qh-quiz-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="qh-quiz-title"><div class="qh-quiz-card"><button type="button" id="qh-quiz-close" aria-label="Close quiz">&times;</button><h2 id="qh-quiz-title">Museum Quiz</h2><p>The quiz will be available once the questions and E-QC Passport feature are implemented.</p></div></div>
     <div class="qh-modal-backdrop" id="qh-modal" hidden>
         <div class="qh-modal" role="dialog" aria-modal="true" aria-labelledby="qh-modal-title" tabindex="-1">
             <button type="button" class="qh-modal-close" id="qh-modal-close" aria-label="Close details">&times;</button>
@@ -66,141 +70,17 @@
         </div>
     </div>
 </div>
-<style>
-.qh-page{background:#0e0d0b;color:#eee1c8;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
-.qh-page *{box-sizing:border-box}
-.qh-page h1,.qh-page h2,.qh-page h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}
-.qh-page .qh-kicker{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-.qh-hero{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:110px clamp(24px,6vw,110px) 65px}
-.qh-hero-bg{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.27) 76%),linear-gradient(0deg,rgba(0,0,0,.7),transparent 52%),url('@Url.Content("~/Content/images/quezon-heritage-lower.png")');background-size:cover;background-position:center}
-.qh-hero-content{position:relative;z-index:1;width:min(100%,1040px)}
-.qh-hero h1{font-size:clamp(42px,6vw,86px);line-height:1.04;margin:22px 0;letter-spacing:-1px}
-.qh-intro{max-width:620px;font-size:clamp(15px,1.3vw,18px);line-height:1.65;color:#f0e8dc}
-.qh-hero-facts{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;max-width:950px;border-top:1px solid #e7d8ba99;margin-top:24px;padding-top:20px}
-.qh-hero-facts small{display:block;font-size:10px;letter-spacing:1.5px;color:#d9c6a6}
-.qh-hero-facts p{font-size:13px;line-height:1.6;margin:9px 0}
-.qh-scroll-cue{display:inline-block;margin-top:20px;color:#f1d6a0;text-decoration:none;font-size:13px}
-.qh-overview{padding:clamp(70px,9vw,140px) clamp(24px,7vw,130px)}
-.qh-overview-grid{max-width:1400px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,7vw,110px);align-items:start}
-.qh-story h2{font-size:clamp(32px,4vw,52px);margin:15px 0 22px}
-.qh-story>p:not(.qh-kicker){font-size:16px;line-height:1.9;color:#d9d2c7}
-.qh-guidelines{margin-top:65px;padding:28px;background:#1c1917;border:1px solid #37302a;border-radius:13px}
-.qh-guidelines h3{font-size:24px;margin:12px 0}
-.qh-guidelines p:not(.qh-kicker){font-size:14px;line-height:1.75;margin:8px 0;color:#e0d9cf}
-.qh-details{background:#f2f0ec;color:#171512;padding:clamp(25px,3vw,48px);border-radius:22px}
-.qh-details .qh-kicker{color:#514b43}
-.qh-details h2{font-size:clamp(29px,3vw,42px);margin:20px 0;border-bottom:1px solid #81796f;padding-bottom:22px}
-.qh-detail-row{display:grid;grid-template-columns:30% 1fr;gap:15px;margin:25px 0;font-size:14px;line-height:1.7}
-.qh-detail-row strong{font-size:10px;letter-spacing:1px}
-.qh-detail-note{font-size:12px;line-height:1.8;margin-top:20px}
-.qh-details hr{border:0;border-top:1px solid #928a80;margin:30px 0}
-.qh-directions{display:inline-block;margin-top:15px;border:1px solid #1b1b1b;color:#161616;border-radius:30px;padding:13px 21px;text-decoration:none;font-size:13px}
-.qh-directions:hover{background:#1b1b1b;color:#fff}
-.qh-gallery{height:85vh;min-height:520px;position:relative;background:#201a13}
-.qh-gallery-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
-.qh-gallery-slide.is-active{opacity:1;visibility:visible}
-.qh-gallery-caption{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);text-align:center;width:90%;color:#fff1d5}
-.qh-gallery-caption h2{font-size:clamp(38px,5vw,66px);margin:10px 0 18px}
-.qh-detail-button{display:inline-block;text-decoration:none;border:0;background:#e9c68c;color:#16120d;border-radius:8px;padding:14px 25px;font-weight:bold;cursor:pointer}
-.qh-detail-button:hover{background:#fff0cf}
-.qh-gallery-controls{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:20px;align-items:center;z-index:2}
-.qh-gallery-controls button{border:1px solid #e6d3b3;background:#15120eb0;color:#f6e6cb;border-radius:50%;width:36px;height:36px;cursor:pointer}
-.qh-gallery-controls span{font-size:12px;letter-spacing:2px}
-.qh-modal-backdrop{position:fixed;inset:0;background:#000c;z-index:1500;display:flex;align-items:center;justify-content:center;padding:18px}
-.qh-modal-backdrop[hidden]{display:none}
-.qh-modal{position:relative;background:#1b1814;color:#f3e5cc;border:1px solid #69583e;border-radius:18px;padding:28px;max-width:740px;width:100%;max-height:90vh;overflow:auto}
-.qh-modal h2{font-size:38px;margin:10px 0 20px}
-.qh-modal img{width:100%;max-height:48vh;object-fit:contain;background:#100e0c;border-radius:10px}
-.qh-modal>p:last-child{font-size:15px;line-height:1.7}
-.qh-modal-close{position:absolute;right:18px;top:15px;background:none;color:#fff;border:0;font-size:28px;cursor:pointer}
-@@media(max-width:760px){.qh-hero{padding:110px 22px 40px;min-height:100svh}.qh-hero-facts{grid-template-columns:1fr;gap:8px}.qh-hero-facts p{margin:4px 0}.qh-overview-grid{grid-template-columns:1fr}.qh-overview{padding:65px 20px}.qh-guidelines{margin-top:30px}.qh-detail-row{grid-template-columns:1fr;gap:5px}.qh-gallery{height:70vh;min-height:440px}}
-@@media(min-width:761px) and (max-width:1100px){
-.qh-hero{padding:110px 5vw 45px}
-.qh-hero h1{font-size:clamp(46px,6vw,70px)}
-.qh-overview{padding:75px 5vw}
-.qh-overview-grid{gap:35px}
-.qh-detail-row{grid-template-columns:1fr;gap:6px}
-.qh-details{padding:28px}
-}
-@@media(max-width:760px){
-.qh-page{width:100%;max-width:100%;overflow-x:clip}
-.qh-hero{height:auto;min-height:100svh;align-items:flex-end;padding:100px 20px 34px}
-.qh-hero-bg{background-position:center center;background-image:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.56) 65%,rgba(0,0,0,.3)),url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')}
-.qh-hero-content{width:100%;min-width:0}
-.qh-hero h1{font-size:clamp(34px,9vw,56px);line-height:1.08;overflow-wrap:break-word;margin:14px 0}
-.qh-intro{font-size:14px;line-height:1.55;max-width:100%}
-.qh-hero-facts{grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:18px;padding-top:14px}
-.qh-hero-facts>div:first-child{grid-column:1/-1}
-.qh-hero-facts small{font-size:9px;line-height:1.4}
-.qh-hero-facts p{font-size:12px;line-height:1.5}
-.qh-scroll-cue{margin-top:12px}
-.qh-overview{padding:60px 20px}
-.qh-overview-grid{grid-template-columns:minmax(0,1fr);gap:30px}
-.qh-story,.qh-details{min-width:0}
-.qh-story h2{font-size:36px}
-.qh-story>p:not(.qh-kicker){font-size:15px;line-height:1.75}
-.qh-guidelines{margin-top:28px;padding:20px}
-.qh-guidelines h3{font-size:22px}
-.qh-details{padding:24px 20px;border-radius:16px}
-.qh-details h2{font-size:32px}
-.qh-detail-row{grid-template-columns:1fr;gap:6px;margin:20px 0;overflow-wrap:anywhere}
-.qh-gallery{height:75svh;min-height:430px}
-.qh-gallery-slide{background-position:center}
-.qh-gallery-caption{bottom:95px}
-.qh-gallery-caption h2{font-size:clamp(36px,9vw,54px)}
-.qh-detail-button{min-height:44px}
-.qh-gallery-controls button{width:44px;height:44px}
-.qh-modal-backdrop{padding:12px}
-.qh-modal{padding:22px 18px;max-height:calc(100svh - 24px)}
-.qh-modal h2{font-size:30px}
-}
-@@media(max-width:380px){
-.qh-hero{padding:88px 16px 24px}
-.qh-hero h1{font-size:clamp(30px,8.5vw,38px)}
-.qh-intro{font-size:13px}
-.qh-hero-facts{gap:8px 12px}
-.qh-hero-facts p{font-size:11px}
-.qh-overview{padding:50px 16px}
-.qh-gallery{min-height:400px}
-}
-@@media(max-height:650px) and (max-width:760px){
-.qh-hero{padding-top:90px;min-height:100svh}
-.qh-hero h1{font-size:clamp(30px,7.5vw,44px)}
-.qh-intro{font-size:13px}
-}
-@@media(prefers-reduced-motion:reduce){.qh-gallery-slide{transition:none}}
-
-
-/* Gallery should fill the browser when returning from floor details. */
-.qh-page #qh-gallery{height:100svh!important;min-height:100svh!important;scroll-margin-top:0!important}
-.qh-page #qh-gallery .qh-gallery-slide{height:100%;width:100%}
-</style>
-@section scripts {
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-compact2")" />
 <script>
-(function(){
-    var slides=document.querySelectorAll('.qh-gallery-slide'),current=0;
-    // Align the gallery flush with the top on return; no overview gap.
-    function alignGallery(){
-      if(window.location.hash !== '#qh-gallery') return;
-      var gallery=document.getElementById('qh-gallery');
-      if(!gallery) return;
-      var old=document.documentElement.style.scrollBehavior;
-      document.documentElement.style.scrollBehavior='auto';
-      window.scrollTo(0,gallery.getBoundingClientRect().top+window.pageYOffset);
-      document.documentElement.style.scrollBehavior=old;
-    }
-    window.addEventListener('pageshow',alignGallery);
-    window.addEventListener('load',alignGallery);
-    requestAnimationFrame(alignGallery);
-    var counter=document.getElementById('qh-slide-count'),modal=document.getElementById('qh-modal');
-    function show(index){current=(index+slides.length)%slides.length;for(var i=0;i<slides.length;i++){slides[i].classList.toggle('is-active',i===current);}counter.textContent=('0'+(current+1)).slice(-2)+' / 02';}
-    document.getElementById('qh-prev').addEventListener('click',function(){show(current-1);});
-    document.getElementById('qh-next').addEventListener('click',function(){show(current+1);});
-
-    function close(){modal.hidden=true;document.body.style.overflow='';}
-    document.getElementById('qh-modal-close').addEventListener('click',close);
-    modal.addEventListener('click',function(e){if(e.target===modal)close();});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close();});
-})();
+document.addEventListener('DOMContentLoaded',function(){
+ var bar=document.querySelector('.km-floating-actions');if(bar&&bar.parentElement!==document.body)document.body.appendChild(bar);
+ var passport=bar&&bar.querySelector('[id$="passport-open"]');
+ if(passport&&passport.id!=='pc-passport-open')passport.addEventListener('click',function(){
+  var target=document.getElementById(passport.id==='qms-passport-open'?'qms-dialog':'qh-modal');
+  if(target){target.hidden=false;var title=target.querySelector('h2'),copy=target.querySelector('p');if(title)title.textContent='E-QC Passport';if(copy)copy.textContent='Explore this museum to discover its exhibits. Passport stamp collection is coming soon.';}
+ });
+});
 </script>
+@section scripts {
+<script src="@Url.Content("~/Scripts/quezon-heritage.js?v=20261117-2")"></script>
 }

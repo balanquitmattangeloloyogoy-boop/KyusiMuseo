@@ -1,4 +1,7 @@
-﻿
+@{
+    var currentAction = Convert.ToString(ViewContext.RouteData.Values["action"]);
+    var featureMuseumFooter = currentAction == "BahayModernismo" || currentAction == "TandangSoraWomensMuseum" || currentAction == "TandangSoraGroundFloor" || currentAction == "TandangSoraSecondFloor";
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,15 +11,16 @@
     <title>@ViewBag.Title - Kyusi Museo</title>
 
     <link rel="stylesheet"
-          href="@Url.Content("~/Content/Site.css")?v=feature-landing-floating-nav-20261122-v5" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap" />
+          href="@Url.Content("~/Content/Site.css?v=20261122-feature-master-compat")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-museum-ux.css?v=20261120-heritage-no-glow")" />
+    @if (featureMuseumFooter)
+    {
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap" />
+    }
+    @RenderSection("styles", required: false)
 </head>
-@{
-    var currentAction = Convert.ToString(ViewContext.RouteData.Values["action"]);
-    var featureMuseumFooter = currentAction == "BahayModernismo" || currentAction == "TandangSoraWomensMuseum" || currentAction == "TandangSoraGroundFloor" || currentAction == "TandangSoraSecondFloor";
-}
 <body class="@(featureMuseumFooter ? "km-feature-museum-page has-floating-nav" : "")" data-nav-page="@(featureMuseumFooter ? currentAction : null)">
     <header class="site-header" id="siteHeader">
         <a class="brand" href="@Url.Action("Index", "Home")">
@@ -29,7 +33,7 @@
                 aria-expanded="false"
                 aria-controls="mainNav"
                 id="mobileMenuToggle">
-            &#9776;
+            ☰
         </button>
 
         <nav class="main-nav" id="mainNav" aria-label="Main navigation">
@@ -136,48 +140,37 @@
         </div>
     }
 
+
     <main>
         @RenderBody()
     </main>
 
-    <footer class="site-footer @(featureMuseumFooter ? "site-footer--feature-museum" : "")">
+    <footer class="site-footer">
         <div class="footer-main">
             <div class="footer-description">
-                @if (featureMuseumFooter)
-                {
-                    <div class="footer-story">
-                        <h2>&#8220;Discover Kyusi. Remember Kyusi&#8221;</h2>
-                        <p>Kyusi Museo, a digital museum celebrating the history, culture, and heritage of Quezon City, open to everyone, anytime, anywhere.</p>
-                    </div>
-                }
-                else
-                {
-                    <p>Discover the history, art, and cultural heritage of Quezon City through its museums and landmarks.</p>
-                }
+                <h2>“Discover Kyusi. Remember Kyusi”</h2>
+                <p>Kyusi Museo, a digital museum celebrating the history, culture, and heritage of Quezon City, open to everyone, anytime, anywhere.</p>
             </div>
+
             <div class="footer-brand">
-                <img class="footer-emblem" src="@Url.Content(featureMuseumFooter ? "~/Content/images/landing/emblem.png" : "~/Content/images/kyusi-footer-emblem.png")" alt="Kyusi Museo circular emblem" />
-                <img class="footer-wordmark" src="@Url.Content(featureMuseumFooter ? "~/Content/images/landing/wordmark.png" : "~/Content/images/kyusi-footer-wordmark.png")" alt="Kyusi Museo wordmark" />
+                <img class="footer-emblem" src="@Url.Content("~/Content/images/landing/emblem.png")" alt="Kyusi Museo emblem" width="72" height="72" />
+                <img class="footer-wordmark" src="@Url.Content("~/Content/images/landing/wordmark.png")" alt="Kyusi Museo" width="114" height="21" />
             </div>
+
             <div class="footer-contact">
-                @if (featureMuseumFooter)
-                {
-                    <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/phone.svg")" alt="" width="20" height="20" /><a href="tel:+6398726454863">+63 987 264 54863</a></p>
-                    <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/email.svg")" alt="" width="20" height="20" /><a href="mailto:kyusiMuseo@gmail.com">kyusiMuseo@gmail.com</a></p>
-                    <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/location.svg")" alt="" width="20" height="20" /><span>Located in Quezon City, Philippines</span></p>
-                }
-                else
-                {
-                    <p><span class="footer-contact-icon" aria-hidden="true">&#9742;</span><a href="tel:+6398726454863">+63 987 264 54863</a></p>
-                    <p><span class="footer-contact-icon" aria-hidden="true">&#9993;</span><a href="mailto:kyusiMuseo@gmail.com">kyusiMuseo@gmail.com</a></p>
-                    <p><span class="footer-contact-icon" aria-hidden="true">&#9678;</span><span>Located in Quezon City, Philippines</span></p>
-                }
+                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/phone.svg")" alt="" width="20" height="20" /> <a href="tel:+6398726454863">+63 987 264 54863</a></p>
+                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/email.svg")" alt="" width="20" height="20" /> <a href="@(ViewBag.UseGmailCompose == true ? "https://mail.google.com/mail/?view=cm&fs=1&to=kyusiMuseo@gmail.com" : "mailto:kyusiMuseo@gmail.com")" target="@(ViewBag.UseGmailCompose == true ? "_blank" : null)" rel="@(ViewBag.UseGmailCompose == true ? "noopener noreferrer" : null)">kyusiMuseo@gmail.com</a></p>
+                <p><img class="footer-contact-icon" src="@Url.Content("~/Content/images/landing/location.svg")" alt="" width="20" height="20" /> Located in Quezon City, Philippines</p>
             </div>
         </div>
+
     </footer>
 
-
-    <script src="@Url.Content("~/Scripts/site.js")?v=feature-landing-floating-nav-20261122-v5"></script>
+    <script src="@Url.Content("~/Scripts/site.js")"></script>
     @RenderSection("scripts", required: false)
+    @if (!featureMuseumFooter)
+    {
+        <script defer src="@Url.Content("~/Scripts/kyusi-museum-ux.js?v=20261120-museum-motion")"></script>
+    }
 </body>
 </html>

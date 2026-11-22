@@ -1,24 +1,69 @@
-﻿    
 @model KyusiMuseo.Models.HomeViewModel
 
 @{
     ViewBag.Title = "Home";
+
+    var landingImages = new System.Collections.Generic.Dictionary<string, string>
+{
+        { "quezon-memorial-shrine", "tomb.png" },
+        { "tahanan-ni-manuel-l-quezon", "heritage.png" },
+        { "presidential-car-museum", "CarMuseum.png" },
+        { "bahay-modernismo", "Modernismo.png" },
+        { "tandang-sora-womens-museum", "womenMuseum.png" }
+    };
 }
 
 <!-- HERO SECTION -->
-<section class="hero">
-    <div class="hero-slideshow" id="heroSlideshow" aria-label="Quezon City museum photo slideshow">
-        <img class="hero-slide is-active" src="@Url.Content("~/Content/images/granf.jpg")" alt="Quezon City heritage" />
-        <img class="hero-slide" src="@Url.Content("~/Content/images/Memorial.jpg")" alt="Quezon Memorial Shrine" />
-        <img class="hero-slide" src="@Url.Content("~/Content/images/CAr.jpg")" alt="Presidential Car Museum" />
-        <img class="hero-slide" src="@Url.Content("~/Content/images/modernismo.jpg")" alt="Bahay Modernismo" />
+<section class="hero" aria-label="Discover Quezon City museums">
+    <div class="hero-slideshow"
+         id="heroSlideshow"
+         aria-label="Quezon City museum photo slideshow">
+
+        <img class="hero-slide is-active"
+             id="heroSlide1"
+             src="@Url.Content("~/Content/images/landing/tomb.png")"
+             alt="Quezon Memorial Shrine / Museo ni Manuel L. Quezon"
+             aria-hidden="false"
+             decoding="async"
+             loading="eager" />
+
+        <img class="hero-slide"
+             id="heroSlide2"
+             src="@Url.Content("~/Content/images/landing/heritage.png")"
+             alt="Tahanan ni Manuel L. Quezon"
+             aria-hidden="true"
+             decoding="async"
+             loading="eager" />
+
+        <img class="hero-slide"
+             id="heroSlide3"
+             src="@Url.Content("~/Content/images/landing/CarMuseum.png")"
+             alt="Presidential Car Museum"
+             aria-hidden="true"
+             decoding="async"
+             loading="eager" />
+
+        <img class="hero-slide"
+             id="heroSlide4"
+             src="@Url.Content("~/Content/images/landing/Modernismo.png")"
+             alt="Bahay Modernismo"
+             aria-hidden="true"
+             decoding="async"
+             loading="eager" />
+
+        <img class="hero-slide"
+             id="heroSlide5"
+             src="@Url.Content("~/Content/images/landing/womenMuseum.png")"
+             alt="Tandang Sora Women's Museum"
+             aria-hidden="true"
+             decoding="async"
+             loading="eager" />
     </div>
+
     <div class="hero-overlay"></div>
 
     <div class="hero-content">
-        <p class="eyebrow">EXPLORE &#8226; LEARN &#8226; REMEMBER</p>
-
-        <h1>Step Into Quezon<br />City's Story</h1>
+        <h1>Step Into Quezon<br />City’s Story</h1>
 
         <p class="hero-description">
             Explore the art, history, and cultural landmarks
@@ -26,21 +71,52 @@
         </p>
 
         <a href="#featured" class="hero-button">
-            Explore Museums <span>&#8594;</span>
+            Explore Museums <span aria-hidden="true">→</span>
         </a>
     </div>
 
-    <div class="hero-caption">
-        Discover the heritage of Quezon City.
+    <div class="hero-slide-dots"
+         id="heroSlideDots"
+         role="group"
+         aria-label="Choose a museum background">
+
+        <button type="button"
+                class="hero-dot is-active"
+                aria-label="Show Quezon Memorial Shrine / Museo ni Manuel L. Quezon"
+                aria-controls="heroSlide1"
+                aria-pressed="true"></button>
+
+        <button type="button"
+                class="hero-dot"
+                aria-label="Show Tahanan ni Manuel L. Quezon"
+                aria-controls="heroSlide2"
+                aria-pressed="false"></button>
+
+        <button type="button"
+                class="hero-dot"
+                aria-label="Show Presidential Car Museum"
+                aria-controls="heroSlide3"
+                aria-pressed="false"></button>
+
+        <button type="button"
+                class="hero-dot"
+                aria-label="Show Bahay Modernismo"
+                aria-controls="heroSlide4"
+                aria-pressed="false"></button>
+
+        <button type="button"
+                class="hero-dot"
+                aria-label="Show Tandang Sora Women's Museum"
+                aria-controls="heroSlide5"
+                aria-pressed="false"></button>
     </div>
 </section>
 
 <!-- FEATURED MUSEUMS -->
 <section class="featured-section" id="featured">
-
     <div class="section-heading">
-        <p class="eyebrow">DISCOVER OUR HERITAGE</p>
-        <h2>Featured Quezon City Museums</h2>
+        <h2>FEATURED QUEZON CITY MUSEUMS</h2>
+
         <p>
             Discover the heritage, art, and stories across
             QC's cultural landmarks.
@@ -48,30 +124,35 @@
     </div>
 
     <div class="museum-carousel">
-
         <div class="museum-track" id="museumTrack">
 
             @for (int i = 0; i < Model.Museums.Count; i++)
             {
                 var museum = Model.Museums[i];
 
-                <article class="museum-card @(i == 1 ? "is-featured" : "")">
+                var imagePath = landingImages.ContainsKey(museum.Slug)
+                    ? "~/Content/images/landing/" + landingImages[museum.Slug]
+                    : museum.ImageUrl;
 
+                <article class="museum-card @(i == 0 ? "is-featured" : "")">
                     <a class="museum-card-link"
                        href="@Url.Action(museum.Slug == "quezon-memorial-shrine" ? "QuezonMemorialShrine" : museum.Slug == "tahanan-ni-manuel-l-quezon" ? "TahananNiManuelLQuezon" : museum.Slug == "presidential-car-museum" ? "PresidentialCarMuseum" : museum.Slug == "bahay-modernismo" ? "BahayModernismo" : "TandangSoraWomensMuseum", "Museums")"
                        aria-label="View @museum.Name">
 
                         <img class="museum-image"
-                             src="@Url.Content(museum.ImageUrl)"
+                             src="@Url.Content(imagePath)"
                              alt="@museum.Name"
                              loading="lazy" />
 
                         <div class="museum-card-overlay"></div>
 
                         <div class="museum-card-content">
-
                             <span class="museum-category">
-                                @museum.Category
+                                @(museum.Slug == "bahay-modernismo"
+                                    ? "ARCHITECTURE & DESIGN"
+                                    : museum.Slug == "presidential-car-museum"
+                                        ? "EXECUTIVE COLLECTION"
+                                        : museum.Category)
                             </span>
 
                             <div class="museum-card-text">
@@ -86,18 +167,29 @@
                                 </p>
                             </div>
 
-                            <span class="museum-arrow">&#8594;</span>
+                            <span class="museum-arrow" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="20"
+                                     height="20"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="#17140F"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     focusable="false">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </span>
                         </div>
                     </a>
                 </article>
             }
 
         </div>
-
     </div>
 
     <div class="carousel-controls">
-
         <div class="carousel-progress">
             <span id="slideNumber">01</span>
 
@@ -113,73 +205,26 @@
                     id="previousMuseum"
                     class="carousel-button"
                     aria-label="Previous museum">
-                &#8592;
+
+                <img src="@Url.Content("~/Content/images/landing/previous.svg")"
+                     alt=""
+                     width="44"
+                     height="44" />
             </button>
 
             <button type="button"
                     id="nextMuseum"
                     class="carousel-button"
                     aria-label="Next museum">
-                &#8594;
+
+                <img src="@Url.Content("~/Content/images/landing/next.svg")"
+                     alt=""
+                     width="44"
+                     height="44" />
             </button>
         </div>
-
     </div>
 </section>
 
-<!-- ABOUT US -->
-<section class="about-section" id="about">
-
-    <div class="about-copy">
-        <p class="eyebrow">WHO WE ARE</p>
-
-        <h2>About Us</h2>
-
-        <h3>Preserving Quezon City's Rich Heritage</h3>
-
-        <p>
-            Kyusi Museo is an informational website designed
-            to introduce visitors to the museums and historical
-            landmarks of Quezon City.
-        </p>
-
-        <p> 
-            Through this website, visitors can explore museum
-            information in one place and learn more about the
-            city's history and cultural heritage.
-        </p>
-
-        <a class="text-link"
-           href="@Url.Action("About", "Home")">
-            Learn More <span>&#8594;</span>
-        </a>
-    </div>
-
-    <div class="goal-card">
-        <img class="home-about-image" src="@Url.Content("~/Content/images/about-heritage.jpg")" alt="Quezon City cultural heritage" loading="lazy" />
-        <p class="eyebrow">OUR PURPOSE</p>
-
-        <h2>Our Goal</h2>
-
-        <p>
-            Our goal is to make information about Quezon City's
-            museums easier to discover and understand.
-        </p>
-
-        <p>
-            We aim to provide an organized source of museum
-            information that encourages people to appreciate
-            the city's history, architecture, and cultural heritage.
-        </p>
-    </div>
-
-</section>
-
-<style>
-    /* Homepage image slots: change only the filenames in the src attributes above. */
-    .hero { position: relative; isolation: isolate; overflow: hidden; }
-    .home-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-    .hero .hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.25)); pointer-events: none; }
-    .hero-content, .hero-caption, .hero-slide-controls { z-index: 2; }
-    .home-about-image { display: block; width: 100%; max-height: 260px; object-fit: cover; margin-bottom: 22px; border-radius: 4px; }
-</style>
+<!-- Preserve the existing Services navbar anchor. -->
+<span id="services" aria-hidden="true"></span>

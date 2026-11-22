@@ -1,0 +1,556 @@
+﻿@{
+    ViewBag.Title = "Biography";
+}
+
+@section styles {
+    <link rel="stylesheet" href="@Url.Content("~/Content/Biography.css?v=5")" />
+}
+
+<div class="km-biography" id="kmBiographyPage">
+    <div class="km-bio-switcher" role="group" aria-label="Choose a historical figure">
+        <button class="km-bio-choice is-active" type="button"
+                data-bio-figure="quezon" aria-pressed="true"
+                aria-controls="kmBiographyQuezon" aria-label="Show Manuel L. Quezon">
+            <img src="@Url.Content("~/Content/images/Bio/QuezonPortrait.png")"
+                 alt="" width="48" height="48" />
+            <span>Manuel L. Quezon</span>
+        </button>
+        <button class="km-bio-choice" type="button"
+                data-bio-figure="sora" aria-pressed="false"
+                aria-controls="kmBiographySora" aria-label="Show Tandang Sora">
+            <img src="@Url.Content("~/Content/images/Bio/MelchoraPortrait.png")"
+                 alt="" width="48" height="48" />
+            <span>Tandang Sora</span>
+        </button>
+    </div>
+
+    <div class="km-bio-stage" id="kmBiographyStage">
+        <div class="km-bio-panels" aria-live="polite" aria-atomic="true">
+            <div class="km-bio-figure" id="kmBiographyQuezon" data-bio-panel="quezon">
+                <section class="km-bio-panel" aria-labelledby="kmQuezonTitle">
+                    <figure class="km-bio-portrait">
+                        <div class="km-bio-portrait-art">
+                            <img class="km-bio-cutout"
+                                 src="@Url.Content("~/Content/images/Bio/QuezonPortraitBg.png")"
+                                 alt="Manuel L. Quezon seated in an armchair"
+                                 loading="eager" decoding="async" />
+                        </div>
+                        <figcaption>Photo by Kaiser Nipas | Enhanced with Figma AI.</figcaption>
+                    </figure>
+
+                    <div class="km-bio-details">
+                        <h1 id="kmQuezonTitle">Manuel Luis Quezon y Molina</h1>
+                        <div class="km-bio-dates">
+                            <div class="km-bio-date">
+                                <p class="km-bio-date-label">BORN</p>
+                                <time datetime="1878-08-19">19 AUG 1878</time>
+                                <p class="km-bio-place">Baler, Tayabas (now Baler, Aurora), Philippines</p>
+                            </div>
+                            <span class="km-bio-date-line" aria-hidden="true"></span>
+                            <div class="km-bio-date">
+                                <p class="km-bio-date-label">DIED</p>
+                                <time datetime="1944-08-01">01 AUG 1944</time>
+                                <p class="km-bio-place">Saranac Lake, New York, United States</p>
+                            </div>
+                        </div>
+                        <p class="km-bio-description">Manuel L. Quezon was one of the most influential Filipino political leaders during the American colonial period and the early years of the Commonwealth government. He played a major role in the movement for Philippine independence, the development of Filipino self-government, and the establishment of important national policies.</p>
+                    </div>
+                </section>
+
+                <section class="km-bio-overview" aria-labelledby="kmQuezonOverviewTitle">
+                    <div class="km-bio-overview-grid">
+                        <div class="km-bio-synopsis">
+                            <div class="km-bio-metadata">
+                                <p><span>Wife:</span> Aurora Aragón Quezon</p>
+                                <p><span>Place of Birth:</span> Baler, Tayabas (now Baler, Aurora), Philippines</p>
+                                <p><span>Place of Death:</span> Saranac Lake, New York, United States</p>
+                            </div>
+                            <h2 id="kmQuezonOverviewTitle">Biography and His Contributions as President of the Philippines</h2>
+                            <p class="km-bio-overview-paragraph">He is particularly remembered for his efforts to secure independence from the United States, his leadership in establishing the Commonwealth of the Philippines, his promotion of a national language, and his administration during World War II.</p>
+                            <p class="km-bio-overview-paragraph">His life was shaped by three major periods of Philippine history: the Philippine Revolution against Spain, the Philippine-American War and American colonial period, and World War II under Japanese occupation.</p>
+                        </div>
+                        <aside class="km-bio-info-card" aria-label="Manuel L. Quezon details">
+                            <dl>
+                                <div class="km-bio-info-row"><dt>Political Party:</dt><dd>Nacionalista Party</dd></div>
+                                <div class="km-bio-info-row"><dt>Position:</dt><dd>First President of the Commonwealth of the Philippines</dd></div>
+                                <div class="km-bio-info-row"><dt>Presidential Term:</dt><dd>November 15, 1935 – August 1, 1944</dd></div>
+                                <div class="km-bio-info-row"><dt>Nickname:</dt><dd>Ama ng Wikang Pambansa (Father of the National Language)</dd></div>
+                            </dl>
+                        </aside>
+                    </div>
+                    <div class="km-bio-scroll-row">
+                        <a class="km-bio-scroll-arrow" href="#kmQuezonChapters"
+                           data-bio-scroll="kmQuezonChapters" aria-label="Scroll to Manuel L. Quezon chapters"><span aria-hidden="true">↓</span></a>
+                    </div>
+                </section>
+                <section class="km-bio-chapters-header" id="kmQuezonChapters" tabindex="-1" aria-labelledby="kmQuezonChaptersTitle">
+                    <h2 id="kmQuezonChaptersTitle">Chapters</h2>
+                    <p>Historical Archive Series</p>
+                </section>
+                <div class="km-bio-chapter-list" style="--km-deck-last-index: 6;" aria-label="Manuel L. Quezon chapters">
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 0;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmQuezonChapter1Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">I.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmQuezonChapter1Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmQuezonChapter1Title">Early Life and Family Background</h3>
+                                    <span class="km-bio-period">(1878–1894)</span>
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmQuezonChapter1Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>Manuel Luis Quezon was born on August 19, 1878, in Baler, a coastal town then belonging to the district of El Príncipe in the province of Tayabas, now part of Aurora.</p>
+                                        <p>He was the son of Lucio Quezon and María Dolores Molina. His parents were schoolteachers, and his father had previously served in the Spanish military.</p>
+                                        <p>Quezon grew up in a relatively remote community. His early education began in Baler, where he received instruction from a local parish priest. His upbringing exposed him to the realities of provincial life during the Spanish colonial period.</p>
+                                        <p>At the age of ten, he left his hometown to pursue further education in Manila.</p>
+                                        <p>He enrolled at the Colegio de San Juan de Letran, where he completed his secondary education in 1894. He subsequently entered the University of Santo Tomas (UST) to study law.</p>
+                                        <p>His education provided the foundation for his future career in public service and politics. However, his studies would soon be interrupted by major political events in the Philippines.</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmQuezonChapter1Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 1;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmQuezonChapter2Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">II.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmQuezonChapter2Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmQuezonChapter2Title">Involvement in the Philippine Revolution and Philippine-American War</h3>
+                                    <span class="km-bio-period">(1896–1901)</span>
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmQuezonChapter2Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>During Quezon&#x27;s early adulthood, the Philippines experienced significant political and military changes. The Philippine Revolution against Spanish colonial rule began in 1896. Although Quezon had been studying law, he became involved in the revolutionary movement.</p>
+                                        <p>Following the declaration of Philippine independence in 1898, another conflict developed between Filipino revolutionaries and the United States. The Philippine-American War began in February 1899. Quezon joined the forces of General Emilio Aguinaldo and served in the revolutionary army. He eventually attained the rank of captain and became part of Aguinaldo&#x27;s military staff.</p>
+                                        <p>After the Americans gained control of several areas, Quezon surrendered in 1901 and was imprisoned for approximately six months. His experiences during this period exposed him to the country&#x27;s struggle for independence and the changing political relationship between the Philippines and the United States. Following his release, he returned to his studies and resumed his preparation for a legal career.</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmQuezonChapter2Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 2;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmQuezonChapter3Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">III.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmQuezonChapter3Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmQuezonChapter3Title">Education, Legal Career, and Entry into Politics</h3>
+                                    <span class="km-bio-period">(1903–1907)</span>
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmQuezonChapter3Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>In 1903, Quezon completed his law degree at the University of Santo Tomas and passed the Philippine bar examinations. He began his government career as a provincial fiscal, or public prosecutor, initially serving in Mindoro before returning to Tayabas. He later entered local politics and was elected governor of Tayabas Province in 1906. His experience as a lawyer and provincial governor gave him opportunities to understand the problems of local communities and the administration of government.</p>
+                                        <p>In 1907, he ran for a seat in the First Philippine Assembly under the Nacionalista Party. He won the election and became the Assembly&#x27;s majority floor leader.This position marked the beginning of his rise as a prominent national political figure. The First Philippine Assembly was significant because it provided Filipinos with a legislative institution in which they could participate in governing their country under American colonial administration.</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmQuezonChapter3Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 3;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmQuezonChapter4Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">IV.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmQuezonChapter4Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmQuezonChapter4Title">The Tydings–McDuffie Act and the Establishment of the Commonwealth</h3>
+                                    <span class="km-bio-period">(1933–1935)</span>
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmQuezonChapter4Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>One of the most important achievements of Quezon&#x27;s political career was helping secure a law that established the path toward Philippine independence. Before the Commonwealth was established, Quezon and other Filipino leaders continued negotiating with the United States to end American colonial rule.</p>
+                                        <h4>1. The Hare–Hawes–Cutting Act (1933)</h4>
+                                        <p>In 1933, the United States Congress passed the Hare–Hawes–Cutting Act, which proposed a transition period before the Philippines could become independent.</p>
+                                        <p>However, Quezon opposed the measure and urged the Philippine Senate to reject it. He believed that certain provisions needed to be reconsidered and that a revised independence law should be negotiated.</p>
+                                        <p>This disagreement created a political division among Filipino independence leaders, particularly between Quezon and Sergio Osmeña, who had supported the earlier measure.</p>
+                                        <h4>2. The Tydings–McDuffie Act (1934)</h4>
+                                        <p>Quezon continued negotiations with American officials, eventually helping secure a revised independence measure. On March 24, 1934, American President Franklin D. Roosevelt signed the Tydings–McDuffie Act, also known as the Philippine Independence Act.</p>
+                                        <p>Its most important provisions included:</p>
+                                        <ul><li>Establishing a ten-year transitional period before full Philippine independence.</li><li>Creating the Commonwealth government.</li><li>Allowing Filipinos to elect their own president and vice president.</li><li>Providing for the creation of a Philippine Constitution.</li><li>Setting July 4, 1946, as the scheduled date of Philippine independence.</li></ul>
+                                        <p>Although the Commonwealth would have greater control over its domestic affairs, the Philippines would remain under American sovereignty during the transition period.</p>
+                                        <h4>3. Approval of the 1935 Constitution</h4>
+                                        <p>Following the passage of the Tydings–McDuffie Act, Filipino delegates drafted the 1935 Constitution. The Constitution was approved by American President Franklin D. Roosevelt in March 1935 and ratified by Filipino voters in a national plebiscite on May 14, 1935. It established the structure of the new Commonwealth government, including its executive, legislative, and judicial branches.</p>
+                                        <h4>4. Election as the First President of the Commonwealth</h4>
+                                        <p>In September 1935, Quezon ran for president with Sergio Osmeña as his vice-presidential candidate.</p>
+                                        <p>They faced two other major presidential candidates:</p>
+                                        <ul><li>Emilio Aguinaldo, former president of the First Philippine Republic.</li><li>Gregorio Aglipay, leader of the Philippine Independent Church.</li></ul>
+                                        <p>Quezon and Osmeña won the election, becoming the first president and vice president of the Commonwealth government. On November 15, 1935, the Commonwealth of the Philippines was officially inaugurated, with Quezon taking his oath as its first president.</p>
+                                        <p>This was a historic moment because, for the first time under the Commonwealth system, Filipinos had an elected national president who would lead their own government.</p>
+                                        <p>One of his famous statements expressing his belief in Filipino self-government was:</p>
+                                        <blockquote>&quot;I would rather have a government run like hell by Filipinos than a government run like heaven by Americans.&quot;</blockquote>
+                                        <p>The statement reflected his belief that Filipinos should have the opportunity to govern themselves, even if their government was still developing.</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmQuezonChapter4Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 4;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmQuezonChapter5Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">V.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmQuezonChapter5Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmQuezonChapter5Title">Manuel L. Quezon&#x27;s Presidency</h3>
+                                    <span class="km-bio-period">(1935–1944)</span>
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmQuezonChapter5Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>Manuel L. Quezon became the first president of the Commonwealth of the Philippines on November 15, 1935. His administration focused on preparing the country for independence, strengthening the government, and improving the lives of Filipinos. Some of his most significant accomplishments were:</p>
+                                        <h4>1. National Defense Program (1935)</h4>
+                                        <p>He appointed General Douglas MacArthur as military adviser and established a national defense program to develop and strengthen the Philippine military.</p>
+                                        <h4>2. National Language (1937)</h4>
+                                        <p>He signed Executive Order No. 134, proclaiming Tagalog as the basis of the national language. Because of this, he became known as the &quot;Father of the National Language.&quot;</p>
+                                        <h4>3. Women&#x27;s Right to Vote (1937)</h4>
+                                        <p>During his administration, Filipino women gained the right to vote after a successful suffrage plebiscite, marking an important milestone in Philippine democracy.</p>
+                                        <h4>4. Social Justice and Labor Reforms</h4>
+                                        <p>His administration introduced policies to protect workers, including the Eight-Hour Labor Law of 1939, and pursued measures to improve the conditions of farmers and laborers.</p>
+                                        <h4>5. Admission of Jewish Refugees (1937–1941)</h4>
+                                        <p>His government helped provide refuge to Jewish families escaping Nazi persecution in Europe, making the Philippines a place of safety for hundreds of refugees.</p>
+                                        <h4>6. Establishment of Quezon City (1939)</h4>
+                                        <p>He signed Commonwealth Act No. 502 on October 12, 1939, establishing Quezon City, which later became the capital of the Philippines in 1948.</p>
+                                        <p>Quezon&#x27;s presidency was focused on building a stronger Filipino government and preparing the country for independence. However, his administration was interrupted by World War II and the Japanese invasion in 1941.</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmQuezonChapter5Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 5;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmQuezonChapter6Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">VI.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmQuezonChapter6Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmQuezonChapter6Title">Death of Manuel L. Quezon</h3>
+                                    <span class="km-bio-period">(1944)</span>
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmQuezonChapter6Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>During his years in exile, Quezon&#x27;s health continued to deteriorate. He had suffered from tuberculosis, a disease he had contracted during his earlier imprisonment following the Philippine-American War. His condition worsened while he was living in the United States.</p>
+                                        <p>On August 1, 1944, Manuel L. Quezon died in Saranac Lake, New York, at the age of 65. At the time of his death, the Philippines was still under Japanese occupation, and he had not yet witnessed the country&#x27;s liberation or the realization of the independence he had worked toward for many years. Following his death, Vice President Sergio Osmeña succeeded him as president of the Commonwealth government.</p>
+                                        <h4>Burial and Return of His Remains:</h4>
+                                        <p>Quezon&#x27;s body was initially placed in a mausoleum at Arlington National Cemetery in Virginia, United States. After World War II, his remains were returned to the Philippines. On August 1, 1946, they were transferred to Cementerio del Norte in Manila. In 1979, his remains were moved to the Manuel L. Quezon Memorial Shrine in Quezon City. The shrine stands within Quezon Memorial Circle and serves as a historical memorial to the country&#x27;s first Commonwealth president.</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmQuezonChapter6Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 6;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmQuezonChapter7Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">VII.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmQuezonChapter7Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmQuezonChapter7Title">Personal Life and Family</h3>
+
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmQuezonChapter7Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>Aside from his political career, Quezon also had a family life that influenced his personal history. He married Aurora Aragón Quezon in December 1918 in Hong Kong. Aurora was also from Baler, Tayabas, and was his first cousin.</p>
+                                        <p>They had four children:</p>
+                                        <ol><li>Maria Aurora Quezon</li><li>Maria Zeneida Quezon</li><li>Luisa Corazon Paz Quezon</li><li>Manuel L. Quezon Jr.</li></ol>
+                                        <p>Aurora was also involved in civic and women&#x27;s organizations and supported the campaign for women&#x27;s right to vote. She became an important public figure in her own right, particularly through her humanitarian and social activities. Their family accompanied Quezon during the difficult years of World War II and his exile in the United States.</p>
+                                        <p class="km-bio-closing-lead">Manuel L. Quezon&#x27;s importance in Philippine history goes beyond his position as the first president of the Commonwealth of the Philippines. He was a leader who participated in several important periods of Philippine history, from the struggle against American colonial rule to the establishment of a transitional government and the Japanese occupation during World War II.</p>
+                                        <p>His most significant contributions were his efforts to secure Philippine independence, establish the Commonwealth government, promote a national language, support women&#x27;s suffrage, introduce social justice programs, and prepare the country for national defense.</p>
+                                        <p>However, his presidency also faced major challenges, including economic inequality, incomplete land reforms, political centralization, and the Japanese invasion. Although he did not live to witness Philippine independence in 1946, his leadership helped establish the political foundations upon which the independent Philippine Republic was built. Ultimately, Manuel L. Quezon is remembered as one of the central figures in the country&#x27;s transition from American colonial rule toward independence.</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmQuezonChapter7Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <section class="km-bio-references" aria-labelledby="kmQuezonReferencesTitle">
+                    <div class="km-bio-references-grid">
+                        <h2 id="kmQuezonReferencesTitle">References:</h2>
+                        <div>
+                            <div class="km-bio-reference-item"><p>History, Art, &amp; Archives (n.d.) QUEZON, Manuel L. History, Art, &amp; Archives. United States House of Representatives</p><a href="https://history.house.gov/People/Listing/Q/QUEZON,-Manuel-L--(Q000009)/" target="_blank" rel="noopener noreferrer">https://history.house.gov/People/Listing/Q/QUEZON,-Manuel-L--(Q000009)/</a></div>
+                            <div class="km-bio-reference-item"><p>Quezon City Gov. ph (n.d.) History - Quezon City</p><a href="https://quezoncity.gov.ph/about-the-city-government/history" target="_blank" rel="noopener noreferrer">https://quezoncity.gov.ph/about-the-city-government/history</a></div>
+                            <div class="km-bio-reference-item"><p>Quezon III (2006). Aurora A. Quezon. Quezoniana</p><a href="https://www.quezon.ph/2006/08/27/aurora-a-quezon/?utm_source" target="_blank" rel="noopener noreferrer">https://www.quezon.ph/2006/08/27/aurora-a-quezon/?utm_source</a></div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <div class="km-bio-figure" id="kmBiographySora" data-bio-panel="sora" hidden>
+                <section class="km-bio-panel km-bio-panel-sora" aria-labelledby="kmSoraTitle">
+                    <figure class="km-bio-portrait">
+                        <div class="km-bio-portrait-art">
+                            <img class="km-bio-cutout"
+                                 src="@Url.Content("~/Content/images/Bio/MelchoraBg.png")"
+                                 alt="Melchora Aquino, known as Tandang Sora"
+                                 loading="eager" decoding="async" />
+                        </div>
+                        <figcaption>Melchora Aquino (Tandang Sora). Image sourced from Ina ng Rebolusyon, Tandang Sora Women's Museum; enhanced using a Figma AI agent.</figcaption>
+                    </figure>
+
+                    <div class="km-bio-details">
+                        <h1 id="kmSoraTitle">Melchora Aquino</h1>
+                        <p class="km-bio-subtitle">Melchora Aquino de Ramos</p>
+                        <div class="km-bio-dates">
+                            <div class="km-bio-date">
+                                <p class="km-bio-date-label">BORN</p>
+                                <time datetime="1812-01-06">06 JAN 1812</time>
+                                <p class="km-bio-place">Banlat, Caloocan (now part of Quezon City), Philippines</p>
+                            </div>
+                            <span class="km-bio-date-line" aria-hidden="true"></span>
+                            <div class="km-bio-date">
+                                <p class="km-bio-date-label">DIED</p>
+                                <time datetime="1919-02-19">19 FEB 1919</time>
+                                <p class="km-bio-place">Quezon City, Philippines</p>
+                            </div>
+                        </div>
+                        <p class="km-bio-description">Melchora Aquino, popularly known as Tandang Sora, was a Filipino revolutionary heroine who played an important role in the Philippine Revolution against Spanish colonial rule. She became known for providing food, shelter, medical assistance, and encouragement to Filipino revolutionaries, particularly the members of the Katipunan.</p>
+                    </div>
+                </section>
+
+                <section class="km-bio-overview" aria-label="Tandang Sora overview and details">
+                    <div class="km-bio-overview-grid">
+                        <div class="km-bio-synopsis">
+                            <div class="km-bio-metadata">
+                                <p><span>Place of Death:</span> Quezon City, Philippines</p>
+                            </div>
+                            <div class="km-bio-badges" aria-label="Tandang Sora personal details">
+                                <span class="km-bio-pill"><span>Age at Death:</span> 107 years old</span>
+                                <span class="km-bio-pill"><span>Husband:</span> Fulgencio Ramos</span>
+                            </div>
+                            <p class="km-bio-known-as"><span>Known As:</span> Mother of the Philippine Revolution, Mother of the Katipunan</p>
+                            <div class="km-bio-featured-badge-row"><span class="km-bio-featured-badge">Grand Woman of the Revolution</span></div>
+                            <p class="km-bio-overview-paragraph">What made her contribution remarkable was that she was already 84 years old when the Philippine Revolution began in 1896. Despite her advanced age, she risked her freedom and safety to support those fighting for the country's independence.</p>
+                            <p class="km-bio-overview-paragraph">Although she did not participate in battles as a soldier, her home became a place of refuge and support for the revolutionaries. Her courage, generosity, and dedication earned her the title "Mother of the Philippine Revolution."</p>
+                            <p class="km-bio-overview-paragraph">Her story demonstrates that serving one's country does not always require carrying weapons or fighting on the battlefield. Even through providing shelter, food, care, and encouragement, a person can make a lasting contribution to a nation's history.</p>
+                        </div>
+                        <aside class="km-bio-info-card" aria-label="Tandang Sora details">
+                            <dl>
+                                <div class="km-bio-info-row"><dt>Place of Death:</dt><dd>Quezon City, Philippines</dd></div>
+                                <div class="km-bio-info-row"><dt>Age at Death:</dt><dd><span class="km-bio-pill">107 years old</span></dd></div>
+                                <div class="km-bio-info-row"><dt>Husband:</dt><dd><span class="km-bio-pill">Fulgencio Ramos</span></dd></div>
+                                <div class="km-bio-info-row"><dt>Known As:</dt><dd>Mother of the Philippine Revolution, Mother of the Katipunan, and Grand Woman of the Revolution</dd></div>
+                            </dl>
+                        </aside>
+                    </div>
+                    <div class="km-bio-scroll-row">
+                        <a class="km-bio-scroll-arrow" href="#kmSoraChapters"
+                           data-bio-scroll="kmSoraChapters" aria-label="Scroll to Tandang Sora chapters"><span aria-hidden="true">↓</span></a>
+                    </div>
+                </section>
+                <section class="km-bio-chapters-header" id="kmSoraChapters" tabindex="-1" aria-labelledby="kmSoraChaptersTitle">
+                    <h2 id="kmSoraChaptersTitle">Chapters</h2>
+                    <p>Historical Archive Series</p>
+                </section>
+                <div class="km-bio-chapter-list" style="--km-deck-last-index: 4;" aria-label="Tandang Sora chapters">
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 0;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmSoraChapter1Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">I.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmSoraChapter1Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmSoraChapter1Title">Early Life and Family Background</h3>
+                                    <span class="km-bio-period">(1812–1896)</span>
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmSoraChapter1Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>Melchora Aquino was born on January 6, 1812, in Barrio Banlat, which was then part of Caloocan. Today, the area is within Quezon City. She grew up during the Spanish colonial period, when Filipinos were under Spanish rule. Historical information about her childhood and education is limited, but accounts describe her as a hardworking woman who was actively involved in her community.</p>
+                                        <p>She eventually married Fulgencio Ramos, a cabeza de barangay, or local community leader. Together, they had six children. After her husband died while she was still relatively young, Melchora took responsibility for raising their children and managing the family&#x27;s property and livelihood.</p>
+                                        <p>She continued working to support her family and became known among the people in her community for her generosity and willingness to help others. Her life before the revolution was largely centered on her family, livelihood, and community. However, her role would change dramatically when the Philippine Revolution began in 1896.</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmSoraChapter1Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 1;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmSoraChapter2Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">II.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmSoraChapter2Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmSoraChapter2Title">The Philippine Revolution and Her Support for the Katipunan</h3>
+                                    <span class="km-bio-period">(1896)</span>
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmSoraChapter2Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>The most significant chapter in Tandang Sora&#x27;s life began in 1896, when Filipinos started fighting against Spanish colonial rule. The revolutionary movement was led by the Katipunan, formally known as the Kataastaasan, Kagalanggalangang Katipunan ng mga Anak ng Bayan (KKK), a secret organization founded by Andres Bonifacio. The Katipunan aimed to achieve Philippine independence through revolution. During this period, Tandang Sora became one of the people who supported the revolutionary movement. Despite being 84 years old, she willingly helped the Katipuneros in several ways.</p>
+                                        <h4>1. Providing Food and Shelter to the Katipuneros</h4>
+                                        <p>Tandang Sora opened her home in Banlat to Filipino revolutionaries who needed a safe place to stay. She provided them with food, shelter, and other necessities while they organized their activities against the Spanish authorities. Her home also became a meeting place where Katipunan members could gather and discuss their plans. Her assistance was especially important because the revolutionaries needed places where they could rest, organize, and seek support while avoiding Spanish authorities.</p>
+                                        <h4>2. Caring for Sick and Wounded Revolutionaries</h4>
+                                        <p>Aside from providing food and shelter, Tandang Sora also took care of Katipuneros who became sick or injured. She provided medical assistance and comfort to those who needed help. Her actions demonstrated that her contribution to the revolution was not limited to providing supplies. She also offered personal care and encouragement to the people risking their lives for independence.</p>
+                                        <h4>3. Supporting the Revolution Despite Her Age</h4>
+                                        <p>At 84 years old, Tandang Sora could have chosen to remain away from the dangerous events surrounding the revolution. However, she continued helping the Katipuneros even though she knew that the Spanish authorities could arrest her for supporting the movement. Her home eventually became associated with the revolutionary activities in Banlat in August 1896. Her willingness to help despite the danger made her one of the memorable women of the Philippine Revolution.</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmSoraChapter2Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 2;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmSoraChapter3Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">III.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmSoraChapter3Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmSoraChapter3Title">Her Arrest and Deportation to Guam</h3>
+                                    <span class="km-bio-period">(1896–1903)</span>
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmSoraChapter3Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>Tandang Sora&#x27;s assistance to the Katipuneros eventually attracted the attention of Spanish authorities. When the Spaniards discovered the activities of the Katipunan, they began searching for individuals who were helping the revolutionaries. Because of her involvement, Tandang Sora became a target of the colonial authorities.</p>
+                                        <h4>1. Arrest by the Spanish Authorities</h4>
+                                        <p>In late August 1896, Spanish authorities captured Tandang Sora after she had fled from Banlat. She was taken to the Old Bilibid Prison in Manila, where she was detained. Her arrest was connected to her support for the Katipunan and the Philippine Revolution. Historical accounts differ slightly regarding her exact date of capture: an academic historical account gives August 29, while an entry in the National Cultural Heritage Registry gives August 27.</p>
+                                        <h4>2. Exile to Guam</h4>
+                                        <p>On September 2, 1896, Tandang Sora was deported to Guam, which was under American control at the time. She was among the Filipinos sent into exile by the Spanish colonial government because of their alleged involvement in the revolutionary movement. She remained away from her family and homeland for several years. Her deportation was a consequence of her decision to support the Katipuneros, demonstrating the personal sacrifices she made for the cause of Philippine independence.</p>
+                                        <h4>3. Return to the Philippines (1903)</h4>
+                                        <p>After the Americans took control of the Philippines following the Spanish-American War, Tandang Sora was eventually allowed to return home. She returned to the Philippines on February 26, 1903, after spending approximately seven years in exile. By this time, she was already very old, but her contribution to the Philippine Revolution had become part of the country&#x27;s history.</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmSoraChapter3Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 3;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmSoraChapter4Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">IV.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmSoraChapter4Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmSoraChapter4Title">Later Life and Death</h3>
+                                    <span class="km-bio-period">(1903–1919)</span>
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmSoraChapter4Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>After returning to the Philippines, Tandang Sora spent her remaining years living a quiet life with her family. Although she had experienced imprisonment and exile, she continued to be remembered for her contribution to the Philippine Revolution. She eventually settled with her daughter Saturnina.</p>
+                                        <p>On February 19, 1919, Melchora Aquino passed away at the age of 107. Her remains were initially buried at the Mausoleum of the Veterans of the Philippine Revolution in Manila North Cemetery.</p>
+                                        <p>In 1970, her remains were transferred to Himlayang Pilipino in Quezon City. Later, on January 6, 2012, her remains were transferred to the Tandang Sora National Shrine in Banlat, Quezon City, near her birthplace. The shrine was declared a National Shrine by the National Historical Commission of the Philippines in 2012.</p>
+                                        <aside class="km-bio-historical-note"><p>Historical note: Some older historical records, including an earlier NHCP marker, list February 20, 1919, as her death date. The newer National Shrine marker and the National Cultural Heritage Registry use February 19, 1919.</p></aside>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmSoraChapter4Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="km-bio-chapter-entry" data-bio-chapter-reveal style="--index: 4;">
+                        <article class="km-bio-chapter-row" data-bio-chapter aria-labelledby="kmSoraChapter5Title">
+                            <div class="km-bio-episode-art" aria-hidden="true">
+                                <span class="km-bio-roman">V.</span>
+                            </div>
+                            <div class="km-bio-chapter-content" tabindex="0" role="region" aria-labelledby="kmSoraChapter5Title">
+                                <div class="km-bio-chapter-heading">
+                                    <h3 id="kmSoraChapter5Title">Recognition and Historical Legacy</h3>
+
+                                </div>
+                                <div class="km-bio-chapter-body" id="kmSoraChapter5Body">
+                                    <div class="km-bio-chapter-inner">
+                                        <p>Tandang Sora&#x27;s contributions have been recognized through several historical landmarks and institutions established in her honor.</p>
+                                        <h4>1. Tandang Sora&#x27;s Name in Quezon City (1952)</h4>
+                                        <p>On June 6, 1952, Republic Act No. 727 was approved, officially changing the name of Barrio Talipapa in Quezon City to Tandang Sora in her honor.</p>
+                                        <h4>2. Tandang Sora National Shrine (2012)</h4>
+                                        <p>On January 6, 2012, her remains were transferred to the Tandang Sora National Shrine in Banlat, Quezon City, in commemoration of her 200th birth anniversary. The National Historical Commission of the Philippines officially declared the site a National Shrine on January 24, 2012.</p>
+                                        <h4>3. Historical Recognition as the Mother of the Revolution</h4>
+                                        <p>She is widely remembered as the &quot;Mother of the Philippine Revolution&quot; and the &quot;Mother of the Katipunan&quot; because of her assistance to the revolutionary forces. Her story continues to be taught in Philippine history as an example of patriotism, courage, and selfless service.</p>
+                                        <p class="km-bio-closing-start">Melchora Aquino, better known as Tandang Sora, was a Filipino revolutionary heroine who demonstrated that patriotism and courage are not limited by age or gender. At 84 years old, she became involved in the Philippine Revolution by providing food, shelter, medical assistance, and encouragement to the Katipuneros who were fighting for independence from Spain.</p>
+                                        <p>Her dedication eventually led to her arrest and deportation to Guam in 1896. Despite the hardships she experienced, she returned to the Philippines in 1903 and lived until the age of 107. Her most significant contribution was her support for the Katipunan and the revolutionaries during one of the most important struggles in Philippine history.</p>
+                                        <p>Ultimately, Tandang Sora is remembered as a symbol of courage, compassion, patriotism, and the important role of women in shaping the history of the Philippines. Her story reminds Filipinos that serving the country does not always require being a soldier or a political leader. Sometimes, acts of kindness, sacrifice, and willingness to help others can also become meaningful contributions to a nation&#x27;s freedom.</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="km-bio-chapter-toggle" aria-expanded="true" aria-controls="kmSoraChapter5Body" hidden>Read Full Chapter ↓</button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <section class="km-bio-references" aria-labelledby="kmSoraReferencesTitle">
+                    <div class="km-bio-references-grid">
+                        <h2 id="kmSoraReferencesTitle">References:</h2>
+                        <div>
+                            <div class="km-bio-reference-item"><p>Iskomunidad (n.d.) Tandang Sora @@200. Iskomunidad</p><a href="https://iskomunidad.upd.edu.ph/index.php/Tandang_Sora_%40_200?utm_source" target="_blank" rel="noopener noreferrer">https://iskomunidad.upd.edu.ph/index.php/Tandang_Sora_%40_200?utm_source</a></div>
+                            <div class="km-bio-reference-item"><p>NCRI: Women Committee (2025). Melchora Aquino. The Mother of Philippine Revolution and a Timeless Symbol of Empowerment. Women History</p><a href="https://wncri.org/2025/06/01/melchora-aquino-the-mother-of-the-philippine/" target="_blank" rel="noopener noreferrer">https://wncri.org/2025/06/01/melchora-aquino-the-mother-of-the-philippine/</a></div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Core switcher initializes independently of optional chapter enhancements. -->
+<script>
+    (function () {
+        "use strict";
+        var page = document.getElementById("kmBiographyPage");
+        var stage = document.getElementById("kmBiographyStage");
+        if (!page || !stage || page.dataset.switcherReady === "4") return;
+        page.dataset.switcherReady = "4";
+        var buttons = Array.from(page.querySelectorAll("button[data-bio-figure]"));
+        var panels = Array.from(page.querySelectorAll("[data-bio-panel]"));
+        var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        var animation = null;
+
+        function animateStage() {
+            if (animation) animation.cancel();
+            animation = null;
+            if (motion.matches || typeof stage.animate !== "function") return;
+            animation = stage.animate([
+                { transform: "scale(0.92) translateY(22px)", opacity: 0 },
+                { transform: "scale(1) translateY(0)", opacity: 1 }
+            ], { duration: 450, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "none" });
+        }
+
+        function switchFigure(figure, scrollToTop) {
+            if (!panels.some(function (panel) { return panel.dataset.bioPanel === figure; })) return;
+            panels.forEach(function (panel) {
+                var active = panel.dataset.bioPanel === figure;
+                panel.hidden = !active;
+                panel.setAttribute("aria-hidden", String(!active));
+            });
+            buttons.forEach(function (button) {
+                var active = button.dataset.bioFigure === figure;
+                button.classList.toggle("is-active", active);
+                button.setAttribute("aria-pressed", String(active));
+            });
+            page.dataset.activeFigure = figure;
+            page.dispatchEvent(new CustomEvent("km:biography-change", { detail: { figure: figure } }));
+            if (scrollToTop) {
+                // Cancel an earlier animation before measuring the untransformed stage.
+                if (animation) animation.cancel();
+                var top = window.scrollY + stage.getBoundingClientRect().top;
+                window.scrollTo({ top: Math.max(0, top), behavior: motion.matches ? "instant" : "smooth" });
+            }
+            animateStage();
+        }
+
+        buttons.forEach(function (button) {
+            button.addEventListener("click", function (event) {
+                event.preventDefault();
+                switchFigure(button.dataset.bioFigure, true);
+            });
+        });
+        motion.addEventListener("change", function () {
+            if (motion.matches && animation) animation.cancel();
+        });
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) animateStage();
+        });
+        switchFigure("quezon", false);
+    }());
+</script>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/biography.js?v=5")"></script>
+}

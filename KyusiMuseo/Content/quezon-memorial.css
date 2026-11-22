@@ -1,0 +1,267 @@
+/* Quezon Memorial Shrine — scoped Figma-inspired design */
+.qms-page{--qms-gold:#e7c78c;--qms-cream:#f0e4ca;background:#0d0c0a;color:var(--qms-cream);font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+.qms-page *{box-sizing:border-box}.qms-page h1,.qms-page h2,.qms-page h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+.qms-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;padding:140px clamp(30px,7vw,110px) 55px}
+.qms-hero-image{position:absolute;inset:0;z-index:-1;background-position:center 42%;background-size:cover;transform:scale(1.035);animation:qms-zoom 1.8s ease both}
+.qms-hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 36%,rgba(0,0,0,.1) 90%),linear-gradient(0deg,rgba(0,0,0,.75),transparent 70%)}
+.qms-hero-inner{position:relative;z-index:1;width:min(100%,1080px);animation:qms-rise .9s .15s ease both}
+.qms-hero h1{font-size:clamp(40px,4.5vw,70px);line-height:1.08;letter-spacing:-.025em;margin:0 0 25px;max-width:950px}
+.qms-facts{border-top:1px solid #a9a09280;padding-top:18px;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:24px}
+.qms-facts span,.qms-eyebrow,.qms-card-eyebrow{font-size:10px;letter-spacing:1.7px;color:#c4b9a5}.qms-facts p{font-size:14px;line-height:1.65;margin:9px 0}
+.qms-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:25px}.qms-passport,.qms-quiz{border:1px solid var(--qms-gold);border-radius:24px;padding:10px 15px;background:#17130fbd;color:var(--qms-cream);font-size:12px}.qms-progress{display:inline-block;width:32px;height:4px;background:#783139;border-radius:8px;margin:0 8px;vertical-align:middle}.qms-quiz{cursor:pointer;transition:background .2s,transform .2s}.qms-quiz:hover{background:#54402b;transform:translateY(-2px)}
+.qms-overview{padding:clamp(60px,7vw,110px) clamp(24px,5vw,80px);background:#0d0c0a}.qms-overview-grid{max-width:1320px;margin:auto;display:grid;grid-template-columns:1fr 1.07fr;gap:clamp(28px,4vw,65px);align-items:start}
+.qms-overview-photo{width:100%;height:clamp(190px,19vw,300px);object-fit:cover;border-radius:15px;display:block}.qms-eyebrow{color:var(--qms-gold);margin:24px 0 10px;font-weight:700}
+.qms-left>h2{font-size:clamp(27px,2.4vw,40px);line-height:1.1;margin:0 0 25px;max-width:480px}
+.qms-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.qms-features article{position:relative;border-top:1px solid #9d8b6c;padding-top:12px}.qms-features article:before{content:"";width:8px;height:8px;background:var(--qms-cream);border-radius:50%;position:absolute;top:-4px;left:0}.qms-features h3{font:600 12px/1.4 Arial,sans-serif;margin:0 0 10px}.qms-features p{font-size:11px;line-height:1.65;color:#c9c1b6}
+.qms-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #302c26;border-bottom:1px solid #302c26;margin:26px 0 18px;padding:14px 0}.qms-stats>div+div{border-left:1px solid #302c26;padding-left:12px}.qms-stats strong{display:block;font:30px Georgia,serif}.qms-stats span{display:block;font-size:10px}
+.qms-guidelines{background:#1b1916;border:1px solid #302c26;border-left:2px solid var(--qms-gold);padding:20px;border-radius:9px}.qms-guidelines span{font-size:9px;color:var(--qms-gold);letter-spacing:1.6px}.qms-guidelines p{font-size:12px;line-height:1.65;margin:10px 0 0}.qms-guidelines-right{margin-top:20px;border-left:1px solid #302c26}
+.qms-info-card{background:#f0ede8;color:#1c1916;border-radius:18px;padding:clamp(24px,3vw,45px)}.qms-card-eyebrow{color:#39322c;font-weight:bold}.qms-info-card h2{font-size:clamp(30px,3vw,46px);margin:10px 0 2px}.qms-subtitle{font-size:12px;margin:0 0 20px}.qms-info-rows{border-top:1px solid #9c968d;padding-top:10px}.qms-info-rows>div{display:grid;grid-template-columns:30% 1fr;gap:15px;margin:14px 0;font-size:12px;line-height:1.5}.qms-info-rows p{margin:0;overflow-wrap:anywhere}.qms-directions{display:inline-block;border:1px solid #36312b;border-radius:22px;color:#1c1916;text-decoration:none;padding:10px 15px;font-size:12px;margin:8px 0 15px}.qms-directions:hover{background:#1c1916;color:#fff}.qms-symbolism{border-top:1px solid #9c968d;margin-top:3px;padding-top:18px}.qms-symbolism h3{font-size:24px;margin:0 0 12px}.qms-symbolism p{font-size:12px;line-height:1.7}
+.qms-rooms{height:100svh;min-height:500px;position:relative;background:#19130f}.qms-room{position:absolute;inset:0;background-position:center;background-size:cover;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}.qms-room.is-active{opacity:1;visibility:visible}.qms-room:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent 67%)}.qms-room-caption{position:absolute;z-index:1;bottom:90px;left:0;right:0;text-align:center}.qms-room-caption h2{font-size:clamp(43px,5vw,68px);margin:0 0 12px}.qms-room-details{border:0;background:var(--qms-gold);padding:13px 22px;border-radius:6px;font-size:12px;font-weight:bold;cursor:pointer}.qms-room-details:hover{background:#ffe5ad}.qms-room-nav{position:absolute;z-index:2;bottom:45px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px}.qms-room-nav button{height:3px;width:26px;border:0;background:#b8ad99;opacity:.55;cursor:pointer}.qms-room-nav button.is-active{background:var(--qms-gold);opacity:1}.qms-room-nav span{font-size:11px;letter-spacing:2px;margin-left:8px;color:var(--qms-gold)}
+.qms-dialog[hidden]{display:none}.qms-dialog{position:fixed;inset:0;z-index:3000;background:#000b;display:grid;place-items:center;padding:20px}.qms-dialog-card{width:min(100%,520px);background:#211b15;border:1px solid #8e7958;border-radius:14px;padding:35px;position:relative}.qms-dialog-card h2{font-size:32px}.qms-dialog-card p{line-height:1.7}.qms-dialog-card>button{position:absolute;right:15px;top:10px;color:#fff;background:none;border:0;font-size:30px;cursor:pointer}
+.qms-reveal{transition:opacity .7s,transform .7s}.qms-reveal:not(.is-visible){opacity:0;transform:translateY(25px)}@keyframes qms-rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}@keyframes qms-zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media(max-width:800px){.qms-hero{padding:120px 24px 45px}.qms-hero h1{font-size:clamp(34px,7vw,56px)}.qms-facts{grid-template-columns:1fr 1fr}.qms-overview-grid{grid-template-columns:1fr}.qms-overview-photo{height:260px}.qms-guidelines-right{display:none}}
+@media(max-width:520px){.qms-hero{padding:100px 18px 32px}.qms-hero h1{font-size:clamp(32px,9vw,43px)}.qms-facts{grid-template-columns:1fr;gap:3px}.qms-facts p{font-size:12px;margin:4px 0 9px}.qms-overview{padding:50px 18px}.qms-features{grid-template-columns:1fr;gap:15px}.qms-features p{font-size:12px}.qms-info-rows>div{grid-template-columns:1fr;gap:3px}.qms-rooms{min-height:480px}.qms-room-caption{bottom:100px}}
+@media(prefers-reduced-motion:reduce){.qms-page *{animation:none!important;transition:none!important}.qms-reveal:not(.is-visible){opacity:1;transform:none}}
+
+/* Hero alignment refinement: raise heading and details together, without affecting other pages. */
+@media(min-width:801px){.qms-page .qms-hero{align-items:center;padding-top:120px;padding-bottom:20px}.qms-page .qms-hero-inner{transform:translateY(48px);animation:none}.qms-page .qms-hero h1{font-size:clamp(40px,4.1vw,64px);margin-bottom:22px}}
+@media(max-width:800px){.qms-page .qms-hero{align-items:center;padding-top:110px;padding-bottom:30px}.qms-page .qms-hero-inner{animation:none}}
+
+/* Final hero positioning: Figma composition at desktop widths */
+@media(min-width:801px){.qms-page .qms-hero{align-items:center;min-height:100svh;padding-top:95px;padding-bottom:0}.qms-page .qms-hero-inner{transform:translateY(5px);animation:none}.qms-page .qms-hero h1{font-size:clamp(40px,4.1vw,64px)}}
+
+/* Room detail navigation links */
+.qms-page a.qms-room-details{display:inline-block;text-decoration:none;color:#17120b;line-height:1.2;transition:background .2s,transform .2s}
+.qms-page a.qms-room-details:hover{transform:translateY(-2px)}
+.qms-detail-page{min-height:calc(100svh - 90px);background:#100e0c;color:#f0e4ca;padding:clamp(130px,15vw,190px) clamp(22px,8vw,120px) 90px}
+.qms-detail-content{max-width:950px;margin:auto}.qms-detail-eyebrow{font-size:12px;letter-spacing:2px;color:#e7c78c}.qms-detail-page h1{font:normal clamp(46px,6vw,86px)/1.1 Georgia,serif;margin:20px 0}.qms-detail-page p{max-width:650px;font-size:16px;line-height:1.8}.qms-detail-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:35px}.qms-detail-links a{display:inline-block;color:#f0e4ca;border:1px solid #e7c78c;padding:12px 20px;border-radius:30px;text-decoration:none}.qms-detail-links a:hover{background:#e7c78c;color:#16110c}
+
+/* Room carousel controls: keep buttons inside carousel and prevent flicker */
+.qms-page .qms-rooms{position:relative;isolation:isolate;overflow:hidden}
+.qms-page .qms-room-nav{pointer-events:none;bottom:38px}
+.qms-page .qms-room-nav button{pointer-events:auto;appearance:none;display:block;flex:0 0 28px;width:28px;min-width:28px;max-width:28px;height:4px;min-height:4px;max-height:4px;padding:0;margin:0;border:0;border-radius:2px;transform:none!important;box-shadow:none;outline-offset:5px;transition:background-color .2s ease,opacity .2s ease}
+.qms-page .qms-room-nav button:hover{opacity:1;transform:none!important}
+.qms-page .qms-room-nav span{line-height:1;white-space:nowrap}
+.qms-page a.qms-room-details,.qms-page a.qms-room-details:hover{transform:none!important;position:relative;z-index:3}
+.qms-page .qms-room-caption{pointer-events:none}
+.qms-page .qms-room-caption a{pointer-events:auto}
+
+/* Returning from a detail page should display the complete room carousel. */
+.qms-page #qms-rooms{height:calc(100svh - 105px);min-height:460px;scroll-margin-top:0}
+.qms-page #qms-rooms .qms-room-caption{bottom:80px}
+
+
+/* Figma hero: full-bleed precomposed right-aligned monument image. */
+@media(min-width:801px){
+ .qms-page .qms-hero{height:100svh;min-height:650px;display:flex;align-items:flex-end;padding:0 clamp(35px,7vw,120px) clamp(90px,13vh,135px);background:#0b0a09}
+ .qms-page .qms-hero-image{inset:0!important;width:100%!important;height:100%!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat;transform:none!important;animation:none!important;z-index:-1}
+ .qms-page .qms-hero:before{background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.74) 24%,rgba(0,0,0,.42) 45%,rgba(0,0,0,.05) 72%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 60%)}
+ .qms-page .qms-hero-inner{width:min(100%,850px)!important;max-width:850px!important;transform:none;animation:qms-rise .8s ease both}
+ .qms-page .qms-hero h1{font-size:clamp(38px,3vw,54px)!important;line-height:1.1;letter-spacing:-.025em;max-width:850px!important;margin:0 0 18px}
+ .qms-page .qms-facts{grid-template-columns:1.4fr 1fr .7fr;gap:20px;padding-top:14px;max-width:740px}
+ .qms-page .qms-facts span{font-size:9px;letter-spacing:1.3px}
+ .qms-page .qms-facts p{font-size:12px;line-height:1.55;margin:7px 0}
+ .qms-page .qms-actions{margin-top:20px}
+ .qms-page .qms-passport,.qms-page .qms-quiz{font-size:11px;padding:8px 12px}
+}
+@media(min-width:801px) and (max-height:720px){.qms-page .qms-hero{min-height:570px;padding-bottom:60px}}
+@media(max-width:800px){
+ .qms-page .qms-hero-image{inset:0;width:100%;background-position:65% center;transform:none;animation:none}
+ .qms-page .qms-hero:before{background:linear-gradient(90deg,rgba(0,0,0,.83),rgba(0,0,0,.25)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 75%)}
+}
+@media(prefers-reduced-motion:reduce){.qms-page .qms-hero-inner{animation:none}}
+
+/* Cinematic, restrained interactions for museum overview */
+@media(prefers-reduced-motion:no-preference){
+.qms-page .qms-room{transition:opacity .65s ease,transform .85s cubic-bezier(.2,.7,.2,1),filter .6s ease!important}
+.qms-page .qms-room.is-active{animation:qms-room-enter .85s cubic-bezier(.2,.7,.2,1) both}
+.qms-page .qms-room-caption{transition:transform .45s ease,opacity .45s ease}
+.qms-page .qms-room.is-active .qms-room-caption{animation:qms-caption-in .7s .15s both}
+.qms-page .qms-room-details{transition:background .25s ease,color .25s ease,transform .3s ease,box-shadow .3s ease}
+.qms-page .qms-room-details:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(231,199,140,.22)}
+.qms-page .qms-reveal{opacity:0;transform:translateY(25px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.qms-page .qms-reveal.qms-in-view{opacity:1;transform:none}
+@keyframes qms-room-enter{from{opacity:.35;filter:brightness(.7);transform:scale(1.035)}to{opacity:1;filter:brightness(1);transform:scale(1)}}
+@keyframes qms-caption-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+
+/* Fix: the original reveal script uses is-visible; honor both reveal states. */
+.qms-page .qms-reveal.is-visible,.qms-page .qms-reveal.qms-in-view{opacity:1!important;transform:none!important}
+/* Never hide the entire overview section or a room caption during scroll. */
+.qms-page .qms-overview,.qms-page .qms-room-caption{opacity:1}
+@media(prefers-reduced-motion:reduce){.qms-page .qms-reveal{opacity:1!important;transform:none!important}}
+
+
+/* Shared floating E-QC Passport / Take Quiz pills (three museums). */
+.km-floating-actions{position:fixed!important;left:clamp(12px,2.2vw,36px)!important;bottom:clamp(12px,2.5vh,26px)!important;z-index:1150!important;display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;width:auto!important;max-width:calc(100vw - 24px)!important;margin:0!important;padding:0!important;pointer-events:auto}
+.km-floating-actions .km-pill{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;min-height:54px!important;padding:11px 23px!important;border:1.5px solid #e6c68c!important;border-radius:999px!important;background:#1c1916!important;color:#f4eee7!important;font:600 clamp(14px,1.4vw,19px)/1.2 Arial,sans-serif!important;letter-spacing:.015em!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer!important;box-shadow:0 10px 28px #0008!important;transition:transform .25s ease,background .25s ease,box-shadow .25s ease!important}
+.km-floating-actions .km-pill:hover{transform:translateY(-3px)!important;background:#33291f!important;box-shadow:0 14px 34px #000b!important}
+.km-floating-actions .km-pill:focus-visible{outline:3px solid #f3d59c!important;outline-offset:3px!important}
+.km-floating-actions .km-pill-icon{font-size:25px!important;line-height:1!important;color:#e4c48a!important}
+.km-floating-actions .km-pill-meter{display:block!important;width:65px!important;min-width:45px!important;height:7px!important;background:#54252c!important;border-radius:99px!important;overflow:hidden!important;margin:0 3px!important}
+.km-floating-actions .km-pill-meter>span{display:block!important;width:0;height:100%;background:#e5c58b;border-radius:99px;transition:width .4s ease}
+.km-floating-actions .km-pill-count{font-weight:700!important;color:#e5c58b!important}
+@media(max-width:650px){.km-floating-actions{gap:8px!important;left:10px!important;bottom:10px!important;max-width:calc(100vw - 20px)!important}.km-floating-actions .km-pill{min-height:44px!important;padding:9px 13px!important;gap:7px!important;font-size:12px!important}.km-floating-actions .km-pill-icon{font-size:19px!important}.km-floating-actions .km-pill-meter{width:30px!important;min-width:30px!important;height:5px!important}}
+@media(prefers-reduced-motion:reduce){.km-floating-actions .km-pill,.km-floating-actions .km-pill-meter>span{transition:none!important}}
+
+
+/* Compact, consistent floating controls: unobtrusive on museum imagery. */
+body .km-floating-actions{position:fixed!important;top:auto!important;right:auto!important;left:18px!important;bottom:16px!important;z-index:1150!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;width:max-content!important;max-width:calc(100vw - 36px)!important;padding:0!important;margin:0!important;transform:none!important}
+body .km-floating-actions .km-pill,
+body .km-floating-actions #pc-passport-open.km-pill,
+body .km-floating-actions #qms-passport-open.km-pill,
+body .km-floating-actions #qh-passport-open.km-pill{
+ position:static!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ min-height:38px!important;height:38px!important;width:auto!important;max-width:none!important;
+ padding:7px 12px!important;margin:0!important;border:1px solid rgba(220,184,120,.78)!important;
+ border-radius:999px!important;background:rgba(22,19,16,.93)!important;
+ color:#f1e8dc!important;font:600 12px/1.1 Arial,sans-serif!important;
+ letter-spacing:0!important;white-space:nowrap!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.35)!important;
+ transform:none!important;
+}
+body .km-floating-actions .km-pill:hover{background:#34291e!important;transform:translateY(-2px)!important;box-shadow:0 8px 20px #0008!important}
+body .km-floating-actions .km-pill-icon{font-size:15px!important;line-height:1!important}
+body .km-floating-actions .km-pill-meter{width:33px!important;min-width:33px!important;height:4px!important;margin:0 2px!important}
+body .km-floating-actions .km-pill-count{font-size:12px!important}
+@media(max-width:480px){
+ body .km-floating-actions{left:9px!important;bottom:9px!important;gap:5px!important;max-width:calc(100vw - 18px)!important}
+ body .km-floating-actions .km-pill,
+ body .km-floating-actions #pc-passport-open.km-pill,
+ body .km-floating-actions #qms-passport-open.km-pill,
+ body .km-floating-actions #qh-passport-open.km-pill{height:34px!important;min-height:34px!important;padding:6px 9px!important;font-size:11px!important;gap:5px!important}
+ body .km-floating-actions .km-pill-meter{width:22px!important;min-width:22px!important}
+}
+
+/* Desktop museum overview: readable scale and balanced two-column composition. */
+@media (min-width: 1100px) {
+  .qms-page .qms-overview {
+    padding-inline: clamp(34px, 4vw, 80px);
+  }
+  .qms-page .qms-overview-grid {
+    width: 100%;
+    max-width: 1520px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(34px, 3.4vw, 60px);
+  }
+  .qms-page .qms-overview-photo {
+    height: clamp(260px, 21vw, 365px);
+  }
+  .qms-page .qms-left > h2 {
+    font-size: clamp(34px, 2.8vw, 49px);
+    line-height: 1.12;
+  }
+  .qms-page .qms-features {
+    gap: 20px;
+  }
+  .qms-page .qms-features h3 {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .qms-page .qms-features p {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .qms-page .qms-stats strong { font-size: 33px; }
+  .qms-page .qms-stats span { font-size: 12px; }
+  .qms-page .qms-info-rows > div,
+  .qms-page .qms-symbolism p { font-size: 14px; line-height: 1.65; }
+}
+
+/* Shrine overview feature animations: independent of the existing parent reveal. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .qms-page #qms-overview .qms-features article {
+    transition: border-color .3s ease, filter .3s ease;
+  }
+  .qms-page #qms-overview .qms-features article:hover {
+    border-top-color: #f0d4a0;
+    filter: brightness(1.16);
+    transform: none;
+    box-shadow: none;
+    background: transparent;
+  }
+  .qms-page #qms-overview .qms-features article:hover h3 {
+    color: #f2d4a0;
+  }
+  .qms-page #qms-overview .qms-features article:hover::before {
+    background: #fff0cc;
+    box-shadow: 0 0 12px rgba(235,188,109,.75);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qms-page #qms-overview .qms-features article {
+    opacity: 0;
+    translate: 0 18px;
+    transition: opacity .7s ease, translate .7s cubic-bezier(.2,.8,.2,1),
+                border-color .3s ease, filter .3s ease;
+  }
+  .qms-page #qms-overview.qms-features-visible .qms-features article {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .qms-page #qms-overview .qms-features article:nth-child(2) { transition-delay: .12s; }
+  .qms-page #qms-overview .qms-features article:nth-child(3) { transition-delay: .24s; }
+  .qms-page #qms-overview .qms-features article::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #e9c98f;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .qms-page #qms-overview.qms-features-visible .qms-features article::after {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qms-page #qms-overview .qms-features article { opacity: 1; translate: none; }
+}
+
+/* Shrine museum-details interaction: elegant text and divider accents,
+   without floating panels, inset boxes or layout movement. */
+@media (hover: hover) and (pointer: fine) {
+  .qms-page #qms-overview .qms-info-card {
+    transition: background-color .35s ease !important;
+  }
+  .qms-page #qms-overview .qms-info-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    background-color: #f6f2eb;
+  }
+  .qms-page #qms-overview .qms-info-card > h2 {
+    transition: color .3s ease;
+  }
+  .qms-page #qms-overview .qms-info-card:hover > h2 {
+    color: #78592d;
+  }
+  .qms-page #qms-overview .qms-info-rows > div,
+  .qms-page #qms-overview .qms-info-rows > div:hover {
+    padding-left: 0 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  .qms-page #qms-overview .qms-info-rows > div > span {
+    transition: color .25s ease;
+  }
+  .qms-page #qms-overview .qms-info-rows > div:hover > span {
+    color: #95672e;
+  }
+  .qms-page #qms-overview .qms-symbolism h3 {
+    transition: color .25s ease;
+  }
+  .qms-page #qms-overview .qms-symbolism:hover h3 {
+    color: #95672e;
+  }
+  .qms-page #qms-overview .qms-directions:hover {
+    background: #26201a;
+    color: #f5e6c8;
+    border-color: #26201a;
+  }
+}

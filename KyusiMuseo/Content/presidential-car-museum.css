@@ -1,0 +1,1080 @@
+
+    .pcmuseum{background:#100f0d;color:#eee3cc;font:14px/1.7 Arial,Helvetica,sans-serif}
+    .pcmuseum *{box-sizing:border-box}.pcmuseum .pc-container{width:min(1120px,88%);margin:0 auto}.pcmuseum h1,.pcmuseum h2,.pcmuseum h3,.pcmuseum h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12}.pcmuseum h2{font-size:clamp(32px,4vw,53px);margin:0 0 28px}.pcmuseum p{margin-top:0}.pcmuseum a{color:inherit}.pcmuseum button{cursor:pointer}.pcmuseum .pc-label{font-size:10px;letter-spacing:2px;font-weight:bold;color:#bfb19a;margin:0 0 18px;text-transform:uppercase}
+    .pc-hero{min-height:740px;min-height:100svh;position:relative;display:flex;align-items:center;background:#1c1b17}.pc-hero-photo,.pc-hero-overlay{position:absolute;inset:0;width:100%;height:100%}.pc-hero-photo{object-fit:cover}.pc-hero-overlay{background:linear-gradient(90deg,rgba(4,4,3,.92),rgba(5,5,4,.55) 58%,rgba(0,0,0,.23)),linear-gradient(0deg,rgba(0,0,0,.92),transparent 48%)}.pc-hero-body{position:relative;padding:145px 0 55px}.pc-hero h1{font-size:clamp(56px,7.4vw,100px);line-height:1.01;letter-spacing:-2px;margin:0 0 16px;color:#f5e8ce}.pc-subtitle{font-size:18px;color:#e3d8c7}.pc-hero-description{max-width:475px;font-size:15px;line-height:1.9;color:#e2d7c8;margin:12px 0 60px}.pc-hero-facts{border-top:1px solid #b9a98b;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:22px 0 32px;max-width:720px}.pc-hero-facts small{display:block;color:#aea498;letter-spacing:1.5px;font-size:10px;margin-bottom:8px}.pc-hero-facts strong{display:block;font-size:13px;font-weight:400;line-height:1.5}.pc-section-nav{display:flex;flex-wrap:wrap;gap:26px}.pc-section-nav a{text-decoration:none;color:#a79f93;font-size:11px}.pc-section-nav a:first-child,.pc-section-nav a:hover{color:#f2dfb8}
+    .pc-section{padding:105px 0;scroll-margin-top:25px}.pc-overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px}.pc-overview-image{width:100%;height:245px;object-fit:cover;border-radius:14px;margin-bottom:30px}.pc-overview-story h2{font-size:clamp(27px,3vw,39px)}.pc-timeline-brief{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0;border-bottom:1px solid #332f28;padding-bottom:30px}.pc-timeline-brief b{display:block;color:#ead8b7}.pc-timeline-brief strong{font-size:11px}.pc-timeline-brief p{font-size:11px;color:#a79d90;line-height:1.6;margin-top:8px}.pc-stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #342e26;margin-bottom:35px;padding:18px 0}.pc-stats div{border-right:1px solid #342e26;padding:0 12px}.pc-stats div:first-child{padding-left:0}.pc-stats div:last-child{border:0}.pc-stats strong{font:30px Georgia,serif;display:block}.pc-stats small{display:block;color:#c4b9aa;font-size:10px}.pc-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}.pc-pills span{background:#201d19;border:1px solid #353028;border-radius:25px;padding:5px 13px;font-size:10px}.pc-bodycopy,.pc-visit-list{font-size:12px;color:#c0b5a6}.pc-space-top{margin-top:26px!important}.pc-visit-list{padding-left:19px}.pc-visit-list li{margin-bottom:8px}
+    .pc-paper-card{background:#eeece7;color:#191715;border-radius:16px;padding:35px}.pc-paper-card .pc-label{color:#4e4941}.pc-paper-card h3{font-size:32px;margin:0}.pc-paper-subtitle{font-size:11px;margin:6px 0 24px}.pc-paper-table{border-block:1px solid #9c9891;padding:15px 0;margin:22px 0}.pc-paper-table>div{display:grid;grid-template-columns:33% 1fr;gap:12px;margin:10px 0;font-size:11px}.pc-paper-table b{font-weight:400;overflow-wrap:anywhere}.pc-paper-card h4{font-size:22px;margin:20px 0 10px}.pc-paper-card>p:last-child{font-size:12px;line-height:1.9}.pc-actions a,.pc-service-cards a{display:inline-block;text-decoration:none;border:1px solid currentColor;border-radius:25px;padding:6px 14px;font-size:11px}.pc-dark-card{background:#1a1816;border:1px solid #2c2823;border-radius:13px;padding:26px}.pc-dark-card h3{font-size:24px;margin:0 0 14px}.pc-dark-card p{font-size:12px;color:#c6bbab;line-height:1.9}.pc-overview-side>.pc-dark-card{margin-top:18px}
+    .pc-impetus{background:radial-gradient(ellipse at 78% 45%,#30241b,#100f0d 58%)}.pc-impetus-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;min-height:530px;align-items:center}.pc-impetus h2{font-size:clamp(46px,5vw,76px);margin-bottom:10px}.pc-impetus h3{font:14px Arial,sans-serif;margin-bottom:16px}.pc-impetus-copy>p:not(.pc-label),#pc-romulo-extra p{font-size:13px;color:#c5b8a8;max-width:450px}.pc-text-button{border:0;border-bottom:1px solid #b9a98b;background:transparent;color:#e9d9b9;padding:8px 0;font-size:12px}.pc-romulo-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;border-top:1px solid #6e6150;margin-top:25px;padding-top:18px}.pc-romulo-facts b{display:block;font:18px Georgia,serif}.pc-romulo-facts small{font-size:9px;color:#aa9f90;letter-spacing:1px}.pc-portrait-placeholder{height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7d6c59;border:1px dashed #463a2e;border-radius:10px;background:radial-gradient(ellipse at center,#34261c,#17130f 70%)}.pc-portrait-placeholder span{font:28px Georgia,serif}.pc-portrait-placeholder p{font-size:11px}
+    .pc-heading-row{display:flex;justify-content:space-between;align-items:end;gap:20px}.pc-slider-nav{display:flex;align-items:center;gap:10px}.pc-slider-nav span{font:16px Georgia,serif;margin-right:10px}.pc-slider-nav button,.pc-car-controls button{border:1px solid #9d8b6d;border-radius:50%;background:transparent;color:#e8d8b9;width:36px;height:36px}.pc-slider-nav button:hover,.pc-car-controls button:hover{background:#d9c5a3;color:#17130f}.pc-thumbnails{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:15px 0 30px}.pc-thumb{padding:0 0 8px;background:none;border:0;border-bottom:2px solid transparent;color:#b5a99a;text-align:left;min-width:0}.pc-thumb.is-selected{border-bottom-color:#e9d5ad;color:#f5e5ca}.pc-thumb-image{display:grid;place-items:center;height:80px;background:#201d19;border:1px solid #342f29;border-radius:7px;font:24px Georgia,serif;color:#685d50}.pc-thumb small{display:block;font-size:10px;margin-top:7px}.pc-showcase-layout{display:grid;grid-template-columns:1.5fr .85fr;gap:24px}.pc-display-image{min-height:315px;background:linear-gradient(135deg,#24201a,#10100f);border:1px dashed #494036;border-radius:10px;display:grid;place-items:center}.pc-display-image span{font-size:11px;letter-spacing:2px;color:#a89a83}.pc-showcase-description{margin-top:18px;min-height:215px}.pc-showcase-description h3{font-size:31px}.pc-next-showcase{border:0;border-top:1px solid #373129;padding:15px 0 0;background:transparent;color:#b8ac9b;text-align:left;width:100%;font-size:10px;letter-spacing:1px;margin-top:15px}.pc-next-showcase strong{display:block;color:#f0e0c3;font:19px Georgia,serif;letter-spacing:0}.pc-items-heading{display:flex;justify-content:space-between;border-bottom:1px solid #4a4034;padding-bottom:15px;font-size:10px;letter-spacing:1.5px}.pc-items-heading b{font:19px Georgia,serif}.pc-items-panel ol{padding-left:24px;font-size:12px;color:#cbbfaf}.pc-items-panel li{padding:11px 0;border-bottom:1px solid #322c25}
+    .pc-filipino{padding:160px 0}.pc-filipino-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:90px}.pc-filipino .pc-paper-card h2{font-size:47px;margin-bottom:25px}.pc-history-timeline>div{border-left:1px solid #bcae95;padding:0 0 40px 25px;position:relative}.pc-history-timeline>div:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#ead7b3;left:-5px;top:4px}.pc-history-timeline h3{font-size:25px;margin:0 0 7px}.pc-history-timeline p{font-size:12px;color:#baafa0}
+    .pc-car-heading{font-size:30px!important;letter-spacing:1px}.pc-car-stage{height:390px;position:relative;display:grid;place-items:center;overflow:hidden}.pc-car-year{font:clamp(130px,23vw,330px) Georgia,serif;letter-spacing:-12px;color:#38342e;line-height:1;position:absolute}.pc-car-image-pending{z-index:1;border:1px dashed #65553c;background:#181511b8;padding:45px 60px;color:#ad9674;font-size:11px;letter-spacing:2px;text-align:center}.pc-car-controls{display:flex;align-items:center;gap:9px;margin-bottom:30px}.pc-car-controls span{margin-left:auto;font-size:11px;letter-spacing:2px}.pc-car-details{display:grid;grid-template-columns:1fr 1.4fr;gap:20px}.pc-faint{color:#85796b!important}
+    .pc-services-grid{display:grid;grid-template-columns:1.3fr .8fr;gap:55px}.pc-service-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pc-service-cards .pc-dark-card{padding:22px}.pc-service-cards .pc-dark-card p:not(.pc-label){font-size:15px;color:#f1e4ce}.pc-service-wide{grid-column:1/-1}.pc-mission{align-self:start;padding:35px}.pc-mission h3{font-size:31px;margin-top:24px}.pc-mission h3:not(:first-of-type){border-top:1px solid #393129;padding-top:24px}
+.pc-portrait-placeholder{position:relative;overflow:hidden;border:0;background:radial-gradient(ellipse at center,#34261c,#17130f 70%)}.pc-portrait-placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}.pc-portrait-fallback{text-align:center}.pc-thumb-image{overflow:hidden}.pc-thumb-image img{width:100%;height:100%;object-fit:cover}.pc-display-image{position:relative;overflow:hidden}.pc-display-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pc-display-image span{position:relative;background:#17130f99;padding:8px}.pc-car-image-pending{position:relative;min-width:55%;min-height:240px;display:grid;place-items:center}.pc-car-image-pending img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.pc-car-image-pending span{position:relative;z-index:1;background:#17130f88;padding:5px}.pc-car-specs{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:15px}.pc-car-specs small{display:block;color:#a59885;font-size:9px;letter-spacing:1px}.pc-car-specs b{font-size:12px;font-weight:400}
+.pcmuseum .pc-gallery{margin-top:20px}.pcmuseum .pc-gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.pcmuseum .pc-gallery-grid>div{height:125px;position:relative;border:1px solid #302b25;background:#0d0c0b;border-radius:7px;display:grid;place-items:center;overflow:hidden}.pcmuseum .pc-gallery-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.pcmuseum .pc-gallery-grid span{font-size:10px;color:#a99f93;text-align:center}.pcmuseum .pc-actions{display:flex;gap:8px;flex-wrap:wrap}.pcmuseum .pc-portrait-placeholder{background:transparent;border:0}.pcmuseum .pc-portrait-placeholder img{object-position:bottom center}.pcmuseum .pc-car-image-pending{border:0;background:transparent}.pcmuseum .pc-car-image-pending img{z-index:2}
+    /* Desktop Services layout matches the Figma two-column composition. */
+    .pcmuseum #pc-services{width:100%;padding:100px 0 90px}
+    .pcmuseum #pc-services>.pc-container.pc-services-grid{display:grid;width:min(1120px,88%);max-width:1120px;margin:0 auto;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start;column-gap:55px}
+    .pcmuseum #pc-services .pc-service-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .pcmuseum #pc-services .pc-service-wide{grid-column:1 / -1}
+    .pcmuseum #pc-services .pc-dark-card{min-width:0}
+    .pcmuseum #pc-services .pc-mission{margin:0;align-self:start;padding:34px}
+    .pcmuseum #pc-services .pc-mission h3{font-size:30px}
+    .pcmuseum #pc-services .pc-mission p{font-size:13px;line-height:1.8}
+    .pcmuseum #pc-services .pc-service-cards .pc-dark-card p:not(.pc-label){overflow-wrap:anywhere}
+    @media(max-width:850px){.pcmuseum #pc-services>.pc-container.pc-services-grid{grid-template-columns:minmax(0,1fr);width:90%;gap:28px}}
+        @media(max-width:850px){.pcmuseum .pc-container{width:90%}.pc-overview-grid,.pc-impetus-layout,.pc-filipino-grid,.pc-services-grid{grid-template-columns:1fr;gap:30px}.pc-showcase-layout{grid-template-columns:1fr}.pc-thumbnails{grid-template-columns:repeat(3,1fr)}.pc-section{padding:65px 0}.pc-filipino{padding:75px 0}.pc-portrait-placeholder{height:260px}.pc-hero-body{padding-top:135px}.pc-hero-facts{gap:12px}}
+    @media(max-width:850px){.pcmuseum .pc-gallery-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:540px){.pc-hero h1{font-size:49px}.pc-hero-facts{grid-template-columns:1fr 1fr}.pc-section-nav{gap:12px}.pc-overview-story h2{font-size:28px}.pc-timeline-brief{grid-template-columns:1fr}.pc-stats{grid-template-columns:repeat(2,1fr);row-gap:20px}.pc-thumbnails{grid-template-columns:repeat(2,1fr)}.pc-service-cards,.pc-car-details{grid-template-columns:1fr}.pc-service-wide{grid-column:auto}.pc-paper-card{padding:24px}.pc-paper-table>div{grid-template-columns:1fr}.pc-hero-description{margin-bottom:28px}.pc-romulo-facts{grid-template-columns:1fr 1fr}.pc-car-stage{height:240px}.pc-car-image-pending{padding:20px}}
+    @media(prefers-reduced-motion:reduce){.pcmuseum *{scroll-behavior:auto!important}}
+
+    /* Layout stability: let content determine height, and prevent grid overflow. */
+    .pcmuseum{overflow-x:clip}
+    .pcmuseum .pc-container,.pcmuseum .pc-section,.pcmuseum .pc-dark-card,.pcmuseum .pc-paper-card{min-width:0}
+    .pcmuseum .pc-overview-grid,.pcmuseum .pc-impetus-layout,.pcmuseum .pc-filipino-grid,.pcmuseum .pc-showcase-layout,.pcmuseum .pc-car-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pcmuseum .pc-showcase-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr)}
+    .pcmuseum .pc-car-details{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+    .pcmuseum .pc-hero{height:100vh;height:100svh;min-height:100vh;min-height:100svh;width:100%;padding-bottom:0}
+    .pcmuseum .pc-hero-body{width:min(1120px,88%);margin-inline:auto}
+    .pcmuseum .pc-hero h1,.pcmuseum h2,.pcmuseum h3{overflow-wrap:break-word}
+    .pcmuseum .pc-timeline-brief,.pcmuseum .pc-stats,.pcmuseum .pc-romulo-facts{min-width:0}
+    .pcmuseum .pc-timeline-brief>* ,.pcmuseum .pc-stats>* ,.pcmuseum .pc-romulo-facts>*{min-width:0;overflow-wrap:break-word}
+    .pcmuseum .pc-impetus-layout{min-height:0}
+    .pcmuseum .pc-portrait-placeholder{max-width:100%;height:clamp(320px,38vw,530px)}
+    .pcmuseum .pc-showcase-description{min-height:0}
+    .pcmuseum .pc-display-image{min-height:0;aspect-ratio:1.7}
+    .pcmuseum .pc-display-image #pc-showcase-image{display:block!important;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;visibility:visible;z-index:1}
+    .pcmuseum .pc-display-image{isolation:isolate}
+    .pcmuseum .pc-items-panel li{overflow-wrap:anywhere}
+    .pcmuseum .pc-car-stage{height:clamp(270px,34vw,450px);isolation:isolate}
+    .pcmuseum .pc-car-year{font-size:clamp(95px,20vw,290px);white-space:nowrap;max-width:100%;line-height:1}
+    .pcmuseum .pc-car-image-pending{width:min(100%,700px);max-width:100%;height:100%;min-height:0;padding:0}
+    .pcmuseum .pc-car-image-pending img{max-width:100%;max-height:100%}
+    .pcmuseum .pc-car-controls{flex-wrap:wrap;row-gap:14px}
+    .pcmuseum .pc-car-controls .pc-car-indices{flex:1 1 320px;min-width:0}
+    .pcmuseum .pc-car-specs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .pcmuseum #pc-services .pc-service-cards .pc-dark-card{min-height:0}
+    .pcmuseum #pc-services .pc-mission{min-width:0}
+    .pcmuseum .pc-gallery-grid>div{min-width:0}
+    /* Subtle editorial motion, only for users who allow animations. */
+    .pcmuseum .pc-reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+    .pcmuseum .pc-reveal.is-visible{opacity:1;transform:none}
+    .pcmuseum .pc-dark-card,.pcmuseum .pc-paper-card,.pcmuseum .pc-thumb-image{transition:border-color .25s ease,box-shadow .3s ease,transform .3s ease}
+    .pcmuseum .pc-dark-card:hover{border-color:#665641;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+    .pcmuseum .pc-thumb:hover .pc-thumb-image{transform:translateY(-3px);border-color:#b6a181}
+    .pcmuseum .pc-actions a:hover,.pcmuseum .pc-service-cards a:hover{background:#e7d7ba;color:#17130f}
+    .pcmuseum .pc-actions a,.pcmuseum .pc-service-cards a{transition:background .2s ease,color .2s ease}
+    .pcmuseum .pc-hero-photo{animation:pc-hero-enter 1.5s ease-out both}
+    @keyframes pc-hero-enter{from{opacity:.55;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+    @media(max-width:850px){
+      .pcmuseum .pc-overview-grid,.pcmuseum .pc-impetus-layout,.pcmuseum .pc-filipino-grid,.pcmuseum .pc-showcase-layout,.pcmuseum .pc-car-details{grid-template-columns:minmax(0,1fr)}
+      .pcmuseum .pc-portrait-placeholder{height:360px}
+      .pcmuseum .pc-filipino{padding:80px 0}
+      .pcmuseum .pc-car-stage{height:300px}
+      .pcmuseum #pc-services>.pc-container.pc-services-grid{grid-template-columns:minmax(0,1fr)}
+    }
+    @media(max-width:540px){
+      .pcmuseum .pc-hero h1{font-size:clamp(42px,11vw,56px)}
+      .pcmuseum .pc-hero-facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+      .pcmuseum .pc-hero-body{padding-bottom:60px}
+      .pcmuseum .pc-section{padding:65px 0}
+      .pcmuseum .pc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .pcmuseum .pc-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .pcmuseum #pc-services .pc-service-cards{grid-template-columns:minmax(0,1fr)}
+      .pcmuseum #pc-services .pc-service-wide{grid-column:auto}
+      .pcmuseum .pc-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .pcmuseum .pc-car-stage{height:240px}
+      .pcmuseum .pc-car-year{font-size:clamp(95px,23vw,150px);letter-spacing:-4px}
+      .pcmuseum .pc-car-controls .pc-car-indices{order:3;flex-basis:100%;justify-content:flex-start}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .pcmuseum .pc-reveal{opacity:1;transform:none;transition:none}
+      .pcmuseum .pc-hero-photo{animation:none}
+      .pcmuseum .pc-dark-card,.pcmuseum .pc-paper-card,.pcmuseum .pc-thumb-image{transition:none}
+    }
+
+    /* Figma desktop proportions and consistent readable layouts */
+    .pcmuseum .pc-container{width:min(1120px,calc(100% - 96px))}
+    .pcmuseum .pc-hero{min-height:720px}
+    .pcmuseum .pc-hero-body{padding-top:160px;padding-bottom:70px}
+    .pcmuseum .pc-hero-photo{object-position:center center}
+    .pcmuseum .pc-overview-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:48px;align-items:start}
+    .pcmuseum .pc-impetus-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:50px}
+    .pcmuseum .pc-filipino-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px}
+    .pcmuseum .pc-showcase-layout{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr)}
+    .pcmuseum .pc-car-stage{height:clamp(350px,39vw,540px)}
+    .pcmuseum .pc-car-year{font-size:clamp(125px,22vw,310px);letter-spacing:-.055em}
+    .pcmuseum .pc-car-image-pending{height:100%;width:min(100%,760px)}
+    .pcmuseum .pc-car-image-pending span{font-size:11px;max-width:90%;overflow-wrap:anywhere}
+    .pcmuseum .pc-showcase-description{display:flex;flex-direction:column;gap:12px;min-height:220px}
+    .pcmuseum .pc-next-showcase{margin-top:auto}
+    .pcmuseum .pc-portrait-placeholder img{object-fit:contain}
+    .pcmuseum .pc-reveal{opacity:1;transform:none}
+    .pcmuseum .pc-reveal.is-visible{animation:pc-section-enter .6s ease-out both}
+    @keyframes pc-section-enter{from{opacity:.75;transform:translateY(12px)}to{opacity:1;transform:none}}
+    @media(max-width:900px){
+      .pcmuseum .pc-container{width:calc(100% - 44px)}
+      .pcmuseum .pc-overview-grid,.pcmuseum .pc-impetus-layout,.pcmuseum .pc-filipino-grid,.pcmuseum .pc-showcase-layout{grid-template-columns:minmax(0,1fr);gap:32px}
+      .pcmuseum .pc-car-stage{height:320px}
+    }
+    @media(max-width:540px){
+      .pcmuseum .pc-container{width:calc(100% - 32px)}
+      .pcmuseum .pc-hero-body{padding-top:130px}
+      .pcmuseum .pc-car-stage{height:240px}
+    }
+    @media(prefers-reduced-motion:reduce){.pcmuseum .pc-reveal.is-visible{animation:none}}
+
+    /* Presidential Car Museum Services: Figma desktop composition */
+    .pcmuseum section#pc-services > .pc-container.pc-services-grid{
+        width:min(1120px,calc(100% - 80px));
+        max-width:1120px;
+        margin-inline:auto;
+        display:grid;
+        grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+        column-gap:32px;
+        align-items:start;
+    }
+    .pcmuseum section#pc-services > .pc-container.pc-services-grid > .pc-services-info{
+        grid-column:1;
+        min-width:0;
+    }
+    .pcmuseum section#pc-services > .pc-container.pc-services-grid > .pc-mission{
+        grid-column:2;
+        grid-row:1;
+        width:100%;
+        min-width:0;
+        margin:0;
+        align-self:stretch;
+    }
+    .pcmuseum section#pc-services .pc-service-cards{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:14px;
+    }
+    .pcmuseum section#pc-services .pc-service-wide{grid-column:1/-1}
+    .pcmuseum section#pc-services .pc-services-info > h2{margin-bottom:24px}
+    @media(max-width:850px){
+        .pcmuseum section#pc-services > .pc-container.pc-services-grid{
+            width:calc(100% - 44px);
+            grid-template-columns:minmax(0,1fr);
+            gap:24px;
+        }
+        .pcmuseum section#pc-services > .pc-container.pc-services-grid > .pc-services-info,
+        .pcmuseum section#pc-services > .pc-container.pc-services-grid > .pc-mission{
+            grid-column:1;
+            grid-row:auto;
+        }
+    }
+    @media(max-width:540px){
+        .pcmuseum section#pc-services > .pc-container.pc-services-grid{width:calc(100% - 32px)}
+        .pcmuseum section#pc-services .pc-service-cards{grid-template-columns:minmax(0,1fr)}
+        .pcmuseum section#pc-services .pc-service-wide{grid-column:1}
+    }
+
+    /* Readability improvements: keep museum typography legible on desktop and mobile. */
+    .pcmuseum{font-size:16px;line-height:1.75}
+    .pcmuseum .pc-label{font-size:12px;letter-spacing:1.5px;line-height:1.5}
+    .pcmuseum .pc-hero-description,.pcmuseum .pc-subtitle{font-size:17px}
+    .pcmuseum .pc-hero-facts small{font-size:12px}
+    .pcmuseum .pc-hero-facts strong{font-size:15px}
+    .pcmuseum .pc-section-nav a{font-size:13px}
+    .pcmuseum .pc-timeline-brief strong,.pcmuseum .pc-timeline-brief p{font-size:14px}
+    .pcmuseum .pc-stats small,.pcmuseum .pc-pills span{font-size:13px}
+    .pcmuseum .pc-bodycopy,.pcmuseum .pc-visit-list{font-size:15px;line-height:1.8}
+    .pcmuseum .pc-paper-subtitle,.pcmuseum .pc-paper-table>div,.pcmuseum .pc-paper-card>p:last-child{font-size:15px}
+    .pcmuseum .pc-dark-card p,.pcmuseum .pc-impetus-copy>p:not(.pc-label),.pcmuseum #pc-romulo-extra p{font-size:15px;line-height:1.8}
+    .pcmuseum .pc-text-button,.pcmuseum .pc-actions a,.pcmuseum .pc-service-cards a{font-size:14px}
+    .pcmuseum .pc-romulo-facts small,.pcmuseum .pc-thumb small,.pcmuseum .pc-items-heading{font-size:12px}
+    .pcmuseum .pc-items-panel ol,.pcmuseum .pc-history-timeline p{font-size:15px;line-height:1.7}
+    .pcmuseum .pc-car-specs small{font-size:12px}
+    .pcmuseum .pc-car-specs b{font-size:15px}
+    .pcmuseum .pc-showcase-description p,.pcmuseum .pc-next-showcase{font-size:15px}
+    .pcmuseum #pc-services .pc-service-cards .pc-dark-card p:not(.pc-label){font-size:16px;line-height:1.7}
+    .pcmuseum #pc-services .pc-mission p{font-size:15px;line-height:1.8}
+    .pcmuseum .pc-service-cards a{padding:8px 15px}
+    .pcmuseum .pc-dark-card,.pcmuseum .pc-paper-card{overflow-wrap:break-word}
+    @media(max-width:540px){.pcmuseum{font-size:15px}.pcmuseum .pc-label{font-size:11px}}
+
+    /* Vehicle navigation uses readable pill buttons rather than cramped circles. */
+    .pcmuseum .pc-car-controls button{width:auto;min-width:105px;height:42px;padding:0 17px;border-radius:24px;font-size:14px;line-height:1.2;white-space:nowrap}
+    .pcmuseum .pc-car-controls{gap:12px;align-items:center}
+    .pcmuseum #pc-car-photo-label{display:none!important}
+    .pcmuseum .pc-car-image-pending{background:transparent;border:0}
+
+    /* Keep navigation labels readable; no text inside tiny circular controls. */
+    .pcmuseum .pc-slider-nav button{width:auto;min-width:88px;height:40px;padding:0 14px;border-radius:22px;font-size:13px;white-space:nowrap}
+    .pcmuseum .pc-slider-nav{flex-wrap:wrap}
+    .pcmuseum #pc-showcase-image-label{display:none!important}
+    .pcmuseum .pc-showcase-description,.pcmuseum .pc-car-details{overflow-wrap:anywhere}
+
+    /* Timeline markers are drawn with CSS: no text glyphs to become garbled. */
+    .pcmuseum .pc-timeline-brief b{display:block;width:10px;height:10px;border-radius:50%;background:#ead8b7;font-size:0;line-height:0;margin:0 0 12px}
+
+    /* Impetus: reveal the Figma-style extended story and portrait together. */
+    .pcmuseum #pc-romulo-portrait[hidden],.pcmuseum #pc-romulo-extra[hidden]{display:none!important}
+    .pcmuseum .pc-impetus-layout:has(#pc-romulo-portrait[hidden]){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);max-width:1120px}
+    .pcmuseum .pc-portrait-placeholder{border:0;background:transparent;height:auto;min-height:470px;overflow:hidden;align-self:stretch}
+    .pcmuseum .pc-portrait-placeholder img{display:block;max-width:100%;width:100%;height:100%;max-height:760px;object-fit:contain;object-position:center bottom}
+    .pcmuseum .pc-portrait-revealed{animation:pcPortraitReveal .55s ease-out both}
+    .pcmuseum #pc-romulo-extra:not([hidden]){animation:pcStoryReveal .4s ease-out both}
+    .pcmuseum .pc-romulo-extra-heading{font:clamp(19px,2vw,26px)/1.35 Georgia,serif;margin:22px 0 14px;color:#ebdcc1}
+    .pcmuseum .pc-romulo-extra-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .pcmuseum .pc-romulo-extra-columns p{font-size:14px;line-height:1.75;color:#c5b8a8;margin:0}
+    @keyframes pcPortraitReveal{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes pcStoryReveal{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:850px){.pcmuseum .pc-impetus-layout:has(#pc-romulo-portrait[hidden]){max-width:none}.pcmuseum .pc-romulo-extra-columns{grid-template-columns:1fr}.pcmuseum .pc-portrait-placeholder{min-height:320px}}
+    @media(prefers-reduced-motion:reduce){.pcmuseum .pc-portrait-revealed,.pcmuseum #pc-romulo-extra:not([hidden]){animation:none}}
+
+    /* Keep Impetus anchored to the same left edge in both states. */
+    .pcmuseum .pc-impetus-layout,
+    .pcmuseum .pc-impetus-layout:has(#pc-romulo-portrait[hidden]){
+      width:min(1120px,calc(100% - 96px));max-width:1120px;
+      margin-inline:auto;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);
+      gap:48px;align-items:center;min-height:620px;
+    }
+    .pcmuseum .pc-impetus-copy{min-width:0;max-width:540px}
+    .pcmuseum .pc-impetus-copy>p:not(.pc-label){max-width:520px;font-size:16px;line-height:1.8}
+    .pcmuseum .pc-romulo-extra-heading{font-size:clamp(21px,2.1vw,28px);line-height:1.35;margin:22px 0 16px}
+    .pcmuseum .pc-romulo-extra-columns{gap:24px}
+    .pcmuseum #pc-romulo-extra .pc-romulo-extra-columns p{font-size:14px;line-height:1.75;overflow-wrap:normal}
+    .pcmuseum .pc-portrait-placeholder{min-height:560px;max-height:780px;justify-content:flex-end;overflow:visible}
+    .pcmuseum .pc-portrait-placeholder img{height:auto;max-height:760px;width:100%;object-fit:contain;object-position:center bottom}
+    .pcmuseum .pc-romulo-facts{gap:18px}
+    @media(max-width:900px){
+      .pcmuseum .pc-impetus-layout,.pcmuseum .pc-impetus-layout:has(#pc-romulo-portrait[hidden]){width:calc(100% - 44px);grid-template-columns:minmax(0,1fr);gap:25px;min-height:0}
+      .pcmuseum .pc-impetus-copy{max-width:none}
+      .pcmuseum .pc-portrait-placeholder{min-height:340px;max-height:580px}
+      .pcmuseum .pc-portrait-placeholder img{max-height:560px}
+    }
+    @media(max-width:540px){
+      .pcmuseum .pc-impetus-layout,.pcmuseum .pc-impetus-layout:has(#pc-romulo-portrait[hidden]){width:calc(100% - 32px)}
+      .pcmuseum .pc-romulo-extra-columns{grid-template-columns:1fr;gap:14px}
+      .pcmuseum .pc-romulo-facts{gap:10px}
+    }
+.pcmuseum .pc-slider-nav button{width:42px!important;min-width:42px!important;height:42px!important;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;font-size:23px!important;line-height:1;transition:background .2s ease,color .2s ease,transform .2s ease}.pcmuseum .pc-slider-nav button:hover{transform:translateY(-2px)}
+.pcmuseum .pc-car-controls button{width:42px!important;min-width:42px!important;height:42px!important;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;font-size:23px!important;line-height:1;transition:background .2s ease,color .2s ease,transform .2s ease}.pcmuseum .pc-car-controls button:hover{transform:translateY(-2px)}
+    /* Keep the next section completely below the first viewport. */
+    .pcmuseum .pc-hero{box-sizing:border-box;min-height:100vh;min-height:100svh;height:100vh;height:100svh}
+    /* Keep Carlos P. Romulo's entire portrait visible, like the Figma reference. */
+    .pcmuseum #pc-romulo-portrait{position:relative;min-height:540px;height:clamp(540px,52vw,720px);max-height:none;overflow:visible;align-self:end;background:transparent}
+    .pcmuseum #pc-romulo-portrait img{position:absolute;inset:auto 0 0 0;width:100%;height:100%;max-height:none;object-fit:contain;object-position:center bottom}
+    @media(max-width:900px){.pcmuseum #pc-romulo-portrait{height:clamp(340px,70vw,560px);min-height:340px}}
+    /* Use the available desktop viewport width for the overview instead of a narrow center strip. */
+    @media(min-width:1100px){
+      .pcmuseum #pc-overview>.pc-container.pc-overview-grid{
+        width:calc(100% - 112px);max-width:1660px;
+        grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+        gap:clamp(36px,4vw,76px);
+      }
+      .pcmuseum #pc-overview .pc-overview-image{height:clamp(260px,24vw,390px)}
+    }
+    /* Consistent wide desktop layout across all Presidential Car Museum sections. */
+    @media(min-width:1100px){
+      .pcmuseum #pc-impetus>.pc-container.pc-impetus-layout,
+      .pcmuseum #pc-impetus>.pc-container.pc-impetus-layout:has(#pc-romulo-portrait[hidden]),
+      .pcmuseum #pc-showcases>.pc-container,
+      .pcmuseum #pc-filipino>.pc-container.pc-filipino-grid,
+      .pcmuseum #pc-cars>.pc-container,
+      .pcmuseum #pc-services>.pc-container.pc-services-grid{
+        width:calc(100% - 112px);
+        max-width:1660px;
+        margin-left:auto;
+        margin-right:auto;
+      }
+      .pcmuseum #pc-impetus>.pc-container.pc-impetus-layout,
+      .pcmuseum #pc-impetus>.pc-container.pc-impetus-layout:has(#pc-romulo-portrait[hidden]){
+        grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+        gap:clamp(36px,4vw,76px);
+      }
+      .pcmuseum #pc-impetus .pc-impetus-copy{max-width:650px}
+      .pcmuseum #pc-impetus .pc-impetus-copy>p:not(.pc-label){max-width:620px}
+      .pcmuseum #pc-filipino>.pc-container.pc-filipino-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,76px)}
+      .pcmuseum #pc-services>.pc-container.pc-services-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(36px,4vw,76px);align-items:start}
+    }
+    /* Figma-inspired Romulo portrait: large, fully contained and grounded at the bottom. */
+    .pcmuseum #pc-impetus{overflow:hidden}
+    .pcmuseum #pc-impetus .pc-impetus-layout{align-items:center}
+    .pcmuseum #pc-romulo-portrait{
+      position:relative;display:flex;align-items:flex-end;justify-content:center;
+      width:100%;min-width:0;height:clamp(620px,58vw,900px);min-height:620px;
+      max-height:none;overflow:visible;align-self:end;
+    }
+    .pcmuseum #pc-romulo-portrait img{
+      position:relative;inset:auto;display:block;width:100%;height:100%;
+      max-width:100%;max-height:none;object-fit:contain;object-position:center bottom;
+    }
+    @media(min-width:1100px){
+      .pcmuseum #pc-impetus>.pc-container.pc-impetus-layout,
+      .pcmuseum #pc-impetus>.pc-container.pc-impetus-layout:has(#pc-romulo-portrait[hidden]){
+        grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+      }
+    }
+    @media(max-width:900px){
+      .pcmuseum #pc-romulo-portrait{height:clamp(420px,90vw,700px);min-height:420px}
+    }
+    /* Keep Romulo's entire silhouette inside the right column, with breathing room. */
+    @media(min-width:1100px){
+      .pcmuseum #pc-impetus #pc-romulo-portrait{
+        height:clamp(570px,47vw,760px);
+        min-height:0;
+        padding:30px 8% 38px 4%;
+        align-self:center;
+        overflow:visible;
+      }
+      .pcmuseum #pc-impetus #pc-romulo-portrait img{
+        width:100%;height:100%;object-fit:contain;object-position:center center;
+      }
+    }
+
+    /* Align the hero copy with the Kyusi Museo brand at the left of the navbar. */
+    @media (min-width: 900px) {
+      .pcmuseum .pc-hero-body {
+        width: calc(100% - 12.8%);
+        max-width: none;
+        margin-left: 6.4%;
+        margin-right: 6.4%;
+      }
+      .pcmuseum .pc-hero-body > h1,
+      .pcmuseum .pc-hero-body > .pc-label,
+      .pcmuseum .pc-hero-body > .pc-subtitle,
+      .pcmuseum .pc-hero-body > .pc-hero-description,
+      .pcmuseum .pc-hero-body > .pc-hero-facts,
+      .pcmuseum .pc-hero-body > .pc-section-nav { margin-left: 0; }
+    }
+
+    /* Android phone layout: override desktop widths and large portrait sizes */
+    @media (max-width: 767px) {
+      .pcmuseum { width:100%; max-width:100%; overflow-x:hidden; }
+      .pcmuseum .pc-container,
+      .pcmuseum #pc-overview>.pc-container,
+      .pcmuseum #pc-impetus>.pc-container,
+      .pcmuseum #pc-showcases>.pc-container,
+      .pcmuseum #pc-filipino>.pc-container,
+      .pcmuseum #pc-cars>.pc-container,
+      .pcmuseum #pc-services>.pc-container.pc-services-grid {
+        width:calc(100% - 32px)!important; max-width:none!important;
+        margin-inline:16px!important; min-width:0;
+      }
+      .pcmuseum .pc-overview-grid,
+      .pcmuseum .pc-impetus-layout,
+      .pcmuseum .pc-filipino-grid,
+      .pcmuseum .pc-showcase-layout,
+      .pcmuseum .pc-car-details,
+      .pcmuseum #pc-services>.pc-container.pc-services-grid {
+        display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:22px!important;
+      }
+      .pcmuseum .pc-hero { min-height:100svh; height:auto; }
+      .pcmuseum .pc-hero-body { padding:112px 0 42px!important; }
+      .pcmuseum .pc-hero h1 { font-size:clamp(38px,11vw,58px)!important; letter-spacing:-1px; overflow-wrap:break-word; }
+      .pcmuseum .pc-hero-description { font-size:15px; margin-bottom:24px; }
+      .pcmuseum .pc-hero-facts { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+      .pcmuseum .pc-hero-facts>div:last-child { grid-column:1/-1; }
+      .pcmuseum .pc-section-nav { gap:12px 16px; }
+      .pcmuseum .pc-section-nav a { font-size:13px; padding:5px 0; }
+      .pcmuseum .pc-section { padding:58px 0; }
+      .pcmuseum h2 { font-size:clamp(30px,8vw,42px); }
+      .pcmuseum #pc-impetus #pc-romulo-portrait {
+        width:100%; height:min(115vw,520px)!important; min-height:0!important;
+        max-height:520px; padding:0!important; margin:0 auto; overflow:hidden;
+      }
+      .pcmuseum #pc-impetus #pc-romulo-portrait img {
+        width:100%; height:100%; object-fit:contain; object-position:center bottom;
+      }
+      .pcmuseum .pc-thumbnails { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .pcmuseum .pc-stats, .pcmuseum .pc-romulo-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .pcmuseum .pc-timeline-brief { grid-template-columns:minmax(0,1fr); }
+      .pcmuseum .pc-service-cards, .pcmuseum .pc-car-specs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .pcmuseum .pc-service-wide { grid-column:1/-1; }
+      .pcmuseum .pc-dark-card, .pcmuseum .pc-paper-card { max-width:100%; }
+      .pcmuseum p, .pcmuseum li, .pcmuseum a { overflow-wrap:anywhere; }
+    }
+    @media (max-width: 390px) {
+      .pcmuseum .pc-service-cards { grid-template-columns:minmax(0,1fr); }
+      .pcmuseum .pc-hero-facts { grid-template-columns:minmax(0,1fr); }
+      .pcmuseum .pc-hero-facts>div:last-child { grid-column:auto; }
+    }
+
+
+
+
+.pc-passport-trigger{position:fixed;bottom:22px;left:22px;z-index:1100;background:#211d1a;color:#f2e4c9;border:1px solid #a78b61;border-radius:40px;padding:12px 18px;font:600 14px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 28px #0008}
+.pc-passport-trigger:hover{background:#3a3026;box-shadow:0 0 16px #b8996480}
+.pc-passport-track{display:inline-block;width:56px;height:6px;margin:0 9px;border-radius:8px;background:#49322e;vertical-align:middle;overflow:hidden}
+.pc-passport-fill{display:block;height:100%;width:0;background:#d7b47c;transition:width .3s}
+.pc-passport-shade{position:fixed;inset:0;background:#000b;z-index:1200;display:none;align-items:center;justify-content:center;padding:18px}
+.pc-passport-shade.is-open{display:flex}
+.pc-passport-dialog{background:#1c1917;border:1px solid #40372e;border-radius:24px;color:#eee1cc;width:min(100%,690px);max-height:90vh;overflow:auto;padding:32px 36px;box-shadow:0 25px 80px #000b}
+.pc-passport-dialog h2{font:normal clamp(27px,4vw,38px) Georgia,serif;margin:0 0 12px;color:#f0e1c5}
+.pc-passport-dialog p{font-size:16px;line-height:1.6;color:#c5b9a9;margin:0 0 20px}
+.pc-passport-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:24px}
+.pc-passport-stamp{border:1px solid #9e865f;border-radius:17px;min-height:114px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;text-align:center;padding:12px 6px;transform:rotate(-2deg);background:#211c19}
+.pc-passport-stamp:nth-child(even){transform:rotate(2deg)}
+.pc-passport-stamp span{font-size:28px;filter:grayscale(1);opacity:.45}
+.pc-passport-stamp strong{font-size:13px}
+.pc-passport-stamp.is-earned{background:#33291f;border-color:#e5c48a}
+.pc-passport-stamp.is-earned span{filter:none;opacity:1}
+.pc-passport-dialog .pc-passport-status{color:#f0dfbf;font-weight:bold}
+.pc-passport-close{background:transparent;color:#f3e7d4;border:1px solid #c7b899;border-radius:28px;padding:11px 22px;cursor:pointer;font-weight:bold}
+.pc-passport-close:hover{background:#3a3026}
+@media(max-width:520px){.pc-passport-dialog{padding:23px 17px}.pc-passport-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc-passport-stamp{min-height:96px}.pc-passport-trigger{left:12px;bottom:12px;padding:10px 13px}}
+
+
+/* Presidential Cars: full-width photo-ready gallery */
+.pcmuseum #pc-cars{background:#0d0c0b;color:#f2e5d0}
+.pcmuseum #pc-cars .pc-cars-container{width:min(1380px,calc(100% - 96px));max-width:none}
+.pcmuseum #pc-cars .pc-car-stage{height:clamp(410px,59vw,720px);min-height:0;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden}
+.pcmuseum #pc-cars .pc-car-intro{position:absolute;z-index:4;top:clamp(22px,4vw,62px);left:0;max-width:min(370px,38%);text-align:left}
+.pcmuseum #pc-cars .pc-car-intro .pc-label{font-size:10px;letter-spacing:3px;margin-bottom:12px}
+.pcmuseum #pc-cars .pc-car-heading{font-size:clamp(24px,2.6vw,42px)!important;line-height:1.12;margin:0 0 10px;text-transform:uppercase}
+.pcmuseum #pc-cars .pc-car-subtitle{font-size:clamp(11px,1vw,14px);color:#c7bfb4;line-height:1.5}
+.pcmuseum #pc-cars .pc-car-year{position:absolute;z-index:0;top:8%;left:50%;transform:translateX(-50%);font-size:clamp(145px,24vw,350px);letter-spacing:-.07em;color:#37332d;line-height:1;pointer-events:none}
+.pcmuseum #pc-cars .pc-car-image-pending{position:absolute;inset:22% 0 2%;width:100%;height:auto;min-height:0;max-width:none;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center}
+.pcmuseum #pc-cars .pc-car-image-pending img{position:relative;inset:auto;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;z-index:2;filter:drop-shadow(0 20px 22px rgba(0,0,0,.4))}
+.pcmuseum #pc-cars .pc-car-controls{display:flex;align-items:center;gap:10px;margin:0 0 55px;flex-wrap:wrap}
+.pcmuseum #pc-cars .pc-car-controls button#pc-car-prev,.pcmuseum #pc-cars .pc-car-controls button#pc-car-next{width:42px!important;min-width:42px!important;height:42px!important}
+.pcmuseum #pc-cars .pc-car-indices{display:flex;align-items:center;justify-content:center;gap:3px;flex:1 1 350px;min-width:0;flex-wrap:wrap;padding:0 20px}
+.pcmuseum #pc-cars .pc-car-index{width:25px;min-width:25px;height:28px;padding:0;border:0;border-radius:0;background:transparent;color:#847c71;font-size:10px;letter-spacing:0;line-height:28px}
+.pcmuseum #pc-cars .pc-car-index.is-active{color:#f0d5a5;border-bottom:1px solid #e6c48d}
+.pcmuseum #pc-cars .pc-car-index:hover{color:#fff;background:transparent}
+.pcmuseum #pc-cars .pc-car-scroll-hint{font-size:10px;letter-spacing:3px;color:#a89d8c;white-space:nowrap}
+.pcmuseum #pc-cars .pc-car-position{font-size:11px;letter-spacing:2px;color:#bca98a;white-space:nowrap}
+.pcmuseum #pc-cars .pc-car-details{align-items:start;gap:24px}
+@media(max-width:800px){
+ .pcmuseum #pc-cars .pc-cars-container{width:calc(100% - 40px)}
+ .pcmuseum #pc-cars .pc-car-stage{height:clamp(390px,72vw,570px)}
+ .pcmuseum #pc-cars .pc-car-intro{max-width:75%;top:20px}
+ .pcmuseum #pc-cars .pc-car-image-pending{inset:28% 0 0}
+ .pcmuseum #pc-cars .pc-car-year{top:22%;font-size:clamp(100px,24vw,220px)}
+ .pcmuseum #pc-cars .pc-car-controls{margin-bottom:32px}
+ .pcmuseum #pc-cars .pc-car-indices{order:3;flex-basis:100%;padding:8px 0;justify-content:center}
+ .pcmuseum #pc-cars .pc-car-scroll-hint{display:none}
+}
+@media(max-width:480px){
+ .pcmuseum #pc-cars .pc-cars-container{width:calc(100% - 28px)}
+ .pcmuseum #pc-cars .pc-car-stage{height:370px}
+ .pcmuseum #pc-cars .pc-car-intro{max-width:95%;top:8px}
+ .pcmuseum #pc-cars .pc-car-heading{font-size:25px!important}
+ .pcmuseum #pc-cars .pc-car-year{top:33%;font-size:100px}
+ .pcmuseum #pc-cars .pc-car-image-pending{inset:38% 0 0}
+ .pcmuseum #pc-cars .pc-car-index{width:24px;min-width:24px}
+}
+
+
+/* Section navigation: start each destination at its heading, not halfway down a tall panel. */
+@media (min-width: 901px) {
+  .pcmuseum .pc-section {
+    box-sizing: border-box;
+    scroll-margin-top: 0;
+    min-height: 100svh;
+    padding-top: clamp(76px, 9vh, 110px);
+  }
+  .pcmuseum #pc-impetus > .pc-container.pc-impetus-layout,
+  .pcmuseum #pc-impetus > .pc-container.pc-impetus-layout:has(#pc-romulo-portrait[hidden]) {
+    align-items: start;
+    min-height: 0;
+  }
+  .pcmuseum #pc-impetus .pc-impetus-copy {
+    align-self: start;
+  }
+  .pcmuseum #pc-impetus #pc-romulo-portrait {
+    align-self: start;
+    height: min(68svh, 700px);
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .pcmuseum #pc-impetus #pc-romulo-portrait img {
+    object-position: center top;
+  }
+}
+@media (max-width: 900px) {
+  .pcmuseum .pc-section { scroll-margin-top: 0; }
+}
+
+
+/* 2026-11-16: Stable full-screen section landing layout.
+   Center the actual section content instead of leaving it at the top of a tall panel. */
+@media (min-width: 901px) {
+  .pcmuseum #pc-impetus,
+  .pcmuseum #pc-filipino {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    scroll-margin-top: 0;
+  }
+  .pcmuseum #pc-impetus > .pc-container.pc-impetus-layout,
+  .pcmuseum #pc-impetus > .pc-container.pc-impetus-layout:has(#pc-romulo-portrait[hidden]),
+  .pcmuseum #pc-filipino > .pc-container.pc-filipino-grid {
+    flex: 0 0 auto;
+    min-height: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+    align-items: center;
+  }
+  .pcmuseum #pc-impetus .pc-impetus-copy {
+    align-self: center;
+  }
+  .pcmuseum #pc-impetus #pc-romulo-portrait {
+    align-self: center;
+    height: clamp(440px, 68svh, 650px);
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .pcmuseum #pc-impetus #pc-romulo-portrait img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    object-position: center center;
+  }
+  .pcmuseum #pc-filipino .pc-filipino-grid {
+    gap: clamp(30px, 4vw, 76px);
+  }
+  /* Passport stays visible at upper right, clear of bottom navigation. */
+  body:has(.pcmuseum) #pc-passport-open.pc-passport-trigger {
+    position: fixed;
+    top: 92px;
+    right: 24px;
+    bottom: auto;
+    left: auto;
+    z-index: 1100;
+  }
+}
+@media (max-width: 900px) {
+  .pcmuseum #pc-impetus,
+  .pcmuseum #pc-filipino {
+    height: auto;
+    min-height: 0;
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+  body:has(.pcmuseum) #pc-passport-open.pc-passport-trigger {
+    position: fixed;
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+    left: auto;
+  }
+}
+
+
+/* Vehicle gallery: keep the year readable above the image on all 15 slides. */
+.pcmuseum #pc-cars .pc-car-stage {
+    height: clamp(410px, 47vw, 610px);
+    overflow: hidden;
+}
+.pcmuseum #pc-cars .pc-car-year {
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    font-size: clamp(120px, 19vw, 270px);
+    line-height: 1;
+    color: #665d50;
+    opacity: .85;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.pcmuseum #pc-cars .pc-car-image-pending {
+    inset: 27% 5% 2%;
+    width: 90%;
+    height: auto;
+    z-index: 2;
+}
+.pcmuseum #pc-cars .pc-car-image-pending img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+@media (max-width: 850px) {
+    .pcmuseum #pc-cars .pc-car-stage { height: clamp(300px, 64vw, 470px); }
+    .pcmuseum #pc-cars .pc-car-year { top: 7%; font-size: clamp(85px, 20vw, 160px); }
+    .pcmuseum #pc-cars .pc-car-image-pending { inset: 31% 2% 2%; width: 96%; }
+}
+@media (max-width: 520px) {
+    .pcmuseum #pc-cars .pc-car-stage { height: 310px; }
+    .pcmuseum #pc-cars .pc-car-year { top: 10%; font-size: clamp(75px, 22vw, 115px); }
+    .pcmuseum #pc-cars .pc-car-image-pending { inset: 36% 0 2%; width: 100%; }
+}
+
+
+/* Figma vehicle composition: smaller centered car, year behind it, compact controls. */
+@media (min-width: 851px) {
+  .pcmuseum #pc-cars .pc-container { width: min(1120px, 88%); }
+  .pcmuseum #pc-cars .pc-car-stage { height: clamp(330px, 36vw, 475px); margin-top: 0; }
+  .pcmuseum #pc-cars .pc-car-year {
+    top: 9%; z-index: 1; font-size: clamp(140px, 19vw, 245px);
+    color: #38342f; opacity: 1; letter-spacing: -.06em;
+  }
+  .pcmuseum #pc-cars .pc-car-image-pending {
+    inset: 34% 15% 5%; width: 70%; z-index: 2;
+  }
+  .pcmuseum #pc-cars .pc-car-image-pending img { max-width: 100%; max-height: 100%; }
+  .pcmuseum #pc-cars .pc-car-heading { max-width: 520px; font-size: clamp(26px, 2.6vw, 38px)!important; }
+  .pcmuseum #pc-cars .pc-car-controls { margin: 0 0 35px; }
+}
+.pcmuseum #pc-cars .pc-car-model-caption { margin: 4px 0 0; font-size: 12px; color: #c8bca9; }
+@media (max-width: 850px) {
+  .pcmuseum #pc-cars .pc-car-year { z-index: 1; color: #38342f; opacity: 1; }
+  .pcmuseum #pc-cars .pc-car-image-pending { z-index: 2; }
+}
+
+/* Improve year readability: show the entire date above the vehicle roof. */
+@media (min-width: 851px) {
+  .pcmuseum #pc-cars .pc-car-stage { height: clamp(380px, 39vw, 510px); }
+  .pcmuseum #pc-cars .pc-car-year {
+    top: 0; font-size: clamp(125px, 16vw, 205px);
+    color: #635a4d; opacity: 1; z-index: 3;
+  }
+  .pcmuseum #pc-cars .pc-car-image-pending {
+    inset: 43% 15% 3%; width: 70%; z-index: 2;
+  }
+}
+@media (max-width: 850px) {
+  .pcmuseum #pc-cars .pc-car-year { top: 2%; color: #635a4d; z-index: 3; }
+  .pcmuseum #pc-cars .pc-car-image-pending { inset: 40% 2% 2%; z-index: 2; }
+}
+
+/* Stable gallery controls and headings across all 15 vehicles. */
+.pcmuseum #pc-cars .pc-container { min-width: 0; }
+.pcmuseum #pc-cars .pc-car-heading { min-height: 2.3em; display:flex; align-items:flex-end; max-width:100%; overflow-wrap:break-word; }
+.pcmuseum #pc-cars .pc-car-model-caption { min-height: 2.5em; margin: 6px 0 0; line-height: 1.45; }
+.pcmuseum #pc-cars .pc-car-stage { flex-shrink: 0; }
+.pcmuseum #pc-cars .pc-car-controls { min-height: 48px; flex-wrap: nowrap; width:100%; gap:10px; }
+.pcmuseum #pc-cars .pc-car-controls #pc-car-position { margin-left:auto; flex-shrink:0; white-space:nowrap; }
+@media(max-width:520px) {
+  .pcmuseum #pc-cars .pc-car-heading { min-height:2.5em; }
+  .pcmuseum #pc-cars .pc-car-model-caption { min-height:3em; }
+}
+
+
+/* 2026-11-16: Full-width car details and stable page height while switching cars. */
+@media (min-width: 1100px) {
+  .pcmuseum #pc-cars > .pc-container {
+    width: calc(100% - 96px) !important;
+    max-width: 1480px !important;
+  }
+  .pcmuseum #pc-cars .pc-car-details {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) !important;
+    gap: 28px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1099px) {
+  .pcmuseum #pc-cars > .pc-container { width: 92% !important; max-width: none !important; }
+  .pcmuseum #pc-cars .pc-car-details { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important; }
+}
+@media (min-width: 851px) {
+  .pcmuseum #pc-cars .pc-car-details { align-items: stretch; }
+  .pcmuseum #pc-cars .pc-car-details > .pc-dark-card {
+    min-height: 530px;
+    height: 100%;
+  }
+}
+.pcmuseum #pc-cars .pc-car-details > .pc-dark-card { min-width: 0; }
+.pcmuseum #pc-cars .pc-car-details .pc-car-specs { align-content: start; }
+.pcmuseum #pc-cars .pc-car-controls { position: relative; }
+@media (max-width: 850px) {
+  .pcmuseum #pc-cars .pc-car-details { grid-template-columns: minmax(0, 1fr) !important; }
+  .pcmuseum #pc-cars .pc-car-details > .pc-dark-card { min-height: 0; }
+}
+
+
+/* Compact vehicle heading spacing; keep controls anchored below fixed car stage. */
+.pcmuseum #pc-cars .pc-container > .pc-label { margin-bottom: 8px; }
+.pcmuseum #pc-cars #pc-car-vehicle-label { margin-top: 12px; margin-bottom: 12px; }
+.pcmuseum #pc-cars #pc-car-heading {
+  display: block;
+  min-height: 0;
+  margin: 0 0 6px;
+  line-height: 1.16;
+  overflow-wrap: break-word;
+}
+.pcmuseum #pc-cars #pc-car-model-caption {
+  min-height: 0;
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+@media (min-width: 851px) {
+  .pcmuseum #pc-cars #pc-car-heading { max-width: 100%; }
+}
+
+
+/* Interactive car gallery: smooth, directional transitions without layout shifts. */
+.pcmuseum #pc-cars .pc-car-stage .pc-car-image-pending,
+.pcmuseum #pc-cars .pc-car-stage .pc-car-year {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.pcmuseum #pc-cars .pc-car-stage.pc-car-entering .pc-car-image-pending {
+  animation: pcVehicleArrive .68s cubic-bezier(.19,1,.22,1) both;
+}
+.pcmuseum #pc-cars .pc-car-stage.pc-car-from-prev .pc-car-image-pending {
+  animation-name: pcVehicleArriveReverse;
+}
+.pcmuseum #pc-cars .pc-car-stage.pc-car-entering .pc-car-year {
+  animation: pcYearReveal .65s ease-out both;
+}
+@keyframes pcVehicleArrive {
+  from { opacity: .12; transform: translate3d(48px,12px,0) scale(.95); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+}
+@keyframes pcVehicleArriveReverse {
+  from { opacity: .12; transform: translate3d(-48px,12px,0) scale(.95); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+}
+@keyframes pcYearReveal {
+  from { opacity: .2; transform: translateX(-50%) scale(.94); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+.pcmuseum #pc-cars #pc-car-prev,
+.pcmuseum #pc-cars #pc-car-next {
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease, transform .22s ease;
+}
+.pcmuseum #pc-cars #pc-car-prev:hover,
+.pcmuseum #pc-cars #pc-car-next:hover { transform: scale(1.09); }
+.pcmuseum #pc-cars #pc-car-prev:active,
+.pcmuseum #pc-cars #pc-car-next:active { transform: scale(.94); }
+.pcmuseum #pc-cars:focus-visible { outline: 2px solid #e6c48d; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) {
+  .pcmuseum #pc-cars .pc-car-stage.pc-car-entering .pc-car-image-pending,
+  .pcmuseum #pc-cars .pc-car-stage.pc-car-entering .pc-car-year { animation: none !important; }
+  .pcmuseum #pc-cars #pc-car-prev,
+  .pcmuseum #pc-cars #pc-car-next { transition: none !important; }
+}
+
+
+/* Museum-grade microinteractions: content staging, polished cards and gallery navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  .pcmuseum #pc-cars.pc-content-changing #pc-car-heading {
+    animation: pcTextEntrance .62s cubic-bezier(.22,1,.36,1) both;
+  }
+  .pcmuseum #pc-cars.pc-content-changing #pc-car-model-caption {
+    animation: pcTextEntrance .68s .08s cubic-bezier(.22,1,.36,1) both;
+  }
+  .pcmuseum #pc-cars.pc-content-changing .pc-car-details > * {
+    animation: pcDetailEntrance .72s .12s cubic-bezier(.22,1,.36,1) both;
+  }
+  .pcmuseum #pc-cars.pc-content-changing .pc-car-details > *:nth-child(2) {
+    animation-delay: .2s;
+  }
+  .pcmuseum #pc-cars.pc-content-changing .pc-car-specs > * {
+    animation: pcTextEntrance .55s cubic-bezier(.22,1,.36,1) both;
+  }
+  .pcmuseum #pc-cars.pc-content-changing .pc-car-specs > *:nth-child(2n) { animation-delay: .09s; }
+  .pcmuseum #pc-cars.pc-content-changing .pc-car-specs > *:nth-child(3n) { animation-delay: .15s; }
+  .pcmuseum #pc-cars .pc-car-details > .pc-dark-card {
+    transition: border-color .35s ease, box-shadow .35s ease, background-color .35s ease;
+  }
+  .pcmuseum #pc-cars .pc-car-details > .pc-dark-card:hover {
+    border-color: rgba(224,190,133,.38);
+    box-shadow: 0 14px 40px rgba(0,0,0,.16);
+  }
+  .pcmuseum #pc-cars .pc-car-index {
+    transition: color .24s ease, opacity .24s ease, transform .24s ease;
+  }
+  .pcmuseum #pc-cars .pc-car-index:hover { transform: translateY(-3px); }
+  .pcmuseum #pc-cars .pc-car-index.is-active { transform: translateY(-2px); }
+  .pcmuseum .pc-section-nav a,
+  .pcmuseum .pc-actions a {
+    transition: color .25s ease, border-color .25s ease, background-color .25s ease, transform .25s ease;
+  }
+  .pcmuseum .pc-section-nav a:hover,
+  .pcmuseum .pc-actions a:hover { transform: translateY(-2px); }
+}
+@keyframes pcTextEntrance {
+  from { opacity: .18; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pcDetailEntrance {
+  from { opacity: .25; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcmuseum #pc-cars.pc-content-changing #pc-car-heading,
+  .pcmuseum #pc-cars.pc-content-changing #pc-car-model-caption,
+  .pcmuseum #pc-cars.pc-content-changing .pc-car-details > *,
+  .pcmuseum #pc-cars.pc-content-changing .pc-car-specs > * { animation: none !important; }
+}
+
+
+/* Presidential Car Museum — gallery polish, preserving fixed car stage and controls. */
+@media(prefers-reduced-motion:no-preference){
+ .pcmuseum .pc-section .pc-reveal{
+   opacity:0;
+   transform:translate3d(0,30px,0);
+   transition:opacity .8s ease,transform .8s cubic-bezier(.18,.74,.24,1);
+ }
+ .pcmuseum .pc-section .pc-reveal.is-visible{
+   opacity:1;
+   transform:translate3d(0,0,0);
+ }
+ .pcmuseum #pc-showcases .pc-thumbnails .pc-thumb,
+ .pcmuseum #pc-overview .pc-paper-card,
+ .pcmuseum #pc-overview .pc-dark-card,
+ .pcmuseum #pc-showcases .pc-dark-card,
+ .pcmuseum #pc-filipino .pc-paper-card{
+   transition:transform .38s cubic-bezier(.2,.75,.2,1),border-color .35s ease,box-shadow .35s ease,filter .35s ease,background-color .35s ease;
+ }
+ .pcmuseum #pc-showcases .pc-display-image img{
+   transition:transform .65s cubic-bezier(.2,.75,.2,1),filter .45s ease;
+ }
+ .pcmuseum #pc-impetus #pc-romulo-portrait img{
+   transition:transform .65s cubic-bezier(.2,.75,.2,1),filter .5s ease;
+ }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .pcmuseum #pc-showcases .pc-thumbnails .pc-thumb:hover{
+   transform:translateY(-6px);
+   border-color:rgba(230,196,141,.8);
+   box-shadow:0 12px 28px rgba(0,0,0,.24);
+ }
+ .pcmuseum #pc-overview .pc-paper-card:hover,
+ .pcmuseum #pc-overview .pc-dark-card:hover,
+ .pcmuseum #pc-showcases .pc-dark-card:hover,
+ .pcmuseum #pc-filipino .pc-paper-card:hover{
+   transform:translateY(-5px);
+   box-shadow:0 18px 38px rgba(0,0,0,.2);
+ }
+ .pcmuseum #pc-showcases .pc-display-image:hover img{
+   transform:scale(1.025);
+   filter:brightness(1.07);
+ }
+ .pcmuseum #pc-impetus #pc-romulo-portrait:hover img{
+   transform:scale(1.025);
+   filter:brightness(1.05);
+ }
+}
+.pcmuseum #pc-showcases .pc-thumb:focus-visible,
+.pcmuseum #pc-showcases .pc-slider-nav button:focus-visible,
+.pcmuseum #pc-cars .pc-car-controls button:focus-visible,
+.pcmuseum #pc-cars .pc-car-index:focus-visible{
+ outline:2px solid #e6c48d;
+ outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce){
+ .pcmuseum .pc-section .pc-reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+
+/* Presidential museum: collectible passport and accessible gallery quiz. */
+.pcmuseum ~ .pc-learning,.pc-learning{background:linear-gradient(150deg,#15120f,#211a15 58%,#100e0c);color:#f3e4ca;padding:clamp(68px,8vw,128px) 24px;position:relative}
+.pc-learning-inner{width:min(980px,100%);margin:auto}
+.pc-learning-eyebrow{color:#d4ae73;letter-spacing:.24em;font:700 11px Arial,sans-serif;margin:0 0 15px}
+.pc-learning h2{font:normal clamp(34px,5vw,64px) Georgia,serif;margin:0 0 15px;line-height:1.12}
+.pc-learning-intro{color:#c8b9a5;max-width:650px;font:16px/1.8 Arial,sans-serif;margin:0 0 34px}
+.pc-quiz-panel{background:rgba(8,7,6,.7);border:1px solid rgba(211,173,112,.4);border-radius:22px;padding:clamp(22px,4vw,45px);box-shadow:0 24px 65px #0005}
+.pc-quiz-progress{display:flex;justify-content:space-between;gap:15px;font:700 12px Arial,sans-serif;letter-spacing:.07em;color:#e0c391}
+.pc-quiz-progress-track,.pc-passport-summary-track{height:5px;border-radius:10px;background:#44372b;overflow:hidden;margin:17px 0 30px}
+.pc-quiz-progress-track span,.pc-passport-summary-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#b28a50,#f2d49d);transition:width .45s ease}
+.pc-quiz-panel h3{font:normal clamp(23px,3vw,34px)/1.35 Georgia,serif;margin:0 0 24px;color:#f4e7d2}
+.pc-quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.pc-quiz-option{padding:19px 20px;text-align:left;background:#231e19;border:1px solid #5c4b37;border-radius:12px;color:#e7dac6;font:15px/1.45 Arial,sans-serif;cursor:pointer;transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.pc-quiz-option:not(:disabled):hover{transform:translateY(-4px);border-color:#e0bc80;background:#30271d;box-shadow:0 12px 25px #0005}
+.pc-quiz-option.is-correct{border-color:#a5cf9c;background:#213222;color:#e5f4de}
+.pc-quiz-option.is-wrong{border-color:#d58d80;background:#3a2421;color:#f6ddd8}
+.pc-quiz-option:disabled{cursor:default}
+.pc-quiz-feedback{min-height:25px;font:15px/1.6 Arial,sans-serif;margin:20px 0;color:#e5d3b5}
+.pc-quiz-feedback.is-correct{color:#b9e2ae}.pc-quiz-feedback.is-wrong{color:#f1b4a8}
+.pc-quiz-next,.pc-passport-quiz-link{display:inline-flex;align-items:center;justify-content:center;background:#dfbb83;border:1px solid #dfbb83;border-radius:30px;color:#21170e;padding:12px 23px;font:700 13px Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s ease,background .25s ease}
+.pc-quiz-next:hover,.pc-passport-quiz-link:hover{background:#f2d5a7;transform:translateY(-3px)}
+.pc-quiz-next[hidden],.pc-quiz-result[hidden]{display:none!important}
+.pc-quiz-option:focus-visible,.pc-quiz-next:focus-visible,.pc-passport-quiz-link:focus-visible{outline:2px solid #f4d49b;outline-offset:4px}
+.pc-passport-summary{background:#29231d;border:1px solid #6b563b;border-radius:14px;padding:16px 18px;margin:12px 0 22px}
+.pc-passport-summary-label{display:block;font:700 10px Arial,sans-serif;letter-spacing:.2em;color:#d6b47e;margin-bottom:8px}
+.pc-passport-summary strong{font:normal 22px Georgia,serif;color:#f1dfc0}
+.pc-passport-summary-track{margin:13px 0 0}
+.pc-passport-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pc-passport-stamp{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.pc-passport-stamp.is-earned{box-shadow:inset 0 0 25px rgba(219,176,99,.13),0 8px 24px #0004}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.pc-passport-stamp:hover{transform:translateY(-6px) rotate(0)!important;border-color:#edca8e;box-shadow:0 14px 30px #0006}}
+@media(max-width:650px){.pc-quiz-options{grid-template-columns:1fr}.pc-passport-actions{flex-direction:column;align-items:stretch}.pc-passport-quiz-link{text-align:center}}
+@media(prefers-reduced-motion:reduce){.pc-quiz-option,.pc-quiz-next,.pc-passport-stamp,.pc-passport-quiz-link{transition:none!important}}
+
+
+/* Shared floating E-QC Passport / Take Quiz pills (three museums). */
+.km-floating-actions{position:fixed!important;left:clamp(12px,2.2vw,36px)!important;bottom:clamp(12px,2.5vh,26px)!important;z-index:1150!important;display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;width:auto!important;max-width:calc(100vw - 24px)!important;margin:0!important;padding:0!important;pointer-events:auto}
+.km-floating-actions .km-pill{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;min-height:54px!important;padding:11px 23px!important;border:1.5px solid #e6c68c!important;border-radius:999px!important;background:#1c1916!important;color:#f4eee7!important;font:600 clamp(14px,1.4vw,19px)/1.2 Arial,sans-serif!important;letter-spacing:.015em!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer!important;box-shadow:0 10px 28px #0008!important;transition:transform .25s ease,background .25s ease,box-shadow .25s ease!important}
+.km-floating-actions .km-pill:hover{transform:translateY(-3px)!important;background:#33291f!important;box-shadow:0 14px 34px #000b!important}
+.km-floating-actions .km-pill:focus-visible{outline:3px solid #f3d59c!important;outline-offset:3px!important}
+.km-floating-actions .km-pill-icon{font-size:25px!important;line-height:1!important;color:#e4c48a!important}
+.km-floating-actions .km-pill-meter{display:block!important;width:65px!important;min-width:45px!important;height:7px!important;background:#54252c!important;border-radius:99px!important;overflow:hidden!important;margin:0 3px!important}
+.km-floating-actions .km-pill-meter>span{display:block!important;width:0;height:100%;background:#e5c58b;border-radius:99px;transition:width .4s ease}
+.km-floating-actions .km-pill-count{font-weight:700!important;color:#e5c58b!important}
+@media(max-width:650px){.km-floating-actions{gap:8px!important;left:10px!important;bottom:10px!important;max-width:calc(100vw - 20px)!important}.km-floating-actions .km-pill{min-height:44px!important;padding:9px 13px!important;gap:7px!important;font-size:12px!important}.km-floating-actions .km-pill-icon{font-size:19px!important}.km-floating-actions .km-pill-meter{width:30px!important;min-width:30px!important;height:5px!important}}
+@media(prefers-reduced-motion:reduce){.km-floating-actions .km-pill,.km-floating-actions .km-pill-meter>span{transition:none!important}}
+
+
+/* Compact, consistent floating controls: unobtrusive on museum imagery. */
+body .km-floating-actions{position:fixed!important;top:auto!important;right:auto!important;left:18px!important;bottom:16px!important;z-index:1150!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;width:max-content!important;max-width:calc(100vw - 36px)!important;padding:0!important;margin:0!important;transform:none!important}
+body .km-floating-actions .km-pill,
+body .km-floating-actions #pc-passport-open.km-pill,
+body .km-floating-actions #qms-passport-open.km-pill,
+body .km-floating-actions #qh-passport-open.km-pill{
+ position:static!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ min-height:38px!important;height:38px!important;width:auto!important;max-width:none!important;
+ padding:7px 12px!important;margin:0!important;border:1px solid rgba(220,184,120,.78)!important;
+ border-radius:999px!important;background:rgba(22,19,16,.93)!important;
+ color:#f1e8dc!important;font:600 12px/1.1 Arial,sans-serif!important;
+ letter-spacing:0!important;white-space:nowrap!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.35)!important;
+ transform:none!important;
+}
+body .km-floating-actions .km-pill:hover{background:#34291e!important;transform:translateY(-2px)!important;box-shadow:0 8px 20px #0008!important}
+body .km-floating-actions .km-pill-icon{font-size:15px!important;line-height:1!important}
+body .km-floating-actions .km-pill-meter{width:33px!important;min-width:33px!important;height:4px!important;margin:0 2px!important}
+body .km-floating-actions .km-pill-count{font-size:12px!important}
+@media(max-width:480px){
+ body .km-floating-actions{left:9px!important;bottom:9px!important;gap:5px!important;max-width:calc(100vw - 18px)!important}
+ body .km-floating-actions .km-pill,
+ body .km-floating-actions #pc-passport-open.km-pill,
+ body .km-floating-actions #qms-passport-open.km-pill,
+ body .km-floating-actions #qh-passport-open.km-pill{height:34px!important;min-height:34px!important;padding:6px 9px!important;font-size:11px!important;gap:5px!important}
+ body .km-floating-actions .km-pill-meter{width:22px!important;min-width:22px!important}
+}
+
+/* Presidential Car Museum: three-column museum-overview feature highlights */
+.pcmuseum #pc-overview .pc-overview-features-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(34px, 3.4vw, 53px);
+    line-height: 1.06;
+    font-weight: 400;
+    letter-spacing: -.025em;
+    color: #f3e3c8;
+    margin: 10px 0 28px;
+}
+.pcmuseum #pc-overview .pc-feature-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0 0 32px;
+    padding: 0 0 32px;
+    border-bottom: 1px solid #3d352c;
+}
+.pcmuseum #pc-overview .pc-feature-highlights > div { min-width: 0; }
+.pcmuseum #pc-overview .pc-feature-highlights b {
+    display: block;
+    position: relative;
+    height: 12px;
+    border-top: 1px solid #b6a27e;
+    margin: 0 0 8px;
+}
+.pcmuseum #pc-overview .pc-feature-highlights b::before {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    top: -5px;
+    left: 0;
+    background: #f1dfbd;
+    border-radius: 50%;
+}
+.pcmuseum #pc-overview .pc-feature-highlights strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #eee2cc;
+    margin-bottom: 9px;
+}
+.pcmuseum #pc-overview .pc-feature-highlights p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.75;
+    color: #c9bfb0;
+}
+@media (max-width: 650px) {
+    .pcmuseum #pc-overview .pc-feature-highlights {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+    .pcmuseum #pc-overview .pc-overview-features-title {
+        font-size: clamp(30px, 8vw, 42px);
+    }
+}
+
+/* Fix: legacy .pc-timeline-brief b circle styles were hiding the gold rules. */
+.pcmuseum #pc-overview .pc-feature-highlights > div > b {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 1px;
+    min-height: 1px;
+    margin: 7px 0 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #b6a27e;
+    font-size: 0;
+    line-height: 0;
+}
+.pcmuseum #pc-overview .pc-feature-highlights > div > b::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f1dfbd;
+    transform: translateY(-50%);
+}
+
+/* Overview entrance: heading, gold rules, cards and descriptions animate in sequence. */
+@media (prefers-reduced-motion: no-preference) {
+    .pcmuseum #pc-overview .pc-overview-story > .pc-label,
+    .pcmuseum #pc-overview .pc-overview-features-title,
+    .pcmuseum #pc-overview .pc-feature-highlights > div {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+    }
+    .pcmuseum #pc-overview.pc-overview-visible .pc-overview-story > .pc-label,
+    .pcmuseum #pc-overview.pc-overview-visible .pc-overview-features-title,
+    .pcmuseum #pc-overview.pc-overview-visible .pc-feature-highlights > div {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .pcmuseum #pc-overview .pc-overview-features-title { transition-delay: .12s; }
+    .pcmuseum #pc-overview .pc-feature-highlights > div:nth-child(1) { transition-delay: .27s; }
+    .pcmuseum #pc-overview .pc-feature-highlights > div:nth-child(2) { transition-delay: .42s; }
+    .pcmuseum #pc-overview .pc-feature-highlights > div:nth-child(3) { transition-delay: .57s; }
+    .pcmuseum #pc-overview .pc-feature-highlights > div > b {
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform .9s cubic-bezier(.16,1,.3,1);
+    }
+    .pcmuseum #pc-overview.pc-overview-visible .pc-feature-highlights > div > b {
+        transform: scaleX(1);
+    }
+    .pcmuseum #pc-overview.pc-overview-visible .pc-feature-highlights > div:nth-child(1) > b { transition-delay: .4s; }
+    .pcmuseum #pc-overview.pc-overview-visible .pc-feature-highlights > div:nth-child(2) > b { transition-delay: .55s; }
+    .pcmuseum #pc-overview.pc-overview-visible .pc-feature-highlights > div:nth-child(3) > b { transition-delay: .7s; }
+    .pcmuseum #pc-overview .pc-feature-highlights > div {
+        transition-property: opacity, transform, filter;
+        filter: brightness(1);
+    }
+    .pcmuseum #pc-overview.pc-overview-visible .pc-feature-highlights > div:hover {
+        transform: translateY(-7px);
+        filter: brightness(1.15);
+        transition-delay: 0s;
+    }
+    .pcmuseum #pc-overview .pc-feature-highlights > div:hover > b {
+        background: #f0d5a3;
+        box-shadow: 0 0 12px rgba(235,194,121,.4);
+        transition-delay: 0s;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pcmuseum #pc-overview .pc-overview-story > .pc-label,
+    .pcmuseum #pc-overview .pc-overview-features-title,
+    .pcmuseum #pc-overview .pc-feature-highlights > div {
+        opacity: 1;
+        transform: none;
+    }
+}
