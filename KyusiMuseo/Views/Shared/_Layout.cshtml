@@ -1,3 +1,15 @@
+@{
+    var currentController = System.Convert.ToString(ViewContext.RouteData.Values["controller"]);
+    var currentAction = System.Convert.ToString(ViewContext.RouteData.Values["action"]);
+    var floatingNavActions = new System.Collections.Generic.HashSet<string>(System.StringComparer.OrdinalIgnoreCase)
+{
+        "Index", "Home", "About", "Biography", "Services", "Contacts"
+    };
+    var hasFloatingNav = (System.String.Equals(currentController, "Home", System.StringComparison.OrdinalIgnoreCase)
+        && floatingNavActions.Contains(currentAction))
+        || System.String.Equals(currentController, "Museums", System.StringComparison.OrdinalIgnoreCase);
+}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,13 +18,15 @@
 
     <title>@ViewBag.Title - Kyusi Museo</title>
 
+    <!-- Shared page styles. -->
     <link rel="stylesheet"
-          href="@Url.Content("~/Content/Site.css?v=20261120-landing-pages")" />
-    <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-museum-ux.css?v=20261120-heritage-no-glow")" />
+          href="@Url.Content("~/Content/Site.css?v=featured-smooth-2-all-museums")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-museum-ux.css?v=20261122-floating-nav")" />
     @RenderSection("styles", required: false)
 </head>
-<body>
-    <header class="site-header">
+<body class="@(hasFloatingNav ? "has-floating-nav" : null)" data-nav-controller="@currentController" data-nav-page="@(hasFloatingNav ? currentAction : null)">
+    <!-- Top navigation bar. -->
+    <header class="site-header" id="siteHeader">
         <a class="brand" href="@Url.Action("Index", "Home")">
             Kyusi Museo
         </a>
@@ -68,10 +82,74 @@
         </nav>
     </header>
 
+    <!-- Floating navigation appears after the hero. -->
+    @if (hasFloatingNav)
+    {
+        <button class="km-floating-nav-toggle"
+                type="button"
+                id="floatingNavToggle"
+                aria-label="Open navigation"
+                aria-controls="floatingNavPanel"
+                aria-expanded="false"
+                aria-hidden="true"
+                tabindex="-1"
+                hidden>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+        <div class="km-floating-nav-panel" id="floatingNavPanel" aria-hidden="true" inert hidden>
+            <div class="km-floating-nav-viewport">
+                <nav class="main-nav km-floating-nav-links" id="floatingMainNav" aria-label="Floating navigation">
+                    <a href="@Url.Action("Index", "Home")">Home</a>
+
+                    <div class="nav-dropdown">
+                        <button type="button"
+                                class="nav-dropdown-toggle"
+                                id="floatingMuseumDropdownToggle"
+                                aria-controls="floatingMuseumDropdownMenu"
+                                aria-expanded="false">
+                            Museums
+                        </button>
+
+                        <div class="dropdown-menu" id="floatingMuseumDropdownMenu">
+                            <a href="@Url.Action("QuezonMemorialShrine", "Museums")">
+                                Quezon Memorial Shrine / Museo ni Manuel L. Quezon
+                            </a>
+
+                            <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")">
+                                Tahanan ni Manuel L. Quezon
+                            </a>
+
+                            <a href="@Url.Action("PresidentialCarMuseum", "Museums")">
+                                Presidential Car Museum
+                            </a>
+
+                            <a href="@Url.Action("BahayModernismo", "Museums")">
+                                Bahay Modernismo
+                            </a>
+
+                            <a href="@Url.Action("TandangSoraWomensMuseum", "Museums")">
+                                Tandang Sora Women's Museum
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="@Url.Action("About", "Home")">About</a>
+                    <a href="@Url.Action("Biography", "Home")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Biography" ? "km-biography-nav-active" : null)" aria-current="@(ViewContext.RouteData.Values["action"].ToString() == "Biography" ? "page" : null)">Biography</a>
+                    <a href="@Url.Action("Services", "Home")">Services</a>
+                    <a href="@Url.Action("Contacts", "Home")">Contacts</a>
+                </nav>
+            </div>
+        </div>
+    }
+
+    <!-- Each page puts its content here. -->
     <main>
         @RenderBody()
     </main>
 
+    <!-- Shared museum information and contacts. -->
     <footer class="site-footer">
         <div class="footer-main">
             <div class="footer-description">
@@ -93,8 +171,9 @@
 
     </footer>
 
-    <script src="@Url.Content("~/Scripts/site.js")"></script>
+    <!-- Shared page controls. -->
+    <script src="@Url.Content("~/Scripts/site.js?v=featured-smooth-2-all-museums")"></script>
     @RenderSection("scripts", required: false)
-    <script defer src="@Url.Content("~/Scripts/kyusi-museum-ux.js?v=20261120-museum-motion")"></script>
+    <script defer src="@Url.Content("~/Scripts/kyusi-museum-ux.js?v=20261122-floating-nav")"></script>
 </body>
 </html>

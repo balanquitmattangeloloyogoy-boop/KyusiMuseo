@@ -2551,3 +2551,552 @@ button, input, select, textarea { max-width: 100%; }
             transform: none;
         }
 }
+
+
+/* Matte floating navigation. Shared layout opts in Home/Index, About,
+   Biography, Services, Contacts and all museum pages. */
+body.has-floating-nav {
+    --km-floating-nav-clearance: 96px;
+}
+
+    /* The hero header belongs to the document, not the viewport. */
+    body.has-floating-nav > .site-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        transition: opacity 280ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s;
+    }
+
+    body.has-floating-nav.is-nav-scrolled > .site-header {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-18px);
+        pointer-events: none;
+        transition: opacity 280ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 320ms;
+    }
+
+    /* Shared matte material: no gradient, translucency, blur or specular inset. */
+    body.has-floating-nav > .km-floating-nav-toggle,
+    body.has-floating-nav > .km-floating-nav-panel {
+        box-sizing: border-box;
+        background: #12110F;
+        border: 1px solid rgba(229, 194, 133, .25);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .75);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    body.has-floating-nav > .km-floating-nav-toggle {
+        position: fixed;
+        top: calc(24px + env(safe-area-inset-top, 0px));
+        right: calc(40px + env(safe-area-inset-right, 0px));
+        z-index: 1100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 48px;
+        height: 48px;
+        margin: 0;
+        padding: 12px;
+        border-radius: 999px;
+        appearance: none;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 280ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 320ms;
+    }
+
+        body.has-floating-nav > .km-floating-nav-toggle[hidden],
+        body.has-floating-nav > .km-floating-nav-panel[hidden] {
+            display: none;
+        }
+
+        body.has-floating-nav > .km-floating-nav-toggle > span {
+            display: block;
+            flex: 0 0 2px;
+            width: 20px;
+            height: 2px;
+            border-radius: 999px;
+            background: #E5C285;
+            pointer-events: none;
+            transform-origin: center;
+            transition: transform 350ms cubic-bezier(.22, 1, .36, 1), opacity 350ms cubic-bezier(.22, 1, .36, 1);
+        }
+
+        body.has-floating-nav > .km-floating-nav-toggle.is-open > span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        body.has-floating-nav > .km-floating-nav-toggle.is-open > span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(.4);
+        }
+
+        body.has-floating-nav > .km-floating-nav-toggle.is-open > span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+    body.has-floating-nav.is-nav-scrolled > .km-floating-nav-toggle {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition: opacity 280ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s;
+    }
+
+    body.has-floating-nav > .km-floating-nav-toggle:focus-visible {
+        outline: 2px solid #E5C285;
+        outline-offset: 5px;
+    }
+
+    /* Desktop pill: 10px to the left of the separate circular toggle. */
+    body.has-floating-nav > .km-floating-nav-panel {
+        position: fixed;
+        top: calc(24px + env(safe-area-inset-top, 0px));
+        right: calc(98px + env(safe-area-inset-right, 0px));
+        z-index: 1090;
+        width: max-content;
+        max-width: calc(100vw - 114px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+        padding: 6px 10px;
+        border-radius: 999px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform-origin: right center;
+        transform: translateX(16px) scaleX(.94);
+        transition: opacity 350ms cubic-bezier(.22, 1, .36, 1), transform 350ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 350ms;
+    }
+
+    body.has-floating-nav.is-nav-scrolled > .km-floating-nav-panel.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(0) scaleX(1);
+        transition: opacity 350ms cubic-bezier(.22, 1, .36, 1), transform 350ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s;
+    }
+
+    body.has-floating-nav .km-floating-nav-viewport,
+    body.has-floating-nav .km-floating-nav-links {
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body.has-floating-nav .km-floating-nav-links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 4px;
+        width: max-content;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+        body.has-floating-nav .km-floating-nav-links > a,
+        body.has-floating-nav .km-floating-nav-links .nav-dropdown-toggle {
+            display: inline-block;
+            box-sizing: border-box;
+            min-height: 34px;
+            padding: 7px 12px;
+            border: 1px solid transparent;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            color: var(--bone, #E6E0D6);
+            font: 500 15px/18px "Inter", Arial, sans-serif;
+            letter-spacing: .5px;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: color 200ms ease, background 200ms ease;
+        }
+
+            body.has-floating-nav .km-floating-nav-links > a:hover,
+            body.has-floating-nav .km-floating-nav-links .nav-dropdown-toggle:hover,
+            body.has-floating-nav .km-floating-nav-links .nav-dropdown.open > .nav-dropdown-toggle {
+                color: #E5C285;
+            }
+
+            body.has-floating-nav .km-floating-nav-links > a.km-nav-current {
+                background: transparent;
+                border: none;
+                border-bottom: 2px solid #E5C285;
+                box-shadow: none;
+                border-radius: 0;
+                padding: 7px 16px;
+                padding-bottom: 4px;
+                color: #E5C285;
+                text-decoration: none;
+            }
+
+                body.has-floating-nav .km-floating-nav-links > a.km-nav-current::after {
+                    display: none;
+                }
+
+    body.has-floating-nav > .site-header .main-nav > a.km-nav-current {
+        color: #E5C285;
+        box-shadow: inset 0 -1px 0 #E5C285;
+    }
+
+    body.has-floating-nav .km-floating-nav-links .dropdown-menu {
+        top: calc(100% + 12px);
+        left: 0;
+        right: auto;
+        width: min(400px, calc(100vw - 64px));
+        padding: 10px;
+        border: 1px solid rgba(229, 194, 133, .25);
+        border-radius: 14px;
+        background: #12110F;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .75);
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: opacity 200ms ease, transform 250ms ease, visibility 0s linear 250ms;
+    }
+
+    body.has-floating-nav .km-floating-nav-links .nav-dropdown.open > .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition-delay: 0s;
+    }
+
+    body.has-floating-nav .km-floating-nav-links .nav-dropdown::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: 14px;
+    }
+
+    body.has-floating-nav .km-floating-nav-links .dropdown-menu a:hover {
+        color: #E5C285;
+        background: rgba(229, 194, 133, .08);
+    }
+
+    body.has-floating-nav .km-floating-nav-links a:focus-visible,
+    body.has-floating-nav .km-floating-nav-links button:focus-visible {
+        outline: 2px solid #E5C285;
+        outline-offset: 3px;
+    }
+
+    /* Keep sticky page content below the open navigation. */
+    body.has-floating-nav .km-biography .km-bio-chapter-entry {
+        top: calc(var(--km-floating-nav-clearance, 96px) + var(--index, 0) * 14px);
+    }
+
+    body.has-floating-nav .km-biography .km-bio-chapter-list {
+        --km-deck-card-max: max(180px, calc(100svh - var(--km-floating-nav-clearance, 96px) - var(--km-deck-last-index, 6) * 14px - 28px));
+    }
+
+    body.has-floating-nav.is-nav-scrolled .km-services .km-services-anchor {
+        top: var(--km-floating-nav-clearance, 96px);
+    }
+
+@media (max-width: 800px) {
+    body.has-floating-nav > .km-floating-nav-panel {
+        top: calc(82px + env(safe-area-inset-top, 0px));
+        left: calc(16px + env(safe-area-inset-left, 0px));
+        right: calc(16px + env(safe-area-inset-right, 0px));
+        width: auto;
+        max-width: none;
+        max-height: calc(100svh - 106px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+        padding: 10px;
+        border-radius: 24px;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(229, 194, 133, .4) #12110F;
+    }
+
+    body.has-floating-nav .km-floating-nav-viewport {
+        overflow: visible;
+        width: 100%;
+        min-width: 0;
+    }
+
+    body.has-floating-nav .km-floating-nav-links {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+        body.has-floating-nav .km-floating-nav-links > a,
+        body.has-floating-nav .km-floating-nav-links .nav-dropdown-toggle {
+            min-height: 38px;
+            padding: 9px 12px;
+            max-width: 100%;
+            white-space: normal;
+            overflow-wrap: break-word;
+        }
+
+            body.has-floating-nav .km-floating-nav-links > a.km-nav-current {
+                padding: 9px 16px 4px;
+            }
+
+        body.has-floating-nav .km-floating-nav-links .nav-dropdown {
+            display: contents;
+        }
+
+            body.has-floating-nav .km-floating-nav-links .nav-dropdown::after {
+                display: none;
+            }
+
+        body.has-floating-nav .km-floating-nav-links .dropdown-menu {
+            position: static;
+            flex: 0 0 100%;
+            order: 10;
+            width: 100%;
+            max-width: 100%;
+            max-height: none;
+            overflow: visible;
+            display: none;
+            margin: 4px 0 0;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            box-shadow: none;
+        }
+
+        body.has-floating-nav .km-floating-nav-links .nav-dropdown.open > .dropdown-menu {
+            display: block;
+        }
+
+        body.has-floating-nav .km-floating-nav-links .dropdown-menu a {
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+}
+
+@media (max-height: 650px) {
+    body.has-floating-nav.is-floating-nav-open .km-biography .km-bio-chapter-entry {
+        position: relative;
+        top: auto;
+    }
+
+    body.has-floating-nav.is-floating-nav-open .km-biography .km-bio-chapter-row {
+        max-height: none;
+        transform: none;
+        opacity: 1;
+    }
+
+    body.has-floating-nav.is-floating-nav-open .km-biography .km-bio-chapter-content {
+        max-height: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.has-floating-nav > .site-header,
+    body.has-floating-nav.is-nav-scrolled > .site-header,
+    body.has-floating-nav > .km-floating-nav-toggle,
+    body.has-floating-nav.is-nav-scrolled > .km-floating-nav-toggle,
+    body.has-floating-nav > .km-floating-nav-toggle > span,
+    body.has-floating-nav > .km-floating-nav-panel,
+    body.has-floating-nav.is-nav-scrolled > .km-floating-nav-panel.is-open,
+    body.has-floating-nav .km-floating-nav-links .dropdown-menu {
+        transition: none;
+    }
+
+    body.has-floating-nav > .site-header,
+    body.has-floating-nav.is-nav-scrolled > .site-header,
+    body.has-floating-nav > .km-floating-nav-toggle,
+    body.has-floating-nav.is-nav-scrolled > .km-floating-nav-toggle {
+        transform: none;
+    }
+
+    body.has-floating-nav .km-biography .km-bio-chapter-entry {
+        top: auto;
+    }
+}
+
+/* Featured Museums: only the existing previous/next buttons move the slides. */
+#featured .museum-carousel,
+#featured #museumTrack {
+    overflow-x: hidden;
+    touch-action: pan-y;
+}
+
+#featured #museumTrack {
+    /* JS centers the active card; native snapping must not move it separately. */
+    scroll-snap-type: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+    #featured #museumTrack img,
+    #featured #museumTrack a {
+        -webkit-user-drag: none;
+    }
+
+/* Shows the museum cards through a fixed viewing window. */
+#featured .museum-carousel {
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+#featured #museumTrack {
+    width: max-content;
+    max-width: none;
+    min-width: 0;
+    overflow-x: hidden;
+    touch-action: pan-y;
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+    #featured #museumTrack.is-managed {
+        transition: none;
+        will-change: transform;
+    }
+
+    /* Only the arrow buttons change card sizes. Hover never changes the layout. */
+    #featured #museumTrack .museum-card,
+    #featured #museumTrack .museum-card.is-featured,
+    #featured #museumTrack .museum-card:hover,
+    #featured #museumTrack .museum-card:focus-within {
+        flex: 0 0 280px;
+        width: 280px;
+        min-width: 0;
+        max-width: none;
+        transform: none;
+        border-color: rgba(229, 194, 133, .18);
+        box-shadow: none;
+        scroll-snap-align: none;
+        transition: transform 520ms cubic-bezier(.22, 1, .36, 1), flex-basis 520ms cubic-bezier(.22, 1, .36, 1), width 520ms cubic-bezier(.22, 1, .36, 1), border-color 250ms ease, box-shadow 500ms ease;
+    }
+    /* JavaScript moves card widths and the track together on one animation clock. */
+    #featured #museumTrack.is-managed .museum-card,
+    #featured #museumTrack.is-managed .museum-card.is-featured,
+    #featured #museumTrack.is-managed .museum-card:hover,
+    #featured #museumTrack.is-managed .museum-card:focus-within {
+        transition: border-color 250ms ease, box-shadow 500ms ease;
+    }
+
+    #featured #museumTrack .museum-card:hover,
+    #featured #museumTrack .museum-card:focus-within {
+        border-color: rgba(229, 194, 133, .55);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, .65);
+    }
+
+    /* Gently zooms the photo without stretching the card. */
+    #featured #museumTrack .museum-image {
+        transform: scale(1);
+        transition: transform 500ms ease;
+    }
+
+    #featured #museumTrack .museum-card:hover .museum-image,
+    #featured #museumTrack .museum-card:focus-within .museum-image {
+        transform: scale(1.04);
+    }
+
+    #featured #museumTrack img,
+    #featured #museumTrack a {
+        -webkit-user-drag: none;
+    }
+
+    /* Fades the text while card edges move, then brings it back at its final width. */
+    #featured #museumTrack .museum-card-text,
+    #featured #museumTrack .museum-card.is-featured .museum-card-text,
+    #featured #museumTrack .museum-card:hover .museum-card-text,
+    #featured #museumTrack .museum-card:focus-within .museum-card-text {
+        flex: 0 0 auto;
+        min-width: 0;
+        max-width: none;
+        padding-right: 0;
+        opacity: 1;
+        transition: opacity 160ms ease;
+    }
+
+    #featured #museumTrack.is-animating .museum-card-text {
+        opacity: 0;
+        transition: none;
+    }
+
+    #featured #museumTrack .museum-card h3 {
+        overflow-wrap: normal;
+        word-break: normal;
+        hyphens: none;
+    }
+
+    #featured #museumTrack .museum-category {
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Highlights the round museum link with a small gold glow. */
+    #featured #museumTrack .museum-arrow {
+        opacity: 0;
+        transform: scale(1);
+        background: #FFFFFF;
+        transition: opacity 200ms ease, background 250ms ease, transform 250ms ease, box-shadow 250ms ease;
+    }
+
+    #featured #museumTrack .museum-card.is-featured .museum-arrow,
+    #featured #museumTrack .museum-card:hover .museum-arrow,
+    #featured #museumTrack .museum-card:focus-within .museum-arrow {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    #featured #museumTrack .museum-card .museum-arrow:hover {
+        background: #E5C285;
+        transform: scale(1.04);
+        box-shadow: 0 0 18px rgba(229, 194, 133, .25);
+    }
+
+#featured .progress-fill {
+    transition: width 520ms cubic-bezier(.22, 1, .36, 1);
+}
+
+#featured .carousel-button[aria-disabled="true"] {
+    cursor: wait;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #featured #museumTrack .museum-card,
+    #featured #museumTrack .museum-image,
+    #featured #museumTrack .museum-card-text,
+    #featured #museumTrack .museum-arrow,
+    #featured .progress-fill {
+        transition: none;
+    }
+
+        #featured #museumTrack .museum-card:hover .museum-image,
+        #featured #museumTrack .museum-card:focus-within .museum-image {
+            transform: none;
+        }
+}
+
+/* Leaves room below the text for the round link on small screens. */
+@media (max-width: 650px) {
+    #featured #museumTrack .museum-card.is-featured .museum-card-text {
+        padding-bottom: 60px;
+    }
+}
+
+/* Current museum is highlighted in both the original and floating menu. */
+body.has-floating-nav[data-nav-controller="Museums"] .km-floating-nav-links > .nav-dropdown > .nav-dropdown-toggle,
+body.has-floating-nav[data-nav-controller="Museums"] > .site-header .nav-dropdown > .nav-dropdown-toggle {
+    color: #E5C285;
+}
