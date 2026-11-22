@@ -3100,3 +3100,116 @@ body.has-floating-nav[data-nav-controller="Museums"] .km-floating-nav-links > .n
 body.has-floating-nav[data-nav-controller="Museums"] > .site-header .nav-dropdown > .nav-dropdown-toggle {
     color: #E5C285;
 }
+
+
+/* Feature museums: header and floating navigation from Landing. Master landing/footer unchanged. */
+/* Feature museums: copy the Landing branch's navigation proportions and
+   dropdown interaction without changing styles on other pages. */
+body.km-feature-museum-page .site-header{
+ min-height:80px;padding:0 6.25%;gap:24px;flex-wrap:nowrap;
+}
+body.km-feature-museum-page .site-header a.brand{
+ font:700 20px/27px "Playfair Display",Georgia,serif;
+ color:#f4e8c1;text-shadow:none;
+}
+body.km-feature-museum-page .site-header .main-nav{
+ display:flex;flex-direction:row;align-items:center;
+ gap:8px;width:auto;flex-wrap:nowrap;
+}
+body.km-feature-museum-page .site-header .main-nav > a,
+body.km-feature-museum-page .site-header .nav-dropdown-toggle{
+ display:inline-flex;align-items:center;
+ padding:8px 12px;font:500 15px/18px Inter,Arial,sans-serif;
+ letter-spacing:.5px;color:#e6e0d6;white-space:nowrap;
+ text-decoration:none;border:0;background:transparent;cursor:pointer;
+ transition:color .2s ease;
+}
+body.km-feature-museum-page .site-header .main-nav > a:hover,
+body.km-feature-museum-page .site-header .nav-dropdown-toggle:hover,
+body.km-feature-museum-page .site-header .nav-dropdown.open > .nav-dropdown-toggle{
+ color:#e5c285;
+}
+body.km-feature-museum-page .site-header .nav-dropdown{
+ position:relative;width:auto;
+}
+body.km-feature-museum-page .site-header .nav-dropdown-toggle span{
+ margin-left:6px;font:inherit;
+}
+body.km-feature-museum-page .site-header .dropdown-menu{
+ display:block;position:absolute;top:100%;left:0;right:auto;
+ width:360px;max-width:calc(100vw - 32px);
+ margin:0;padding:8px;background:#12110f;
+ border:1px solid rgba(229,194,133,.25);border-radius:12px;
+ box-shadow:0 18px 44px rgba(0,0,0,.4);z-index:101;
+ opacity:0;visibility:hidden;pointer-events:none;
+ transform:translateY(8px);
+ transition:opacity .2s ease,transform .2s ease,visibility .2s;
+}
+body.km-feature-museum-page .site-header .nav-dropdown.open > .dropdown-menu{
+ opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
+}
+body.km-feature-museum-page .site-header .dropdown-menu a{
+ display:block;padding:12px 14px;border-radius:7px;
+ color:#e6e0d6;font:400 13px/1.6 Inter,Arial,sans-serif;
+ white-space:normal;text-decoration:none;
+ transition:background .2s ease,color .2s ease;
+}
+body.km-feature-museum-page .site-header .dropdown-menu a:hover,
+body.km-feature-museum-page .site-header .dropdown-menu a:focus-visible{
+ color:#e5c285;background:rgba(229,194,133,.09);
+}
+body.km-feature-museum-page .site-header .mobile-menu-toggle{display:none}
+@media(hover:hover) and (pointer:fine){
+ body.km-feature-museum-page .site-header .nav-dropdown:hover > .nav-dropdown-toggle{color:#e5c285}
+ body.km-feature-museum-page .site-header .nav-dropdown:hover > .dropdown-menu{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
+ }
+}
+body.km-feature-museum-page .site-header .nav-dropdown:focus-within > .nav-dropdown-toggle{
+ color:#e5c285;
+}
+body.km-feature-museum-page .site-header .nav-dropdown:focus-within > .dropdown-menu{
+ opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
+}
+@media(max-width:1050px) and (min-width:761px){
+ body.km-feature-museum-page .site-header .main-nav > a,
+ body.km-feature-museum-page .site-header .nav-dropdown-toggle{
+  padding-inline:7px;font-size:13px;
+ }
+}
+@media(max-width:760px){
+ body.km-feature-museum-page .site-header{
+  padding:16px 6.25%;flex-wrap:wrap;gap:12px;
+ }
+ body.km-feature-museum-page .site-header .mobile-menu-toggle{display:block}
+ body.km-feature-museum-page .site-header .main-nav{
+  display:none;width:100%;max-height:calc(100dvh - 96px);
+  overflow-y:auto;overscroll-behavior:contain;
+  flex-direction:column;align-items:stretch;gap:4px;
+  padding:8px;background:#12110f;
+  border:1px solid rgba(229,194,133,.25);border-radius:12px;
+ }
+ body.km-feature-museum-page .site-header .main-nav.mobile-open{display:flex}
+ body.km-feature-museum-page .site-header .main-nav > a,
+ body.km-feature-museum-page .site-header .nav-dropdown-toggle{
+  width:100%;padding:12px;
+ }
+ body.km-feature-museum-page .site-header .nav-dropdown{width:100%}
+ body.km-feature-museum-page .site-header .dropdown-menu{
+  position:static;width:100%;max-width:none;display:none;
+  box-shadow:none;transform:none;opacity:1;
+  visibility:visible;pointer-events:auto;
+ }
+ body.km-feature-museum-page .site-header .nav-dropdown.open > .dropdown-menu,
+ body.km-feature-museum-page .site-header .nav-dropdown:focus-within > .dropdown-menu{
+  display:block;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.km-feature-museum-page .site-header .dropdown-menu,
+ body.km-feature-museum-page .site-header .dropdown-menu a,
+ body.km-feature-museum-page .site-header .nav-dropdown-toggle{
+  transition:none;
+ }
+}
+

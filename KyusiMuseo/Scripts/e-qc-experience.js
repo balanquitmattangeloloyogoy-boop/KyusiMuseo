@@ -32,18 +32,31 @@ var museums=[
 ['What statues can be seen on top of the monument?',['Three soldiers','Three kings','Three children','Three mourning angels'],3],
 ['Who is also buried in the shrine with Manuel L. Quezon?',['Melchora Aquino','Doña Aurora Aragon Quezon','Gabriela Silang','Gregoria de Jesus'],1]]}
 ];
-var key='kyusimuseo-eqc-stamps-v1',stamps={};try{stamps=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
-var museum=document.querySelector('.pcmuseum')?museums[0]:document.querySelector('.qh-page')?museums[2]:document.querySelector('.qms-page')?museums[4]:null;
+var key='kyusimuseo-eqc-stamps-v1',stamps={};
+function loadStamps(){try{stamps=JSON.parse(localStorage.getItem(key))||{};}catch(e){stamps={};}}
+loadStamps();
+var museum=document.querySelector('.pcmuseum')?museums[0]:
+ document.querySelector('#bm')?museums[1]:
+ document.querySelector('.qh-page')?museums[2]:
+ document.querySelector('#ts-museum')?museums[3]:
+ document.querySelector('.qms-page')?museums[4]:null;
 if(!museum)return;
+var controls=document.querySelector('.km-floating-actions');if(controls&&controls.parentElement!==document.body)document.body.appendChild(controls);
+
 var overlay=document.createElement('div');overlay.className='eqc-overlay';overlay.hidden=true;overlay.innerHTML='<div class="eqc-modal" role="dialog" aria-modal="true" aria-labelledby="eqc-title" tabindex="-1"><button class="eqc-x" type="button" aria-label="Close">×</button><div id="eqc-content"></div></div>';document.body.appendChild(overlay);
 var modal=overlay.querySelector('.eqc-modal'),content=overlay.querySelector('#eqc-content'),index=0,selected=-1,score=0,previous=null;
 function el(tag,cls,txt){var x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
 function add(parent,tag,cls,txt){var x=el(tag,cls,txt);parent.appendChild(x);return x}
 function open(){previous=document.activeElement;overlay.hidden=false;document.body.classList.add('eqc-open');modal.focus()}
 function close(){overlay.hidden=true;document.body.classList.remove('eqc-open');if(previous&&previous.focus)previous.focus()}
-function updatePill(){var n=museums.filter(function(m){return stamps[m.id]}).length;var counter=document.querySelector('.km-floating-actions .km-pill-count');if(counter)counter.textContent=n+'/5';var meter=document.querySelector('.km-floating-actions .km-pill-meter>span');if(meter)meter.style.width=(n/5*100)+'%'}
-function save(){try{localStorage.setItem(key,JSON.stringify(stamps))}catch(e){}updatePill()}
+function updatePill(){
+ var n=museums.filter(function(m){return stamps[m.id]}).length;
+ document.querySelectorAll('.km-floating-actions .km-pill-count').forEach(function(el){el.textContent=n+'/5'});
+ document.querySelectorAll('.km-floating-actions .km-pill-meter>span').forEach(function(el){el.style.width=(n/5*100)+'%'});
+}
+function save(){loadStamps();stamps[museum.id]=true;try{localStorage.setItem(key,JSON.stringify(stamps))}catch(e){}updatePill()}
 function passport(){
+ loadStamps();updatePill();
  content.replaceChildren();add(content,'h2','eqc-heading','Your E-QC Passport');add(content,'p','eqc-sub','Complete each museum’s quick quiz to collect all 5 Quezon City heritage stamps.');
  var grid=add(content,'div','eqc-stamp-grid');
  museums.forEach(function(m){var card=add(grid,'div','eqc-stamp'+(stamps[m.id]?' is-unlocked':''));add(card,'span','eqc-stamp-icon',m.icon);add(card,'span','eqc-stamp-name',m.name);add(card,'span','eqc-lock',stamps[m.id]?'✓':'♙')});
@@ -62,6 +75,7 @@ function alreadyEarned(){
 }
 function startQuiz(){index=0;score=0;drawQuiz();open()}
 function quiz(){
+ loadStamps();updatePill();
  if(stamps[museum.id]){alreadyEarned();return;}
  startQuiz();
 }
@@ -89,6 +103,14 @@ function finish(){
  }
 }
 overlay.querySelector('.eqc-x').addEventListener('click',close);overlay.addEventListener('click',function(e){if(e.target===overlay)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)close()});
-document.addEventListener('click',function(e){var target=e.target.closest('#pc-passport-open,#qms-passport-open,#qh-passport-open,#qms-quiz,#qh-quiz,.pc-floating-actions a[href="#pc-quiz"]');if(!target)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(target.id.indexOf('passport')>=0)passport();else quiz()},true);
+document.addEventListener('click',function(e){var target=e.target.closest('#pc-passport-open,#qms-passport-open,#qh-passport-open,#qms-quiz,#qh-quiz,.pc-floating-actions a[href="#pc-quiz"],#bm-passport-open,#bm-quiz-open,#ts-passport-open,#ts-quiz-open');if(!target)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(target.id.indexOf('passport')>=0)passport();else quiz()},true);
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Enter'||e.repeat||overlay.hidden||e.defaultPrevented)return;
+ var next=content.querySelector('.eqc-foot button.eqc-gold');
+ if(!next||next.disabled||!content.querySelector('.eqc-choices'))return;
+ if(e.target.closest('button')&&e.target!==next)return;
+ e.preventDefault();next.click();
+});
+window.addEventListener('storage',function(e){if(e.key===key){loadStamps();updatePill();}});
 updatePill();
 })();

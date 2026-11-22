@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-museum-ux.css?v=20261122-floating-nav")" />
     @RenderSection("styles", required: false)
 </head>
-<body class="@(hasFloatingNav ? "has-floating-nav" : null)" data-nav-controller="@currentController" data-nav-page="@(hasFloatingNav ? currentAction : null)">
+<body class="@(hasFloatingNav ? "has-floating-nav" : null) @(System.String.Equals(currentController, "Museums", System.StringComparison.OrdinalIgnoreCase) && new[] { "BahayModernismo", "TandangSoraWomensMuseum", "TandangSoraGroundFloor", "TandangSoraSecondFloor" }.Contains(currentAction) ? "km-feature-museum-page" : null)" data-nav-controller="@currentController" data-nav-page="@(hasFloatingNav ? currentAction : null)">
     <!-- Top navigation bar. -->
     <header class="site-header" id="siteHeader">
         <a class="brand" href="@Url.Action("Index", "Home")">

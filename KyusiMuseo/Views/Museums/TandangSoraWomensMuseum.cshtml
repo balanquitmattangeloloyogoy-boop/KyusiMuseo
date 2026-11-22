@@ -1,12 +1,67 @@
 @model KyusiMuseo.Models.Museum
 @{
-    ViewBag.Title = Model.Name;
+    ViewBag.Title = "Tandang Sora Women's Museum";
+    var images = Url.Content("~/Content/images/tandang-sora/");
 }
-<section class="placeholder-page">
-    <p class="eyebrow">@Model.Category</p>
-    <h1>@Model.Name</h1>
-    <p>@Model.Location</p>
-    <img class="museum-placeholder-image" src="@Url.Content(Model.ImageUrl)" alt="@Model.Name" />
-    <p>Content for Tandang Sora Women's Museum will be added here soon.</p>
-    <a class="back-home" href="@Url.Action("Index", "Home")#featured">Back to Museums</a>
-</section>
+<div id="ts-museum" class="ts ts-landing" data-images="@images" data-ground-url="@Url.Action("TandangSoraGroundFloor", "Museums")" data-second-url="@Url.Action("TandangSoraSecondFloor", "Museums")">
+    <div id="ts-main">
+        <section id="ts-home" class="ts-hero">
+            <img class="ts-hero-photo" src="@Url.Content("~/Content/images/tandang-sora/hero.png")" alt="Tandang Sora Women's Museum building" />
+            <div class="ts-hero-overlay"></div>
+            <div class="ts-inner ts-hero-copy">
+                <p class="ts-eyebrow">&#8220;The Mother of Revolution&#8221;</p>
+                <h1>TANDANG SORA<br />WOMEN'S MUSEUM</h1>
+                <div class="ts-hero-facts">
+                    <div><span>LOCATION:</span><p>Tandang Sora Women's Museum,<br />Banlat Rd, Quezon City, Metro Manila</p></div>
+                    <div><span>MUSEUM&#8217;S OPERATING HOURS:</span><p>9:00AM - 5:00PM, Tuesdays to Sundays<br />Closed every Monday for maintenance and on national holidays.</p></div>
+                    <div><span>ADMISSION FEE/S:</span><p>Admission fee is FREE for its visitors.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ts-overview ts-inner" id="ts-about">
+            <div class="ts-story">
+                <p class="ts-kicker">01 &#8212; MUSEUM OVERVIEW</p>
+                <h2>Women as Major Participants in History</h2>
+                <div class="ts-story-list">
+                    <p>The Tandang Sora Women&#8217;s Museum offers visitors a chance to appreciate and draw inspiration from the depths of her patriotism as a woman and revolutionary.</p>
+                    <p>Often overlooked in male-centered historical accounts, women are heroes in their own rights. They are not passive actors in history but major participants, shaping events with their significant contributions.</p>
+                    <p>The Museum documents women&#8217;s critical roles from pre-colonial to the contemporary women&#8217;s movement. It offers access to materials highlighting women&#8216;s rights and freedom struggles. It stands to pay tribute to the countless women from different walks of life who have dedicated their lives and talents to uplifting the status of Filipino women.</p>
+                </div>
+            </div>
+            <div class="ts-overview-aside">
+                <article class="ts-overview-card">
+                    <p class="ts-kicker">MUSEUM OVERVIEW</p>
+                    <h2>Tandang Sora Women&#8217;s Museum</h2>
+                    <p class="ts-overview-subtitle">Melchora Aquino-Ramos (January 6, 1812&#8211;February 19, 1919)</p>
+                    <dl class="ts-details">
+                        <div><dt>Location</dt><dd>Tandang Sora Women's Museum, Banlat Rd, Quezon City, Metro Manila</dd></div>
+                        <div><dt>Operating Hours</dt><dd>9:00AM - 5:00PM, Tuesdays to Sundays. Closed every Monday for maintenance and on national holidays.</dd></div>
+                        <div><dt>Admission Fee</dt><dd>Free (Public entrance is free of charge).</dd></div>
+                    </dl>
+                    <a class="ts-outline-link" href="https://www.google.com/maps/search/?api=1&amp;query=Tandang+Sora+Women%27s+Museum+Banlat+Quezon+City" target="_blank" rel="noopener noreferrer">&#8599; Get directions</a>
+                    <div class="ts-vision">
+                        <h3>Vision &amp; Legacy</h3>
+                        <p>The Tandang Sora Women&#8217;s Museum is named after Melchora Aquino-Ramos (January 6, 1812-February 19, 1919), whose virtues are at the heart of the Museum&#8216;s Vision. It serves as a place of learning and healing against patriarchy and all forms of violence.</p>
+                    </div>
+                </article>
+                <article class="ts-legacy-card">
+                    <p class="ts-kicker">THE MOTHER OF THE REVOLUTION</p>
+                    <p>Tandang Sora, known as &#8220;the Mother of the Philippine Revolution&#8221; lives on in the stories of women who continue to wage their struggles in pursuit of a just, free, prosperous and peaceful life as a nation</p>
+                </article>
+            </div>
+        </section>
+
+        @Html.Partial("_TandangSoraGroundFloorSection")
+        @Html.Partial("_TandangSoraSecondFloorSection")
+    </div>
+    <div class="km-floating-actions" aria-label="Museum passport and quiz"><button type="button" id="ts-passport-open" class="km-pill" aria-label="E-QC Passport"><span class="km-pill-icon" aria-hidden="true">&#9783;</span><span>E-QC Passport</span><span class="km-pill-meter" aria-hidden="true"><span></span></span><span class="km-pill-count">0/5</span></button><button type="button" id="ts-quiz-open" class="km-pill"><span class="km-pill-icon" aria-hidden="true">&#10022;</span><span>Take Quiz</span></button></div>
+
+</div>
+<link rel="stylesheet" href="@Url.Content("~/Content/TandangSoraLanding.css")?v=ts-master-style-enter-20261121-v2" />
+<link rel="stylesheet" href="@Url.Content("~/Content/e-qc-experience.css")?v=eqc-unified-20261122" />
+@section scripts {
+    <script src="@Url.Content("~/Scripts/tandang-sora-data.js")?v=ts-nav-quiz-20261120-v5"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora-landing.js")?v=ts-nav-quiz-20261120-v5"></script>
+    <script src="@Url.Content("~/Scripts/e-qc-experience.js")?v=eqc-unified-20261122"></script>
+}

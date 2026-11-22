@@ -1,0 +1,51 @@
+@model KyusiMuseo.Models.Museum
+@{
+    ViewBag.Title = "Ground Floor | Tandang Sora Women's Museum";
+    var images = Url.Content("~/Content/images/tandang-sora/");
+}
+<div id="ts-museum" class="ts ts-floor-page ts-ground-page" data-images="@images" data-floor="ground" data-other-floor-url="@Url.Action("TandangSoraSecondFloor", "Museums")">
+    <div id="ts-main">
+        <section class="ts-floor ts-floor-entry" id="ts-ground">
+            <div class="ts-inner">
+                <nav class="ts-floor-breadcrumb" aria-label="Museum pages"><a href="@Url.Action("TandangSoraWomensMuseum", "Museums")">&#8592; Museum Overview</a><span aria-hidden="true">/</span><strong>GROUND FLOOR</strong></nav>
+                <header class="ts-floor-head">
+                    <div><p class="ts-kicker">01</p><h2>GROUND FLOOR</h2></div>
+                    <div class="ts-floor-controls"><span id="ts-ground-count" aria-live="polite">01 / 04</span><button type="button" data-floor-nav="ground" data-dir="-1" aria-label="Previous Ground Floor exhibit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m15 18-6-6 6-6"/></svg></button><button type="button" data-floor-nav="ground" data-dir="1" aria-label="Next Ground Floor exhibit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m9 18 6-6-6-6"/></svg></button></div>
+                </header>
+                <div class="ts-card-scroll" id="ts-ground-cards" tabindex="0" role="group" aria-label="Use arrow keys to select an exhibit; press Enter to open"></div>
+                <p class="ts-floor-help">Use &#8592; and &#8594; to select an exhibit, then press Enter or click a card to read.</p>
+                <a class="ts-floor-other" href="@Url.Action("TandangSoraWomensMuseum", "Museums")#ts-second">Go to Second Floor &#8594;</a>
+            </div>
+        </section>
+    </div>
+    <section id="ts-detail" class="ts-detail" hidden aria-label="Exhibit details">
+        <div class="ts-detail-hero">
+            <img id="ts-detail-photo" alt="" />
+            <div id="ts-detail-art" class="ts-detail-art" hidden aria-hidden="true"></div>
+            <div class="ts-detail-shade"></div>
+            <div class="ts-inner ts-detail-title">
+                <p class="ts-kicker" id="ts-detail-floor"></p>
+                <h1 id="ts-detail-heading"></h1>
+            </div>
+        </div>
+        <nav class="ts-detail-index" id="ts-detail-index" aria-label="Exhibits on this floor"></nav>
+        <div class="ts-inner ts-detail-body">
+            <div id="ts-detail-content" class="ts-article" aria-live="polite"></div>
+            <div class="ts-detail-actions">
+                <button type="button" id="ts-detail-back" class="ts-outline-link">&#8592; Back to Floor</button>
+                <button type="button" id="ts-detail-next" class="ts-outline-link">Next exhibit &#8594;</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="km-floating-actions" aria-label="Museum passport and quiz"><button type="button" id="ts-passport-open" class="km-pill" aria-label="E-QC Passport"><span class="km-pill-icon" aria-hidden="true">&#9783;</span><span>E-QC Passport</span><span class="km-pill-meter" aria-hidden="true"><span></span></span><span class="km-pill-count">0/5</span></button><button type="button" id="ts-quiz-open" class="km-pill"><span class="km-pill-icon" aria-hidden="true">&#10022;</span><span>Take Quiz</span></button></div>
+
+</div>
+<link rel="stylesheet" href="@Url.Content("~/Content/TandangSoraGroundFloor.css")?v=ts-master-style-enter-20261121-v2" />
+<link rel="stylesheet" href="@Url.Content("~/Content/e-qc-experience.css")?v=eqc-unified-20261122" />
+@section scripts {
+    <script src="@Url.Content("~/Scripts/tandang-sora-data.js")?v=ts-nav-quiz-20261120-v5"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora-chapters.js")?v=ts-nav-quiz-20261120-v5"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora-ground-floor.js")?v=ts-nav-quiz-20261120-v5"></script>
+    <script src="@Url.Content("~/Scripts/e-qc-experience.js")?v=eqc-unified-20261122"></script>
+}
