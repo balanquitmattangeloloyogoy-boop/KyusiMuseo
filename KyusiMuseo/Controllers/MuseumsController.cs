@@ -53,6 +53,16 @@ namespace KyusiMuseo.Controllers
             return GetMuseum("tandang-sora-womens-museum", "TandangSoraWomensMuseum");
         }
 
+        public ActionResult TandangSoraGroundFloor()
+        {
+            return GetMuseum("tandang-sora-womens-museum", "TandangSoraGroundFloor");
+        }
+
+        public ActionResult TandangSoraSecondFloor()
+        {
+            return GetMuseum("tandang-sora-womens-museum", "TandangSoraSecondFloor");
+        }
+
         private ActionResult GetMuseum(string slug, string viewName)
         {
             var museum = MuseumCatalog.GetMuseums()

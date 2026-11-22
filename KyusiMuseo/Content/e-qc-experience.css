@@ -1,1 +1,29 @@
 .eqc-overlay[hidden]{display:none!important}.eqc-overlay{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.84);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}.eqc-modal{position:relative;background:#171512;color:#f1e7d8;border:1px solid #8b754d;border-radius:18px;width:min(480px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:30px 26px;box-shadow:0 35px 100px #000b;font-family:Arial,sans-serif}.eqc-x{position:absolute;right:15px;top:14px;border:1px solid #b99a61;border-radius:50%;background:transparent;color:#dabb83;width:29px;height:29px;cursor:pointer}.eqc-eyebrow{font-size:10px;letter-spacing:1.8px;color:#e2bd7e;font-weight:bold;margin:0 36px 20px 0}.eqc-question,.eqc-heading{font:normal 24px/1.3 Georgia,serif;margin:0 35px 20px 0}.eqc-sub{color:#c4b9a7;font-size:13px;line-height:1.65;margin:0 0 20px}.eqc-choices{display:grid;gap:9px}.eqc-choice{background:#11100e;color:#eee6dc;border:1px solid #594b35;border-radius:8px;text-align:left;padding:13px 14px;font:14px Arial,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}.eqc-choice:not(:disabled):hover{border-color:#dfbd81;background:#282119}.eqc-choice.is-right{background:#174c35;border-color:#25d18a;color:#e6fff2}.eqc-choice.is-right:after{content:' ✓';float:right}.eqc-choice.is-wrong{background:#54232a;border-color:#c34b5b;color:#ffe1e5}.eqc-choice.is-wrong:after{content:' ×';float:right}.eqc-foot{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:23px;font-size:11px;letter-spacing:.07em;color:#c6b9a5}.eqc-gold{border:0;border-radius:999px;background:#e6c58b;color:#23190f;padding:12px 19px;font:bold 12px Arial,sans-serif;cursor:pointer}.eqc-gold:disabled{opacity:.38;cursor:not-allowed;background:transparent;border:1px solid #9c8156;color:#bba17c}.eqc-stamp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.eqc-stamp{position:relative;min-height:125px;border:1px dashed #4b4032;background:#0e0d0b;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 6px;opacity:.6;text-align:center}.eqc-stamp.is-unlocked{border:1px solid #d6b577;opacity:1;background:#2b2318}.eqc-stamp-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid #b3945c;border-radius:50%;font-size:23px;color:#d5b778}.eqc-stamp-name{font-size:11px;line-height:1.3}.eqc-lock{position:absolute;right:8px;top:6px;font-size:12px;color:#d9bf8b}.eqc-modal :focus-visible{outline:2px solid #e6c58b;outline-offset:3px}body.eqc-open{overflow:hidden}@media(max-width:460px){.eqc-modal{padding:26px 18px}.eqc-stamp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.eqc-question{font-size:21px}}
+/* Compact, consistent floating controls: unobtrusive on museum imagery. */
+body .km-floating-actions{position:fixed!important;top:auto!important;right:auto!important;left:18px!important;bottom:16px!important;z-index:1150!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;width:max-content!important;max-width:calc(100vw - 36px)!important;padding:0!important;margin:0!important;transform:none!important}
+body .km-floating-actions .km-pill,
+body .km-floating-actions #bm-passport-open.km-pill,
+body .km-floating-actions #ts-passport-open.km-pill{
+ position:static!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ min-height:38px!important;height:38px!important;width:auto!important;max-width:none!important;
+ padding:7px 12px!important;margin:0!important;border:1px solid rgba(220,184,120,.78)!important;
+ border-radius:999px!important;background:rgba(22,19,16,.93)!important;
+ color:#f1e8dc!important;font:600 12px/1.1 Arial,sans-serif!important;
+ letter-spacing:0!important;white-space:nowrap!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.35)!important;
+ transform:none!important;
+}
+body .km-floating-actions .km-pill:hover{background:#34291e!important;transform:translateY(-2px)!important;box-shadow:0 8px 20px #0008!important}
+body .km-floating-actions .km-pill-icon{font-size:15px!important;line-height:1!important}
+body .km-floating-actions .km-pill-meter{width:33px!important;min-width:33px!important;height:4px!important;margin:0 2px!important}
+body .km-floating-actions .km-pill-count{font-size:12px!important}
+@media(max-width:480px){
+ body .km-floating-actions{left:9px!important;bottom:9px!important;gap:5px!important;max-width:calc(100vw - 18px)!important}
+ body .km-floating-actions .km-pill,
+ body .km-floating-actions #pc-passport-open.km-pill,
+ body .km-floating-actions #qms-passport-open.km-pill,
+ body .km-floating-actions #qh-passport-open.km-pill{height:34px!important;min-height:34px!important;padding:6px 9px!important;font-size:11px!important;gap:5px!important}
+ body .km-floating-actions .km-pill-meter{width:22px!important;min-width:22px!important}
+}
+

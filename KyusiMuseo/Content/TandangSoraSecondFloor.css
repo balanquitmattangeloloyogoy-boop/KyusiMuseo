@@ -1,0 +1,2566 @@
+@import url("./TandangSoraWomensMuseum.css?v=ts-master-identical-style-enter-20261121-v2");
+
+/* Separate floor listing and details, shared proportions with existing museum. */
+.ts.ts-floor-page .ts-floor-entry{padding-top:clamp(135px,15vw,195px);padding-bottom:clamp(64px,7vw,100px);min-height:clamp(520px,75vh,770px)}
+.ts.ts-floor-page .ts-floor-breadcrumb{display:flex;gap:14px;align-items:center;color:#bda780;font:600 12px/1.5 Inter,Arial,sans-serif;margin-bottom:38px;letter-spacing:.05em;text-transform:uppercase}
+.ts.ts-floor-page .ts-floor-breadcrumb a{color:#e6c587;text-decoration:none}
+.ts.ts-floor-page .ts-floor-breadcrumb a:hover{text-decoration:underline}
+.ts.ts-floor-page .ts-floor-head{margin-bottom:34px}
+.ts.ts-floor-page .ts-floor-help{margin:20px 0 0;font:500 13px/1.7 Inter,Arial,sans-serif;color:#a99f90}
+.ts.ts-floor-page .ts-floor-other{display:inline-flex;margin-top:32px;padding:12px 20px;border-radius:999px;border:1px solid #bcae96;color:#f3e5c8;text-decoration:none;font:600 13px/1.5 Inter,Arial,sans-serif}
+.ts.ts-floor-page .ts-floor-other:hover{background:#e7c48c;color:#17120d}
+.ts.ts-floor-page .ts-exhibit-card.is-selected{border-color:#e7c48c}
+.ts.ts-floor-page .ts-exhibit-card.is-selected .ts-card-arrow{background:#e7c48c;color:#21180d}
+.ts.ts-floor-page .ts-exhibit-card:focus-visible{outline:2px solid #e7c48c;outline-offset:3px}
+.ts.ts-floor-page .ts-detail[hidden],.ts.ts-floor-page #ts-main[hidden]{display:none!important}
+.ts.ts-floor-page .ts-detail{min-height:0}
+@media(max-width:700px){.ts.ts-floor-page .ts-floor-entry{padding-top:125px;min-height:560px}.ts.ts-floor-page .ts-floor-breadcrumb{margin-bottom:28px}.ts.ts-floor-page .ts-floor-head{align-items:flex-start}}
+.ts.ts-second-page .ts-floor-controls span{font-variant-numeric:tabular-nums}.ts.ts-second-page .ts-second-story,.ts.ts-second-page .ts-figma-gallery{max-width:100%}
+
+
+/* Second floor exhibits 01-08: Figma editorial layouts. Scoped to second-floor
+   detail page so ground floor and Bahay Modernismo remain unchanged. */
+.ts.ts-second-page .ts-detail-body{padding-bottom:clamp(50px,7vw,95px)}
+.ts.ts-second-page .ts-detail-index{scrollbar-width:none}
+.ts.ts-second-page .ts-detail-index::-webkit-scrollbar{display:none}
+.ts.ts-second-page .ts-detail-index button{min-width:34px;justify-content:center;text-align:center;padding-left:8px;padding-right:8px}
+/* Figma's detail-content frame uses the complete page inset (80px per
+   side at 1280px), not an extra 1120px column centered inside that inset.
+   This affects the timeline and exhibits 03–08; Melchora 02 has its own
+   deliberately constrained, left-aligned layout below. */
+.ts.ts-second-page .ts-editorial-grid.ts-editorial-solo{
+ display:block;
+ box-sizing:border-box;
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ margin:0;
+ text-align:left;
+}
+.ts.ts-second-page .ts-editorial-grid.ts-editorial-solo .ts-editorial-main{width:100%;max-width:none;min-width:0}
+.ts.ts-second-page .ts-article-paragraph{max-width:none;font-weight:400;font-size:clamp(14px,1.15vw,16px);line-height:1.78;color:#e2dad1;white-space:pre-line}
+.ts.ts-second-page .ts-source-note{color:#bdb1a2;font:400 12px/1.6 "Inter",Arial,sans-serif}
+.ts.ts-second-page .ts-content-heading{font-family:"Playfair Display",Georgia,serif;color:#f3e5c8;font-size:clamp(22px,2.8vw,32px);line-height:1.22;overflow-wrap:anywhere}
+.ts.ts-second-page .ts-content-kicker,.ts.ts-second-page .ts-f2-date{font:600 11px/1.55 "Inter",Arial,sans-serif;letter-spacing:.09em;color:#e6c587;text-transform:uppercase}
+.ts.ts-second-page .ts-era-tabs{gap:10px;margin:22px 0 28px;align-items:center}
+.ts.ts-second-page .ts-era-tabs button{cursor:pointer}
+.ts.ts-second-page .ts-dated-milestone{padding-bottom:22px}
+.ts.ts-second-page .ts-dated-description{font-weight:700}
+.ts.ts-second-page .ts-melchora-feature{grid-template-columns:minmax(0,28fr) minmax(0,44fr) minmax(0,28fr);gap:clamp(20px,3vw,36px);align-items:start}
+.ts.ts-second-page .ts-melchora-feature .ts-exhibit-figure{grid-column:2;grid-row:1;align-self:center;max-height:370px}
+.ts.ts-second-page .ts-melchora-feature .ts-exhibit-inline-photo{max-height:370px;object-fit:contain}
+.ts.ts-second-page .ts-melchora-chapters{grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:clamp(22px,4vw,48px)}
+.ts.ts-second-page .ts-melchora-chapters .ts-melchora-chapter:last-child{grid-column:auto}
+.ts.ts-second-page .ts-f2-babaylan,.ts.ts-second-page .ts-f2-faith,.ts.ts-second-page .ts-f2-freedom,.ts.ts-second-page .ts-f2-peace{display:grid;gap:clamp(36px,5vw,66px)}
+.ts.ts-second-page .ts-f2-babaylan-spread{border-top:1px solid rgba(230,197,135,.24);padding-top:28px;display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:clamp(24px,4vw,48px);align-items:start}
+.ts.ts-second-page .ts-f2-babaylan-copy{min-width:0}
+.ts.ts-second-page .ts-f2-poem{border-left:2px solid #e6c587;padding:0 0 0 22px;margin:22px 0 22px 8px;color:#f3e5c8}
+.ts.ts-second-page .ts-f2-poem p{font:700 18px/1.6 "Playfair Display",Georgia,serif;margin:0 0 4px}
+.ts.ts-second-page .ts-f2-babaylan-portrait{position:relative;align-self:start;min-height:440px;display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
+.ts.ts-second-page .ts-f2-babaylan-portrait:before{content:"";position:absolute;inset:5% -10% 4%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#d6ac6e49 0%,#98703c29 43%,transparent 72%);filter:blur(20px)}
+.ts.ts-second-page .ts-f2-babaylan-portrait img{display:block;width:100%;max-height:520px;object-fit:contain;object-position:center bottom}
+.ts.ts-second-page .ts-f2-block{padding-top:30px;border-top:1px solid #514332}
+.ts.ts-second-page .ts-f2-faith-spread{display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);align-items:start;gap:clamp(28px,5vw,65px);border-top:1px solid #443624;padding-top:28px}
+.ts.ts-second-page .ts-f2-faith-spread .ts-f2-faith-photo{display:grid;justify-items:center;margin:0;min-width:0}
+.ts.ts-second-page .ts-f2-faith-photo img{width:auto;max-width:100%;max-height:420px;object-fit:contain}
+.ts.ts-second-page .ts-f2-faith-photo figcaption{margin-top:12px;max-width:340px}
+.ts.ts-second-page .ts-f2-faith-small-portrait{display:flex;justify-content:center;border-top:1px solid #443624;padding-top:32px}
+.ts.ts-second-page .ts-f2-faith-small-portrait figure{margin:0;max-width:480px;text-align:center}
+.ts.ts-second-page .ts-f2-faith-small-portrait img{display:block;width:auto;max-width:100%;height:350px;max-height:40vw;object-fit:contain;margin:0 auto 12px}
+.ts.ts-second-page .ts-f2-faith-banner{position:relative;min-height:clamp(340px,40vw,505px);overflow:hidden;display:flex;align-items:flex-end;background:#16120e;isolation:isolate}
+.ts.ts-second-page .ts-f2-faith-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.ts.ts-second-page .ts-f2-faith-banner:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,10,9,.97) 0%,rgba(12,10,9,.75) 45%,rgba(12,10,9,.08) 100%),linear-gradient(0deg,rgba(12,10,9,.7),transparent 55%)}
+.ts.ts-second-page .ts-f2-faith-banner-copy{padding:clamp(24px,4vw,48px);max-width:660px}
+.ts.ts-second-page .ts-f2-faith-banner .ts-content-heading{font-size:clamp(28px,3.4vw,44px)}
+.ts.ts-second-page .ts-f2-freedom{gap:18px}
+.ts.ts-second-page .ts-f2-freedom-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,52px);row-gap:clamp(36px,5vw,65px);padding-top:28px}
+.ts.ts-second-page .ts-f2-freedom-item{margin:0;min-width:0;text-align:left}
+.ts.ts-second-page .ts-f2-freedom-item .ts-f2-freedom-image{width:100%;height:clamp(210px,27vw,315px);display:flex;align-items:center;justify-content:center;background:#171310;overflow:hidden}
+.ts.ts-second-page .ts-f2-freedom-item:nth-child(n+5) .ts-f2-freedom-image{height:clamp(310px,40vw,480px)}
+.ts.ts-second-page .ts-f2-freedom-image img{width:100%;height:100%;object-fit:contain}
+.ts.ts-second-page .ts-f2-freedom-item .ts-content-heading{font-size:clamp(21px,2.3vw,27px);margin:17px 0 10px}
+.ts.ts-second-page .ts-f2-portrait-section{padding-bottom:clamp(28px,4vw,55px)}
+.ts.ts-second-page .ts-f2-portrait-group-title{font:700 clamp(23px,2.7vw,32px)/1.25 "Playfair Display",Georgia,serif;color:#f3e5c8;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid #4d3e2b}
+.ts.ts-second-page .ts-f2-portrait-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,22px)}
+.ts.ts-second-page:has(#ts-detail:not([hidden])) .ts-f2-portrait-section:has(.ts-f2-portrait-grid>.ts-f2-portrait-card:nth-child(4):last-child) .ts-f2-portrait-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ts.ts-second-page .ts-f2-portrait-card{position:relative;min-width:0;aspect-ratio:350/470;isolation:isolate;overflow:hidden;border:1px solid rgba(224,187,131,.47);border-radius:8px;padding:0;background:#2c2017;text-align:left;color:#f3e5c8;cursor:pointer;transition:transform .2s,border-color .2s}
+.ts.ts-second-page .ts-f2-portrait-card:hover{transform:translateY(-4px);border-color:#e6c587}
+.ts.ts-second-page .ts-f2-portrait-card:focus-visible{outline:3px solid #e6c587;outline-offset:3px}
+.ts.ts-second-page .ts-f2-portrait-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:-2}
+.ts.ts-second-page .ts-f2-portrait-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100d0aeF 0%,rgba(17,14,11,.65) 28%,transparent 67%);z-index:-1}
+.ts.ts-second-page .ts-f2-portrait-label{position:absolute;left:clamp(13px,1.6vw,24px);right:12px;bottom:clamp(14px,2vw,28px);display:flex;flex-direction:column;gap:8px}
+.ts.ts-second-page .ts-f2-portrait-name{font:700 clamp(18px,2.1vw,26px)/1.1 "Playfair Display",Georgia,serif;overflow-wrap:anywhere}
+.ts.ts-second-page .ts-f2-readmore{font:500 12px/1.4 "Inter",Arial,sans-serif;color:#e6c587}
+.ts.ts-second-page .ts-f2-peace{gap:24px}
+.ts.ts-second-page .ts-f2-peace-spread{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center;gap:clamp(24px,4vw,48px);padding:32px 0 44px;border-top:1px solid rgba(230,197,135,.28)}
+.ts.ts-second-page .ts-f2-peace-spread.is-reversed{grid-template-columns:minmax(0,58fr) minmax(0,42fr)}
+.ts.ts-second-page .ts-f2-peace-spread.is-reversed .ts-f2-peace-art{order:2}
+.ts.ts-second-page .ts-f2-peace-art{position:relative;display:grid;place-items:center;min-height:360px;isolation:isolate}
+.ts.ts-second-page .ts-f2-peace-art:before{content:"";position:absolute;z-index:-1;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e6c58755 0%,#b88e5045 44%,transparent 75%);filter:blur(20px)}
+.ts.ts-second-page .ts-f2-peace-art img{display:block;width:auto;max-width:100%;max-height:490px;object-fit:contain}
+.ts.ts-second-page .ts-f2-peace-copy{min-width:0}
+.ts.ts-second-page .ts-f2-peace-copy .ts-content-heading{margin-bottom:13px}
+.ts.ts-second-page .ts-f2-peace-copy .ts-f2-date{margin:0 0 20px}
+.ts.ts-second-page .ts-f2-peace-copy .ts-source-note{margin-top:22px}
+.ts.ts-second-page .ts-f2-profile-dialog{position:fixed;inset:0;margin:auto;padding:0;border:1px solid #a68b62;border-radius:12px;color:#f3e5c8;background:#15110e;width:min(880px,calc(100vw - 32px));max-height:min(88dvh,780px);overflow:auto;box-shadow:0 25px 100px #000b}
+.ts.ts-second-page .ts-f2-profile-dialog::backdrop{background:rgba(0,0,0,.78)}
+.ts.ts-second-page .ts-f2-profile-shell{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:28px;padding:clamp(24px,3vw,40px);position:relative}
+.ts.ts-second-page .ts-f2-profile-photo{display:block;width:100%;max-height:430px;object-fit:contain;background:#221a14;border-radius:6px}
+.ts.ts-second-page .ts-f2-profile-text{padding:20px 0 0;min-width:0}
+.ts.ts-second-page .ts-f2-profile-name{font:700 clamp(26px,3vw,38px)/1.2 "Playfair Display",Georgia,serif;margin:12px 0 20px;overflow-wrap:anywhere}
+.ts.ts-second-page .ts-f2-profile-body{font:400 15px/1.78 "Inter",Arial,sans-serif;color:#e2dad1}
+.ts.ts-second-page .ts-f2-profile-close{position:absolute;top:9px;right:12px;z-index:2;border:0;background:transparent;color:#f3e5c8;font:400 32px/1 Arial,sans-serif;cursor:pointer}
+@media(max-width:980px){
+ .ts.ts-second-page .ts-melchora-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .ts.ts-second-page .ts-melchora-feature .ts-exhibit-figure{grid-row:1/span 2;grid-column:2}
+ .ts.ts-second-page .ts-f2-portrait-name{font-size:clamp(16px,2vw,23px)}
+ .ts.ts-second-page .ts-f2-portrait-grid{gap:12px}
+}
+@media(max-width:700px){
+ .ts.ts-second-page .ts-melchora-feature,.ts.ts-second-page .ts-melchora-chapters,
+ .ts.ts-second-page .ts-f2-babaylan-spread,.ts.ts-second-page .ts-f2-faith-spread,
+ .ts.ts-second-page .ts-f2-peace-spread,.ts.ts-second-page .ts-f2-peace-spread.is-reversed{grid-template-columns:minmax(0,1fr)}
+ .ts.ts-second-page .ts-melchora-feature .ts-exhibit-figure{grid-row:auto;grid-column:auto;max-height:400px}
+ .ts.ts-second-page .ts-melchora-chapters>.ts-content-kicker{grid-column:1}
+ .ts.ts-second-page .ts-f2-babaylan-portrait{min-height:250px}
+ .ts.ts-second-page .ts-f2-babaylan-portrait img{max-height:350px}
+ .ts.ts-second-page .ts-f2-faith-small-portrait img{max-height:none;height:310px}
+ .ts.ts-second-page .ts-f2-freedom-gallery{grid-template-columns:minmax(0,1fr)}
+ .ts.ts-second-page .ts-f2-freedom-item .ts-f2-freedom-image{height:clamp(220px,65vw,340px)}
+ .ts.ts-second-page .ts-f2-freedom-item:nth-child(n+5) .ts-f2-freedom-image{height:clamp(300px,80vw,430px)}
+ .ts.ts-second-page .ts-f2-portrait-grid,.ts.ts-second-page:has(#ts-detail:not([hidden])) .ts-f2-portrait-section:has(.ts-f2-portrait-grid>.ts-f2-portrait-card:nth-child(4):last-child) .ts-f2-portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ts.ts-second-page .ts-f2-portrait-name{font-size:clamp(17px,4.1vw,22px)}
+ .ts.ts-second-page .ts-f2-peace-spread.is-reversed .ts-f2-peace-art{order:0}
+ .ts.ts-second-page .ts-f2-peace-art{min-height:240px}
+ .ts.ts-second-page .ts-f2-peace-art img{max-height:350px}
+ .ts.ts-second-page .ts-f2-profile-shell{grid-template-columns:minmax(0,1fr);gap:14px}
+ .ts.ts-second-page .ts-f2-profile-photo{max-height:250px}
+}
+@media(max-width:420px){
+ .ts.ts-second-page .ts-f2-portrait-label{left:10px;right:8px;bottom:13px}
+ .ts.ts-second-page .ts-f2-portrait-name{font-size:16px}
+ .ts.ts-second-page .ts-f2-portrait-card{aspect-ratio:3/5}
+}
+
+
+/* Exhibit 02 · MELCHORA AQUINO
+   Exact editorial layout from Figma 279:537 (1280px canvas):
+   text starts at x=80; columns 296/296 with an unused 464px right slot;
+   divider at x=80; 3 full-width 1120px cards with 16px radius. */
+.ts.ts-second-page .ts-editorial-grid.ts-editorial-solo:has(.ts-melchora-feature) {
+    display:block;
+    box-sizing:border-box;
+    width:min(1120px,100%);
+    max-width:none;
+    margin-inline:0;
+    text-align:left;
+}
+.ts.ts-second-page .ts-melchora-feature {
+    display:grid;
+    grid-template-columns:minmax(0,296fr) minmax(0,296fr) minmax(0,464fr);
+    align-items:start;
+    gap:32px;
+    width:100%;
+    min-height:348px;
+    margin:0 0 56px;
+}
+.ts.ts-second-page .ts-melchora-intro {
+    min-width:0;
+    padding:0;
+    margin:0;
+}
+.ts.ts-second-page .ts-melchora-feature .ts-melchora-intro .ts-content-heading {
+    font:700 28px/1.28 "Playfair Display",Georgia,serif;
+    color:#f3e5c8;
+    margin:0 0 16px;
+    text-align:left;
+}
+.ts.ts-second-page .ts-melchora-feature .ts-article-paragraph {
+    font:700 15px/1.65 "Inter",Arial,sans-serif;
+    color:#e2dad1;
+    margin:0;
+    text-align:left;
+    white-space:normal;
+}
+.ts.ts-second-page .ts-melchora-divider {
+    display:flex;
+    align-items:center;
+    gap:20px;
+    width:100%;
+    margin:0 0 56px;
+    text-align:left;
+}
+.ts.ts-second-page .ts-melchora-divider-label {
+    flex:0 0 auto;
+    font:600 12px/16px "Inter",Arial,sans-serif;
+    letter-spacing:.12em;
+    color:#e6c587;
+}
+.ts.ts-second-page .ts-melchora-divider-rule {
+    flex:1 1 auto;
+    height:1px;
+    background:#2a251e;
+}
+.ts.ts-second-page .ts-melchora-chapters {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:24px;
+    width:100%;
+    margin:0;
+    padding:0;
+    border:0;
+}
+.ts.ts-second-page .ts-melchora-chapters .ts-melchora-chapter,
+.ts.ts-second-page .ts-melchora-chapters .ts-melchora-chapter:last-child {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+    box-sizing:border-box;
+    grid-column:auto;
+    width:100%;
+    min-width:0;
+    margin:0;
+    padding:20px;
+    border:1px solid #2a251e;
+    border-radius:16px;
+    background:#181614;
+    text-align:left;
+}
+.ts.ts-second-page .ts-melchora-chapters .ts-chapter-label {
+    display:inline-flex;
+    align-items:center;
+    min-height:32px;
+    box-sizing:border-box;
+    padding:7px 14px;
+    margin:0;
+    border:1px solid #2a251e;
+    border-radius:999px;
+    color:#e6c587;
+    font:600 11px/16px "Inter",Arial,sans-serif;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+}
+.ts.ts-second-page .ts-melchora-chapters .ts-content-heading {
+    width:100%;
+    margin:0;
+    font:700 24px/32px "Playfair Display",Georgia,serif;
+    color:#f3e5c8;
+    text-align:left;
+}
+.ts.ts-second-page .ts-melchora-chapters .ts-article-paragraph {
+    width:100%;
+    margin:0;
+    color:#e2dad1;
+    font:700 15px/1.65 "Inter",Arial,sans-serif;
+    text-align:left;
+    white-space:normal;
+}
+@media(max-width:980px) {
+    .ts.ts-second-page .ts-melchora-feature {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        min-height:0;
+        gap:clamp(22px,4vw,36px);
+        margin-bottom:44px;
+    }
+    .ts.ts-second-page .ts-melchora-divider {margin-bottom:36px}
+}
+@media(max-width:700px) {
+    .ts.ts-second-page .ts-melchora-feature {
+        grid-template-columns:minmax(0,1fr);
+        gap:28px;
+        margin-bottom:36px;
+    }
+    .ts.ts-second-page .ts-melchora-feature .ts-melchora-intro .ts-content-heading {font-size:25px}
+    .ts.ts-second-page .ts-melchora-chapters .ts-melchora-chapter {padding:18px;border-radius:13px}
+    .ts.ts-second-page .ts-melchora-chapters .ts-content-heading {font-size:22px;line-height:1.3}
+    .ts.ts-second-page .ts-melchora-chapters .ts-article-paragraph {font-size:14px;line-height:1.65}
+}
+
+
+/* Figma Women's Museum · Second-floor exhibits 09–16. Only these
+   editorial components are affected; all other exhibits retain their CSS. */
+.ts.ts-second-page .ts-f2-gold-rule{display:block;width:48px;height:2px;flex:none;background:#e6c587;margin:15px 0}
+.ts.ts-second-page .ts-f2-9-work,
+.ts.ts-second-page .ts-f2-10-editorial,
+.ts.ts-second-page .ts-f2-11-malolos,
+.ts.ts-second-page .ts-f2-12-suffrage,
+.ts.ts-second-page .ts-f2-13-movement,
+.ts.ts-second-page .ts-f2-14-panawagan,
+.ts.ts-second-page .ts-f2-15-feature,
+.ts.ts-second-page .ts-f2-16-knowledge{box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:0;text-align:left}
+.ts.ts-second-page .ts-f2-9-work>.ts-article-paragraph,
+.ts.ts-second-page .ts-f2-10-editorial>.ts-article-paragraph,
+.ts.ts-second-page .ts-f2-12-suffrage>.ts-article-paragraph,
+.ts.ts-second-page .ts-f2-13-movement>.ts-article-paragraph{margin:0 0 22px;max-width:1120px}
+.ts.ts-second-page .ts-f2-9-work-entry{display:grid;grid-template-columns:minmax(0,60fr) minmax(0,35fr);gap:clamp(22px,4vw,52px);padding:30px 0;margin-top:28px;border-top:1px solid rgba(230,197,135,.27);min-width:0}
+.ts.ts-second-page .ts-f2-9-work-copy{min-width:0}
+.ts.ts-second-page .ts-f2-9-work-copy .ts-content-heading{margin:0;font-size:clamp(26px,2.7vw,32px)}
+.ts.ts-second-page .ts-f2-9-work-copy .ts-article-paragraph{margin-top:17px}
+.ts.ts-second-page .ts-f2-10-editorial{display:grid;gap:30px}
+.ts.ts-second-page .ts-f2-10-spread{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:clamp(24px,4vw,55px);padding:38px 0 0;border-top:1px solid rgba(230,197,135,.23)}
+.ts.ts-second-page .ts-f2-10-copy{min-width:0}
+.ts.ts-second-page .ts-f2-10-copy .ts-content-heading{font-size:clamp(26px,3vw,36px);margin:0}
+.ts.ts-second-page .ts-f2-10-copy .ts-article-paragraph{margin:16px 0}
+.ts.ts-second-page .ts-f2-11-gallery{display:grid;grid-template-columns:minmax(0,352fr) minmax(0,712fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:28px 32px;align-items:stretch;width:100%}
+.ts.ts-second-page .ts-f2-11-card{display:grid;grid-template-columns:minmax(0,448fr) minmax(0,232fr);gap:32px;align-items:center;min-width:0;text-align:left;color:#f3e5c8;background:transparent;border:0;padding:0;cursor:pointer}
+.ts.ts-second-page .ts-f2-11-card:hover .ts-f2-readmore{text-decoration:underline}
+.ts.ts-second-page .ts-f2-11-card:focus-visible{outline:2px solid #e6c587;outline-offset:6px;border-radius:4px}
+.ts.ts-second-page .ts-f2-11-card.is-portrait{grid-column:1;grid-row:1/span 2;grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:15px}
+.ts.ts-second-page .ts-f2-11-card-image{height:clamp(170px,18vw,270px);min-width:0;overflow:hidden;background:#221b16;display:block}
+.ts.ts-second-page .ts-f2-11-card-image img{display:block;width:100%;height:100%;object-fit:cover}
+.ts.ts-second-page .ts-f2-11-card.is-portrait .ts-f2-11-card-image{height:clamp(350px,38vw,545px)}
+.ts.ts-second-page .ts-f2-11-card.is-portrait .ts-f2-11-card-image img{object-position:center top}
+.ts.ts-second-page .ts-f2-11-card-text{min-width:0;display:flex;flex-direction:column;gap:11px;align-items:flex-start}
+.ts.ts-second-page .ts-f2-11-card .ts-content-heading{margin:0;font-size:clamp(22px,2.45vw,30px)}
+.ts.ts-second-page .ts-f2-11-card .ts-f2-readmore{color:#e6c587;font:600 12px/1.5 "Inter",Arial,sans-serif}
+.ts.ts-second-page .ts-f2-11-credit{grid-column:1;display:block;color:#b9a992;font:400 11px/1.45 "Inter",Arial,sans-serif}
+.ts.ts-second-page .ts-f2-11-list-section{margin-top:52px;padding-top:42px;border-top:1px solid #393126}
+.ts.ts-second-page .ts-f2-11-list-section>.ts-content-heading{margin:0 0 22px}
+.ts.ts-second-page .ts-f2-11-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 42px;list-style:none;margin:30px 0 26px;padding:0}
+.ts.ts-second-page .ts-f2-11-names li{position:relative;padding:0 0 0 22px;color:#e2dad1;font:500 15px/1.65 "Inter",Arial,sans-serif}
+.ts.ts-second-page .ts-f2-11-names li:before{content:"";position:absolute;left:0;top:.78em;width:8px;height:8px;border-radius:100%;background:#e6c587}
+.ts.ts-second-page .ts-f2-12-magazine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px;padding:35px 0 36px}
+.ts.ts-second-page .ts-f2-12-card{min-width:0;text-align:left}
+.ts.ts-second-page .ts-f2-12-picture{height:clamp(240px,27vw,345px);width:100%;background:#191512;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 0 22px}
+.ts.ts-second-page .ts-f2-12-picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.ts.ts-second-page .ts-f2-12-card .ts-content-heading{font-size:clamp(21px,2.2vw,26px);margin:0 0 8px}
+.ts.ts-second-page .ts-f2-12-card .ts-f2-date{margin:0 0 12px;display:block}
+.ts.ts-second-page .ts-f2-12-card .ts-f2-gold-rule{margin:16px 0}
+.ts.ts-second-page .ts-f2-12-card>.ts-article-paragraph{margin:0 0 16px;font-size:15px}
+.ts.ts-second-page .ts-f2-12-card>.ts-source-note{font-size:12px;line-height:1.6}
+.ts.ts-second-page .ts-f2-12-card:nth-child(n+4){padding-top:38px;border-top:1px solid #413527}
+.ts.ts-second-page .ts-f2-13-movement>p{max-width:760px}
+.ts.ts-second-page .ts-f2-13-timeline{position:relative;max-width:760px;margin-top:48px}
+.ts.ts-second-page .ts-f2-13-milestone{display:grid;grid-template-columns:32px minmax(0,1fr);gap:24px;min-width:0}
+.ts.ts-second-page .ts-f2-13-spine{position:relative;display:flex;justify-content:center;min-height:100%;border:0}
+.ts.ts-second-page .ts-f2-13-spine:after{content:"";position:absolute;top:21px;bottom:0;left:15px;width:1px;background:#766046}
+.ts.ts-second-page .ts-f2-13-milestone:last-child .ts-f2-13-spine:after{display:none}
+.ts.ts-second-page .ts-f2-13-dot{height:13px;width:13px;position:relative;z-index:1;border-radius:100%;background:#e6c587;border:3px solid #17130e;box-shadow:0 0 0 1px #e6c587;margin-top:8px}
+.ts.ts-second-page .ts-f2-13-stack{min-width:0;padding-bottom:54px}
+.ts.ts-second-page .ts-f2-13-stack .ts-content-heading{font-size:clamp(24px,2.8vw,32px);margin:0 0 14px;overflow-wrap:break-word}
+.ts.ts-second-page .ts-f2-13-stack .ts-article-paragraph{margin:0 0 17px;font-size:15px}
+.ts.ts-second-page .ts-f2-13-stack .ts-f2-13-slogan{color:#e6c587;font:700 20px/1.5 "Playfair Display",Georgia,serif}
+.ts.ts-second-page .ts-f2-9-16-picture{display:block;min-width:0;max-width:100%;padding:0;margin:24px 0 28px}
+.ts.ts-second-page .ts-f2-9-16-picture img{display:block;width:100%;max-height:510px;object-fit:contain;object-position:left center;background:transparent}
+.ts.ts-second-page .ts-f2-9-16-picture figcaption{display:block;margin-top:13px;color:#b9ac9a;font:400 12px/1.65 "Inter",Arial,sans-serif}
+.ts.ts-second-page .ts-f2-14-split{display:grid;grid-template-columns:minmax(0,60fr) minmax(260px,35fr);gap:clamp(30px,5vw,65px);align-items:start}
+.ts.ts-second-page .ts-f2-14-narrative .ts-article-paragraph{margin:0 0 17px}
+.ts.ts-second-page .ts-f2-14-credits{padding-top:2px}
+.ts.ts-second-page .ts-f2-14-credit{border-top:1px solid #413527;padding:12px 0 18px}
+.ts.ts-second-page .ts-f2-14-credit .ts-content-kicker{margin:0 0 9px}
+.ts.ts-second-page .ts-f2-14-credit .ts-article-paragraph{margin:0}
+.ts.ts-second-page .ts-f2-14-slogans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px;list-style:none;border-top:1px solid #413527;margin:32px 0 0;padding:35px 0 0}
+.ts.ts-second-page .ts-f2-14-slogans li{display:flex;align-items:flex-start;gap:12px;color:#e6c587;font:700 clamp(14px,1.6vw,18px)/1.5 "Inter",Arial,sans-serif}
+.ts.ts-second-page .ts-f2-14-slogans li:before{content:"✦";font-size:15px;color:#e6c587;line-height:1.6;flex:0 0 auto}
+.ts.ts-second-page .ts-f2-15-feature{display:grid;grid-template-columns:minmax(0,480fr) minmax(0,590fr);gap:clamp(32px,5vw,66px);align-items:start}
+.ts.ts-second-page .ts-f2-15-art{box-sizing:border-box;width:100%;margin:0;border:1px solid #e6c587;border-radius:16px;overflow:hidden;background:#16110c;padding:0;aspect-ratio:3/4}
+.ts.ts-second-page .ts-f2-15-art img{display:block;width:100%;height:100%;object-fit:contain}
+.ts.ts-second-page .ts-f2-15-copy{min-width:0}
+.ts.ts-second-page .ts-f2-15-copy>.ts-content-heading{margin:0 0 30px;font-size:clamp(30px,3vw,38px)}
+.ts.ts-second-page .ts-f2-15-copy>.ts-article-paragraph{margin-bottom:25px}
+.ts.ts-second-page .ts-f2-15-credits{display:flex;flex-wrap:wrap;gap:20px 28px;padding-top:25px;border-top:1px solid #413527}
+.ts.ts-second-page .ts-f2-15-credit{flex:1 1 130px}
+.ts.ts-second-page .ts-f2-15-credit .ts-content-kicker{margin:0 0 9px}
+.ts.ts-second-page .ts-f2-15-credit .ts-article-paragraph{margin:0}
+.ts.ts-second-page .ts-f2-16-knowledge{min-height:400px;max-width:1120px;padding:15px 0 25px}
+.ts.ts-second-page .ts-f2-16-statement{font:600 clamp(16px,1.8vw,22px)/1.68 "Inter",Arial,sans-serif;color:#e2dad1;margin:0 0 40px;max-width:1008px}
+.ts.ts-second-page .ts-f2-16-institutions{list-style:none;display:grid;gap:18px;margin:0 0 42px;padding:0;max-width:1008px}
+.ts.ts-second-page .ts-f2-16-institutions li{color:#e2dad1;font:500 15px/1.65 "Inter",Arial,sans-serif}
+.ts.ts-second-page .ts-f2-16-closing{font:500 16px/1.7 "Inter",Arial,sans-serif;color:#e6c587;margin:0}
+@media(max-width:950px){
+ .ts.ts-second-page .ts-f2-11-gallery{grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:18px}
+ .ts.ts-second-page .ts-f2-11-card{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+ .ts.ts-second-page .ts-f2-11-card-image{height:200px}
+ .ts.ts-second-page .ts-f2-12-magazine{gap:34px 20px}
+ .ts.ts-second-page .ts-f2-15-feature{gap:30px}
+}
+@media(max-width:700px){
+ .ts.ts-second-page .ts-f2-9-work-entry,
+ .ts.ts-second-page .ts-f2-10-spread,
+ .ts.ts-second-page .ts-f2-14-split,
+ .ts.ts-second-page .ts-f2-15-feature{grid-template-columns:minmax(0,1fr)}
+ .ts.ts-second-page .ts-f2-9-work-entry{gap:0}
+ .ts.ts-second-page .ts-f2-11-gallery{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:28px}
+ .ts.ts-second-page .ts-f2-11-card.is-portrait{grid-column:auto;grid-row:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ts.ts-second-page .ts-f2-11-card.is-portrait .ts-f2-11-card-image{height:260px}
+ .ts.ts-second-page .ts-f2-11-card-image{height:210px}
+ .ts.ts-second-page .ts-f2-11-names{grid-template-columns:minmax(0,1fr);gap:7px}
+ .ts.ts-second-page .ts-f2-12-magazine{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px}
+ .ts.ts-second-page .ts-f2-12-card:nth-child(n+3){padding-top:28px;border-top:1px solid #413527}
+ .ts.ts-second-page .ts-f2-12-picture{height:clamp(180px,42vw,310px)}
+ .ts.ts-second-page .ts-f2-14-slogans{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .ts.ts-second-page .ts-f2-15-art{width:min(100%,480px);margin-inline:0}
+}
+@media(max-width:480px){
+ .ts.ts-second-page .ts-f2-11-card,
+ .ts.ts-second-page .ts-f2-11-card.is-portrait{grid-template-columns:minmax(0,1fr)}
+ .ts.ts-second-page .ts-f2-11-card.is-portrait .ts-f2-11-card-image{height:390px}
+ .ts.ts-second-page .ts-f2-11-card-image{height:240px}
+ .ts.ts-second-page .ts-f2-12-magazine,.ts.ts-second-page .ts-f2-14-slogans{grid-template-columns:minmax(0,1fr)}
+ .ts.ts-second-page .ts-f2-12-card:nth-child(n+2){padding-top:28px;border-top:1px solid #413527}
+ .ts.ts-second-page .ts-f2-13-milestone{grid-template-columns:22px minmax(0,1fr);gap:15px}
+ .ts.ts-second-page .ts-f2-13-spine:after{left:10px}
+ .ts.ts-second-page .ts-f2-14-slogans li{font-size:15px}
+}
+
+/* Figma 279:3935: Women of Malolos has a text-only modal (680×443),
+   unlike the photo biographies in other exhibits. */
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only {
+  box-sizing:border-box;
+  width:min(680px,calc(100vw - 32px));
+  max-width:min(680px,calc(100vw - 32px));
+  border:1px solid #2a251e;
+  border-radius:20px;
+  background:#181614;
+  color:#efece6;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-shell {
+  display:block;
+  padding:64px 48px 48px;
+  box-sizing:border-box;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-photo,
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-date {display:none!important}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-text {padding:0;display:block}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-name {
+  margin:0 0 20px;padding:0 0 20px;
+  border-bottom:1px solid #2a251e;
+  font:700 24px/32px "Playfair Display",Georgia,serif;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-body {
+  margin:0 0 20px;
+  color:#efece6;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-caption {
+  margin:0;color:#a09a93;
+  font:700 13px/20px "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-profile-caption[hidden]{display:none}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-close {
+  top:23px;right:23px;width:40px;height:40px;
+  border:1px solid #e6c587;border-radius:50%;
+  background:transparent;color:#f3e5c8;
+  font:400 24px/38px Arial,sans-serif;
+}
+@media(max-width:600px){
+  .ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-shell{padding:65px 22px 28px}
+  .ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-body{font-size:15px}
+}
+
+/* WOMEN'S MUSEUM: SECOND FLOOR EXHIBITS 17–24.
+   Layouts measured from the per-exhibit Figma detail frames (1280px wide,
+   80px side padding), without re-centering content inside a second column. */
+.ts.ts-second-page .ts-f3-gold-line{display:block;width:48px;height:2px;margin:15px 0 18px;background:#e6c587}
+.ts.ts-second-page .ts-f3-date{font:600 12px/1.5 "Inter",Arial,sans-serif;color:#dcb776;letter-spacing:.055em;margin:0 0 10px}
+.ts.ts-second-page .ts-f3-section-heading{display:flex;align-items:center;gap:20px;width:100%;margin:0 0 28px;text-align:left}
+.ts.ts-second-page .ts-f3-section-heading h2{margin:0;flex:0 0 auto;color:#e6c587;font:700 13px/1.4 "Inter",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.ts.ts-second-page .ts-f3-rule{height:1px;min-width:0;flex:1;background:#3e3426}
+.ts.ts-second-page .ts-f3-readmore{display:inline-flex;align-items:center;justify-content:flex-start;width:max-content;background:none;border:0;border-bottom:1px solid transparent;color:#e6c587;cursor:pointer;font:600 13px/1.5 "Inter",Arial,sans-serif;padding:8px 0;text-align:left}
+.ts.ts-second-page .ts-f3-readmore:hover,.ts.ts-second-page .ts-f3-readmore:focus-visible{border-bottom-color:#e6c587}
+.ts.ts-second-page .ts-f3-photo{position:relative;min-width:0;width:100%;overflow:hidden}
+.ts.ts-second-page .ts-f3-photo>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.ts.ts-second-page .ts-f3-photo>.ts-source-note{margin:12px 0 0}
+.ts.ts-second-page .ts-f3-governance,.ts.ts-second-page .ts-f3-science-sports,.ts.ts-second-page .ts-f3-arts,.ts.ts-second-page .ts-f3-music,.ts.ts-second-page .ts-f3-media,.ts.ts-second-page .ts-f3-babaylan-me{box-sizing:border-box;width:100%;max-width:none;margin:0;text-align:left}
+.ts.ts-second-page .ts-f3-governance-intro{width:100%;display:grid;gap:18px;margin:0 0 50px}
+.ts.ts-second-page .ts-f3-governance-intro>.ts-article-paragraph{margin:0}
+.ts.ts-second-page .ts-f3-governance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:50px 32px;align-items:start}
+.ts.ts-second-page .ts-f3-governance-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-photo{height:clamp(290px,30vw,390px);margin:0 0 20px;background:transparent}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-photo>img{object-fit:contain}
+.ts.ts-second-page .ts-f3-governance-card .ts-content-heading{font-size:clamp(23px,2.6vw,29px);margin:0 0 12px}
+.ts.ts-second-page .ts-f3-card-info{min-width:0}
+.ts.ts-second-page .ts-f3-card-info>.ts-source-note{margin:0 0 4px;overflow-wrap:anywhere}
+.ts.ts-second-page .ts-f3-legislations{max-width:760px;width:100%;padding:0;margin:0;text-align:left}
+.ts.ts-second-page .ts-f3-law-intro{margin:0 0 32px;font-size:16px}
+.ts.ts-second-page .ts-f3-legislation-group{width:100%;margin:0 0 38px}
+.ts.ts-second-page .ts-f3-legislation-timeline{position:relative;max-width:760px;margin:0;padding:0 0 0 56px}
+.ts.ts-second-page .ts-f3-legislation-timeline:before{content:"";position:absolute;top:17px;bottom:16px;left:16px;width:1px;background:#b39259}
+.ts.ts-second-page .ts-f3-legislation-event{position:relative;min-height:70px;padding:0 0 22px;text-align:left}
+.ts.ts-second-page .ts-f3-legislation-node{position:absolute;left:-46px;top:5px;height:13px;width:13px;border:2px solid #e6c587;background:#17130f;border-radius:100%;z-index:1}
+.ts.ts-second-page .ts-f3-legislation-event .ts-f3-date{font:700 15px/1.55 "Inter",Arial,sans-serif;color:#e6c587;letter-spacing:0;margin:0 0 3px}
+.ts.ts-second-page .ts-f3-legislation-event .ts-article-paragraph{font:500 15px/1.65 "Inter",Arial,sans-serif;margin:0}
+.ts.ts-second-page .ts-f3-legislations .ts-f3-section-heading{padding:10px 0 17px}
+.ts.ts-second-page .ts-f3-people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 32px;align-items:start;margin:0 0 52px}
+.ts.ts-second-page .ts-f3-person{min-width:0}
+.ts.ts-second-page .ts-f3-person>.ts-f3-photo{height:clamp(285px,31vw,468px);margin:0 0 18px}
+.ts.ts-second-page .ts-f3-person>.ts-content-heading{font:700 clamp(22px,2.4vw,29px)/1.22 "Playfair Display",Georgia,serif;margin:0 0 9px}
+.ts.ts-second-page .ts-f3-person>.ts-source-note{margin:10px 0}
+.ts.ts-second-page .ts-f3-person>.ts-article-paragraph{font-size:15px}
+.ts.ts-second-page .ts-f3-also-featured{padding:26px 14px 16px 0;min-width:0}
+.ts.ts-second-page .ts-f3-also-featured .ts-content-heading{margin:0 0 15px;font-size:25px}
+.ts.ts-second-page .ts-f3-arts>.ts-f3-section-heading{margin:0 0 26px}
+.ts.ts-second-page .ts-f3-art-diptych{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:430px;background:#181614;border:1px solid #2a251e;border-radius:15px;overflow:hidden;margin:0 0 35px}
+.ts.ts-second-page .ts-f3-art-intro{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:36px 44px}
+.ts.ts-second-page .ts-f3-art-intro .ts-content-heading{font:700 clamp(24px,2.8vw,34px)/1.22 "Playfair Display",Georgia,serif}
+.ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo{height:100%;min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px;box-sizing:border-box}
+.ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo>img{width:100%;max-height:370px;flex:1;object-fit:contain}
+.ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo>.ts-source-note{font-size:12px;flex:none}
+.ts.ts-second-page .ts-f3-arts-poems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px;align-items:start;padding:30px 0 45px;border-bottom:1px solid #2a251e;margin-bottom:48px}
+.ts.ts-second-page .ts-f3-arts-poem .ts-content-heading{font-size:clamp(22px,2.4vw,28px)}
+.ts.ts-second-page .ts-f3-arts-poem>.ts-article-paragraph{margin:0 0 15px}
+.ts.ts-second-page .ts-f3-arts-feature{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:clamp(28px,5vw,60px);align-items:start;margin:0 0 52px;padding:22px 0 46px;border-bottom:1px solid #2a251e}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo{min-height:320px;display:flex;flex-direction:column;align-items:flex-start}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>img{width:100%;max-height:420px;flex:1;object-fit:contain;object-position:center top}
+.ts.ts-second-page .ts-f3-arts-feature-text>.ts-article-paragraph{margin:0 0 20px}
+.ts.ts-second-page .ts-f3-music-profiles{display:grid;grid-template-columns:minmax(0,1fr);gap:25px;margin:0 0 30px}
+.ts.ts-second-page .ts-f3-music-person{width:100%;padding-bottom:20px;border-bottom:1px solid #423628}
+.ts.ts-second-page .ts-f3-music-person .ts-content-heading{font-size:clamp(23px,2.4vw,30px);margin:0}
+.ts.ts-second-page .ts-f3-music-person>.ts-article-paragraph{margin:0}
+.ts.ts-second-page .ts-f3-music-notable{border-top:1px solid #403326;border-bottom:1px solid #403326;max-width:780px;padding:23px 26px;margin:40px auto;color:#f3e5c8}
+.ts.ts-second-page .ts-f3-music-notable .ts-article-paragraph{margin:0;font-size:15px}
+.ts.ts-second-page .ts-f3-music-spreads{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:20px 0}
+.ts.ts-second-page .ts-f3-music-spread{padding:25px 0 20px;border-bottom:1px solid #3a2f23}
+.ts.ts-second-page .ts-f3-music-spread .ts-content-heading{font-size:clamp(23px,2.4vw,30px);margin:0}
+.ts.ts-second-page .ts-f3-music-spread>.ts-article-paragraph{margin:0 0 12px}
+.ts.ts-second-page .ts-f3-media>.ts-article-paragraph{margin:0 0 25px}
+.ts.ts-second-page .ts-f3-media-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start;margin:40px 0 52px}
+.ts.ts-second-page .ts-f3-media-card{min-width:0}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo{height:235px;margin:0 0 22px;background:#1a1511}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo>img{object-fit:cover}
+.ts.ts-second-page .ts-f3-media-card .ts-content-heading{font-size:clamp(22px,2.3vw,28px);margin:0 0 12px}
+.ts.ts-second-page .ts-f3-media-card>.ts-article-paragraph{margin:0 0 12px}
+.ts.ts-second-page .ts-f3-firsts{margin:52px 0 0;width:100%}
+.ts.ts-second-page .ts-f3-firsts-subtitle{margin:0 0 38px}
+.ts.ts-second-page .ts-f3-firsts-group{margin:0 0 37px;border-top:1px solid #342c21;padding:24px 0 0}
+.ts.ts-second-page .ts-f3-firsts-group>.ts-f3-section-heading{margin-bottom:28px}
+.ts.ts-second-page .ts-f3-firsts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 28px}
+.ts.ts-second-page .ts-f3-firsts-entry{min-width:0;border-bottom:1px solid rgba(230,197,135,.16);padding:0 0 18px}
+.ts.ts-second-page .ts-f3-firsts-name{color:#f3e5c8;font:700 clamp(16px,1.65vw,21px)/1.28 "Playfair Display",Georgia,serif;margin:0 0 8px;overflow-wrap:anywhere}
+.ts.ts-second-page .ts-f3-firsts-entry>.ts-article-paragraph{font-size:13px;line-height:1.6;margin:0}
+.ts.ts-second-page .ts-f3-babaylan-feature{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);overflow:hidden;height:440px;min-height:0;border:1px solid #393228;border-radius:18px;background:#171411;isolation:isolate}
+.ts.ts-second-page .ts-f3-babaylan-feature-copy{z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:42px 48px;background:linear-gradient(90deg,#171411 67%,rgba(23,20,17,.7))}
+.ts.ts-second-page .ts-f3-babaylan-feature-copy>.ts-content-heading{font-size:clamp(27px,3vw,36px);margin:0 0 20px}
+.ts.ts-second-page .ts-f3-babaylan-visual{min-width:0;position:relative;overflow:hidden}
+.ts.ts-second-page .ts-f3-babaylan-visual>img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center}
+.ts.ts-second-page .ts-f3-babaylan-quote{display:grid;grid-template-columns:minmax(0,60fr) minmax(210px,35fr);gap:clamp(24px,5vw,60px);margin-top:30px;align-items:start}
+.ts.ts-second-page .ts-f3-babaylan-verse>.ts-article-paragraph{margin:0 0 20px}
+.ts.ts-second-page .ts-f3-babaylan-signature{padding:17px 0 17px 28px;border-left:2px solid #e6c587;color:#e6c587}
+.ts.ts-second-page .ts-f3-babaylan-signature>.ts-article-paragraph{color:#e6c587;font:700 clamp(16px,1.65vw,20px)/1.5 "Playfair Display",Georgia,serif}
+.ts.ts-second-page .ts-f3-syabit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:558px;background:#181614;border:1px solid #2a251e;border-radius:16px;overflow:hidden;width:100%}
+.ts.ts-second-page .ts-f3-syabit-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px clamp(26px,5vw,58px);text-align:center}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-content-heading{text-align:center;font-size:clamp(28px,3vw,38px);margin:0}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-f3-gold-line{margin:18px auto 24px;width:56px}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-article-paragraph{text-align:center;margin:0 0 20px;font-size:15px;line-height:1.75}
+.ts.ts-second-page .ts-f3-syabit-art{display:flex;align-items:center;justify-content:center;min-width:0;padding:clamp(28px,4vw,60px);background:#15120f}
+.ts.ts-second-page .ts-f3-syabit-art>img{display:block;width:auto;height:auto;max-width:min(100%,320px);max-height:374px;object-fit:contain}
+@media(max-width:950px){
+ .ts.ts-second-page .ts-f3-people-grid,.ts.ts-second-page .ts-f3-governance-grid,.ts.ts-second-page .ts-f3-media-gallery{gap:28px 20px}
+ .ts.ts-second-page .ts-f3-governance-card .ts-f3-photo{height:270px}
+ .ts.ts-second-page .ts-f3-firsts-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}
+ .ts.ts-second-page .ts-f3-art-intro{padding:28px}
+}
+@media(max-width:700px){
+ .ts.ts-second-page .ts-f3-governance-grid,.ts.ts-second-page .ts-f3-people-grid,.ts.ts-second-page .ts-f3-arts-poems,.ts.ts-second-page .ts-f3-media-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ts.ts-second-page .ts-f3-governance-card .ts-f3-photo{height:230px}
+ .ts.ts-second-page .ts-f3-person>.ts-f3-photo{height:250px}
+ .ts.ts-second-page .ts-f3-art-diptych,.ts.ts-second-page .ts-f3-arts-feature,.ts.ts-second-page .ts-f3-babaylan-feature,.ts.ts-second-page .ts-f3-babaylan-quote,.ts.ts-second-page .ts-f3-syabit{grid-template-columns:minmax(0,1fr)}
+ .ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo{min-height:310px}
+ .ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo>img{max-height:300px}
+ .ts.ts-second-page .ts-f3-arts-feature{gap:20px}
+ .ts.ts-second-page .ts-f3-babaylan-feature{height:auto;min-height:0}
+ .ts.ts-second-page .ts-f3-babaylan-feature-copy{padding:28px 26px}
+ .ts.ts-second-page .ts-f3-babaylan-visual{height:310px}
+ .ts.ts-second-page .ts-f3-babaylan-signature{margin-top:15px}
+ .ts.ts-second-page .ts-f3-syabit-copy{padding:35px 24px}
+ .ts.ts-second-page .ts-f3-syabit-art{min-height:350px}
+ .ts.ts-second-page .ts-f3-firsts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+ .ts.ts-second-page .ts-f3-governance-grid,.ts.ts-second-page .ts-f3-people-grid,.ts.ts-second-page .ts-f3-arts-poems,.ts.ts-second-page .ts-f3-media-gallery,.ts.ts-second-page .ts-f3-firsts-grid{grid-template-columns:minmax(0,1fr)}
+ .ts.ts-second-page .ts-f3-governance-card .ts-f3-photo{height:340px}
+ .ts.ts-second-page .ts-f3-person>.ts-f3-photo{height:340px}
+ .ts.ts-second-page .ts-f3-legislation-timeline{padding-left:39px}
+ .ts.ts-second-page .ts-f3-legislation-timeline:before{left:11px}
+ .ts.ts-second-page .ts-f3-legislation-node{left:-34px}
+ .ts.ts-second-page .ts-f3-babaylan-visual{height:240px}
+ .ts.ts-second-page .ts-f3-syabit-art>img{max-width:100%;max-height:350px}
+}
+
+/* Complete Figma biography modals for exhibits 06, 07 and 11.
+   Dates and individual source paragraphs were previously hidden/merged. */
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-body{
+  white-space:pre-line;
+  overflow-wrap:break-word;
+  line-height:1.65;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-profile-name{
+  margin:0 0 8px;
+  padding:0;
+  border:0;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-date{
+  display:block!important;
+  margin:0 0 20px;
+  padding:0 0 20px;
+  border-bottom:1px solid #2a251e;
+  color:#e6c587;
+  font:700 12px/20px "Inter",Arial,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  white-space:normal;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-profile-body{
+  margin:0;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-profile-shell{
+  padding-top:64px;
+}
+@media(max-width:600px){
+  .ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-profile-body{font-size:15px}
+}
+
+/* Use the available desktop frame for text-only Second Floor exhibits.
+   Keep Figma's text alignment, fonts, image placements and chapter designs. */
+@media (min-width: 1001px) {
+  /* Exhibit 02: Figma's unused right-hand column is not needed on wide screens. */
+  .ts.ts-second-page .ts-melchora-feature {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 64px);
+    min-height: 0;
+  }
+  .ts.ts-second-page .ts-editorial-grid.ts-editorial-solo:has(.ts-melchora-feature) {
+    width: 100%;
+    max-width: 100%;
+  }
+  .ts.ts-second-page .ts-melchora-feature .ts-melchora-intro {
+    width: 100%;
+    max-width: none;
+  }
+  /* Text with no accompanying art can flow across the actual content frame. */
+  .ts.ts-second-page .ts-exhibit-lead:has(> .ts-second-story-text:only-child) .ts-second-story-text {
+    max-width: none;
+    width: 100%;
+  }
+  .ts.ts-second-page .ts-editorial-grid.ts-editorial-solo .ts-editorial-main {
+    width: 100%;
+    max-width: none;
+  }
+  /* Exhibits 13 and 17: preserve timeline markers but allow longer entries
+     to use the same readable width as other desktop paragraphs. */
+  .ts.ts-second-page .ts-f2-13-movement > p,
+  .ts.ts-second-page .ts-f2-13-timeline,
+  .ts.ts-second-page .ts-f3-legislations,
+  .ts.ts-second-page .ts-f3-legislation-timeline {
+    max-width: 100%;
+    width: 100%;
+  }
+  /* Exhibit 16: retain the original presentation with less unused margin. */
+  .ts.ts-second-page .ts-f2-16-knowledge,
+  .ts.ts-second-page .ts-f2-16-statement,
+  .ts.ts-second-page .ts-f2-16-institutions {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* Second Floor Figma corrections: dividers, gallery hierarchy and readable biographies. */
+.ts.ts-second-page .ts-f2-faith-banner-copy{
+    max-width:min(840px,100%);
+}
+.ts.ts-second-page .ts-f2-faith-banner-copy>.ts-f2-gold-rule{
+    display:block;
+    width:50px;
+    height:2px;
+    margin:15px 0 20px;
+    background:#e6c587;
+}
+.ts.ts-second-page .ts-f2-faith-banner-copy>.ts-content-heading{
+    margin-bottom:0;
+}
+.ts.ts-second-page .ts-f2-faith-banner-copy>.ts-content-kicker{
+    border-top:0;
+}
+.ts.ts-second-page .ts-f2-portrait-label{
+    border-left:2px solid #e6c587;
+    padding-left:clamp(12px,1.5vw,20px);
+    gap:6px;
+    bottom:clamp(16px,2vw,28px);
+}
+.ts.ts-second-page .ts-f2-portrait-subtitle{
+    color:#e6c587;
+    font:500 12px/1.4 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-freedom-item>.ts-article-paragraph,
+.ts.ts-second-page .ts-f2-freedom-item>figcaption{
+    font-weight:400;
+    line-height:1.7;
+}
+.ts.ts-second-page .ts-f2-freedom-item>.ts-source-note{
+    margin-top:14px;
+    font-weight:500;
+    color:#d2c5b4;
+}
+.ts.ts-second-page .ts-f2-profile-dialog{
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+}
+.ts.ts-second-page .ts-f2-profile-dialog::-webkit-scrollbar{
+    display:none;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-text-only .ts-f2-profile-body{
+    font:400 clamp(15px,1.15vw,17px)/1.75 "Inter",Arial,sans-serif;
+    color:#e2dad1;
+}
+.ts.ts-second-page .ts-f2-profile-body>p{
+    margin:0 0 22px;
+    font:inherit;
+    line-height:inherit;
+}
+.ts.ts-second-page .ts-f2-profile-body>p:last-child{
+    margin-bottom:0;
+}
+.ts.ts-second-page .ts-f2-profile-dialog.is-document-biography .ts-f2-profile-body{
+    font:400 clamp(15px,1.15vw,17px)/1.75 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-9-work-entry:has(>.ts-f2-9-work-copy:only-child){
+    grid-template-columns:minmax(0,1fr);
+}
+.ts.ts-second-page .ts-f2-9-work-entry:has(>.ts-f2-9-work-copy:only-child)>.ts-f2-9-work-copy{
+    width:100%;
+    max-width:none;
+}
+@media (min-width:1001px){
+    .ts.ts-second-page .ts-f2-portrait-grid{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:clamp(18px,2.5vw,34px);
+    }
+    .ts.ts-second-page .ts-f2-9-work-entry:has(>.ts-f2-9-work-copy:only-child) .ts-article-paragraph{
+        max-width:none;
+    }
+    .ts.ts-second-page .ts-f2-13-timeline,
+    .ts.ts-second-page .ts-f3-legislation-timeline{
+        max-width:min(100%,1180px);
+    }
+}
+@media (max-width:700px){
+    .ts.ts-second-page .ts-f2-faith-banner-copy{max-width:100%}
+    .ts.ts-second-page .ts-f2-portrait-label{padding-left:10px}
+}
+
+/* Figma's Gumamela Celis gallery card has a centered photo and narrow,
+   centered text stack, including the collection credit. */
+@media (min-width:761px){
+    .ts.ts-second-page .ts-f2-freedom-item:last-child{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        text-align:center;
+    }
+    .ts.ts-second-page .ts-f2-freedom-item:last-child .ts-f2-freedom-image{
+        width:100%;
+        max-width:544px;
+    }
+    .ts.ts-second-page .ts-f2-freedom-item:last-child>.ts-content-heading,
+    .ts.ts-second-page .ts-f2-freedom-item:last-child>figcaption,
+    .ts.ts-second-page .ts-f2-freedom-item:last-child>.ts-source-note{
+        width:min(100%,360px);
+        max-width:100%;
+        text-align:center;
+    }
+}
+
+/* Second Floor exhibit 10–22 editorial refinements, aligned with Figma. */
+.ts.ts-second-page .ts-f2-10-editorial > .ts-article-paragraph,
+.ts.ts-second-page .ts-f2-10-copy .ts-article-paragraph,
+.ts.ts-second-page .ts-f2-13-stack .ts-article-paragraph,
+.ts.ts-second-page .ts-f3-governance-intro .ts-article-paragraph,
+.ts.ts-second-page .ts-f3-firsts-subtitle{
+  font-weight:400;
+  line-height:1.7;
+}
+.ts.ts-second-page .ts-f2-10-spread{
+  grid-template-columns:minmax(0,1fr);
+  border-top:0;
+  padding-top:12px;
+}
+.ts.ts-second-page .ts-f2-10-copy{width:min(100%,1050px)}
+.ts.ts-second-page .ts-f2-13-stack .ts-f2-13-photo{
+  width:100%;
+  margin:18px 0 24px;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-f2-13-photo img{
+  width:100%;
+  max-height:480px;
+  object-fit:contain;
+  object-position:left center;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-f2-13-photo figcaption{
+  max-width:1000px;
+  font-size:13px;
+  line-height:1.6;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-content-kicker,
+.ts.ts-second-page .ts-f2-13-stack .ts-f2-13-slogan{
+  color:#e6c587;
+}
+.ts.ts-second-page .ts-f2-14-credit{
+  border-top:0;
+}
+.ts.ts-second-page .ts-f2-14-credits{
+  border-top:1px solid #413527;
+}
+.ts.ts-second-page .ts-f2-14-credit + .ts-f2-14-credit{
+  border-top:0;
+}
+.ts.ts-second-page .ts-f2-15-credits{
+  border-top:0;
+}
+.ts.ts-second-page .ts-f2-15-credit{
+  border-top:1px solid #413527;
+  padding-top:20px;
+}
+.ts.ts-second-page .ts-f2-15-credit .ts-content-kicker{
+  color:#e6c587;
+}
+.ts.ts-second-page .ts-f2-16-statement{
+  font-weight:500;
+}
+.ts.ts-second-page .ts-f3-governance-card.ts-f3-clickable,
+.ts.ts-second-page .ts-f3-person.ts-f3-clickable,
+.ts.ts-second-page .ts-f3-media-card.ts-f3-clickable{
+  cursor:pointer;
+  border-radius:6px;
+}
+.ts.ts-second-page .ts-f3-clickable:focus-visible{
+  outline:2px solid #e6c587;
+  outline-offset:5px;
+}
+.ts.ts-second-page .ts-f3-clickable:hover .ts-f3-readmore{
+  text-decoration:underline;
+  color:#f4d9a6;
+}
+.ts.ts-second-page .ts-f3-media-gallery{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-readmore,
+.ts.ts-second-page .ts-f3-person .ts-f3-readmore,
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-readmore{
+  color:#e6c587;
+  border-color:transparent;
+  font-weight:600;
+}
+.ts.ts-second-page .ts-f3-firsts-group{
+  border-top:0;
+  padding-top:8px;
+}
+.ts.ts-second-page .ts-f3-firsts-entry{
+  border-bottom:0;
+  padding-bottom:8px;
+}
+.ts.ts-second-page .ts-f3-firsts-group > .ts-f3-section-heading{
+  border:0;
+}
+.ts.ts-second-page .ts-f3-firsts-group .ts-f3-rule{
+  height:1px;
+}
+.ts.ts-second-page .ts-f3-firsts-grid{
+  row-gap:24px;
+}
+.ts.ts-second-page .ts-f3-arts-feature-text .ts-content-heading,
+.ts.ts-second-page .ts-f3-arts-feature-text > .ts-f3-gold-line{
+  color:#e6c587;
+}
+.ts.ts-second-page .ts-f3-arts-feature-text > .ts-f3-gold-line{
+  background:#e6c587;
+}
+@media(max-width:700px){
+  .ts.ts-second-page .ts-f3-media-gallery{grid-template-columns:minmax(0,1fr)}
+  .ts.ts-second-page .ts-f2-10-copy{width:100%}
+}
+
+/* Exhibit 13: Figma uses a 760px reading column even on desktop.
+   Do not stretch timeline narratives and captions across the whole screen. */
+.ts.ts-second-page .ts-f2-13-movement > .ts-article-paragraph,
+.ts.ts-second-page .ts-f2-13-timeline{
+  width:100%;
+  max-width:760px;
+}
+.ts.ts-second-page .ts-f2-13-stack{
+  max-width:704px;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-content-heading{
+  color:#f3e5c8;
+  margin-bottom:12px;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-content-kicker{
+  display:block;
+  margin:20px 0 12px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.09em;
+  color:#e6c587;
+}
+.ts.ts-second-page .ts-f2-13-stack .ts-source-note{
+  font-size:13px;
+  line-height:1.6;
+}
+/* Exhibit 10 is a long-form reading column rather than a stretched card. */
+.ts.ts-second-page .ts-f2-10-copy{
+  max-width:800px;
+}
+.ts.ts-second-page .ts-f2-10-copy .ts-article-paragraph{
+  font-size:clamp(15px,1.05vw,17px);
+  font-weight:400;
+  line-height:1.75;
+  margin:16px 0 24px;
+}
+@media(max-width:760px){
+ .ts.ts-second-page .ts-f2-10-copy,
+ .ts.ts-second-page .ts-f2-13-timeline,
+ .ts.ts-second-page .ts-f2-13-movement > .ts-article-paragraph{
+   max-width:100%;
+ }
+}
+
+/* Final Figma layout measurements: per-block alignment instead of a blanket
+   left alignment, and a single intentional rule at each credits section. */
+.ts.ts-second-page .ts-f2-faith-banner-copy{
+  box-sizing:border-box;
+  width:min(620px,100%);
+  max-width:620px;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-faith-banner-copy>.ts-f2-gold-rule{
+  width:100%;
+  max-width:508px;
+  height:1px;
+  margin:20px 0 24px;
+  background:rgba(230,197,135,.48);
+}
+.ts.ts-second-page .ts-f2-14-credits{
+  border-top:0;
+  padding-top:0;
+}
+.ts.ts-second-page .ts-f2-14-credits>.ts-f2-14-credit{
+  border-top:0;
+  padding:12px 0 18px;
+}
+.ts.ts-second-page .ts-f2-14-credits>.ts-f2-14-credit + .ts-f2-14-credit{
+  border-top:1px solid #413527;
+}
+/* Figma Exhibit 15: the artwork/text split ends before the credits begin. */
+.ts.ts-second-page .ts-f2-15-feature{
+  margin-bottom:22px;
+}
+.ts.ts-second-page .ts-f2-15-credits{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,3vw,42px);
+  width:100%;
+  margin:0;
+  padding:20px 0 0;
+  border-top:1px solid #413527;
+}
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit{
+  min-width:0;
+  padding:0;
+  border:0;
+}
+.ts.ts-second-page .ts-f2-15-credit:nth-child(3)>.ts-content-kicker{
+  display:none;
+}
+.ts.ts-second-page .ts-f2-15-credit>.ts-content-kicker{
+  color:#e6c587;
+  text-transform:none;
+  letter-spacing:normal;
+  font-size:14px;
+}
+.ts.ts-second-page .ts-f2-15-credit>.ts-article-paragraph{
+  line-height:1.55;
+}
+/* Exhibit 16: Figma's title is serif, and only institution #5 is centered. */
+.ts.ts-second-page .ts-f2-16-knowledge{
+  text-align:left;
+  padding-top:10px;
+}
+.ts.ts-second-page .ts-f2-16-statement{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(20px,1.7vw,25px);
+  font-weight:700;
+  line-height:1.5;
+  color:#f3e5c8;
+  max-width:1120px;
+  margin:0 0 30px;
+}
+.ts.ts-second-page .ts-f2-16-statement::after{
+  content:"";
+  display:block;
+  width:118px;
+  height:1px;
+  background:#d6b77e;
+  margin:24px 0 0;
+}
+.ts.ts-second-page .ts-f2-16-institutions{
+  max-width:1120px;
+  gap:19px;
+  margin-bottom:42px;
+}
+.ts.ts-second-page .ts-f2-16-institutions li{
+  text-align:left;
+  color:#e2dad1;
+  font-size:16px;
+  line-height:1.6;
+  font-weight:600;
+}
+.ts.ts-second-page .ts-f2-16-institutions li:nth-child(5){
+  text-align:center;
+}
+.ts.ts-second-page .ts-f2-16-closing{
+  color:#f3e5c8;
+  font-weight:600;
+}
+/* Figma Exhibit 22: two photo cards and a third text-only pioneers column. */
+@media (min-width:701px){
+  .ts.ts-second-page .ts-f3-media-gallery{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(18px,2.5vw,32px);
+    align-items:start;
+  }
+}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo{
+  width:100%;
+  height:auto;
+  aspect-ratio:352/235;
+  background:#171310;
+  margin-bottom:22px;
+}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo>img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.ts.ts-second-page .ts-f3-media-pioneers{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.ts.ts-second-page .ts-f3-media-pioneers>.ts-article-paragraph{
+  margin:0;
+  font-size:15px;
+  line-height:1.75;
+  text-align:left;
+}
+@media (max-width:700px){
+  .ts.ts-second-page .ts-f2-15-credits{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+  }
+  .ts.ts-second-page .ts-f2-15-credit:last-child{
+    grid-column:1/-1;
+  }
+  .ts.ts-second-page .ts-f2-16-institutions li:nth-child(5){
+    text-align:center;
+  }
+  .ts.ts-second-page .ts-f3-media-gallery{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
+/* Exhibit 14 credit labels use the mixed-case Figma treatment; the last
+   credit is only the year number, with no redundant "YEAR" heading. */
+.ts.ts-second-page .ts-f2-14-credit .ts-content-kicker{
+  text-transform:none;
+  letter-spacing:0;
+  font-size:14px;
+  font-weight:600;
+}
+.ts.ts-second-page .ts-f2-14-credit:last-child>.ts-content-kicker{
+  display:none;
+}
+
+/* The first institution has a deliberate two-line break in Figma. */
+.ts.ts-second-page .ts-f2-16-institutions li:first-child{
+  white-space:pre-line;
+}
+
+/* Figma Second Floor: alignment is specified per TEXT block, not per page.
+   Keep editorial narratives left aligned; center only the indicated cards. */
+
+/* 04: Constitution and Sister Mary John image captions are centered. */
+.ts.ts-second-page .ts-f2-faith-spread:nth-of-type(2) .ts-f2-faith-photo figcaption,
+.ts.ts-second-page .ts-f2-faith-small-portrait figcaption{
+    text-align:center;
+}
+
+/* 05: gallery item titles, captions and credits are centered in Figma. */
+.ts.ts-second-page .ts-f2-freedom-gallery>.ts-f2-freedom-item{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f2-freedom-item>.ts-content-heading,
+.ts.ts-second-page .ts-f2-freedom-item>figcaption,
+.ts.ts-second-page .ts-f2-freedom-item>.ts-source-note{
+    text-align:center;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* 07: only Casiana Nacionales' image subcaption is center-aligned. */
+.ts.ts-second-page .ts-f2-portrait-caption{
+    display:block;
+    text-align:center;
+    align-self:center;
+    font-size:12px;
+    line-height:1.4;
+    font-weight:500;
+    max-width:100%;
+}
+
+/* 19: science and sports gallery labels/credits, not the "Also Featured"
+   paragraph, are centered in the Figma 3-column portrait cards. */
+.ts.ts-second-page .ts-f3-people-grid>.ts-f3-person{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-person>.ts-content-heading,
+.ts.ts-second-page .ts-f3-person>.ts-f3-date,
+.ts.ts-second-page .ts-f3-person>.ts-source-note,
+.ts.ts-second-page .ts-f3-person>.ts-article-paragraph{
+    text-align:center;
+    margin-left:auto;
+    margin-right:auto;
+}
+.ts.ts-second-page .ts-f3-person>.ts-f3-readmore{
+    display:inline-flex;
+    margin:12px auto 0;
+}
+.ts.ts-second-page .ts-f3-people-grid>.ts-f3-also-featured{
+    text-align:left;
+}
+
+/* 20: the Leona Florentino editorial plate and poetry gallery are centered. */
+.ts.ts-second-page .ts-f3-art-intro{
+    align-items:center;
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-art-intro>.ts-content-heading,
+.ts.ts-second-page .ts-f3-art-intro>.ts-f3-date,
+.ts.ts-second-page .ts-f3-art-intro>.ts-article-paragraph,
+.ts.ts-second-page .ts-f3-art-diptych .ts-f3-photo>.ts-source-note{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-art-intro>.ts-f3-gold-line{
+    margin-left:auto;
+    margin-right:auto;
+}
+.ts.ts-second-page .ts-f3-arts-poem{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-poem>.ts-content-heading,
+.ts.ts-second-page .ts-f3-arts-poem>.ts-article-paragraph{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-poem>.ts-f3-gold-line{
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* 20: Tattooed Woman and Pelagia's photo-side text is centered beneath
+   the image; weaving and sculpture explanations remain left-aligned right. */
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo{
+    align-items:center;
+    justify-content:flex-start;
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>img{
+    width:100%;
+    max-width:360px;
+    height:auto;
+    max-height:440px;
+    flex:0 1 auto;
+    object-fit:contain;
+    object-position:center top;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-content-heading,
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-article-paragraph,
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-source-note{
+    width:min(100%,360px);
+    text-align:center;
+    margin-left:auto;
+    margin-right:auto;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-content-heading{
+    margin-top:18px;
+    margin-bottom:10px;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-article-paragraph{
+    margin-bottom:14px;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-arts-feature-text{
+    align-self:center;
+    text-align:left;
+}
+.ts.ts-second-page .ts-f3-arts-feature-text>.ts-article-paragraph{
+    text-align:left;
+}
+
+/* 21: the two 'Also Celebrated' paragraphs sit centered in 760px frames. */
+.ts.ts-second-page .ts-f3-music-notable{
+    width:min(100%,760px);
+    margin-left:auto;
+    margin-right:auto;
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-music-notable>.ts-article-paragraph{
+    text-align:center;
+}
+
+/* 22: Maria Ressa and Women Writers image-card text is centered;
+   the separate pioneers' column and the Filipino Firsts remain left. */
+.ts.ts-second-page .ts-f3-media-gallery>.ts-f3-media-card{
+    text-align:center;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-content-heading,
+.ts.ts-second-page .ts-f3-media-card>.ts-article-paragraph,
+.ts.ts-second-page .ts-f3-media-card>.ts-source-note{
+    text-align:center;
+    margin-left:auto;
+    margin-right:auto;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-f3-readmore{
+    display:inline-flex;
+    margin:10px auto 0;
+}
+.ts.ts-second-page .ts-f3-media-pioneers{
+    text-align:left;
+}
+
+/* Second-floor exhibits 01–08: Figma-matched typography and spatial rules.
+   These selectors are deliberately limited to those exhibit components. */
+
+/* 01: timeline starts directly beneath the era buttons, without a second
+   title or a divider line unrelated to the timeline's vertical spine. */
+.ts.ts-second-page .ts-era-body {
+  border-top:0;
+  padding-top:0;
+}
+.ts.ts-second-page .ts-dated-year {
+  font:600 13px/1.55 "Inter",Arial,sans-serif;
+  letter-spacing:.08em;
+  color:#e6c587;
+  text-transform:uppercase;
+}
+.ts.ts-second-page .ts-dated-description {
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+}
+
+/* 02: two 296-unit text columns and the Figma intentionally unused right
+   slot; the three full-width history cards are separate below. */
+@media(min-width:1001px){
+  .ts.ts-second-page .ts-melchora-feature{
+    grid-template-columns:minmax(0,296fr) minmax(0,296fr) minmax(0,464fr);
+    width:min(1120px,100%);
+    gap:32px;
+  }
+}
+.ts.ts-second-page .ts-melchora-feature .ts-article-paragraph,
+.ts.ts-second-page .ts-melchora-chapters .ts-article-paragraph{
+  color:#e2dad1;
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+
+/* 03: bold Inter commentary, bold Playfair quotation and exactly the two
+   existing chapter dividers (no generated additional separator). */
+.ts.ts-second-page .ts-f2-babaylan>.ts-article-paragraph{
+  max-width:790px;
+}
+.ts.ts-second-page .ts-f2-babaylan .ts-article-paragraph{
+  color:#e2dad1;
+  font:700 16px/1.68 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-poem p{
+  font:700 18px/1.6 "Playfair Display",Georgia,serif;
+  color:#f3e5c8;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-babaylan .ts-source-note{
+  color:#e2dad1;
+  font:700 14px/1.5 "Inter",Arial,sans-serif;
+}
+
+/* 04: descriptions remain left-aligned; captions alone are centered.
+   The Ciudad title's short rule is inside its image, not a section border. */
+.ts.ts-second-page .ts-f2-faith>.ts-article-paragraph{
+  max-width:790px;
+}
+.ts.ts-second-page .ts-f2-faith .ts-article-paragraph{
+  font:700 16px/1.68 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-faith-photo figcaption,
+.ts.ts-second-page .ts-f2-faith-small-portrait figcaption{
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f2-faith-banner-copy>.ts-content-kicker{
+  color:#e6c587;
+  font:600 12px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-faith-banner-copy>.ts-article-paragraph{
+  color:#efece6;
+  font:700 15px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-faith-outro{
+  border-top:1px solid #443624;
+  padding-top:28px;
+  margin:0;
+}
+
+/* 05: top paragraphs are left-aligned; ONLY each gallery item is centered. */
+.ts.ts-second-page .ts-f2-freedom>.ts-article-paragraph{
+  max-width:760px;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-freedom-gallery>.ts-f2-freedom-item{
+  text-align:center;
+}
+.ts.ts-second-page .ts-f2-freedom-item>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 22px/1.3 "Playfair Display",Georgia,serif;
+  margin:16px 0 8px;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f2-freedom-item>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 auto;
+}
+.ts.ts-second-page .ts-f2-freedom-item>.ts-source-note{
+  color:#e2dad1;
+  font:700 12px/1.5 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:10px auto 0;
+}
+
+/* 06 and 07: keep card text left, with Figma's compact semibold dates.
+   07 has four image cards in each of its two sections; the caption/credits
+   follow their cards, never inside the image overlays. */
+.ts.ts-second-page .ts-f2-portrait-cell{
+  min-width:0;
+}
+.ts.ts-second-page .ts-f2-portrait-cell>.ts-f2-portrait-card{
+  display:block;
+  width:100%;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-portrait-card .ts-f2-date{
+  font:600 12px/1.45 "Inter",Arial,sans-serif;
+  letter-spacing:.065em;
+  color:#e6c587;
+}
+.ts.ts-second-page .ts-f2-portrait-section-four .ts-f2-portrait-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.ts.ts-second-page .ts-f2-portrait-outside-caption{
+  font:700 14px/1.5 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:center;
+  margin:14px 4px 0;
+}
+.ts.ts-second-page .ts-f2-portrait-outside-credit{
+  font:700 12px/1.5 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+  margin:12px 0 0;
+}
+.ts.ts-second-page .ts-f2-portrait-section-four+.ts-f2-portrait-section-four{
+  border-top:1px solid #443624;
+  padding-top:30px;
+}
+.ts.ts-second-page .ts-f2-portrait-section-four>.ts-f2-portrait-group-title{
+  border-bottom:0;
+  padding-bottom:0;
+}
+
+/* 08: three alternating photo/text rows, each with one horizontal divider
+   and its own short gold accent below the date. */
+.ts.ts-second-page .ts-f2-peace-intro{
+  max-width:790px;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-peace-copy>.ts-f2-date{
+  font:600 12px/1.5 "Inter",Arial,sans-serif;
+  color:#e6c587;
+  margin:0 0 12px;
+}
+.ts.ts-second-page .ts-f2-peace-rule{
+  display:block;
+  background:#e6c587;
+  width:52px;
+  height:2px;
+  margin:0 0 22px;
+}
+.ts.ts-second-page .ts-f2-peace-copy>.ts-f2-peace-lead{
+  color:#f3e5c8;
+  font:700 21px/1.5 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 19px;
+}
+.ts.ts-second-page .ts-f2-peace-copy>.ts-f2-peace-narrative{
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 20px;
+}
+.ts.ts-second-page .ts-f2-peace-copy>.ts-f2-peace-credit{
+  color:#e2dad1;
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:18px 0 0;
+}
+@media(max-width:700px){
+  .ts.ts-second-page .ts-f2-portrait-section-four .ts-f2-portrait-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .ts.ts-second-page .ts-f2-portrait-outside-caption{
+    font-size:12px;
+  }
+  .ts.ts-second-page .ts-f2-peace-copy>.ts-f2-peace-lead{
+    font-size:19px;
+  }
+}
+@media(max-width:420px){
+  .ts.ts-second-page .ts-f2-portrait-section-four .ts-f2-portrait-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
+/* Figma reviewed: Tandang Sora Second Floor exhibits 09–16.
+   These are section-local styles: do not change 01–08, 17–24 or the navbar. */
+
+/* 09 — left-aligned 760px introduction, full-width 1120px editorial blocks. */
+.ts.ts-second-page .ts-f2-9-work > .ts-article-paragraph{
+  max-width:760px;
+  margin:0 0 54px;
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-9-work-entry{
+  display:block;
+  grid-template-columns:none;
+  width:100%;
+  margin:0;
+  padding:54px 0 42px;
+  border-top:1px solid #30281f;
+}
+.ts.ts-second-page .ts-f2-9-work-copy{max-width:1120px;width:100%}
+.ts.ts-second-page .ts-f2-9-work-copy>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 30px/1.27 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0;
+}
+.ts.ts-second-page .ts-f2-9-work-copy>.ts-f2-gold-rule{
+  width:48px;height:2px;margin:17px 0 20px;
+}
+.ts.ts-second-page .ts-f2-9-work-copy>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  max-width:1120px;
+  margin:0 0 20px;
+}
+
+/* 10 — Figma has one full-width Salud Algabre text panel, not an empty right column. */
+.ts.ts-second-page .ts-f2-10-editorial{
+  display:block;
+  width:100%;
+}
+.ts.ts-second-page .ts-f2-10-editorial>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  max-width:760px;
+  margin:0 0 55px;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-10-spread{
+  display:block;
+  grid-template-columns:none;
+  width:100%;
+  padding:62px 0 0;
+  border-top:1px solid #30281f;
+}
+.ts.ts-second-page .ts-f2-10-copy{
+  width:100%;
+  max-width:1120px;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-10-copy>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 clamp(31px,3.2vw,40px)/1.3 "Playfair Display",Georgia,serif;
+  text-transform:uppercase;
+  margin:0;
+}
+.ts.ts-second-page .ts-f2-10-copy>.ts-f2-gold-rule{
+  width:306px;
+  max-width:100%;
+  margin:10px 0 22px;
+  height:2px;
+}
+.ts.ts-second-page .ts-f2-10-copy>.ts-f2-10-lead{
+  color:#f3e5c8;
+  font:700 21px/1.5 "Playfair Display",Georgia,serif;
+  width:100%;max-width:1120px;
+  margin:0 0 20px;
+}
+.ts.ts-second-page .ts-f2-10-copy>.ts-f2-10-body{
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  width:100%;max-width:1120px;
+  margin:0;
+}
+
+/* 11 — portrait grid stays asymmetric; its text is left-aligned, never centered. */
+.ts.ts-second-page .ts-f2-11-gallery{
+  border-top:1px solid #30281f;
+  padding-top:52px;
+}
+.ts.ts-second-page .ts-f2-11-card .ts-content-heading{
+  color:#f3e5c8;
+  font:700 clamp(22px,2.2vw,28px)/1.25 "Playfair Display",Georgia,serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-11-card .ts-f2-date{
+  color:#e6c587;
+  font:600 12px/1.4 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-11-card .ts-f2-readmore{
+  color:#e6c587;
+  font:600 12px/1.5 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-11-card .ts-f2-11-credit{
+  color:#e2dad1;
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-11-list-section{
+  margin-top:45px;
+  padding-top:42px;
+  border-top:1px solid #30281f;
+}
+.ts.ts-second-page .ts-f2-11-list-section>.ts-content-heading{
+  font:700 30px/1.3 "Playfair Display",Georgia,serif;
+  color:#f3e5c8;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-11-list-section>.ts-article-paragraph:not(.ts-source-note){
+  max-width:760px;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-11-names li{
+  color:#e2dad1;
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+}
+.ts.ts-second-page .ts-f2-11-list-section>.ts-source-note{
+  color:#e2dad1;
+  font:700 12px/1.6 "Inter",Arial,sans-serif;
+}
+
+/* 12 — three columns, two rows; distinct 18px lead vs 15px body text. */
+.ts.ts-second-page .ts-f2-12-suffrage>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  max-width:760px;
+  text-align:left;
+  margin:0 0 30px;
+}
+.ts.ts-second-page .ts-f2-12-card .ts-content-heading{
+  font:700 clamp(22px,2.25vw,28px)/1.28 "Playfair Display",Georgia,serif;
+  color:#f3e5c8;
+  text-align:left;
+  margin:0 0 8px;
+}
+.ts.ts-second-page .ts-f2-12-card .ts-f2-date{
+  color:#e6c587;
+  font:600 12px/1.45 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 9px;
+}
+.ts.ts-second-page .ts-f2-12-card .ts-f2-gold-rule{
+  width:48px;height:2px;
+  margin:13px 0 15px;
+}
+.ts.ts-second-page .ts-f2-12-card>.ts-f2-12-lead{
+  font:700 18px/1.55 "Playfair Display",Georgia,serif;
+  color:#f3e5c8;
+  text-align:left;
+  margin:0 0 18px;
+}
+.ts.ts-second-page .ts-f2-12-card>.ts-f2-12-body{
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+  margin:0 0 17px;
+}
+.ts.ts-second-page .ts-f2-12-card>.ts-source-note{
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-12-suffrage>.ts-article-paragraph:last-child{
+  max-width:760px;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  padding-top:35px;
+  border-top:1px solid #30281f;
+}
+
+/* 13 — one Figma-ordered narrow reading timeline; no redundant heading
+   under each organization or an extra generated divider line. */
+.ts.ts-second-page .ts-f2-13-movement{
+  max-width:100%;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-13-movement>.ts-f2-13-intro{
+  max-width:760px;
+  color:#e2dad1;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 19px;
+}
+.ts.ts-second-page .ts-f2-13-timeline{
+  width:min(100%,760px);
+  max-width:760px;
+  margin-top:52px;
+}
+.ts.ts-second-page .ts-f2-13-stack{
+  width:100%;
+  max-width:704px;
+  padding-bottom:45px;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-org,
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-date{
+  color:#e6c587;
+  font:700 14px/1.5 "Inter",Arial,sans-serif;
+  text-align:left;
+  letter-spacing:.045em;
+  margin:0 0 12px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-person{
+  color:#f3e5c8;
+  font:700 28px/1.32 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 14px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-body{
+  color:#e2dad1;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 18px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-caption-title{
+  color:#e6c587;
+  font:600 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:20px 0 8px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-caption{
+  color:#e2dad1;
+  font:700 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 16px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-photo{
+  width:100%;max-width:704px;
+  margin:22px 0 26px;
+  padding:0;
+}
+.ts.ts-second-page .ts-f2-13-photo>img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  object-position:left top;
+}
+.ts.ts-second-page .ts-f2-13-figcaption{
+  margin-top:11px;
+}
+.ts.ts-second-page .ts-f2-13-figcaption>.ts-f2-13-caption{
+  color:#e2dad1;
+  font:700 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 7px;
+}
+.ts.ts-second-page .ts-f2-13-stack>.ts-f2-13-slogan{
+  color:#e6c587;
+  font:700 20px/1.48 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:20px 0 0;
+}
+
+/* 14 — 672px left narrative, 352px right credits. Only one line between
+   the credit items; one separate rule above the 3-column slogan grid. */
+.ts.ts-second-page .ts-f2-14-split{
+  display:grid;
+  grid-template-columns:minmax(0,672fr) minmax(0,352fr);
+  gap:clamp(24px,4.5vw,64px);
+  align-items:start;
+}
+.ts.ts-second-page .ts-f2-14-narrative>.ts-article-paragraph{
+  max-width:672px;
+  color:#e2dad1;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 22px;
+}
+.ts.ts-second-page .ts-f2-14-credits{
+  width:100%;
+  padding:0;
+  border:0;
+}
+.ts.ts-second-page .ts-f2-14-credits>.ts-f2-14-credit{
+  border-top:0;
+  border-bottom:1px solid #30281f;
+  padding:7px 0 18px;
+  margin-bottom:10px;
+}
+.ts.ts-second-page .ts-f2-14-credits>.ts-f2-14-credit + .ts-f2-14-credit{
+  border-top:0;
+}
+.ts.ts-second-page .ts-f2-14-credits>.ts-f2-14-credit:last-child{
+  border-bottom:0;
+}
+.ts.ts-second-page .ts-f2-14-credit>.ts-content-kicker{
+  font:600 12px/1.5 "Inter",Arial,sans-serif;
+  color:#e6c587;
+  letter-spacing:0;
+  text-transform:none;
+  margin:0 0 8px;
+}
+.ts.ts-second-page .ts-f2-14-credit>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 14px/1.6 "Inter",Arial,sans-serif;
+  margin:0;
+}
+.ts.ts-second-page .ts-f2-14-slogans{
+  border-top:1px solid #30281f;
+  margin:40px 0 0;
+  padding:32px 0 0;
+  gap:28px 32px;
+}
+.ts.ts-second-page .ts-f2-14-slogans li{
+  color:#f3e5c8;
+  font:700 20px/1.38 "Playfair Display",Georgia,serif;
+  text-align:left;
+}
+
+/* 15 — Figma's full-height artwork left; title and four paragraphs have
+   exactly one subtle divider after each block, not two borders touching. */
+.ts.ts-second-page .ts-f2-15-feature{
+  display:grid;
+  grid-template-columns:minmax(0,480fr) minmax(0,590fr);
+  gap:clamp(24px,5vw,64px);
+  align-items:start;
+  margin-bottom:44px;
+}
+.ts.ts-second-page .ts-f2-15-art img{
+  object-fit:contain;
+  object-position:center top;
+}
+.ts.ts-second-page .ts-f2-15-copy>.ts-content-heading{
+  font:700 clamp(46px,5vw,64px)/1.22 "Playfair Display",Georgia,serif;
+  color:#f3e5c8;
+  margin:0;
+  padding:0 0 22px;
+  border-bottom:1px solid #30281f;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-15-copy>.ts-article-paragraph{
+  font:700 17px/1.55 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+  margin:0;
+  padding:24px 0;
+  border-bottom:1px solid #30281f;
+}
+.ts.ts-second-page .ts-f2-15-copy>.ts-article-paragraph:nth-child(2){
+  font-size:20px;
+  line-height:1.5;
+}
+.ts.ts-second-page .ts-f2-15-copy>.ts-article-paragraph:last-child{
+  border-bottom:0;
+}
+.ts.ts-second-page .ts-f2-15-credits{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+  width:100%;
+  padding-top:23px;
+  margin:0;
+  border-top:1px solid #30281f;
+}
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit{
+  border:0;
+  padding:0;
+  min-width:0;
+}
+.ts.ts-second-page .ts-f2-15-credit>.ts-content-kicker{
+  font:600 12px/1.55 "Inter",Arial,sans-serif;
+  color:#e6c587;
+  margin:0 0 9px;
+}
+.ts.ts-second-page .ts-f2-15-credit>.ts-article-paragraph{
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  margin:0;
+}
+
+/* 16 — 22px cream Playfair introduction, 118px gold stroke; five entries
+   left-aligned and only the fifth centered per Figma. */
+.ts.ts-second-page .ts-f2-16-knowledge{
+  width:100%;
+  max-width:1120px;
+  padding:15px 0 45px;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-16-statement{
+  max-width:1008px;
+  color:#f3e5c8;
+  font:700 22px/1.5 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 23px;
+}
+.ts.ts-second-page .ts-f2-16-statement::after{
+  display:block;
+  width:118px;height:1px;
+  background:#d6b77e;
+  margin:24px 0 0;
+}
+.ts.ts-second-page .ts-f2-16-institutions{
+  max-width:1008px;
+  gap:22px;
+  margin:28px 0 36px;
+}
+.ts.ts-second-page .ts-f2-16-institutions li{
+  color:#e2dad1;
+  font:700 16px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f2-16-institutions li:nth-child(5){
+  text-align:center;
+}
+.ts.ts-second-page .ts-f2-16-closing{
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  color:#f3e5c8;
+  text-align:left;
+  margin:0;
+}
+
+@media(max-width:700px){
+  .ts.ts-second-page .ts-f2-14-split,
+  .ts.ts-second-page .ts-f2-15-feature{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .ts.ts-second-page .ts-f2-15-credits{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit:last-child{
+    grid-column:1/-1;
+  }
+  .ts.ts-second-page .ts-f2-16-statement{font-size:20px}
+  .ts.ts-second-page .ts-f2-13-movement>.ts-f2-13-intro{font-size:15px}
+}
+
+/* Exhibit 13 Figma captions separate small organization/photo labels
+   from the related source credit; they are not all ordinary paragraphs. */
+.ts.ts-second-page .ts-f2-13-figcaption>.ts-f2-13-caption-title{
+  color:#e6c587;
+  font:600 13px/1.5 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 6px;
+}
+.ts.ts-second-page .ts-f2-13-figcaption>.ts-f2-13-photo-credit{
+  color:#e2dad1;
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:6px 0 0;
+}
+
+/* Full Figma audit — Tandang Sora Women's Museum Second Floor 17–24.
+   These rules are scoped to each exhibit renderer, not shared page elements. */
+
+/* 17 — Women in Governance: three bold editorial paragraphs, then 3/2
+   left-aligned portraits and text (date, name, credit, Read more). */
+.ts.ts-second-page .ts-f3-governance-intro{
+  display:grid;
+  gap:19px;
+  margin:0 0 56px;
+  width:100%;
+}
+.ts.ts-second-page .ts-f3-governance-intro>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 17px/1.66 "Inter",Arial,sans-serif;
+  margin:0;
+  text-align:left;
+  max-width:1120px;
+}
+.ts.ts-second-page .ts-f3-governance-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:54px 32px;
+}
+.ts.ts-second-page .ts-f3-governance-card{
+  text-align:left;
+  align-items:flex-start;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-photo{
+  background:transparent;
+  margin-bottom:17px;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-photo>img{
+  object-fit:contain;
+  object-position:center bottom;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-date{
+  display:block;
+  color:#e6c587;
+  font:700 13px/1.5 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-content-heading{
+  font:700 28px/1.25 "Playfair Display",Georgia,serif;
+  color:#f3e5c8;
+  text-align:left;
+  margin:0 0 12px;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-source-note{
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+  color:#e2dad1;
+  text-align:left;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-governance-card .ts-f3-readmore{
+  font:700 14px/1.5 "Inter",Arial,sans-serif;
+  color:#e6c587;
+  padding:4px 0;
+}
+
+/* 18 — Landmark Legislations: a centered 760px reading width; the law
+   numbers are gold, explanations bold white, chapter headings cream serif. */
+.ts.ts-second-page .ts-f3-legislations{
+  width:min(100%,760px);
+  max-width:760px;
+  margin:0 auto;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f3-legislations>.ts-f3-law-intro{
+  color:#e2dad1;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 55px;
+}
+.ts.ts-second-page .ts-f3-law-chapter{
+  color:#f3e5c8;
+  font:700 24px/1.4 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:32px 0 40px;
+}
+.ts.ts-second-page .ts-f3-legislation-group{
+  margin:0 0 35px;
+  border:0;
+}
+.ts.ts-second-page .ts-f3-legislation-timeline{
+  max-width:760px;
+  padding-left:56px;
+}
+.ts.ts-second-page .ts-f3-legislation-event .ts-f3-date{
+  color:#e6c587;
+  font:700 14px/1.5 "Inter",Arial,sans-serif;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-align:left;
+  margin:0 0 7px;
+}
+.ts.ts-second-page .ts-f3-legislation-event .ts-article-paragraph{
+  color:#e2dad1;
+  font:700 16px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0;
+}
+.ts.ts-second-page .ts-f3-legislation-node{
+  background:#17130f;
+  border:2px solid #e6c587;
+}
+.ts.ts-second-page .ts-f3-legislation-event:first-child .ts-f3-legislation-node,
+.ts.ts-second-page .ts-f3-legislation-event:last-child .ts-f3-legislation-node{
+  background:#e6c587;
+}
+
+/* 19 — Science and Sport: centered photo/name/date/caption cards, with
+   the third sports column a left-aligned text-only list. */
+.ts.ts-second-page .ts-f3-science-sports>.ts-f3-section-heading{
+  margin:0 0 35px;
+}
+.ts.ts-second-page .ts-f3-people-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:30px 32px;
+  align-items:start;
+  margin:0 0 45px;
+}
+.ts.ts-second-page .ts-f3-people-grid>.ts-f3-person{
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-person>.ts-f3-photo{
+  background:transparent;
+  margin-bottom:15px;
+}
+.ts.ts-second-page .ts-f3-person>.ts-f3-photo>img{
+  object-fit:contain;
+  object-position:center bottom;
+}
+.ts.ts-second-page .ts-f3-person>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 22px/1.28 "Playfair Display",Georgia,serif;
+  text-align:center;
+  margin:0 0 7px;
+}
+.ts.ts-second-page .ts-f3-person>.ts-f3-date{
+  color:#e6c587;
+  font:600 13px/1.45 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-person>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-person>.ts-source-note{
+  color:#e2dad1;
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 5px;
+}
+.ts.ts-second-page .ts-f3-person>.ts-f3-readmore{
+  display:inline-flex;
+  color:#e6c587;
+  font:600 14px/1.45 "Inter",Arial,sans-serif;
+  margin:0 auto;
+}
+.ts.ts-second-page .ts-f3-also-featured{
+  border:0;
+  padding:0;
+  margin:0;
+}
+.ts.ts-second-page .ts-f3-also-featured>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0;
+}
+
+/* 20 — Arts: centered Leona card, three centered poetry blocks, and
+   picture-side captions centered while the explanations stay left. */
+.ts.ts-second-page .ts-f3-arts>.ts-f3-section-heading{
+  margin:0 0 28px;
+}
+.ts.ts-second-page .ts-f3-art-intro{
+  text-align:center;
+  align-items:center;
+}
+.ts.ts-second-page .ts-f3-art-intro .ts-content-heading{
+  color:#f3e5c8;
+  font:700 32px/1.3 "Playfair Display",Georgia,serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-art-intro>.ts-f3-date{
+  color:#e6c587;
+  font:600 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-art-intro>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 17px/1.6 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0;
+}
+.ts.ts-second-page .ts-f3-art-diptych .ts-source-note{
+  color:#e2dad1;
+  font:700 12px/1.5 "Inter",Arial,sans-serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts>.ts-article-paragraph{
+  max-width:760px;
+  margin:18px auto 24px;
+  color:#e2dad1;
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f3-arts-poems{
+  border-bottom:0;
+  margin:0 0 34px;
+  padding:12px 0 38px;
+}
+.ts.ts-second-page .ts-f3-arts-poem{
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-poem>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 22px/1.35 "Playfair Display",Georgia,serif;
+  text-align:center;
+  margin:0 0 12px;
+}
+.ts.ts-second-page .ts-f3-arts-poem>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-arts-feature{
+  border-bottom:0;
+  padding:24px 0 36px;
+  margin:0 0 30px;
+  grid-template-columns:minmax(0,38fr) minmax(0,62fr);
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo{
+  text-align:center;
+  align-items:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>img{
+  object-fit:contain;
+  object-position:center top;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 22px/1.3 "Playfair Display",Georgia,serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature>.ts-f3-photo>.ts-source-note{
+  color:#e2dad1;
+  font:700 12px/1.5 "Inter",Arial,sans-serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature-text>.ts-f3-gold-line{
+  width:48px;
+  height:2px;
+  margin:0 0 20px;
+}
+.ts.ts-second-page .ts-f3-arts-feature-text>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 17px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 20px;
+}
+
+/* 21 — each short gold accent is ABOVE its name; no full-width duplicate
+   borders on individual music, dance and theater entries. */
+.ts.ts-second-page .ts-f3-music-person,
+.ts.ts-second-page .ts-f3-music-spread{
+  border:0;
+  margin:0;
+  padding:18px 0 22px;
+}
+.ts.ts-second-page .ts-f3-music-person>.ts-f3-gold-line,
+.ts.ts-second-page .ts-f3-music-spread>.ts-f3-gold-line{
+  display:block;
+  width:44px;height:2px;
+  background:#e6c587;
+  margin:0 0 18px;
+}
+.ts.ts-second-page .ts-f3-music-person>.ts-content-heading,
+.ts.ts-second-page .ts-f3-music-spread>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 32px/1.3 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 17px;
+}
+.ts.ts-second-page .ts-f3-music-person>.ts-f3-date{
+  color:#e6c587;
+  font:600 13px/1.5 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 14px;
+}
+.ts.ts-second-page .ts-f3-music-person>.ts-article-paragraph,
+.ts.ts-second-page .ts-f3-music-spread>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 16px;
+}
+.ts.ts-second-page .ts-f3-music-notable{
+  width:min(100%,760px);
+  max-width:760px;
+  border:0;
+  padding:14px 0 35px;
+  margin:26px auto;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-music-notable>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-music-spread>.ts-source-note{
+  color:#e2dad1;
+  font:700 17px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0;
+}
+
+/* 22 — centered 2-photo media cards plus left-aligned third text column.
+   Firsts is one serif title followed by categorical line-labels; no stacked
+   horizontal rules under every individual pioneer. */
+.ts.ts-second-page .ts-f3-media>.ts-article-paragraph{
+  max-width:760px;
+  color:#e2dad1;
+  font:700 17px/1.65 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 35px;
+}
+.ts.ts-second-page .ts-f3-media-gallery{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:32px;
+  align-items:start;
+  margin:35px 0 70px;
+}
+.ts.ts-second-page .ts-f3-media-card{
+  text-align:center;
+}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo{
+  height:auto;
+  aspect-ratio:352/235;
+  background:transparent;
+  margin:0 0 18px;
+}
+.ts.ts-second-page .ts-f3-media-card .ts-f3-photo>img{
+  width:100%;height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 22px/1.3 "Playfair Display",Georgia,serif;
+  text-align:center;
+  margin:0 0 8px;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-article-paragraph:not(.ts-source-note){
+  color:#e6c587;
+  font:600 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 12px;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-source-note{
+  color:#e2dad1;
+  font:700 12px/1.55 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-media-card>.ts-f3-readmore{
+  font:600 14px/1.5 "Inter",Arial,sans-serif;
+  color:#e6c587;
+  margin:0 auto;
+}
+.ts.ts-second-page .ts-f3-media-pioneers{
+  display:block;
+  text-align:left;
+  padding:0;
+}
+.ts.ts-second-page .ts-f3-media-pioneers>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 15px/1.7 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 23px;
+}
+.ts.ts-second-page .ts-f3-firsts{
+  border-top:1px solid #30281f;
+  margin:25px 0 0;
+  padding:43px 0 0;
+}
+.ts.ts-second-page .ts-f3-firsts-main-title{
+  color:#f3e5c8;
+  font:700 32px/1.3 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 10px;
+}
+.ts.ts-second-page .ts-f3-firsts-subtitle{
+  color:#e6c587;
+  font:600 13px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 38px;
+}
+.ts.ts-second-page .ts-f3-firsts-group{
+  border-top:0;
+  margin:0 0 32px;
+  padding:0;
+}
+.ts.ts-second-page .ts-f3-firsts-group>.ts-f3-section-heading{
+  border:0;
+  padding:0;
+  margin:0 0 28px;
+}
+.ts.ts-second-page .ts-f3-firsts-group>.ts-f3-section-heading h2{
+  color:#e6c587;
+  font:600 12px/1.5 "Inter",Arial,sans-serif;
+  letter-spacing:.08em;
+}
+.ts.ts-second-page .ts-f3-firsts-group .ts-f3-rule{
+  height:1px;
+  background:#30281f;
+}
+.ts.ts-second-page .ts-f3-firsts-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  column-gap:28px;row-gap:28px;
+}
+.ts.ts-second-page .ts-f3-firsts-entry{
+  border:0;
+  padding:0;
+  min-width:0;
+}
+.ts.ts-second-page .ts-f3-firsts-name{
+  color:#f3e5c8;
+  font:700 18px/1.32 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 7px;
+}
+.ts.ts-second-page .ts-f3-firsts-entry>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 14px/1.55 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0;
+}
+
+/* 23 — a 41/59 image-feature, left-aligned bold quotation, right byline. */
+.ts.ts-second-page .ts-f3-babaylan-feature-copy>.ts-f3-gold-line{
+  width:48px;height:2px;
+  margin:0 0 22px;
+}
+.ts.ts-second-page .ts-f3-babaylan-feature-copy>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 40px/1.25 "Playfair Display",Georgia,serif;
+  text-align:left;
+  margin:0 0 20px;
+}
+.ts.ts-second-page .ts-f3-babaylan-feature-copy>.ts-source-note{
+  color:#e2dad1;
+  font:700 14px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+}
+.ts.ts-second-page .ts-f3-babaylan-visual>img{
+  object-fit:cover;
+  object-position:center center;
+}
+.ts.ts-second-page .ts-f3-babaylan-quote{
+  margin-top:52px;
+}
+.ts.ts-second-page .ts-f3-babaylan-verse>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 18px/1.6 "Inter",Arial,sans-serif;
+  text-align:left;
+  margin:0 0 22px;
+}
+.ts.ts-second-page .ts-f3-babaylan-signature{
+  border-left:2px solid #e6c587;
+  padding:5px 0 5px 28px;
+}
+.ts.ts-second-page .ts-f3-babaylan-signature>.ts-article-paragraph{
+  color:#f3e5c8;
+  font:700 24px/1.4 "Playfair Display",Georgia,serif;
+  text-align:left;
+}
+
+/* 24 — centered text block and image at native ratio (no photo crop). */
+.ts.ts-second-page .ts-f3-syabit-copy{
+  text-align:center;
+  align-items:center;
+}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-content-heading{
+  color:#f3e5c8;
+  font:700 40px/1.28 "Playfair Display",Georgia,serif;
+  text-align:center;
+  margin:0;
+}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-f3-gold-line{
+  width:120px;height:1px;
+  margin:22px auto 28px;
+  background:#d6b77e;
+}
+.ts.ts-second-page .ts-f3-syabit-copy>.ts-article-paragraph{
+  color:#e2dad1;
+  font:700 17px/1.6 "Inter",Arial,sans-serif;
+  text-align:center;
+  margin:0 0 24px;
+}
+.ts.ts-second-page .ts-f3-syabit-art>img{
+  object-fit:contain;
+  object-position:center;
+}
+
+/* Preserve previously defined responsive grid behavior below tablet width. */
+@media(max-width:900px){
+  .ts.ts-second-page .ts-f3-governance-grid,
+  .ts.ts-second-page .ts-f3-people-grid,
+  .ts.ts-second-page .ts-f3-media-gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .ts.ts-second-page .ts-f3-firsts-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .ts.ts-second-page .ts-f3-arts-feature{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+@media(max-width:700px){
+  .ts.ts-second-page .ts-f3-legislations{
+    max-width:100%;
+  }
+  .ts.ts-second-page .ts-f3-governance-grid,
+  .ts.ts-second-page .ts-f3-people-grid,
+  .ts.ts-second-page .ts-f3-media-gallery{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .ts.ts-second-page .ts-f3-firsts-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .ts.ts-second-page .ts-f3-arts-feature,
+  .ts.ts-second-page .ts-f3-art-diptych,
+  .ts.ts-second-page .ts-f3-babaylan-feature,
+  .ts.ts-second-page .ts-f3-babaylan-quote,
+  .ts.ts-second-page .ts-f3-syabit{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .ts.ts-second-page .ts-f3-babaylan-feature{
+    height:auto;
+  }
+  .ts.ts-second-page .ts-f3-music-person>.ts-content-heading,
+  .ts.ts-second-page .ts-f3-music-spread>.ts-content-heading{
+    font-size:26px;
+  }
+  .ts.ts-second-page .ts-f3-babaylan-feature-copy>.ts-content-heading{
+    font-size:30px;
+  }
+}
+@media(max-width:430px){
+  .ts.ts-second-page .ts-f3-firsts-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
+/* User-approved layout exceptions (Second Floor only).
+   Unlike the Figma defaults, these four sections use the requested framing. */
+
+/* 1: Tattooed Woman remains a side-by-side editorial layout.
+   Keep the heading, gold underline and explanations BESIDE the image. */
+@media(min-width:701px){
+  .ts.ts-second-page .ts-f3-arts-feature:has(img[src*="second-20-tattooed-woman"]){
+    display:grid;
+    grid-template-columns:minmax(0,38fr) minmax(0,62fr);
+    align-items:center;
+    gap:clamp(28px,5vw,60px);
+  }
+}
+.ts.ts-second-page .ts-f3-arts-feature:has(img[src*="second-20-tattooed-woman"])>.ts-f3-arts-feature-text{
+  text-align:left;
+  align-self:center;
+}
+.ts.ts-second-page .ts-f3-arts-feature:has(img[src*="second-20-tattooed-woman"])>.ts-f3-arts-feature-text>.ts-content-heading{
+  text-align:left;
+  color:#f3e5c8;
+  font:700 clamp(28px,2.8vw,40px)/1.3 "Playfair Display",Georgia,serif;
+  margin:0 0 16px;
+}
+.ts.ts-second-page .ts-f3-arts-feature:has(img[src*="second-20-tattooed-woman"])>.ts-f3-arts-feature-text>.ts-f3-gold-line{
+  margin:0 0 23px;
+}
+.ts.ts-second-page .ts-f3-arts-feature:has(img[src*="second-20-tattooed-woman"])>.ts-f3-arts-feature-text>.ts-article-paragraph{
+  color:#e2dad1;
+  text-align:left;
+  font:700 16px/1.65 "Inter",Arial,sans-serif;
+  margin:0 0 19px;
+}
+
+/* 2: "Center for Women's Studies" is the institution NAME.
+   Align it with the other left-aligned institution entries. */
+.ts.ts-second-page .ts-f2-16-institutions li:nth-child(5){
+  text-align:left;
+}
+
+/* 3: Peace-building introduction may use all available reading width. */
+.ts.ts-second-page .ts-f2-peace>.ts-f2-peace-intro{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  text-align:left;
+  margin:0 0 34px;
+}
+
+/* 4: Only ONE divider above Ipaglaban's credit row, never one per
+   credit in addition to the full-width rule. */
+.ts.ts-second-page .ts-f2-15-feature{
+  border:0;
+}
+.ts.ts-second-page .ts-f2-15-copy>.ts-article-paragraph:last-child{
+  border-bottom:0;
+}
+.ts.ts-second-page .ts-f2-15-credits{
+  border-top:1px solid #30281f;
+  border-bottom:0;
+  padding-top:22px;
+}
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit,
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit::before,
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit::after{
+  border:0;
+  box-shadow:none;
+}
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit{
+  margin:0;
+  padding:0;
+}
+/* The global .ts-content-kicker adds a top border and 16px top padding.
+   In Exhibit 15 these create a second line above two credit headings.
+   Keep only the credits row's full-width top border, as in Figma. */
+.ts.ts-second-page .ts-f2-15-credits>.ts-f2-15-credit>.ts-content-kicker{
+  border-top:0;
+  padding-top:0;
+  margin-top:0;
+}
+
+/* 5: The source's sports summary belongs under Hidilyn's photo,
+   rather than taking up an unrelated third gallery column. */
+@media(min-width:701px){
+  .ts.ts-second-page .ts-f3-sports-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+.ts.ts-second-page .ts-f3-hidilyn-card>.ts-f3-hidilyn-summary{
+  color:#e2dad1;
+  text-align:left;
+  font:700 15px/1.65 "Inter",Arial,sans-serif;
+  width:100%;
+  max-width:100%;
+  margin:20px 0 0;
+}
+@media(max-width:700px){
+  .ts.ts-second-page .ts-f3-sports-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
