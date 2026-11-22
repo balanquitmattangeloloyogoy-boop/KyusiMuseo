@@ -1500,155 +1500,374 @@ body.km-feature-museum-page .site-header .nav-dropdown:focus-within > .dropdown-
  }
 }
 
-/* Feature museums reuse the master horizontal navbar. When scrolled,
-   collapse to a sticky hamburger; clicking it restores that SAME horizontal row. */
-body.km-feature-museum-page .site-header { z-index:1100; }
-body.km-feature-museum-page .site-header .nav-dropdown-toggle::after { content:none; }
-body.km-feature-museum-page .site-header .nav-dropdown-toggle span { margin-left:6px; }
-body.km-feature-museum-page.km-nav-scrolled .site-header {
-  position:fixed;inset:0 0 auto;width:100%;min-height:64px;
-  padding:10px 6.25%;gap:24px;
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:nowrap;
-  background:rgba(17,15,12,.96);border-bottom:1px solid rgba(229,194,133,.2);
-  box-shadow:0 8px 26px rgba(0,0,0,.27);backdrop-filter:blur(12px);
-}
-body.km-feature-museum-page.km-nav-scrolled .site-header .mobile-menu-toggle {
-  display:block;margin-left:auto;flex:none;
-}
-body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav:not(.mobile-open) {
-  display:none;
-}
-/* Restore the master nav beside the brand, never a right-side vertical popup. */
-@media (min-width:761px) {
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open {
-    display:flex;position:static;flex:0 1 auto;width:auto;min-width:0;
-    max-height:none;overflow:visible;flex-direction:row;align-items:center;
-    flex-wrap:nowrap;gap:8px;padding:0;background:transparent;border:0;
-    border-radius:0;box-shadow:none;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open > a,
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown-toggle {
-    display:inline-flex;width:auto;white-space:nowrap;
-    align-items:center;padding:8px 12px;text-align:left;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown {
-    width:auto;position:relative;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .dropdown-menu {
-    position:absolute;top:100%;left:0;right:auto;display:block;
-    width:360px;max-width:calc(100vw - 32px);
-    opacity:0;visibility:hidden;pointer-events:none;
-    transform:translateY(8px);box-shadow:0 18px 44px rgba(0,0,0,.4);
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown.open > .dropdown-menu,
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown:focus-within > .dropdown-menu,
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown:hover > .dropdown-menu {
-    opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header:has(.main-nav.mobile-open) .mobile-menu-toggle {
-    order:2;margin-left:0;
-  }
-}
-@media (min-width:761px) and (max-width:1050px) {
-  body.km-feature-museum-page.km-nav-scrolled .site-header {gap:10px;padding-inline:3%}
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open {gap:3px}
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open > a,
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown-toggle {
-    padding:8px 6px;font-size:12px;
-  }
-}
-@media (max-width:760px) {
-  body.km-feature-museum-page.km-nav-scrolled .site-header {
-    padding:10px 20px;flex-wrap:wrap;gap:10px;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open {
-    display:flex;position:static;order:3;flex:0 0 100%;
-    width:100%;max-height:calc(100dvh - 90px);overflow-y:auto;
-    flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;
-    padding:8px;background:#12110f;border:1px solid rgba(229,194,133,.25);
-    border-radius:12px;box-shadow:none;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open > a,
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown-toggle {
-    display:inline-flex;width:auto;white-space:nowrap;padding:9px;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown {width:auto}
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .dropdown-menu {
-    position:absolute;top:100%;left:0;right:auto;
-    width:min(320px,calc(100vw - 44px));max-width:calc(100vw - 44px);
-    display:none;z-index:1200;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown.open > .dropdown-menu {
-    display:block;opacity:1;visibility:visible;pointer-events:auto;
-  }
+/* Matte floating navigation. Razor opts in only Bahay Modernismo and the Tandang Sora museum pages. */
+body.has-floating-nav {
+    --km-floating-nav-clearance: 96px;
 }
 
-/* Sticky feature-museum navigation: collapsed = hamburger; expanded desktop =
-   the SAME clean horizontal navigation as the master landing page.
-   Avoid showing two navigation systems at once. */
-body.km-feature-museum-page .site-header .nav-dropdown-toggle::after{
-  content:none;
+    /* The hero header belongs to the document, not the viewport. */
+    body.has-floating-nav > .site-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        transition: opacity 280ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s;
+    }
+
+    body.has-floating-nav.is-nav-scrolled > .site-header {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-18px);
+        pointer-events: none;
+        transition: opacity 280ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 320ms;
+    }
+
+    /* Shared matte material: no gradient, translucency, blur or specular inset. */
+    body.has-floating-nav > .km-floating-nav-toggle,
+    body.has-floating-nav > .km-floating-nav-panel {
+        box-sizing: border-box;
+        background: #12110F;
+        border: 1px solid rgba(229, 194, 133, .25);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .75);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    body.has-floating-nav > .km-floating-nav-toggle {
+        position: fixed;
+        top: calc(24px + env(safe-area-inset-top, 0px));
+        right: calc(40px + env(safe-area-inset-right, 0px));
+        z-index: 1100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 48px;
+        height: 48px;
+        margin: 0;
+        padding: 12px;
+        border-radius: 999px;
+        appearance: none;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 280ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 320ms;
+    }
+
+        body.has-floating-nav > .km-floating-nav-toggle[hidden],
+        body.has-floating-nav > .km-floating-nav-panel[hidden] {
+            display: none;
+        }
+
+        body.has-floating-nav > .km-floating-nav-toggle > span {
+            display: block;
+            flex: 0 0 2px;
+            width: 20px;
+            height: 2px;
+            border-radius: 999px;
+            background: #E5C285;
+            pointer-events: none;
+            transform-origin: center;
+            transition: transform 350ms cubic-bezier(.22, 1, .36, 1), opacity 350ms cubic-bezier(.22, 1, .36, 1);
+        }
+
+        body.has-floating-nav > .km-floating-nav-toggle.is-open > span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        body.has-floating-nav > .km-floating-nav-toggle.is-open > span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(.4);
+        }
+
+        body.has-floating-nav > .km-floating-nav-toggle.is-open > span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+    body.has-floating-nav.is-nav-scrolled > .km-floating-nav-toggle {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition: opacity 280ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s;
+    }
+
+    body.has-floating-nav > .km-floating-nav-toggle:focus-visible {
+        outline: 2px solid #E5C285;
+        outline-offset: 5px;
+    }
+
+    /* Desktop pill: 10px to the left of the separate circular toggle. */
+    body.has-floating-nav > .km-floating-nav-panel {
+        position: fixed;
+        top: calc(24px + env(safe-area-inset-top, 0px));
+        right: calc(98px + env(safe-area-inset-right, 0px));
+        z-index: 1090;
+        width: max-content;
+        max-width: calc(100vw - 114px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+        padding: 6px 10px;
+        border-radius: 999px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform-origin: right center;
+        transform: translateX(16px) scaleX(.94);
+        transition: opacity 350ms cubic-bezier(.22, 1, .36, 1), transform 350ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 350ms;
+    }
+
+    body.has-floating-nav.is-nav-scrolled > .km-floating-nav-panel.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(0) scaleX(1);
+        transition: opacity 350ms cubic-bezier(.22, 1, .36, 1), transform 350ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s;
+    }
+
+    body.has-floating-nav .km-floating-nav-viewport,
+    body.has-floating-nav .km-floating-nav-links {
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body.has-floating-nav .km-floating-nav-links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 4px;
+        width: max-content;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+        body.has-floating-nav .km-floating-nav-links > a,
+        body.has-floating-nav .km-floating-nav-links .nav-dropdown-toggle {
+            display: inline-block;
+            box-sizing: border-box;
+            min-height: 34px;
+            padding: 7px 12px;
+            border: 1px solid transparent;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            color: var(--bone, #E6E0D6);
+            font: 500 15px/18px "Inter", Arial, sans-serif;
+            letter-spacing: .5px;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: color 200ms ease, background 200ms ease;
+        }
+
+            body.has-floating-nav .km-floating-nav-links > a:hover,
+            body.has-floating-nav .km-floating-nav-links .nav-dropdown-toggle:hover,
+            body.has-floating-nav .km-floating-nav-links .nav-dropdown.open > .nav-dropdown-toggle {
+                color: #E5C285;
+            }
+
+            body.has-floating-nav .km-floating-nav-links > a.km-nav-current {
+                background: transparent;
+                border: none;
+                border-bottom: 2px solid #E5C285;
+                box-shadow: none;
+                border-radius: 0;
+                padding: 7px 16px;
+                padding-bottom: 4px;
+                color: #E5C285;
+                text-decoration: none;
+            }
+
+                body.has-floating-nav .km-floating-nav-links > a.km-nav-current::after {
+                    display: none;
+                }
+
+    body.has-floating-nav > .site-header .main-nav > a.km-nav-current {
+        color: #E5C285;
+        box-shadow: inset 0 -1px 0 #E5C285;
+    }
+
+    body.has-floating-nav .km-floating-nav-links .dropdown-menu {
+        top: calc(100% + 12px);
+        left: 0;
+        right: auto;
+        width: min(400px, calc(100vw - 64px));
+        padding: 10px;
+        border: 1px solid rgba(229, 194, 133, .25);
+        border-radius: 14px;
+        background: #12110F;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .75);
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: opacity 200ms ease, transform 250ms ease, visibility 0s linear 250ms;
+    }
+
+    body.has-floating-nav .km-floating-nav-links .nav-dropdown.open > .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition-delay: 0s;
+    }
+
+    body.has-floating-nav .km-floating-nav-links .nav-dropdown::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: 14px;
+    }
+
+    body.has-floating-nav .km-floating-nav-links .dropdown-menu a:hover {
+        color: #E5C285;
+        background: rgba(229, 194, 133, .08);
+    }
+
+    body.has-floating-nav .km-floating-nav-links a:focus-visible,
+    body.has-floating-nav .km-floating-nav-links button:focus-visible {
+        outline: 2px solid #E5C285;
+        outline-offset: 3px;
+    }
+
+    /* Keep sticky page content below the open navigation. */
+    body.has-floating-nav .km-biography .km-bio-chapter-entry {
+        top: calc(var(--km-floating-nav-clearance, 96px) + var(--index, 0) * 14px);
+    }
+
+    body.has-floating-nav .km-biography .km-bio-chapter-list {
+        --km-deck-card-max: max(180px, calc(100svh - var(--km-floating-nav-clearance, 96px) - var(--km-deck-last-index, 6) * 14px - 28px));
+    }
+
+    body.has-floating-nav.is-nav-scrolled .km-services .km-services-anchor {
+        top: var(--km-floating-nav-clearance, 96px);
+    }
+
+@media (max-width: 800px) {
+    body.has-floating-nav > .km-floating-nav-panel {
+        top: calc(82px + env(safe-area-inset-top, 0px));
+        left: calc(16px + env(safe-area-inset-left, 0px));
+        right: calc(16px + env(safe-area-inset-right, 0px));
+        width: auto;
+        max-width: none;
+        max-height: calc(100svh - 106px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+        padding: 10px;
+        border-radius: 24px;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(229, 194, 133, .4) #12110F;
+    }
+
+    body.has-floating-nav .km-floating-nav-viewport {
+        overflow: visible;
+        width: 100%;
+        min-width: 0;
+    }
+
+    body.has-floating-nav .km-floating-nav-links {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+        body.has-floating-nav .km-floating-nav-links > a,
+        body.has-floating-nav .km-floating-nav-links .nav-dropdown-toggle {
+            min-height: 38px;
+            padding: 9px 12px;
+            max-width: 100%;
+            white-space: normal;
+            overflow-wrap: break-word;
+        }
+
+            body.has-floating-nav .km-floating-nav-links > a.km-nav-current {
+                padding: 9px 16px 4px;
+            }
+
+        body.has-floating-nav .km-floating-nav-links .nav-dropdown {
+            display: contents;
+        }
+
+            body.has-floating-nav .km-floating-nav-links .nav-dropdown::after {
+                display: none;
+            }
+
+        body.has-floating-nav .km-floating-nav-links .dropdown-menu {
+            position: static;
+            flex: 0 0 100%;
+            order: 10;
+            width: 100%;
+            max-width: 100%;
+            max-height: none;
+            overflow: visible;
+            display: none;
+            margin: 4px 0 0;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            box-shadow: none;
+        }
+
+        body.has-floating-nav .km-floating-nav-links .nav-dropdown.open > .dropdown-menu {
+            display: block;
+        }
+
+        body.has-floating-nav .km-floating-nav-links .dropdown-menu a {
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
 }
-@media(min-width:761px){
-  /* A clicked hamburger fully restores the normal desktop header shape. */
-  body.km-feature-museum-page.km-nav-scrolled .site-header:has(.main-nav.mobile-open){
-    min-height:80px;
-    padding:0 6.25%;
-    gap:24px;
-    justify-content:space-between;
-    flex-wrap:nowrap;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header:has(.main-nav.mobile-open) .brand{
-    flex:0 0 auto;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open{
-    display:flex;
-    position:static;
-    flex:0 1 auto;
-    width:auto;
-    margin-left:auto;
-    padding:0;
-    gap:8px;
-    flex-direction:row;
-    flex-wrap:nowrap;
-    align-items:center;
-    justify-content:flex-end;
-    background:transparent;
-    border:0;
-    border-radius:0;
-    box-shadow:none;
-    overflow:visible;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open > a,
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown-toggle{
-    display:inline-flex;
-    align-items:center;
-    width:auto;
-    padding:8px 12px;
-    color:#e6e0d6;
-    font:500 15px/18px "Inter",Arial,sans-serif;
-    letter-spacing:.5px;
-    text-decoration:none;
-    white-space:nowrap;
-  }
-  /* The menu is already expanded. Hiding the second hamburger avoids the
-     ugly duplicated controls; click outside or press Escape to collapse. */
-  body.km-feature-museum-page.km-nav-scrolled .site-header:has(.main-nav.mobile-open) .mobile-menu-toggle{
-    display:none;
-  }
+
+@media (max-height: 650px) {
+    body.has-floating-nav.is-floating-nav-open .km-biography .km-bio-chapter-entry {
+        position: relative;
+        top: auto;
+    }
+
+    body.has-floating-nav.is-floating-nav-open .km-biography .km-bio-chapter-row {
+        max-height: none;
+        transform: none;
+        opacity: 1;
+    }
+
+    body.has-floating-nav.is-floating-nav-open .km-biography .km-bio-chapter-content {
+        max-height: none;
+    }
 }
-@media(min-width:761px) and (max-width:1050px){
-  body.km-feature-museum-page.km-nav-scrolled .site-header:has(.main-nav.mobile-open){
-    padding-inline:3%;
-    gap:10px;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open{
-    gap:3px;
-  }
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open > a,
-  body.km-feature-museum-page.km-nav-scrolled .site-header .main-nav.mobile-open .nav-dropdown-toggle{
-    padding:8px 6px;
-    font-size:13px;
-  }
+
+@media (prefers-reduced-motion: reduce) {
+    body.has-floating-nav > .site-header,
+    body.has-floating-nav.is-nav-scrolled > .site-header,
+    body.has-floating-nav > .km-floating-nav-toggle,
+    body.has-floating-nav.is-nav-scrolled > .km-floating-nav-toggle,
+    body.has-floating-nav > .km-floating-nav-toggle > span,
+    body.has-floating-nav > .km-floating-nav-panel,
+    body.has-floating-nav.is-nav-scrolled > .km-floating-nav-panel.is-open,
+    body.has-floating-nav .km-floating-nav-links .dropdown-menu {
+        transition: none;
+    }
+
+    body.has-floating-nav > .site-header,
+    body.has-floating-nav.is-nav-scrolled > .site-header,
+    body.has-floating-nav > .km-floating-nav-toggle,
+    body.has-floating-nav.is-nav-scrolled > .km-floating-nav-toggle {
+        transform: none;
+    }
+
+    body.has-floating-nav .km-biography .km-bio-chapter-entry {
+        top: auto;
+    }
 }
