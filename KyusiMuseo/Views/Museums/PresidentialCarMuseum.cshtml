@@ -2,27 +2,27 @@
 <link rel="stylesheet" href="@Url.Content("~/Content/e-qc-experience.css?v=1")" />
 <script defer src="@Url.Content("~/Scripts/e-qc-experience.js?v=3")"></script>
 @{ ViewBag.Title = Model.Name; }
-<link rel="stylesheet" href="@Url.Content("~/Content/presidential-car-museum.css?v=20261120-overview-motion")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/presidential-car-museum.css?v=20261123-heritage-hero-layout")" />
 
 <div class="pcmuseum" data-pc-image-base="@Url.Content("~/Content/images/")">
     <section class="pc-hero" id="pc-top">
         <img class="pc-hero-photo" src="@Url.Content("~/Content/images/presidential-hero.png")" onerror="this.onerror=null;this.src='@Url.Content(Model.ImageUrl)';" alt="Presidential cars inside the museum" />
         <div class="pc-hero-overlay"></div>
         <div class="pc-container pc-hero-body">
-            
-            <h1>Presidential Car<br />Museum</h1>
+            <p class="pc-hero-kicker">PRESIDENTIAL CAR MUSEUM &bull; QUEZON MEMORIAL CIRCLE</p>
+            <h1>PRESIDENTIAL CAR<br />MUSEUM</h1>
             <p class="pc-subtitle">Museo ng Pampangulong Sasakyan</p>
             <p class="pc-hero-description">The Presidential Car Museum, also called Museo ng Pampangulong Sasakyan, is located at the Quezon Memorial Circle in Quezon City.</p>
             <div class="pc-hero-facts">
-                <div><small>OPERATING HOURS</small><strong>Tuesday to Sunday<br />9:00 a.m. &ndash; 5:00 p.m.</strong></div>
-                <div><small>ADMISSION FEE</small><strong>Free</strong></div>
+                <div><small>MUSEUM'S OPERATING HOURS</small><strong>Tuesday to Sunday<br />9:00 a.m. &ndash; 5:00 p.m.</strong></div>
+                <div><small>ADMISSION FEE</small><strong>Admission is FREE for visitors.</strong></div>
                 <div><small>LOCATION</small><strong>Quezon Memorial Circle,<br />Elliptical Road, Quezon City</strong></div>
             </div>
-            <nav class="pc-section-nav" aria-label="Museum page sections">
-                <a href="#pc-overview">01 Overview</a><a href="#pc-impetus">02 Impetus</a><a href="#pc-filipino">03 I Am a Filipino</a><a href="#pc-cars">04 Cars</a>
-            </nav>
         </div>
     </section>
+    <nav class="pc-section-nav pc-hero-section-nav" aria-label="Museum page sections">
+        <a href="#pc-overview">01 Overview</a><a href="#pc-impetus">02 Impetus</a><a href="#pc-filipino">03 I Am a Filipino</a><a href="#pc-cars">04 Cars</a>
+    </nav>
 
     <section class="pc-section pc-overview" id="pc-overview">
         <div class="pc-container pc-overview-grid">
