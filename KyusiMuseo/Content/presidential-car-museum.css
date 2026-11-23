@@ -1233,3 +1233,46 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
     grid-column: auto;
   }
 }
+
+/* Final Heritage-aligned placement: left aligned rather than centered. */
+.pcmuseum .pc-hero {
+  display: flex;
+  align-items: flex-end !important;
+}
+.pcmuseum .pc-hero > .pc-hero-body.pc-container {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 110px clamp(24px, 6vw, 110px) clamp(60px, 8vh, 95px) !important;
+  text-align: left;
+}
+.pcmuseum .pc-hero .pc-hero-body > :is(.pc-hero-kicker,h1,.pc-subtitle,.pc-hero-description,.pc-hero-facts) {
+  margin-left: 0;
+  margin-right: 0;
+}
+.pcmuseum .pc-hero .pc-hero-facts {
+  width: min(100%, 950px);
+}
+@media (max-width: 800px) {
+  .pcmuseum .pc-hero > .pc-hero-body.pc-container {
+    padding: 110px 22px 70px !important;
+  }
+}
+@media (max-width: 540px) {
+  .pcmuseum .pc-hero > .pc-hero-body.pc-container {
+    padding: 100px 16px 65px !important;
+  }
+}
+/* Remove the heavy yellow aura around Romulo, including hover. */
+.pcmuseum #pc-impetus #pc-romulo-portrait img,
+.pcmuseum #pc-impetus #pc-romulo-portrait img.km-person-glow {
+  filter: none !important;
+}
+@media (hover:hover) {
+  .pcmuseum #pc-impetus #pc-romulo-portrait:hover img,
+  .pcmuseum #pc-impetus #pc-romulo-portrait img:hover,
+  .pcmuseum #pc-impetus #pc-romulo-portrait.km-person-frame:hover img.km-person-glow {
+    filter: drop-shadow(0 0 3px rgba(225,180,105,.16)) !important;
+    transform: scale(1.005);
+  }
+}
