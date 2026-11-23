@@ -134,6 +134,7 @@
     <Content Include="Content\images\Heritage\UpperBg.png" />
     <Content Include="Content\images\Heritage\weekendHouse.png" />
     <Content Include="Content\LowerFloor.css" />
+    <Content Include="Content\quezon-room-1.css" />
     <Content Include="Content\TandangSoraGroundFloor.css" />
     <Content Include="Content\TandangSoraLanding.css" />
     <Content Include="Content\TandangSoraSecondFloor.css" />

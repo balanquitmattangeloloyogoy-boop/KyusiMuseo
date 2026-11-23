@@ -5,7 +5,7 @@
 @{
     ViewBag.Title = "Quezon Memorial Shrine";
 }
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-memorial.css?v=20261120-details-hover")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/quezon-memorial.css?v=shrine-rooms-polish-1")" />
 <div class="qms-page">
     <section class="qms-hero" aria-labelledby="qms-title">
         <div class="qms-hero-image" style="background-image:url('@Url.Content("~/Content/images/quezon-memorial.png")')"></div> L
@@ -52,26 +52,31 @@
         </div>
     </section>
     <section class="qms-rooms" id="qms-rooms" aria-label="Museum rooms">
-        <div class="qms-room is-active" data-room="0" style="background-image:url('@Url.Content("~/Content/images/quezon-room-1.png")'),linear-gradient(#28221b,#100e0c)">
+        <div class="qms-room is-active" id="qms-room-1" data-room="0" aria-hidden="false" style="background-image:url('@Url.Content("~/Content/images/quezon-room-1.png")'),linear-gradient(#28221b,#100e0c)">
             <div class="qms-room-caption"><h2>ROOM 1</h2><a class="qms-room-details" href="@Url.Action("QuezonMemorialRoom1", "Museums")">View details &nbsp; &#8594;</a></div>
         </div>
-        <div class="qms-room" data-room="1" style="background-image:url('@Url.Content("~/Content/images/quezon-room-2.png")'),linear-gradient(#28221b,#100e0c)">
+        <div class="qms-room" id="qms-room-2" data-room="1" aria-hidden="true" inert style="background-image:url('@Url.Content("~/Content/images/quezon-room-2.png")'),linear-gradient(#28221b,#100e0c)">
             <div class="qms-room-caption"><h2>ROOM 2</h2><a class="qms-room-details" href="@Url.Action("QuezonMemorialRoom2", "Museums")">View details &nbsp; &#8594;</a></div>
         </div>
-        <div class="qms-room-nav"><button type="button" data-go="0" class="is-active" aria-label="Show Room 1"></button><button type="button" data-go="1" aria-label="Show Room 2"></button><span id="qms-room-counter">01 / 02</span></div>
+        <!-- These lower-right arrows select a room without leaving the showcase. -->
+        <div class="qms-room-arrows" role="group" aria-label="Browse museum rooms">
+            <button type="button" class="qms-room-arrow" id="qms-room-prev" aria-label="Show previous room" aria-controls="qms-room-1 qms-room-2"><span aria-hidden="true">&larr;</span></button>
+            <button type="button" class="qms-room-arrow" id="qms-room-next" aria-label="Show next room" aria-controls="qms-room-1 qms-room-2"><span aria-hidden="true">&rarr;</span></button>
+        </div>
+        <div class="qms-room-nav"><button type="button" data-go="0" class="is-active" aria-label="Show Room 1"></button><button type="button" data-go="1" aria-label="Show Room 2"></button><span id="qms-room-counter" aria-live="polite" aria-atomic="true">01 / 02</span></div>
     </section>
     <div class="qms-dialog" id="qms-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="qms-dialog-title"><div class="qms-dialog-card"><button type="button" id="qms-close" aria-label="Close">&times;</button><h2 id="qms-dialog-title"></h2><p id="qms-dialog-copy"></p></div></div>
 </div>
 <script>
-document.addEventListener('DOMContentLoaded',function(){
- var bar=document.querySelector('.km-floating-actions');if(bar&&bar.parentElement!==document.body)document.body.appendChild(bar);
- var passport=bar&&bar.querySelector('[id$="passport-open"]');
- if(passport&&passport.id!=='pc-passport-open')passport.addEventListener('click',function(){
-  var target=document.getElementById(passport.id==='qms-passport-open'?'qms-dialog':'qh-modal');
-  if(target){target.hidden=false;var title=target.querySelector('h2'),copy=target.querySelector('p');if(title)title.textContent='E-QC Passport';if(copy)copy.textContent='Explore this museum to discover its exhibits. Passport stamp collection is coming soon.';}
- });
-});
+    document.addEventListener('DOMContentLoaded', function () {
+        var bar = document.querySelector('.km-floating-actions'); if (bar && bar.parentElement !== document.body) document.body.appendChild(bar);
+        var passport = bar && bar.querySelector('[id$="passport-open"]');
+        if (passport && passport.id !== 'pc-passport-open') passport.addEventListener('click', function () {
+            var target = document.getElementById(passport.id === 'qms-passport-open' ? 'qms-dialog' : 'qh-modal');
+            if (target) { target.hidden = false; var title = target.querySelector('h2'), copy = target.querySelector('p'); if (title) title.textContent = 'E-QC Passport'; if (copy) copy.textContent = 'Explore this museum to discover its exhibits. Passport stamp collection is coming soon.'; }
+        });
+    });
 </script>
 @section scripts {
-<script src="@Url.Content("~/Scripts/quezon-memorial.js?v=20261120-features")"></script>
+    <script src="@Url.Content("~/Scripts/quezon-memorial.js?v=shrine-rooms-polish-1")"></script>
 }
