@@ -1078,3 +1078,31 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
         transform: none;
     }
 }
+
+/* 2026-11-23: Match shrine hero heading scale and soften Romulo portrait glow. */
+@media (min-width: 801px) {
+  .pcmuseum .pc-hero h1 {
+    font-size: clamp(38px, 3vw, 54px);
+    line-height: 1.1;
+    letter-spacing: -.025em;
+  }
+}
+@media (min-width: 541px) and (max-width: 800px) {
+  .pcmuseum .pc-hero h1 {
+    font-size: clamp(38px, 5vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -.025em;
+  }
+}
+/* Override shared portrait highlight only for Carlos P. Romulo. */
+.pcmuseum #pc-romulo-portrait .km-person-glow {
+  filter: drop-shadow(0 0 5px rgba(225, 180, 105, .22)) !important;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pcmuseum #pc-impetus #pc-romulo-portrait:hover img.km-person-glow,
+  .pcmuseum #pc-romulo-portrait img.km-person-glow:hover,
+  .pcmuseum #pc-romulo-portrait.km-person-frame:hover img.km-person-glow {
+    filter: drop-shadow(0 0 8px rgba(225, 180, 105, .35)) brightness(1.02) !important;
+    transform: scale(1.01);
+  }
+}
