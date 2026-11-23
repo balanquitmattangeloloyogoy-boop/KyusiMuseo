@@ -14,7 +14,7 @@ function makeCard(item){
  const b=E("button","ts-exhibit-card");b.type="button";b.setAttribute("aria-label","Open "+item.title);
  if(item.floor==="ground"||valid.has(item.num)){
   const photo=E("img");photo.src=photoFor(item);photo.alt=item.title;photo.loading="lazy";photo.onerror=()=>photo.remove();b.append(photo);
- }else b.append(E("span","ts-exhibit-art",String(item.num).padStart(2,"0")));
+ } else b.append(E("span", "ts-exhibit-art", ""));
  const info=E("span","ts-card-info");info.append(E("span","ts-card-title",item.title),E("span","ts-card-meta",String(item.num).padStart(2,"0")+" / Exhibit"));
  b.append(E("span","ts-card-shade"),info,E("span","ts-card-arrow","→"));b.addEventListener("click",()=>open(item));return b;
 }

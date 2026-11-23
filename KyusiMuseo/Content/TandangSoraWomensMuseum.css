@@ -1055,3 +1055,30 @@ body.ts-page{max-width:100%;overflow-x:clip}
  .ts #ts-quiz-dialog .ts-quiz-earned-title,
  .ts #ts-quiz-dialog .ts-quiz-result-title{font-size:21px}
 }
+
+/* Match Quezon Heritage House hero title size */
+.ts .ts-hero h1 {
+    font-size: clamp(2.3rem, 3.6vw, 3.25rem);
+    line-height: 1.15;
+}
+
+/* Darken Get Directions on hover */
+.ts .ts-overview-card a.ts-outline-link:hover,
+.ts .ts-overview-card a.ts-outline-link:focus-visible {
+    background-color: #1b1b1b;
+    color: #ffffff;
+    border-color: #1b1b1b;
+}
+
+/* Responsive hero title */
+@media (max-width: 760px) {
+    .ts .ts-hero h1 {
+        font-size: clamp(2rem, 7vw, 2.75rem);
+    }
+}
+
+@media (max-width: 420px) {
+    .ts .ts-hero h1 {
+        font-size: clamp(1.9rem, 8vw, 2.3rem);
+    }
+}

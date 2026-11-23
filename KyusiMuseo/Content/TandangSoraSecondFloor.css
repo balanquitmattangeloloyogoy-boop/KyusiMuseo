@@ -2564,3 +2564,79 @@
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+/* Exhibit 15 hero crop */
+.ts.ts-second-page .ts-detail:has(#ts-detail-index button:nth-child(15).is-active) #ts-detail-photo { object-position: center top; }
+
+/* FIX: Figma no-photo cards and black exhibit backgrounds */
+
+/* No-photo exhibit cards */
+.ts.ts-second-page #ts-second-cards .ts-exhibit-card:has(> .ts-exhibit-art) {
+    flex: 0 0 336px !important;
+    height: 240px !important;
+    background: linear-gradient(145deg,#302922,#1c1814) !important;
+    border: 1px solid #b79b69 !important;
+    border-radius: 17px !important;
+}
+
+/* Remove the oversized number and extra decoration */
+.ts.ts-second-page #ts-second-cards .ts-exhibit-art {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+.ts.ts-second-page #ts-second-cards .ts-exhibit-art::before {
+    display: none !important;
+}
+.ts.ts-second-page #ts-second-cards .ts-art-number,
+.ts.ts-second-page #ts-second-cards .ts-art-label {
+    display: none !important;
+}
+
+/* Match Figma text positioning */
+.ts.ts-second-page #ts-second-cards .ts-exhibit-card:has(> .ts-exhibit-art) .ts-card-info {
+    left: 19px !important;
+    right: 65px !important;
+    bottom: 20px !important;
+    gap: 5px !important;
+}
+.ts.ts-second-page #ts-second-cards .ts-exhibit-card:has(> .ts-exhibit-art) .ts-card-title {
+    font: bold 19px/1.25 Georgia,serif !important;
+    color: #f1e5cf !important;
+}
+.ts.ts-second-page #ts-second-cards .ts-exhibit-card:has(> .ts-exhibit-art) .ts-card-meta {
+    font: 600 12px/1.3 Arial,sans-serif !important;
+    color: #ddb97c !important;
+    text-transform: none !important;
+}
+.ts.ts-second-page #ts-second-cards .ts-exhibit-card:has(> .ts-exhibit-art) .ts-card-shade {
+    background: none !important;
+}
+.ts.ts-second-page #ts-second-cards .ts-exhibit-card:has(> .ts-exhibit-art) .ts-card-arrow {
+    background: #211c16 !important;
+    color: #f5e6c8 !important;
+    border: 1px solid #dbb978 !important;
+    width: 39px !important;
+    height: 39px !important;
+    right: 18px !important;
+    bottom: 18px !important;
+}
+
+/* Exhibits 10, 16, 18, 21: completely black detail backgrounds */
+.ts.ts-second-page .ts-detail:has(#ts-detail-index > button:is(:nth-child(10),:nth-child(16),:nth-child(18),:nth-child(21)).is-active) .ts-detail-hero {
+    background: #000 !important;
+}
+.ts.ts-second-page .ts-detail:has(#ts-detail-index > button:is(:nth-child(10),:nth-child(16),:nth-child(18),:nth-child(21)).is-active) #ts-detail-art,
+.ts.ts-second-page .ts-detail:has(#ts-detail-index > button:is(:nth-child(10),:nth-child(16),:nth-child(18),:nth-child(21)).is-active) #ts-detail-photo {
+    display: none !important;
+}
+.ts.ts-second-page .ts-detail:has(#ts-detail-index > button:is(:nth-child(10),:nth-child(16),:nth-child(18),:nth-child(21)).is-active) .ts-detail-shade {
+    background: none !important;
+}
+
+@media(max-width:600px) {
+    .ts.ts-second-page #ts-second-cards .ts-exhibit-card:has(> .ts-exhibit-art) {
+        flex-basis: min(83vw,336px) !important;
+        height: 240px !important;
+    }
+}

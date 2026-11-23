@@ -288,6 +288,7 @@ function renderContent(item){
  grid.classList.add("ts-editorial-solo","ts-second-editorial");
  if(item.num===2)melchora(main,rows,item);else narrative(main,rows,item);
 }
+const tsHero3x=(item)=>{const m={ground:{2:"hero-ground-02-3x.png",3:"hero-ground-03-3x.png"},second:{14:"hero-second-14-3x.png",15:"hero-second-15-3x.png",23:"hero-second-23-3x.png",24:"hero-second-24-3x.png"}};const f=(m[item.floor]||{})[item.num];return f?images+f:img(item);};
 function render(item){
  active=item;
  $("#ts-detail-heading").textContent=item.title;
@@ -295,7 +296,7 @@ function render(item){
  const photo=$("#ts-detail-photo"),art=$("#ts-detail-art");
  art.replaceChildren(exhibitArt(item));
  if(hasPhoto(item)){
-  photo.hidden=false;art.hidden=true;photo.src=img(item);photo.alt=item.title;
+  photo.hidden=false;art.hidden=true;photo.style.objectPosition=(item.floor==="second"&&item.num===15)?"center top":"center 40%";photo.src=tsHero3x(item);photo.alt=item.title;
   photo.onerror=()=>{photo.hidden=true;art.hidden=false;};
  }else{
   photo.hidden=true;art.hidden=false;photo.removeAttribute("src");photo.alt="";

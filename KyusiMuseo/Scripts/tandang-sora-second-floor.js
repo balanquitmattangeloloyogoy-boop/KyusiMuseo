@@ -902,6 +902,7 @@ function renderContent(item){
  grid.classList.add("ts-editorial-solo","ts-second-editorial");
  if(item.num===2)melchora(main,rows,item);else if(item.num===3)renderSecondThree(main,item);else if(item.num===4)renderSecondFour(main,item);else if(item.num===5)renderSecondFive(main,item);else if(item.num===6||item.num===7)secondPortraitCards(main,item);else if(item.num===8)renderSecondEight(main,item);else if(item.num===9)renderSecondNine(main,item);else if(item.num===10)renderSecondTen(main,item);else if(item.num===11)renderSecondEleven(main,item);else if(item.num===12)renderSecondTwelve(main,item);else if(item.num===13)renderSecondThirteen(main,item);else if(item.num===14)renderSecondFourteen(main,item);else if(item.num===15)renderSecondFifteen(main,item);else if(item.num===16)renderSecondSixteen(main,item);else if(item.num===17)renderSecondSeventeen(main,item);else if(item.num===18)renderSecondEighteen(main,item);else if(item.num===19)renderSecondNineteen(main,item);else if(item.num===20)renderSecondTwenty(main,item);else if(item.num===21)renderSecondTwentyOne(main,item);else if(item.num===22)renderSecondTwentyTwo(main,item);else if(item.num===23)renderSecondTwentyThree(main,item);else if(item.num===24)renderSecondTwentyFour(main,item);else narrative(main,rows,item);
 }
+const tsHero3x=(item)=>{const m={ground:{2:"hero-ground-02-3x.png",3:"hero-ground-03-3x.png"},second:{14:"hero-second-14-3x.png",15:"hero-second-15-3x.png",23:"hero-second-23-3x.png",24:"hero-second-24-3x.png"}};const f=(m[item.floor]||{})[item.num];return f?images+f:img(item);};
 function render(item){
  active=item;
  $("#ts-detail-heading").textContent=item.title;
@@ -910,7 +911,7 @@ function render(item){
  art.replaceChildren(exhibitArt(item));
  if(item.floor==="second"&&item.num===1){photo.hidden=true;art.hidden=true;photo.removeAttribute("src");photo.alt="";}
  else if(hasPhoto(item)){
-  photo.hidden=false;art.hidden=true;photo.src=img(item);photo.alt=item.title;
+  photo.hidden=false;art.hidden=true;photo.style.objectPosition=item.num===15?"center top":"";photo.style.objectPosition=(item.floor==="second"&&item.num===15)?"center top":"center 40%";photo.src=tsHero3x(item);photo.alt=item.title;
   photo.onerror=()=>{photo.hidden=true;art.hidden=false;};
  }else{
   photo.hidden=true;art.hidden=false;photo.removeAttribute("src");photo.alt="";
