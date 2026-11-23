@@ -20,7 +20,7 @@
 
     <!-- Shared page styles. -->
     <link rel="stylesheet"
-          href="@Url.Content("~/Content/Site.css?v=featured-smooth-2-all-museums")" />
+          href="@Url.Content("~/Content/Site.css?v=museums-hover-fast-1")" />
     <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-museum-ux.css?v=20261122-floating-nav")" />
     @RenderSection("styles", required: false)
 </head>
@@ -57,7 +57,7 @@
                         Quezon Memorial Shrine / Museo ni Manuel L. Quezon
                     </a>
 
-                    <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")">
+                    <a href="@Url.Action("HeritageHouse", "Museums")">
                         Tahanan ni Manuel L. Quezon
                     </a>
 
@@ -117,7 +117,7 @@
                                 Quezon Memorial Shrine / Museo ni Manuel L. Quezon
                             </a>
 
-                            <a href="@Url.Action("TahananNiManuelLQuezon", "Museums")">
+                            <a href="@Url.Action("HeritageHouse", "Museums")">
                                 Tahanan ni Manuel L. Quezon
                             </a>
 
@@ -172,7 +172,7 @@
     </footer>
 
     <!-- Shared page controls. -->
-    <script src="@Url.Content("~/Scripts/site.js?v=featured-smooth-2-all-museums")"></script>
+    <script src="@Url.Content("~/Scripts/site.js?v=museums-hover-fast-1")"></script>
     @RenderSection("scripts", required: false)
     <script defer src="@Url.Content("~/Scripts/kyusi-museum-ux.js?v=20261122-floating-nav")"></script>
 </body>

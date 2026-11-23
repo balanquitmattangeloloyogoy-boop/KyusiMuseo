@@ -122,6 +122,18 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BahayModernismo.css" />
+    <Content Include="Content\images\Heritage\AuroraBg.png" />
+    <Content Include="Content\images\Heritage\DonaAURORARemoveBg.png" />
+    <Content Include="Content\images\Heritage\FamilyTimeBg.png" />
+    <Content Include="Content\images\Heritage\KitchenBg.png" />
+    <Content Include="Content\images\Heritage\lower floor bg.png" />
+    <Content Include="Content\images\Heritage\LowerBg.png" />
+    <Content Include="Content\images\Heritage\NewManilaBg.png" />
+    <Content Include="Content\images\Heritage\three first lady.png" />
+    <Content Include="Content\images\Heritage\TuberculosisBg.png" />
+    <Content Include="Content\images\Heritage\UpperBg.png" />
+    <Content Include="Content\images\Heritage\weekendHouse.png" />
+    <Content Include="Content\LowerFloor.css" />
     <Content Include="Content\TandangSoraGroundFloor.css" />
     <Content Include="Content\TandangSoraLanding.css" />
     <Content Include="Content\TandangSoraSecondFloor.css" />
@@ -316,12 +328,15 @@
     <Content Include="Content\images\tandang-sora\second-7.png" />
     <Content Include="Content\images\tandang-sora\second-8.png" />
     <Content Include="Content\images\tandang-sora\second-9.png" />
+    <Content Include="Content\UpperFloor.css" />
     <Content Include="Scripts\bahay-modernismo.js" />
+    <Content Include="Scripts\LowerFloor.js" />
     <Content Include="Scripts\tandang-sora-chapters.js" />
     <Content Include="Scripts\tandang-sora-data.js" />
     <Content Include="Scripts\tandang-sora-ground-floor.js" />
     <Content Include="Scripts\tandang-sora-landing.js" />
     <Content Include="Scripts\tandang-sora-second-floor.js" />
+    <Content Include="Scripts\UpperFloor.js" />
     <Content Include="Views\Museums\_TandangSoraGroundFloorSection.cshtml" />
     <Content Include="Views\Museums\_TandangSoraSecondFloorSection.cshtml" />
     <Content Include="Views\Museums\TandangSoraGroundFloor.cshtml" />
@@ -384,7 +399,7 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
-    <Content Include="Content\quezon-heritage.css" />
+    <Content Include="Content\Heritage.css" />
     <Content Include="Content\quezon-memorial.css" />
     <Content Include="Content\quezon-room-details.css" />
     <Content Include="Content\presidential-car-museum.css" />
@@ -406,10 +421,9 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Scripts\site.js" />
-    <Content Include="Scripts\quezon-heritage.js" />
+    <Content Include="Scripts\Heritage.js" />
     <Content Include="Scripts\quezon-memorial.js" />
     <Content Include="Scripts\quezon-room-details.js" />
-    <Content Include="Scripts\quezon-heritage-details.js" />
     <Content Include="Scripts\presidential-car-museum.js" />
     <Content Include="Content\e-qc-experience.css" />
     <Content Include="Content\kyusi-responsive.css" />
@@ -436,12 +450,13 @@
     <Content Include="Views\Museums\QuezonMemorialShrine.cshtml" />
     <Content Include="Views\Museums\QuezonMemorialRoom1.cshtml" />
     <Content Include="Views\Museums\QuezonMemorialRoom2.cshtml" />
-    <Content Include="Views\Museums\TahananNiManuelLQuezon.cshtml" />
-    <Content Include="Views\Museums\QuezonHeritageHouseDetails.cshtml" />
+    <Content Include="Views\Museums\HeritageHouse.cshtml" />
     <Content Include="Views\Museums\PresidentialCarMuseum.cshtml" />
     <Content Include="Views\Museums\BahayModernismo.cshtml" />
     <Content Include="Views\Museums\TandangSoraWomensMuseum.cshtml" />
     <Content Include="Views\Home\Bibliography.cshtml" />
+    <Content Include="Views\Museums\UpperFloor.cshtml" />
+    <Content Include="Views\Museums\LowerFloor.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -501,16 +516,16 @@
       </FlavorProperties>
     </VisualStudio>
   </ProjectExtensions>
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target> -->
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
     <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
   </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
 </Project>

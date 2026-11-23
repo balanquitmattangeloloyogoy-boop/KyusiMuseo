@@ -6,8 +6,9 @@
     ViewBag.Title = "Quezon Heritage House";
 }
 <div class="qh-page">
-    <section class="qh-hero" id="qh-home">
-        <div class="qh-hero-bg" role="img" aria-label="Quezon Heritage House interior" style="background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.2) 76%),linear-gradient(0deg,rgba(0,0,0,.72),transparent 55%),url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')"></div>
+    <section class="qh-hero" id="qh-home" data-hero>
+        <div class="qh-hero-bg" role="img" aria-label="Quezon Heritage House interior" style="background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.2) 76%),linear-gradient(0deg,rgba(0,0,0,.72),transparent 55%),url('@Url.Content("~/Content/images/Heritage/LowerBg.png")')"></div>
+        <!-- Compact hero text stays at the lower left, above the museum facts. -->
         <div class="qh-hero-content">
             <p class="qh-kicker">HERITAGE HOUSE &bull; QUEZON MEMORIAL CIRCLE</p>
             <h1>THE QUEZON<br />HERITAGE HOUSE</h1>
@@ -49,11 +50,16 @@
     </section>
 
     <section class="qh-gallery" id="qh-gallery" aria-label="Heritage House floors">
-        <div class="qh-gallery-slide is-active" data-floor="upper" style="background-image:linear-gradient(0deg,rgba(0,0,0,.68),transparent 58%),url('@Url.Content("~/Content/images/quezon-heritage-upper.png")')">
-            <div class="qh-gallery-caption"><p class="qh-kicker">02 &mdash; EXPLORE THE HOUSE</p><h2>UPPER FLOOR</h2><a class="qh-detail-button" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "upper" })">View details <span aria-hidden="true">&rarr;</span></a></div>
+        <div class="qh-gallery-slide is-active" id="qh-floor-upper" data-floor="upper" aria-hidden="false" style="background-image:linear-gradient(0deg,rgba(0,0,0,.68),transparent 58%),url('@Url.Content("~/Content/images/Heritage/UpperBg.png")')">
+            <div class="qh-gallery-caption"><h2>UPPER FLOOR</h2><a class="qh-detail-button" href="@Url.Action("UpperFloor", "Museums")">View details <span aria-hidden="true">&rarr;</span></a></div>
         </div>
-        <div class="qh-gallery-slide" data-floor="lower" style="background-image:linear-gradient(0deg,rgba(0,0,0,.68),transparent 58%),url('@Url.Content("~/Content/images/quezon-heritage-lower.png")')">
-            <div class="qh-gallery-caption"><p class="qh-kicker">02 &mdash; EXPLORE THE HOUSE</p><h2>LOWER FLOOR</h2><a class="qh-detail-button" href="@Url.Action("QuezonHeritageHouseDetails", "Museums", new { floor = "lower" })">View details <span aria-hidden="true">&rarr;</span></a></div>
+        <div class="qh-gallery-slide" id="qh-floor-lower" data-floor="lower" aria-hidden="true" inert style="background-image:linear-gradient(0deg,rgba(0,0,0,.68),transparent 58%),url('@Url.Content("~/Content/images/Heritage/LowerBg.png")')">
+            <div class="qh-gallery-caption"><h2>LOWER FLOOR</h2><a class="qh-detail-button" href="@Url.Action("LowerFloor", "Museums")">View details <span aria-hidden="true">&rarr;</span></a></div>
+        </div>
+        <!-- Floor arrows sit in the lower-right corner beside the progress row. -->
+        <div class="qh-floor-arrows" role="group" aria-label="Browse the house floors">
+            <button type="button" class="qh-floor-arrow" id="qh-floor-prev" aria-label="Show previous floor" aria-controls="qh-floor-upper qh-floor-lower"><span aria-hidden="true">&larr;</span></button>
+            <button type="button" class="qh-floor-arrow" id="qh-floor-next" aria-label="Show next floor" aria-controls="qh-floor-upper qh-floor-lower"><span aria-hidden="true">&rarr;</span></button>
         </div>
         <div class="qh-gallery-controls" aria-label="Choose a floor"><button type="button" class="qh-floor-dot is-active" data-go="0" aria-label="Show upper floor" aria-pressed="true"></button><button type="button" class="qh-floor-dot" data-go="1" aria-label="Show lower floor" aria-pressed="false"></button><span id="qh-slide-count" aria-live="polite">01 / 02</span></div>
     </section>
@@ -65,22 +71,22 @@
             <button type="button" class="qh-modal-close" id="qh-modal-close" aria-label="Close details">&times;</button>
             <p class="qh-kicker">QUEZON HERITAGE HOUSE</p>
             <h2 id="qh-modal-title">Upper Floor</h2>
-            <img id="qh-modal-image" src="@Url.Content("~/Content/images/quezon-heritage-upper.png")" alt="Quezon Heritage House interior" />
+            <img id="qh-modal-image" src="@Url.Content("~/Content/images/Heritage/UpperBg.png")" alt="Quezon Heritage House interior" />
             <p id="qh-modal-copy">Explore the preserved interior and architectural details of the Quezon family home.</p>
         </div>
     </div>
 </div>
-<link rel="stylesheet" href="@Url.Content("~/Content/quezon-heritage.css?v=20261117-compact2")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/Heritage.css?v=heritage-showcase-polish-1")" />
 <script>
-document.addEventListener('DOMContentLoaded',function(){
- var bar=document.querySelector('.km-floating-actions');if(bar&&bar.parentElement!==document.body)document.body.appendChild(bar);
- var passport=bar&&bar.querySelector('[id$="passport-open"]');
- if(passport&&passport.id!=='pc-passport-open')passport.addEventListener('click',function(){
-  var target=document.getElementById(passport.id==='qms-passport-open'?'qms-dialog':'qh-modal');
-  if(target){target.hidden=false;var title=target.querySelector('h2'),copy=target.querySelector('p');if(title)title.textContent='E-QC Passport';if(copy)copy.textContent='Explore this museum to discover its exhibits. Passport stamp collection is coming soon.';}
- });
-});
+    document.addEventListener('DOMContentLoaded', function () {
+        var bar = document.querySelector('.km-floating-actions'); if (bar && bar.parentElement !== document.body) document.body.appendChild(bar);
+        var passport = bar && bar.querySelector('[id$="passport-open"]');
+        if (passport && passport.id !== 'pc-passport-open') passport.addEventListener('click', function () {
+            var target = document.getElementById(passport.id === 'qms-passport-open' ? 'qms-dialog' : 'qh-modal');
+            if (target) { target.hidden = false; var title = target.querySelector('h2'), copy = target.querySelector('p'); if (title) title.textContent = 'E-QC Passport'; if (copy) copy.textContent = 'Explore this museum to discover its exhibits. Passport stamp collection is coming soon.'; }
+        });
+    });
 </script>
 @section scripts {
-<script src="@Url.Content("~/Scripts/quezon-heritage.js?v=20261117-2")"></script>
+    <script src="@Url.Content("~/Scripts/Heritage.js?v=heritage-local-images-1")"></script>
 }

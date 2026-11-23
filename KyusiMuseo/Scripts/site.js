@@ -354,7 +354,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    // Opens the museum links with a mouse, keyboard, or touch.
+    // Opens Museums immediately on hover; no opening timer is used.
+    // Keyboard and touch controls stay available.
     const museumButton = document.getElementById("museumDropdownToggle");
     const museumDropdown = museumButton ? museumButton.closest(".nav-dropdown") : null;
     const museumMenu = document.getElementById("museumDropdownMenu");
@@ -383,8 +384,10 @@ document.addEventListener("DOMContentLoaded", function () {
         museumDropdown.addEventListener("focusout", function (event) {
             if (!museumDropdown.contains(event.relatedTarget)) setMuseumOpen(false);
         });
-        museumButton.addEventListener("click", function () {
-            setMuseumOpen(!museumDropdown.classList.contains("open"));
+        museumButton.addEventListener("click", function (event) {
+            // A mouse click keeps the hovered menu open; keyboard and touch can toggle it.
+            if (hoverPointer.matches && event.detail > 0) setMuseumOpen(true);
+            else setMuseumOpen(!museumDropdown.classList.contains("open"));
         });
         museumButton.addEventListener("keydown", function (event) {
             if (event.key === "ArrowDown") {
@@ -606,8 +609,10 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         if (museumButton && museumMenu && dropdown) {
-            museumButton.addEventListener("click", function () {
-                setMuseumOpen(!dropdown.classList.contains("open"));
+            museumButton.addEventListener("click", function (event) {
+                // Keep mouse hover and the clickable state in sync in the floating menu.
+                if (hover.matches && event.detail > 0) setMuseumOpen(true);
+                else setMuseumOpen(!dropdown.classList.contains("open"));
             });
             museumButton.addEventListener("keydown", function (event) {
                 if (event.key === "ArrowDown") {

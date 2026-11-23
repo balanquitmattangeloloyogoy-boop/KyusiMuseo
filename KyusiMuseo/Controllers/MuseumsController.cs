@@ -23,19 +23,46 @@ namespace KyusiMuseo.Controllers
             return GetMuseum("quezon-memorial-shrine", "QuezonMemorialRoom2");
         }
 
-        public ActionResult TahananNiManuelLQuezon()
+        public ActionResult HeritageHouse()
         {
-            return GetMuseum(
-                "tahanan-ni-manuel-l-quezon",
-                "TahananNiManuelLQuezon"
-            );
+            return GetMuseum("tahanan-ni-manuel-l-quezon", "HeritageHouse");
         }
-        public ActionResult QuezonHeritageHouseDetails()
+
+        public ActionResult UpperFloor()
         {
-            return GetMuseum(
-                "tahanan-ni-manuel-l-quezon",
-                "QuezonHeritageHouseDetails"
-            );
+            return GetMuseum("tahanan-ni-manuel-l-quezon", "UpperFloor");
+        }
+
+        public ActionResult LowerFloor()
+        {
+            return GetMuseum("tahanan-ni-manuel-l-quezon", "LowerFloor");
+        }
+
+        // Keep old main-page URLs working, including the selected gallery floor.
+        public ActionResult TahananNiManuelLQuezon(string floor = null)
+        {
+            return RedirectToAction("HeritageHouse", new { floor = floor });
+        }
+
+        // Keep the original combined floor URL working.
+        public ActionResult QuezonHeritageHouseDetails(string floor = "upper")
+        {
+            var action = (floor ?? "upper").ToLowerInvariant() == "lower"
+                ? "LowerFloor"
+                : "UpperFloor";
+
+            return RedirectToAction(action);
+        }
+
+        // Keep links from the earlier split-file package working too.
+        public ActionResult QuezonHeritageUpperFloor()
+        {
+            return RedirectToAction("UpperFloor");
+        }
+
+        public ActionResult QuezonHeritageLowerFloor()
+        {
+            return RedirectToAction("LowerFloor");
         }
 
         public ActionResult PresidentialCarMuseum()

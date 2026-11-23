@@ -1,0 +1,174 @@
+﻿@model KyusiMuseo.Models.Museum
+@{
+    ViewBag.Title = "Quezon Heritage House - Upper Floor";
+}
+<!-- Ask for every chapter photograph as soon as this page is read. -->
+<link rel="preload" as="image" href="@Url.Content("~/Content/images/Heritage/weekendHouse.png?v=upper-curtain-1")" fetchpriority="high" />
+<link rel="preload" as="image" href="@Url.Content("~/Content/images/Heritage/FamilyTimeBg.png?v=upper-curtain-1")" />
+<link rel="preload" as="image" href="@Url.Content("~/Content/images/Heritage/AuroraBg.png?v=upper-curtain-1")" />
+<link rel="preload" as="image" href="@Url.Content("~/Content/images/Heritage/NewManilaBg.png?v=upper-curtain-1")" />
+<link rel="preload" as="image" href="@Url.Content("~/Content/images/Heritage/KitchenBg.png?v=upper-curtain-1")" />
+<link rel="preload" as="image" href="@Url.Content("~/Content/images/Heritage/TuberculosisBg.png?v=upper-curtain-1")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/UpperFloor.css?v=upper-curtain-1")" />
+
+<main class="qh-detail-page qh-upper-page qhuf-page" id="qhUpperFloor" data-upper-build="upper-curtain-1">
+    <!-- Chapters stack here; the footer stays outside the moving deck. -->
+    <div class="qhuf-deck">
+        <!-- This quiet marker lets the navbar track the first chapter's normal height. -->
+        <div class="qhuf-hero-boundary" data-hero role="presentation"></div>
+        <!-- Chapter 01: the title stays beside the horizontal story track. -->
+        <article class="qhuf-chapter" id="qhuf-chapter-01" style="--qhuf-layer: 1" aria-labelledby="qhuf-title-01" data-first-chapter>
+            <!-- Load this background immediately; only the text receives the reveal animation. -->
+            <div class="qhuf-photo" aria-hidden="true"><img class="qhuf-background-image qh-floor-background" src="@Url.Content("~/Content/images/Heritage/weekendHouse.png?v=upper-curtain-1")" alt="" loading="eager" decoding="sync" fetchpriority="high" /></div>
+            <div class="qhuf-vignette" aria-hidden="true"></div>
+            <div class="qhuf-stage">
+                <h2 class="qhuf-title" id="qhuf-title-01">
+                    <span class="qhuf-number">01</span>
+                    <span>THE QUEZON HERITAGE HOUSE</span>
+                </h2>
+                <div class="qhuf-viewport" tabindex="0" role="region" aria-label="01  THE QUEZON HERITAGE HOUSE stories. Swipe horizontally or use Left and Right Arrow keys.">
+                    <div class="qhuf-track">
+                        <section class="qhuf-panel is-active" aria-labelledby="qhuf-panel-01-1" style="--panel-opacity: 1">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-01-1">A Place of Refuge and Comfort</h3></header>
+                            <div class="qhuf-panel-body"><p>Acquired in 1927, the Quezon Heritage House at 45 Gilmore Street, New Manila, served as the family&#x27;s beloved “Lucky House” and weekend retreat. Located on land formerly owned by Doña Magdalena Hemady, its peaceful surroundings helped President Manuel L. Quezon recover from tuberculosis. The two-story, American Colonial-style residence is the only surviving home associated with the Quezon family, preserving their personal history and connection to Philippine independence.</p></div>
+                        </section>
+                        <section class="qhuf-panel" aria-labelledby="qhuf-panel-01-2">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-01-2">The Weekend House</h3></header>
+                            <div class="qhuf-panel-body"><p>The Quezon House, located at 45 Gilmore Street, Barangay Mariana, New Manila, was the centerpiece of the Quezon-Avanceña residential compound. Barangay Mariana, named after Doña Hemady’s daughter, covered 166 hectares. Known as the family’s “Lucky House,” it served as their peaceful weekend retreat, while they lived on Roberts Street in Pasay during weekdays, having previously rented a home in Santa Ana, Manila. The family later acquired three adjoining lots to expand their property.</p></div>
+                        </section>
+                        <section class="qhuf-panel" aria-labelledby="qhuf-panel-01-3">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-01-3">Architecture</h3></header>
+                            <div class="qhuf-panel-body"><p>The Quezon house is a two story beige and white concrete affair originally built in the northeast part of New Manila. American Colonial style architecture dominated the stretch of mansions in the area.</p></div>
+                        </section>
+                        <section class="qhuf-panel" aria-labelledby="qhuf-panel-01-4">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-01-4">The Staircase</h3></header>
+                            <div class="qhuf-panel-body"><p>Certain architectural elements of a house carry visible semblance from nature&#x27;s forceful aesthetics creating sheer elegance and uncompromised functionality. A spiral staircase can be drawn from the twisted visual form of the shell of a snail. This technology, which was once called &#x27;The Curve of Life&#x27;, displays a unique radial arrangement of the steps where the flight curls around itself which in turn occupies a minimum amount of space. The charm of spiral staircases endures in modern architecture long after its birth in the classical period.</p></div>
+                        </section>
+                    </div>
+                </div>
+                <div class="qhuf-hairline" aria-hidden="true"></div>
+            </div>
+        </article>
+
+        <!-- Chapter 02: the title stays beside the horizontal story track. -->
+        <article class="qhuf-chapter" id="qhuf-chapter-02" style="--qhuf-layer: 2" aria-labelledby="qhuf-title-02">
+            <!-- Load this background immediately; only the text receives the reveal animation. -->
+            <div class="qhuf-photo" aria-hidden="true"><img class="qhuf-background-image qh-floor-background" src="@Url.Content("~/Content/images/Heritage/FamilyTimeBg.png?v=upper-curtain-1")" alt="" loading="eager" decoding="sync" /></div>
+            <div class="qhuf-vignette" aria-hidden="true"></div>
+            <div class="qhuf-stage">
+                <h2 class="qhuf-title" id="qhuf-title-02">02 FAMILY TIME</h2>
+                <div class="qhuf-viewport" tabindex="0" role="region" aria-label="02 FAMILY TIME stories. Swipe horizontally or use Left and Right Arrow keys.">
+                    <div class="qhuf-track">
+                        <section class="qhuf-panel is-active" aria-labelledby="qhuf-panel-02-1" style="--panel-opacity: 1">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-02-1">Family Time</h3></header>
+                            <div class="qhuf-panel-body"><p>Despite his busy life, President Manuel L. Quezon was a loving yet sometimes strict father who valued family time. Once a car enthusiast, he developed a deeper appreciation for home after marrying Doña Aurora. He enjoyed listening to his daughters read, playing with his son Nonong, and dancing the rhumba, which lifted his spirits during his illness. Although strict, the couple avoided physical punishment. Quezon also showed affection for his wife by regularly asking about her day.</p></div>
+                        </section>
+                        <section class="qhuf-panel" aria-labelledby="qhuf-panel-02-2">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-02-2">Ilong, Ilong, Ilong</h3></header>
+                            <div class="qhuf-panel-body"><p>Despite his presidential duties, Manuel L. Quezon valued family time, as recalled by his daughter Maria Zeneida Quezon-Avanceña. During official trips and weekend getaways, the family enjoyed playing “Ilong, Ilong, Ilong,” a game where players touched their noses before quickly pointing to a named facial feature, with the last to respond losing. This became a family tradition during their frequent travels on dusty roads.</p></div>
+                        </section>
+                    </div>
+                </div>
+                <div class="qhuf-hairline" aria-hidden="true"></div>
+            </div>
+        </article>
+
+        <!-- Chapter 03: the title stays beside the horizontal story track. -->
+        <article class="qhuf-chapter qhuf-chapter--portrait" id="qhuf-chapter-03" style="--qhuf-layer: 3" aria-labelledby="qhuf-title-03">
+            <!-- Load this background immediately; only the text receives the reveal animation. -->
+            <div class="qhuf-photo" aria-hidden="true"><img class="qhuf-background-image qh-floor-background" src="@Url.Content("~/Content/images/Heritage/AuroraBg.png?v=upper-curtain-1")" alt="" loading="eager" decoding="sync" /></div>
+            <div class="qhuf-vignette" aria-hidden="true"></div>
+            <div class="qhuf-stage">
+                <h2 class="qhuf-title" id="qhuf-title-03">03 DOÑA AURORA</h2>
+                <div class="qhuf-viewport" tabindex="0" role="region" aria-label="03 DOÑA AURORA stories. Swipe horizontally or use Left and Right Arrow keys.">
+                    <div class="qhuf-track">
+                        <section class="qhuf-panel is-active" aria-labelledby="qhuf-panel-03-1" style="--panel-opacity: 1">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-03-1">Doña Aurora</h3></header>
+                            <div class="qhuf-panel-body"><p>Doña Aurora Aragon Quezon, the Philippines’ First Lady, played an important role in the country’s journey toward independence. Known as “Our Noble Lady of Strong Patience” and “The Lady of Great Courage,” she embodied Spanish elegance, American modernity, and Filipina modesty while devotedly supporting President Quezon during his illness. Beyond her roles as wife and mother, she enjoyed embroidery, literature, music, and teaching her children piano. She was also fascinated by Japanese culture, particularly ikebana (flower arrangement) and cha-no-yu (tea ceremony).</p></div>
+                        </section>
+                    </div>
+                </div>
+                <div class="qhuf-hairline" aria-hidden="true"></div>
+            </div>
+        </article>
+
+        <!-- Chapter 04: the title stays beside the horizontal story track. -->
+        <article class="qhuf-chapter" id="qhuf-chapter-04" style="--qhuf-layer: 4" aria-labelledby="qhuf-title-04">
+            <!-- Load this background immediately; only the text receives the reveal animation. -->
+            <div class="qhuf-photo" aria-hidden="true"><img class="qhuf-background-image qh-floor-background" src="@Url.Content("~/Content/images/Heritage/NewManilaBg.png?v=upper-curtain-1")" alt="" loading="eager" decoding="sync" /></div>
+            <div class="qhuf-vignette" aria-hidden="true"></div>
+            <div class="qhuf-stage">
+                <h2 class="qhuf-title" id="qhuf-title-04">04 NEW MANILA: THEN &amp; NOW</h2>
+                <div class="qhuf-viewport" tabindex="0" role="region" aria-label="04 NEW MANILA: THEN &amp; NOW stories. Swipe horizontally or use Left and Right Arrow keys.">
+                    <div class="qhuf-track">
+                        <section class="qhuf-panel is-active" aria-labelledby="qhuf-panel-04-1" style="--panel-opacity: 1">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-04-1">New Manila: Then &amp; Now</h3></header>
+                            <div class="qhuf-panel-body"><p>In 1927, the Quezon family acquired a house on Gilmore Street in New Manila, one of the earliest subdivisions outside Manila. Originally part of Doña Magdalena Hemady’s estate, it was offered to President Quezon after his tuberculosis diagnosis. Its peaceful, breezy, and forested surroundings aided his recovery and reminded him of his hometown in Tayabas. Although urban development later transformed the area, the remaining mango trees along Gilmore Avenue preserve traces of its suburban past.</p></div>
+                        </section>
+                        <section class="qhuf-panel" aria-labelledby="qhuf-panel-04-2">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-04-2">The Commonwealth</h3></header>
+                            <div class="qhuf-panel-body"><p>President Manuel L. Quezon, the Philippines’ first nationally elected president, championed independence through the Tydings-McDuffie Act, which he lobbied for in the U.S. Congress in 1933. The Philippine Commonwealth, inaugurated on November 13, 1935, served as a transition toward independence from American rule. However, Quezon died of tuberculosis in Saranac Lake, New York, two years before the Philippines gained independence on July 4, 1946.</p></div>
+                        </section>
+                    </div>
+                </div>
+                <div class="qhuf-hairline" aria-hidden="true"></div>
+            </div>
+        </article>
+
+        <!-- Chapter 05: the title stays beside the horizontal story track. -->
+        <article class="qhuf-chapter" id="qhuf-chapter-05" style="--qhuf-layer: 5" aria-labelledby="qhuf-title-05">
+            <!-- Load this background immediately; only the text receives the reveal animation. -->
+            <div class="qhuf-photo" aria-hidden="true"><img class="qhuf-background-image qh-floor-background" src="@Url.Content("~/Content/images/Heritage/KitchenBg.png?v=upper-curtain-1")" alt="" loading="eager" decoding="sync" /></div>
+            <div class="qhuf-vignette" aria-hidden="true"></div>
+            <div class="qhuf-stage">
+                <h2 class="qhuf-title" id="qhuf-title-05">05 KITCHEN &amp; FOOD TRADITION</h2>
+                <div class="qhuf-viewport" tabindex="0" role="region" aria-label="05 KITCHEN &amp; FOOD TRADITION stories. Swipe horizontally or use Left and Right Arrow keys.">
+                    <div class="qhuf-track">
+                        <section class="qhuf-panel is-active" aria-labelledby="qhuf-panel-05-1" style="--panel-opacity: 1">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-05-1">Kitchen &amp; Food Tradition</h3></header>
+                            <div class="qhuf-panel-body"><p>Despite being president, Manuel L. Quezon preferred simple Filipino meals. His favorite dish was Cocido Español, but he also enjoyed salted eggs with tomatoes, grilled fish, adobo, sinigang, paksiw, and tinute (taro-like leaves cooked in coconut milk). Reflecting his Tayabeño roots, he also favored fried deer meat with champorado. His daily drinks included coffee, Spanish-style hot chocolate, and afternoon tea with cream, while desserts were usually fruits or occasional ice cream. During his illness, his diet was limited to eggs, milk, and coffee.</p></div>
+                        </section>
+                        <section class="qhuf-panel" aria-labelledby="qhuf-panel-05-2">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-05-2">Cocido Español</h3></header>
+                            <div class="qhuf-panel-body"><p>Cocido is a rich and thick stew cooked with different meats and vegetables. It is a traditional Spanish and Portuguese dish popularly consumed at lunchtime. Every region in the Iberian Peninsula is said to have its own variation of this heavy meal.</p></div>
+                        </section>
+                    </div>
+                </div>
+                <div class="qhuf-hairline" aria-hidden="true"></div>
+            </div>
+        </article>
+
+        <!-- Chapter 06: the title stays beside the horizontal story track. -->
+        <article class="qhuf-chapter" id="qhuf-chapter-06" style="--qhuf-layer: 6" aria-labelledby="qhuf-title-06">
+            <!-- Load this background immediately; only the text receives the reveal animation. -->
+            <div class="qhuf-photo" aria-hidden="true"><img class="qhuf-background-image qh-floor-background" src="@Url.Content("~/Content/images/Heritage/TuberculosisBg.png?v=upper-curtain-1")" alt="" loading="eager" decoding="sync" /></div>
+            <div class="qhuf-vignette" aria-hidden="true"></div>
+            <div class="qhuf-stage">
+                <h2 class="qhuf-title" id="qhuf-title-06">06 TUBERCULOSIS AND ITS AGE</h2>
+                <div class="qhuf-viewport" tabindex="0" role="region" aria-label="06 TUBERCULOSIS AND ITS AGE stories. Swipe horizontally or use Left and Right Arrow keys.">
+                    <div class="qhuf-track">
+                        <section class="qhuf-panel is-active" aria-labelledby="qhuf-panel-06-1" style="--panel-opacity: 1">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-06-1">Tuberculosis and Its Age</h3></header>
+                            <div class="qhuf-panel-body"><p>Tuberculosis (TB) is a serious infectious disease caused by Mycobacterium tuberculosis, spreading through the air when an infected person coughs. Symptoms include chest pain and coughing blood, while severe cases may affect other organs. Before antibiotics, rest, proper nutrition, and fresh air were common treatments. TB claimed the life of President Manuel L. Quezon at a sanatorium in Saranac Lake, New York. The Quezon Institute, a major Philippine tuberculosis treatment center, was named in his honor.</p></div>
+                        </section>
+                        <section class="qhuf-panel" aria-labelledby="qhuf-panel-06-2">
+                            <header class="qhuf-panel-heading"><h3 id="qhuf-panel-06-2">MLQ and His Sickness</h3></header>
+                            <div class="qhuf-panel-body"><p>President Manuel L. Quezon was known for his dedication to work, beginning his day with a 5 AM walk and business discussions over breakfast. Despite his active lifestyle, he reportedly smoked over 60 cigarettes daily before quitting smoking and drinking wine following his tuberculosis diagnosis. During his illness, he drew strength from his family&#x27;s support and prayers, renewing his Catholic faith through the Sermon on the Mount. His wife, Doña Aurora, also prayed for his recovery before an image of the Purisima Concepcion.</p></div>
+                        </section>
+                    </div>
+                </div>
+                <div class="qhuf-hairline" aria-hidden="true"></div>
+            </div>
+        </article>
+
+    </div>
+
+    <nav class="qhuf-footer" aria-label="Heritage House floor navigation">
+        <a href="@Url.Action("HeritageHouse", "Museums", new { floor = "upper" })#qh-gallery">&larr; Back to Main Gallery</a>
+        <a href="@Url.Action("LowerFloor", "Museums")">Explore Lower Floor &rarr;</a>
+    </nav>
+</main>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/UpperFloor.js?v=upper-curtain-1")"></script>
+}
