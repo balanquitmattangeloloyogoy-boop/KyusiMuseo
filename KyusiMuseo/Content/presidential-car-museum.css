@@ -1128,3 +1128,108 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
     line-height: 1.1 !important;
   }
 }
+
+/* Heritage House-inspired Presidential Cars hero. Scoped to this museum only. */
+.pcmuseum .pc-hero {
+  display: flex;
+  align-items: flex-end;
+  height: 100vh;
+  height: 100svh;
+  min-height: 660px;
+}
+.pcmuseum .pc-hero .pc-hero-body {
+  box-sizing: border-box;
+  width: min(1040px, 88%);
+  margin: 0 auto;
+  padding: 115px 0 clamp(58px, 8vh, 95px);
+}
+.pcmuseum .pc-hero .pc-hero-kicker {
+  margin: 0 0 15px;
+  color: #d9bd8d;
+  font: 700 11px/1.5 Arial, sans-serif;
+  letter-spacing: 1.6px;
+}
+.pcmuseum .pc-hero .pc-hero-body > h1 {
+  max-width: 680px;
+  margin: 0 0 15px;
+  font-size: clamp(38px, 3.3vw, 54px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.025em !important;
+}
+.pcmuseum .pc-hero .pc-subtitle {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pcmuseum .pc-hero .pc-hero-description {
+  max-width: 570px;
+  margin: 0;
+  color: #f0e8dc;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.pcmuseum .pc-hero .pc-hero-facts {
+  max-width: 100%;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 28px;
+  margin-top: 24px;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(231, 216, 186, .6);
+}
+.pcmuseum .pc-hero .pc-hero-facts small {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #d9c6a6;
+}
+.pcmuseum .pc-hero .pc-hero-facts strong {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.pcmuseum .pc-hero-section-nav {
+  box-sizing: border-box;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px 24px;
+  background: #11100e;
+  border-bottom: 1px solid #3d352c;
+}
+@media (max-width: 800px) {
+  .pcmuseum .pc-hero {
+    height: auto;
+    min-height: 100svh;
+    align-items: flex-end;
+  }
+  .pcmuseum .pc-hero .pc-hero-body {
+    width: calc(100% - 44px);
+    padding: 110px 0 70px !important;
+  }
+  .pcmuseum .pc-hero .pc-hero-body > h1 {
+    font-size: clamp(34px, 7vw, 46px) !important;
+  }
+  .pcmuseum .pc-hero .pc-hero-facts {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 14px 18px;
+  }
+  .pcmuseum .pc-hero .pc-hero-facts > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .pcmuseum .pc-hero-section-nav {
+    gap: 12px 18px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 540px) {
+  .pcmuseum .pc-hero .pc-hero-body {
+    width: calc(100% - 32px);
+    padding: 100px 0 65px !important;
+  }
+  .pcmuseum .pc-hero .pc-hero-body > h1 {
+    font-size: clamp(30px, 8.5vw, 40px) !important;
+  }
+  .pcmuseum .pc-hero .pc-hero-facts {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .pcmuseum .pc-hero .pc-hero-facts > div:first-child {
+    grid-column: auto;
+  }
+}
