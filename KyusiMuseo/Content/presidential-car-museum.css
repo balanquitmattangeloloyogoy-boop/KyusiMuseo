@@ -1106,3 +1106,25 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
     transform: scale(1.01);
   }
 }
+
+/* Ensure the Presidential Car Museum hero title stays at the Shrine's smaller scale. */
+@media (min-width: 801px) {
+  .pcmuseum .pc-hero .pc-hero-body > h1 {
+    font-size: clamp(38px, 3vw, 54px) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.025em !important;
+    max-width: 720px;
+  }
+}
+@media (min-width: 541px) and (max-width: 800px) {
+  .pcmuseum .pc-hero .pc-hero-body > h1 {
+    font-size: clamp(36px, 5vw, 48px) !important;
+    line-height: 1.1 !important;
+  }
+}
+@media (max-width: 540px) {
+  .pcmuseum .pc-hero .pc-hero-body > h1 {
+    font-size: clamp(32px, 9vw, 42px) !important;
+    line-height: 1.1 !important;
+  }
+}
