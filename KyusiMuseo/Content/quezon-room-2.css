@@ -978,8 +978,7 @@
     }
 }
 
-/* Figma composition: seamless full-bleed base with the full mausoleum photo
-   softly layered on the right. No black split or hard edge. */
+/* Single-image cinematic mausoleum banner. No duplicated photograph or seam. */
 .qr2 .qr2-independence {
     position: relative;
     isolation: isolate;
@@ -987,29 +986,16 @@
     border-radius: 14px;
     background-color: #14110e;
     background-image:
-      linear-gradient(90deg,rgba(0,0,0,.87) 0%,rgba(0,0,0,.56) 32%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.06) 100%),
-      url('images/room2-quezon-mausoleum.png') !important;
+        linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.65) 26%, rgba(0,0,0,.28) 52%, rgba(0,0,0,.04) 100%),
+        url('images/room2-quezon-mausoleum.png') !important;
     background-size: 100% 100%, cover;
-    background-position: center center, center 44%;
+    background-position: center center, center center;
     background-repeat: no-repeat;
 }
-.qr2 .qr2-independence::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: url('images/room2-quezon-mausoleum.png') right center / auto 100% no-repeat;
-    -webkit-mask-image: linear-gradient(90deg,transparent 0%,transparent 28%,rgba(0,0,0,.28) 46%,#000 70%);
-    mask-image: linear-gradient(90deg,transparent 0%,transparent 28%,rgba(0,0,0,.28) 46%,#000 70%);
-}
+.qr2 .qr2-independence::before,
 .qr2 .qr2-independence::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(90deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.18) 34%,transparent 70%);
+    content: none !important;
+    background: none !important;
 }
 .qr2 .qr2-independence > div {
     position: relative;
@@ -1017,9 +1003,6 @@
 }
 @media (max-width: 760px) {
     .qr2 .qr2-independence {
-        background-position: center center, center center;
-    }
-    .qr2 .qr2-independence::before {
-        opacity: .55;
+        background-position: center center, 55% center;
     }
 }
