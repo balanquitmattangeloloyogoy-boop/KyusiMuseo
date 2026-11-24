@@ -754,3 +754,30 @@
         transform: none;
     }
 }
+
+/* Widescreen lower floor fluid exhibition canvas, keep existing column proportions. */
+@media (min-width: 1200px) {
+  .qhlf-page {
+    --lower-gutter: clamp(32px, 4vw, 88px);
+  }
+  .qhlf-page .qhlf-wrap {
+    width: calc(100% - var(--lower-gutter) * 2);
+    max-width: none;
+    margin-inline: auto;
+  }
+  .qhlf-page .qhlf-house-card {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 72px);
+  }
+  .qhlf-page .qhlf-layout--aurora {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    gap: clamp(32px, 4vw, 72px);
+  }
+  .qhlf-page .qhlf-layout {
+    column-gap: clamp(36px, 5vw, 100px);
+  }
+}
