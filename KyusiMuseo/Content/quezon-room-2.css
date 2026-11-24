@@ -978,24 +978,38 @@
     }
 }
 
-/* Single-image cinematic mausoleum banner. No duplicated photograph or seam. */
+/* Larger Figma-style mausoleum banner: display more of the original photograph.
+   Only one image is rendered, behind the left-side text and dark overlay. */
 .qr2 .qr2-independence {
     position: relative;
     isolation: isolate;
     overflow: hidden;
     border-radius: 14px;
-    background-color: #14110e;
-    background-image:
-        linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.65) 26%, rgba(0,0,0,.28) 52%, rgba(0,0,0,.04) 100%),
-        url('images/room2-quezon-mausoleum.png') !important;
-    background-size: 100% 100%, cover;
-    background-position: center center, center center;
-    background-repeat: no-repeat;
+    min-height: clamp(690px, 86svh, 940px);
+    background: #100e0b !important;
 }
-.qr2 .qr2-independence::before,
+.qr2 .qr2-independence::before {
+    content: "" !important;
+    position: absolute;
+    inset: 0 0 0 32%;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('images/room2-quezon-mausoleum.png') !important;
+    background-size: contain;
+    background-position: right center;
+    background-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+}
 .qr2 .qr2-independence::after {
-    content: none !important;
-    background: none !important;
+    content: "" !important;
+    position: absolute;
+    inset: 0;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.32) 35%, rgba(0,0,0,.02) 75%);
 }
 .qr2 .qr2-independence > div {
     position: relative;
@@ -1003,6 +1017,16 @@
 }
 @media (max-width: 760px) {
     .qr2 .qr2-independence {
-        background-position: center center, 55% center;
+        min-height: clamp(520px, 85svh, 740px);
+    }
+    .qr2 .qr2-independence::before {
+        inset: 0;
+        background-size: contain;
+        background-position: center bottom;
+        -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 75%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 0%, #000 75%, transparent 100%);
+    }
+    .qr2 .qr2-independence::after {
+        background: linear-gradient(90deg, rgba(0,0,0,.80), rgba(0,0,0,.22));
     }
 }
