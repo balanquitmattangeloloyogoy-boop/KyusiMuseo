@@ -876,3 +876,27 @@
             margin-right: 0;
         }
 }
+
+/* Widescreen Room 2 fluid canvas: override the later 1280px limit. */
+@media (min-width: 1200px) {
+  .qr2 .qr2-main {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: clamp(32px, 4vw, 88px);
+  }
+  .qr2 .qr2-tabs {
+    padding-inline: clamp(32px, 4vw, 88px);
+  }
+  .qr2 #gallery-5 .qr2-legacy {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qr2 .qr2-tribute-grid,
+  .qr2 .qr2-monument-grid {
+    width: 100%;
+    max-width: none;
+  }
+}
