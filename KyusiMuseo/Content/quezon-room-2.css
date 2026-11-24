@@ -978,19 +978,48 @@
     }
 }
 
-/* Figma-style cinematic banner: full uncropped photograph aligned to the right,
-   with the original text-over-image composition and dark left gradient. */
+/* Figma composition: seamless full-bleed base with the full mausoleum photo
+   softly layered on the right. No black split or hard edge. */
 .qr2 .qr2-independence {
-    background-color: #0d0b09;
-    background-size: 100% 100%, auto 100%;
-    background-position: center center, right center;
-    background-repeat: no-repeat, no-repeat;
-    border-radius: 14px;
+    position: relative;
+    isolation: isolate;
     overflow: hidden;
+    border-radius: 14px;
+    background-color: #14110e;
+    background-image:
+      linear-gradient(90deg,rgba(0,0,0,.87) 0%,rgba(0,0,0,.56) 32%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.06) 100%),
+      url('images/room2-quezon-mausoleum.png') !important;
+    background-size: 100% 100%, cover;
+    background-position: center center, center 44%;
+    background-repeat: no-repeat;
+}
+.qr2 .qr2-independence::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url('images/room2-quezon-mausoleum.png') right center / auto 100% no-repeat;
+    -webkit-mask-image: linear-gradient(90deg,transparent 0%,transparent 28%,rgba(0,0,0,.28) 46%,#000 70%);
+    mask-image: linear-gradient(90deg,transparent 0%,transparent 28%,rgba(0,0,0,.28) 46%,#000 70%);
+}
+.qr2 .qr2-independence::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.18) 34%,transparent 70%);
+}
+.qr2 .qr2-independence > div {
+    position: relative;
+    z-index: 1;
 }
 @media (max-width: 760px) {
     .qr2 .qr2-independence {
-        background-size: 100% 100%, auto 100%;
-        background-position: center center, right center;
+        background-position: center center, center center;
+    }
+    .qr2 .qr2-independence::before {
+        opacity: .55;
     }
 }
