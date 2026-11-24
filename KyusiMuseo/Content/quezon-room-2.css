@@ -978,15 +978,19 @@
     }
 }
 
-/* Display the entire Quezon mausoleum photograph instead of cropping its edges. */
+/* Figma-style cinematic banner: full uncropped photograph aligned to the right,
+   with the original text-over-image composition and dark left gradient. */
 .qr2 .qr2-independence {
-    background-color: #14110e;
-    background-size: 100% 100%, contain;
-    background-position: center center, center center;
+    background-color: #0d0b09;
+    background-size: 100% 100%, auto 100%;
+    background-position: center center, right center;
     background-repeat: no-repeat, no-repeat;
+    border-radius: 14px;
+    overflow: hidden;
 }
 @media (max-width: 760px) {
     .qr2 .qr2-independence {
-        background-position: center center, center center;
+        background-size: 100% 100%, auto 100%;
+        background-position: center center, right center;
     }
 }
