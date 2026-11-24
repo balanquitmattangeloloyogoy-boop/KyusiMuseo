@@ -1303,3 +1303,38 @@ html:has(.qr1) {
     height: 100%;
     border: 0;
 }
+
+/* Widescreen Room 1 fluid canvas: remove later fixed-width editorial overrides. */
+@media (min-width: 1200px) {
+  .qr1 .qr1-main {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: clamp(32px, 4vw, 88px);
+  }
+  .qr1 .qr1-tabs {
+    padding-inline: clamp(32px, 4vw, 88px);
+  }
+  .qr1 .qr1-split,
+  .qr1 #gallery-1 .qr1-split,
+  .qr1 #gallery-2 .qr1-split {
+    grid-template-columns: minmax(220px, 28fr) minmax(0, 72fr);
+    gap: clamp(32px, 4vw, 80px);
+  }
+  .qr1 #audio-visual .qr1-spacious {
+    display: block;
+  }
+  .qr1 #audio-visual .qr1-spacious > div:first-child:empty {
+    display: none;
+  }
+  .qr1 #audio-visual .qr1-prose {
+    display: block;
+    width: 100%;
+    max-width: none;
+    column-count: 2;
+    column-gap: clamp(32px, 4vw, 80px);
+  }
+  .qr1 #audio-visual .qr1-prose > * {
+    break-inside: avoid;
+  }
+}
