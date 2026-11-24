@@ -900,3 +900,28 @@
     max-width: none;
   }
 }
+
+/* Room 2 compact tribute portraits: keep the main page wide but constrain the cards. */
+@media (min-width: 761px) {
+    .qr2 .qr2-tributes {
+        grid-template-columns: minmax(210px, 25%) minmax(0, 1fr);
+        gap: clamp(24px, 3vw, 52px);
+    }
+    .qr2 .qr2-tribute-grid {
+        width: 100%;
+        max-width: 790px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        justify-self: start;
+    }
+    .qr2 .qr2-tribute-card {
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+    }
+}
+@media (min-width: 1500px) {
+    .qr2 .qr2-tribute-grid {
+        max-width: 760px;
+    }
+}
