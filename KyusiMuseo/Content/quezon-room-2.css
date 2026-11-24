@@ -977,3 +977,16 @@
         margin-inline: auto;
     }
 }
+
+/* Display the entire Quezon mausoleum photograph instead of cropping its edges. */
+.qr2 .qr2-independence {
+    background-color: #14110e;
+    background-size: 100% 100%, contain;
+    background-position: center center, center center;
+    background-repeat: no-repeat, no-repeat;
+}
+@media (max-width: 760px) {
+    .qr2 .qr2-independence {
+        background-position: center center, center center;
+    }
+}
