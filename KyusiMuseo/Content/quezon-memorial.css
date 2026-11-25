@@ -1413,3 +1413,23 @@ body .km-floating-actions {
         transition: none;
     }
 }
+
+/* Match the circular information-popup close control to Rooms 1 and 2. */
+.qms-page .qms-dialog-card > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  top: 13px;
+  right: 13px;
+  width: 34px;
+  height: 34px;
+  padding: 0 !important;
+  border: 1px solid #e6c489;
+  border-radius: 50%;
+  background: transparent;
+  color: #e6c489;
+  font: 400 22px/1 Arial, Helvetica, sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
