@@ -205,3 +205,12 @@ Examples:
 - Code structure/documentation review and safe comments have been added to the repository.
 - The Shrine hero contained a stray literal character after an image div; this was removed.
 - **Not yet verified:** successful Release build, MVC view compilation, exact UI appearance on every screen size, accessibility, and deployment to a hosting service. The website is **not yet certified ready to publish** until these tests pass.
+
+### CSS AND JAVASCRIPT FORMATTING AUDIT — NOVEMBER 25, 2026
+The following stylesheets have been normalized for readability **without reordering rules or changing CSS selector/value tokens**: `Site.css`, `presidential-car-museum.css`, `quezon-memorial.css`, `quezon-room-1.css`, `quezon-room-2.css`, `Heritage.css`, `LowerFloor.css`, `BahayModernismo.css`, `kyusi-museum-ux.css`, and `kyusi-room-experience.css`.
+
+The main `presidential-car-museum.js` and `e-qc-experience.js` scripts were spaced into more readable statements and given section comments explaining navigation, gallery controls, quiz flow, stamp persistence, and overlay events. JavaScript syntax checks passed after edits.
+
+**Important:** This was a formatting/documentation pass, **not** an architectural rewrite or a guarantee that all duplicate CSS declarations have been eliminated. Historical style overrides remain in their existing order to protect the approved Figma designs. Full browser regression and a successful Visual Studio Release build are still required before deployment. Two very large stylesheets could not be re-read in full through the GitHub file reader after commit; their token-preservation checks passed before upload.
+
+Recommended quick regression: homepage navbar and mobile burger; Shrine Room 1 and 2 video, modals and galleries; Heritage upper/lower layouts; all 16 Presidential Cars transitions; Bahay Modernismo; E-QC quizzes, retake and stamps.
