@@ -1047,3 +1047,38 @@
   font-weight: 400;
   transform: none;
 }
+
+/* Gallery 5: plain unframed captions and still photographs (no hover halo). */
+.qr2 #gallery-5 .qr2-legacy figure,
+.qr2 #gallery-5 .qr2-legacy figure:hover,
+.qr2 #gallery-5 .qr2-legacy figure:focus-within {
+  border: 0 !important;
+  outline: 0;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  background: transparent !important;
+  transition: none !important;
+}
+.qr2 #gallery-5 .qr2-legacy img,
+.qr2 #gallery-5 .qr2-legacy img:hover,
+.qr2 #gallery-5 .qr2-legacy img.km-room-zoomable:hover {
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+.qr2 #gallery-5 .qr2-legacy figcaption,
+.qr2 #gallery-5 .qr2-legacy figure:hover figcaption {
+  display: block;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  padding: 10px 0 0;
+  margin: 0;
+}
