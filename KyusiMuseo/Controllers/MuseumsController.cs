@@ -7,11 +7,14 @@ namespace KyusiMuseo.Controllers
 {
     public class MuseumsController : Controller
     {
+        // Museum routes are grouped by exhibit. All pages load their shared
+        // museum metadata through GetMuseum, avoiding duplicated lookup logic.
+
+        // Quezon Memorial Shrine and its two exhibition rooms.
         public ActionResult QuezonMemorialShrine()
         {
             return GetMuseum("quezon-memorial-shrine", "QuezonMemorialShrine");
         }
-
 
         public ActionResult QuezonMemorialRoom1()
         {
@@ -23,6 +26,7 @@ namespace KyusiMuseo.Controllers
             return GetMuseum("quezon-memorial-shrine", "QuezonMemorialRoom2");
         }
 
+        // Quezon Heritage House main page and floor-specific exhibits.
         public ActionResult HeritageHouse()
         {
             return GetMuseum("tahanan-ni-manuel-l-quezon", "HeritageHouse");
@@ -65,6 +69,7 @@ namespace KyusiMuseo.Controllers
             return RedirectToAction("LowerFloor");
         }
 
+        // Other museum exhibitions.
         public ActionResult PresidentialCarMuseum()
         {
             return GetMuseum("presidential-car-museum", "PresidentialCarMuseum");
@@ -90,6 +95,7 @@ namespace KyusiMuseo.Controllers
             return GetMuseum("tandang-sora-womens-museum", "TandangSoraSecondFloor");
         }
 
+        // Return HTTP 404 for unknown catalog slugs instead of a broken view.
         private ActionResult GetMuseum(string slug, string viewName)
         {
             var museum = MuseumCatalog.GetMuseums()
