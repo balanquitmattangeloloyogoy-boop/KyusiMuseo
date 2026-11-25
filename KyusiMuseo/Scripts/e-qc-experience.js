@@ -1,5 +1,10 @@
+/* E-QC Passport & Museum Quiz
+ * Shared quiz flow across museums. Keep answer keys and stamp logic consistent.
+ * Passing score: 4 of 5 correct answers; stamps persist in localStorage.
+ */
 (function(){
 'use strict';
+// QUIZ DATA: museum identifiers, questions, choices, and correct answer indices.
 var museums=[
 {id:'presidential',name:'Presidential Car Museum',icon:'🚘',questions:[
 ['What can you see inside the Presidential Car Museum?',['Animals','Presidential cars','Paintings only','Toys'],1],
@@ -32,6 +37,7 @@ var museums=[
 ['What statues can be seen on top of the monument?',['Three soldiers','Three kings','Three children','Three mourning angels'],3],
 ['Who is also buried in the shrine with Manuel L. Quezon?',['Melchora Aquino','Doña Aurora Aragon Quezon','Gabriela Silang','Gregoria de Jesus'],1]]}
 ];
+// PERSISTENCE: save earned stamps in the visitor's browser (per origin).
 var key='kyusimuseo-eqc-stamps-v1',stamps={};
 function loadStamps(){try{stamps=JSON.parse(localStorage.getItem(key))||{};
 }catch(e){stamps={};
@@ -46,6 +52,7 @@ if(!museum)return;
 var controls=document.querySelector('.km-floating-actions');
 if(controls&&controls.parentElement!==document.body)document.body.appendChild(controls);
 
+// MODAL UI: created once and shared by the passport and quiz views.
 var overlay=document.createElement('div');
 overlay.className='eqc-overlay';
 overlay.hidden=true;
@@ -74,6 +81,7 @@ function updatePill(){
 function save(){loadStamps();
 stamps[museum.id]=true;
 try{localStorage.setItem(key,JSON.stringify(stamps))}catch(e){}updatePill()}
+// PASSPORT SCREEN: show the complete stamp collection.
 function passport(){
  loadStamps();
 updatePill();
@@ -104,6 +112,7 @@ retake.type='button';
 retake.addEventListener('click',function(){startQuiz()});
  open();
 }
+// QUIZ FLOW: present five questions, calculate score, then allow claiming/retaking.
 function startQuiz(){index=0;
 score=0;
 drawQuiz();
@@ -151,6 +160,7 @@ function finish(){
 overlay.querySelector('.eqc-x').addEventListener('click',close);
 overlay.addEventListener('click',function(e){if(e.target===overlay)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)close()});
+// EVENT DELEGATION: intercept museum passport/quiz triggers consistently.
 document.addEventListener('click',function(e){var target=e.target.closest('#pc-passport-open,#qms-passport-open,#qh-passport-open,#qms-quiz,#qh-quiz,.pc-floating-actions a[href="#pc-quiz"],#bm-passport-open,#bm-quiz-open,#ts-passport-open,#ts-quiz-open');if(!target)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(target.id.indexOf('passport')>=0)passport();else quiz()},true);
 document.addEventListener('keydown',function(e){
  if(e.key!=='Enter'||e.repeat||overlay.hidden||e.defaultPrevented)return;
