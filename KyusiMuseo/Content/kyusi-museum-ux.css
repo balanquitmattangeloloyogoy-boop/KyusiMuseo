@@ -1,328 +1,648 @@
 /* Kyusi Museo: shared polished interaction layer, scoped to museum pages. */
-:where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) {--km-ux-gold:#e9c98f}
-:where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) :where(a,button):focus-visible{outline:2px solid var(--km-ux-gold);outline-offset:4px}
-:where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-glow{
- transition:filter .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease!important;
- will-change:auto;
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-glow:hover,
- :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-glow:focus-visible{
-  filter:drop-shadow(0 0 13px rgba(239,193,112,.72)) drop-shadow(0 0 32px rgba(239,193,112,.34)) brightness(1.09)!important;
-  transform:translateY(-4px) scale(1.018);
- }
- :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-frame:hover .km-person-glow{
-  filter:drop-shadow(0 0 13px rgba(239,193,112,.72)) drop-shadow(0 0 32px rgba(239,193,112,.32)) brightness(1.07)!important;
-  transform:scale(1.035);
- }
-}
-:where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-frame{isolation:isolate}
-:where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-frame:focus-within{outline:2px solid rgba(233,201,143,.75);outline-offset:3px}
-:where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-ux-exhibit{
- cursor:zoom-in;transition:filter .3s ease,box-shadow .3s ease;
-}
-:where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-ux-exhibit:hover{filter:brightness(1.08)}
-.km-ux-viewer[hidden]{display:none!important}
-.km-ux-viewer{position:fixed;inset:0;z-index:11000;background:rgba(7,6,5,.96);display:grid;place-items:center;padding:clamp(12px,3vw,32px)}
-.km-ux-viewer-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:min(100%,1200px);max-height:calc(100dvh - 28px)}
-.km-ux-viewer-inner img{max-width:100%;max-height:calc(100dvh - 155px);object-fit:contain;border-radius:8px}
-.km-ux-viewer-inner p{font:14px/1.5 Arial,sans-serif;color:#eee1cc;text-align:center;margin:0}
-.km-ux-viewer button{border:1px solid #c9a56c;border-radius:50px;background:#211b14;color:#f6e8d0;padding:10px 18px;cursor:pointer;font:700 13px Arial,sans-serif}
-.km-ux-viewer button:hover{background:#3b2c1b}
-.km-ux-viewer button:focus-visible{outline:2px solid #e9c98f;outline-offset:3px}
-.km-ux-viewer-close{position:absolute;right:0;top:0;font-size:22px!important;padding:5px 14px!important}
-.km-ux-viewer-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;color:#e9c98f;font:12px Arial,sans-serif}
-.km-ux-viewer-open{overflow:hidden}
-@media(prefers-reduced-motion:reduce){
- :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-glow,
- :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-ux-exhibit{transition:none!important;transform:none!important}
-}
+:where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) {
+  --km-ux-gold:#e9c98f}
 
-/* Gallery photo glow: apply to both left and right exhibit images, not only portraits.
-   Use the image itself so the right-hand image receives the same hover treatment. */
-:where(.qr1,.qr2,.pcmuseum,.qms-page,.qh-page,.qh-detail-page) :where(img:not(.pc-hero-photo):not(.qh-hero-photo):not(.qh-aurora-upper-portrait):not(.km-ux-viewer img)){
- transition:filter .35s ease,box-shadow .35s ease;
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- :where(.qr1,.qr2) :where(.qr1-section,.qr2-section) img:hover,
- :where(.qr1,.qr2) :where(.qr1-section,.qr2-section) figure:hover img,
- :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page) :where(figure,.pc-showcase-card,.qh-aurora-feature,.qms-gallery-card) img:hover{
-  filter:drop-shadow(0 0 12px rgba(242,194,112,.78)) drop-shadow(0 0 26px rgba(230,174,78,.4)) brightness(1.1)!important;
- }
-}
-@media(prefers-reduced-motion:reduce){
- :where(.qr1,.qr2,.pcmuseum,.qms-page,.qh-page,.qh-detail-page) img{transition:none!important}
-}
+  :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) :where(a,button):focus-visible{
+    outline:2px solid var(--km-ux-gold);
+    outline-offset:4px}
 
-/* Shared museum-page motion: restrained, staggered and scroll-triggered. */
-@media (prefers-reduced-motion: no-preference) {
-    .km-motion-target {
-        opacity: 0;
-        translate: 0 22px;
-        transition: opacity .8s ease, translate .8s cubic-bezier(.2,.75,.2,1);
-        transition-delay: var(--km-motion-delay, 0ms);
+    :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-glow{
+
+      transition:filter .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease!important;
+
+      will-change:auto;
+
     }
-    .km-motion-target.km-motion-visible {
-        opacity: 1;
-        translate: 0 0;
+
+    @media(hover:hover) and (prefers-reduced-motion:no-preference){
+
+      :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-glow:hover,
+      :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-glow:focus-visible{
+
+        filter:drop-shadow(0 0 13px rgba(239,193,112,.72)) drop-shadow(0 0 32px rgba(239,193,112,.34)) brightness(1.09)!important;
+
+        transform:translateY(-4px) scale(1.018);
+
+      }
+
+      :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-frame:hover .km-person-glow{
+
+        filter:drop-shadow(0 0 13px rgba(239,193,112,.72)) drop-shadow(0 0 32px rgba(239,193,112,.32)) brightness(1.07)!important;
+
+        transform:scale(1.035);
+
+      }
+
     }
-    .placeholder-page .museum-placeholder-image.km-motion-target {
-        translate: 0 16px;
-    }
-    .placeholder-page .museum-placeholder-image.km-motion-visible {
-        translate: 0 0;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .km-motion-target { opacity: 1 !important; translate: none !important; transition: none !important; }
-}
 
-/* Interactive museum main-page hover polish. No layout shifts or quiz overrides. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  /* Exhibit and information cards on museum landing pages */
-  :where(.pcmuseum,.qms-page,.qh-page) :where(
-    .pc-paper-card,.pc-dark-card,
-    .qms-gallery-card,
-    .qh-aurora-feature
-  ) {
-    transition: transform .35s cubic-bezier(.2,.8,.2,1),
-                box-shadow .35s ease, border-color .35s ease,
-                filter .35s ease;
-  }
-  :where(.pcmuseum,.qms-page,.qh-page) :where(
-    .pc-paper-card,.pc-dark-card,
-    .qms-gallery-card,
-    .qh-aurora-feature
-  ):hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0,0,0,.2), 0 0 18px rgba(218,176,105,.14);
-    filter: brightness(1.07);
-  }
-  /* Museum overview feature descriptions: gold accent on hover. */
-  .pcmuseum #pc-overview .pc-feature-highlights > div:hover strong {
-    color: #f5d49a;
-    transition: color .25s ease;
-  }
-  /* Static museum photos (avoid carousel slide/image transforms). */
-  :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
-  :where(.pc-overview-image,.qms-overview-photo,.museum-placeholder-image) {
-    transition: filter .4s ease, box-shadow .4s ease;
-  }
-  :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
-  :where(.pc-overview-image,.qms-overview-photo,.museum-placeholder-image):hover {
-    filter: brightness(1.1) saturate(1.06);
-    box-shadow: 0 0 22px rgba(229,192,124,.3);
-  }
-  /* Main page navigation links and action buttons. */
-  :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
-  :where(a.back-home,.pc-actions a,.qms-hero-inner a,.qh-hero-content a) {
-    transition: color .25s ease, background-color .25s ease,
-                box-shadow .3s ease, filter .3s ease;
-  }
-  :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
-  :where(a.back-home,.pc-actions a,.qms-hero-inner a,.qh-hero-content a):hover {
-    filter: brightness(1.12);
-    box-shadow: 0 0 15px rgba(229,192,124,.2);
-  }
-}
+    :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-frame{
+      isolation:isolate}
 
-/* Exhibit polish: Romulo newspaper card and historical timeline. */
-@media (hover: hover) and (pointer: fine) {
-  .pcmuseum .pc-filipino .pc-paper-card {
-    transition: transform .35s ease, box-shadow .35s ease;
-  }
-  .pcmuseum .pc-filipino .pc-paper-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 22px 48px rgba(0,0,0,.36), 0 0 0 1px rgba(214,175,112,.2);
-  }
-  .pcmuseum .pc-filipino .pc-paper-table > div {
-    border-radius: 7px;
-    transition: background-color .25s ease, padding-left .25s ease;
-  }
-  .pcmuseum .pc-filipino .pc-paper-table > div:hover {
-    background: rgba(170,130,75,.10);
-    padding-left: 10px;
-  }
-  .pcmuseum .pc-history-timeline > div {
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-left: -12px;
-    transition: background-color .3s ease, transform .3s ease, box-shadow .3s ease;
-  }
-  .pcmuseum .pc-history-timeline > div:hover {
-    background: rgba(226,191,132,.075);
-    transform: translateX(7px);
-    box-shadow: inset 2px 0 0 rgba(232,193,124,.75);
-  }
-  .pcmuseum .pc-history-timeline > div:hover h3 { color: #f2d6a3; }
-}
-/* Heritage House lower floor: editorial card, centered content, refined controls. */
-.qh-ethics-section .qh-ethics-layout {
-  align-items: center;
-  gap: clamp(32px, 5vw, 90px);
-}
-.qh-ethics-section .qh-ethics-intro h1 {
-  line-height: 1.12;
-  letter-spacing: -.015em;
-  text-wrap: balance;
-}
-.qh-ethics-section .qh-ethics-list {
-  min-width: 0;
-}
-.qh-ethics-section .qh-ethics-item {
-  border: 1px solid rgba(217,176,109,.35);
-  border-radius: 20px;
-  background: linear-gradient(135deg,rgba(48,39,31,.97),rgba(24,21,18,.97));
-  box-shadow: 0 20px 45px rgba(0,0,0,.25);
-  overflow: hidden;
-}
-.qh-ethics-section .qh-ethics-item.qh-ethics-active {
-  box-shadow: 0 22px 50px rgba(0,0,0,.33), inset 0 1px 0 rgba(247,213,158,.08);
-}
-.qh-ethics-section .qh-ethics-number {
-  color: #e8c994;
-}
-.qh-ethics-section .qh-ethics-item p {
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-.qh-ethics-section .qh-ethics-controls {
-  gap: 14px;
-  align-items: center;
-}
-.qh-ethics-section .qh-ethics-prev,
-.qh-ethics-section .qh-ethics-next {
-  min-width: 118px;
-  border-radius: 999px;
-  transition: background-color .25s ease, border-color .25s ease,
-              box-shadow .25s ease, transform .25s ease, color .25s ease;
-}
-.qh-ethics-section .qh-ethics-counter {
-  letter-spacing: .16em;
-  font-variant-numeric: tabular-nums;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .qh-ethics-section .qh-ethics-item.qh-ethics-active {
-    transition: box-shadow .35s ease, border-color .35s ease, filter .35s ease;
-  }
-  .qh-ethics-section .qh-ethics-item.qh-ethics-active:hover {
-    border-color: rgba(245,203,136,.8);
-    box-shadow: 0 24px 60px rgba(0,0,0,.38), 0 0 26px rgba(213,164,87,.13);
-    filter: brightness(1.09);
-  }
-  .qh-ethics-section .qh-ethics-prev:not(:disabled):hover,
-  .qh-ethics-section .qh-ethics-next:not(:disabled):hover {
-    transform: translateY(-3px);
-    background: rgba(219,172,94,.14);
-    border-color: #e5bb76;
-    box-shadow: 0 7px 20px rgba(211,160,76,.16);
-    color: #f6ddad;
-  }
-}
-@media (max-width: 700px) {
-  .qh-ethics-section .qh-ethics-layout { gap: 22px; }
-  .qh-ethics-section .qh-ethics-item { border-radius: 14px; }
-  .qh-ethics-section .qh-ethics-prev,
-  .qh-ethics-section .qh-ethics-next { min-width: 0; }
-}
+      :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-frame:focus-within{
+        outline:2px solid rgba(233,201,143,.75);
+        outline-offset:3px}
 
-/* Museum-wide editorial hover treatment: main-page cards, details and gallery. */
-@media (hover: hover) and (pointer: fine) {
-  .qms-page :is(.qms-info-card,.qms-room,.qms-guidelines > *),
-  .qh-page :is(.qh-story,.qh-guidelines,.qh-details,.qh-gallery-slide) {
-    transition: transform .35s cubic-bezier(.2,.8,.2,1),
-                box-shadow .35s ease, border-color .35s ease,
-                background-color .35s ease, filter .35s ease;
-  }
-  .qms-page :is(.qms-info-card,.qms-room,.qms-guidelines > *):hover,
-  .qh-page :is(.qh-story,.qh-guidelines,.qh-details):hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 35px rgba(0,0,0,.24), 0 0 20px rgba(218,176,105,.14);
-    border-color: rgba(232,191,119,.48);
-    filter: brightness(1.07);
-  }
-  .qms-page .qms-info-rows > div,
-  .qh-page .qh-detail-row {
-    transition: background-color .25s ease, padding-left .25s ease;
-  }
-  .qms-page .qms-info-rows > div:hover,
-  .qh-page .qh-detail-row:hover {
-    background-color: rgba(211,172,105,.09);
-    padding-left: 10px;
-  }
-  .qms-page .qms-room img,
-  .qh-page .qh-gallery-slide img {
-    transition: filter .45s ease, transform .45s ease;
-  }
-  .qms-page .qms-room:hover img,
-  .qh-page .qh-gallery-slide:hover img {
-    filter: brightness(1.09) saturate(1.08);
-  }
-  .qh-page .qh-gallery-slide:hover {
-    box-shadow: 0 0 26px rgba(218,176,105,.22);
-    border-color: rgba(232,191,119,.55);
-  }
-  .qms-page :is(.qms-room-nav button,.qms-directions a,.qms-rooms a),
-  .qh-page :is(.qh-gallery-controls button,.qh-detail-button,.qh-directions a) {
-    transition: transform .25s ease, box-shadow .25s ease,
-                border-color .25s ease, background-color .25s ease;
-  }
-  .qms-page :is(.qms-room-nav button,.qms-directions a,.qms-rooms a):not(:disabled):hover,
-  .qh-page :is(.qh-gallery-controls button,.qh-detail-button,.qh-directions a):not(:disabled):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 18px rgba(215,172,97,.2);
-    border-color: rgba(239,196,121,.75);
-  }
-  .placeholder-page .museum-placeholder-image {
-    transition: transform .45s ease, filter .45s ease, box-shadow .45s ease;
-  }
-  .placeholder-page .museum-placeholder-image:hover {
-    transform: translateY(-5px);
-    filter: brightness(1.08);
-    box-shadow: 0 14px 36px rgba(0,0,0,.25),0 0 22px rgba(218,176,105,.22);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .qms-page :is(.qms-info-card,.qms-room,.qms-guidelines > *),
-  .qh-page :is(.qh-story,.qh-guidelines,.qh-details,.qh-gallery-slide) {
-    transition: none !important;
-  }
-}
+        :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-ux-exhibit{
 
+          cursor:zoom-in;
+          transition:filter .3s ease,box-shadow .3s ease;
 
-/* Stable museum statistics and information rows.
-   Keep the original padding and divider geometry on hover. */
-@media (hover: hover) and (pointer: fine) {
-  :is(.pcmuseum .pc-stats, .pcmuseum .pc-hero-facts,
-      .qms-page .qms-stats, .qms-page .qms-facts,
-      .qh-page .qh-hero-facts) > *,
-  :is(.pcmuseum .pc-stats, .pcmuseum .pc-hero-facts,
-      .qms-page .qms-stats, .qms-page .qms-facts,
-      .qh-page .qh-hero-facts) > *:hover {
-    transform: none !important;
-    translate: none !important;
-    filter: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-    transition: none !important;
-  }
-  .qms-page .qms-features article,
-  .qms-page .qms-features article:hover,
-  .pcmuseum #pc-overview .pc-feature-highlights > div,
-  .pcmuseum #pc-overview .pc-feature-highlights > div:hover {
-    box-shadow: none !important;
-    background: transparent !important;
-  }
-  .qms-page .qms-info-rows > div,
-  .qms-page .qms-info-rows > div:hover,
-  .qh-page .qh-detail-row,
-  .qh-page .qh-detail-row:hover,
-  .qh-page .qh-detail-note,
-  .qh-page .qh-detail-note:hover {
-    transform: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-    filter: none !important;
-    transition: none !important;
-  }
-}
+        }
+
+        :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-ux-exhibit:hover{
+          filter:brightness(1.08)}
+
+          .km-ux-viewer[hidden]{
+            display:none!important}
+
+            .km-ux-viewer{
+              position:fixed;
+              inset:0;
+              z-index:11000;
+              background:rgba(7,6,5,.96);
+              display:grid;
+              place-items:center;
+              padding:clamp(12px,3vw,32px)}
+
+              .km-ux-viewer-inner{
+                position:relative;
+                display:flex;
+                flex-direction:column;
+                align-items:center;
+                gap:14px;
+                width:min(100%,1200px);
+                max-height:calc(100dvh - 28px)}
+
+                .km-ux-viewer-inner img{
+                  max-width:100%;
+                  max-height:calc(100dvh - 155px);
+                  object-fit:contain;
+                  border-radius:8px}
+
+                  .km-ux-viewer-inner p{
+                    font:14px/1.5 Arial,sans-serif;
+                    color:#eee1cc;
+                    text-align:center;
+                    margin:0}
+
+                    .km-ux-viewer button{
+                      border:1px solid #c9a56c;
+                      border-radius:50px;
+                      background:#211b14;
+                      color:#f6e8d0;
+                      padding:10px 18px;
+                      cursor:pointer;
+                      font:700 13px Arial,sans-serif}
+
+                      .km-ux-viewer button:hover{
+                        background:#3b2c1b}
+
+                        .km-ux-viewer button:focus-visible{
+                          outline:2px solid #e9c98f;
+                          outline-offset:3px}
+
+                          .km-ux-viewer-close{
+                            position:absolute;
+                            right:0;
+                            top:0;
+                            font-size:22px!important;
+                            padding:5px 14px!important}
+
+                            .km-ux-viewer-controls{
+                              display:flex;
+                              align-items:center;
+                              justify-content:center;
+                              flex-wrap:wrap;
+                              gap:16px;
+                              color:#e9c98f;
+                              font:12px Arial,sans-serif}
+
+                              .km-ux-viewer-open{
+                                overflow:hidden}
+
+                                @media(prefers-reduced-motion:reduce){
+
+                                  :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-person-glow,
+                                  :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page,.qr1,.qr2) .km-ux-exhibit{
+                                    transition:none!important;
+                                    transform:none!important}
+
+                                  }
+
+                                  /* Gallery photo glow: apply to both left and right exhibit images, not only portraits.
+                                  Use the image itself so the right-hand image receives the same hover treatment. */
+                                  :where(.qr1,.qr2,.pcmuseum,.qms-page,.qh-page,.qh-detail-page) :where(img:not(.pc-hero-photo):not(.qh-hero-photo):not(.qh-aurora-upper-portrait):not(.km-ux-viewer img)){
+
+                                    transition:filter .35s ease,box-shadow .35s ease;
+
+                                  }
+
+                                  @media(hover:hover) and (prefers-reduced-motion:no-preference){
+
+                                    :where(.qr1,.qr2) :where(.qr1-section,.qr2-section) img:hover,
+                                    :where(.qr1,.qr2) :where(.qr1-section,.qr2-section) figure:hover img,
+                                    :where(.pcmuseum,.qms-page,.qh-page,.qh-detail-page) :where(figure,.pc-showcase-card,.qh-aurora-feature,.qms-gallery-card) img:hover{
+
+                                      filter:drop-shadow(0 0 12px rgba(242,194,112,.78)) drop-shadow(0 0 26px rgba(230,174,78,.4)) brightness(1.1)!important;
+
+                                    }
+
+                                  }
+
+                                  @media(prefers-reduced-motion:reduce){
+
+                                    :where(.qr1,.qr2,.pcmuseum,.qms-page,.qh-page,.qh-detail-page) img{
+                                      transition:none!important}
+
+                                    }
+
+                                    /* Shared museum-page motion: restrained, staggered and scroll-triggered. */
+                                    @media (prefers-reduced-motion: no-preference) {
+
+                                      .km-motion-target {
+
+                                        opacity: 0;
+
+                                        translate: 0 22px;
+
+                                        transition: opacity .8s ease, translate .8s cubic-bezier(.2,.75,.2,1);
+
+                                        transition-delay: var(--km-motion-delay, 0ms);
+
+                                      }
+
+                                      .km-motion-target.km-motion-visible {
+
+                                        opacity: 1;
+
+                                        translate: 0 0;
+
+                                      }
+
+                                      .placeholder-page .museum-placeholder-image.km-motion-target {
+
+                                        translate: 0 16px;
+
+                                      }
+
+                                      .placeholder-page .museum-placeholder-image.km-motion-visible {
+
+                                        translate: 0 0;
+
+                                      }
+
+                                    }
+
+                                    @media (prefers-reduced-motion: reduce) {
+
+                                      .km-motion-target {
+                                        opacity: 1 !important;
+                                        translate: none !important;
+                                        transition: none !important;
+                                      }
+
+                                    }
+
+                                    /* Interactive museum main-page hover polish. No layout shifts or quiz overrides. */
+                                    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+                                      /* Exhibit and information cards on museum landing pages */
+                                      :where(.pcmuseum,.qms-page,.qh-page) :where(
+                                      .pc-paper-card,.pc-dark-card,
+                                      .qms-gallery-card,
+                                      .qh-aurora-feature
+                                      ) {
+
+                                        transition: transform .35s cubic-bezier(.2,.8,.2,1),
+                                        box-shadow .35s ease, border-color .35s ease,
+                                        filter .35s ease;
+
+                                      }
+
+                                      :where(.pcmuseum,.qms-page,.qh-page) :where(
+                                      .pc-paper-card,.pc-dark-card,
+                                      .qms-gallery-card,
+                                      .qh-aurora-feature
+                                      ):hover {
+
+                                        transform: translateY(-5px);
+
+                                        box-shadow: 0 12px 30px rgba(0,0,0,.2), 0 0 18px rgba(218,176,105,.14);
+
+                                        filter: brightness(1.07);
+
+                                      }
+
+                                      /* Museum overview feature descriptions: gold accent on hover. */
+                                      .pcmuseum #pc-overview .pc-feature-highlights > div:hover strong {
+
+                                        color: #f5d49a;
+
+                                        transition: color .25s ease;
+
+                                      }
+
+                                      /* Static museum photos (avoid carousel slide/image transforms). */
+                                      :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
+                                      :where(.pc-overview-image,.qms-overview-photo,.museum-placeholder-image) {
+
+                                        transition: filter .4s ease, box-shadow .4s ease;
+
+                                      }
+
+                                      :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
+                                      :where(.pc-overview-image,.qms-overview-photo,.museum-placeholder-image):hover {
+
+                                        filter: brightness(1.1) saturate(1.06);
+
+                                        box-shadow: 0 0 22px rgba(229,192,124,.3);
+
+                                      }
+
+                                      /* Main page navigation links and action buttons. */
+                                      :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
+                                      :where(a.back-home,.pc-actions a,.qms-hero-inner a,.qh-hero-content a) {
+
+                                        transition: color .25s ease, background-color .25s ease,
+                                        box-shadow .3s ease, filter .3s ease;
+
+                                      }
+
+                                      :where(.pcmuseum,.qms-page,.qh-page,.placeholder-page)
+                                      :where(a.back-home,.pc-actions a,.qms-hero-inner a,.qh-hero-content a):hover {
+
+                                        filter: brightness(1.12);
+
+                                        box-shadow: 0 0 15px rgba(229,192,124,.2);
+
+                                      }
+
+                                    }
+
+                                    /* Exhibit polish: Romulo newspaper card and historical timeline. */
+                                    @media (hover: hover) and (pointer: fine) {
+
+                                      .pcmuseum .pc-filipino .pc-paper-card {
+
+                                        transition: transform .35s ease, box-shadow .35s ease;
+
+                                      }
+
+                                      .pcmuseum .pc-filipino .pc-paper-card:hover {
+
+                                        transform: translateY(-5px);
+
+                                        box-shadow: 0 22px 48px rgba(0,0,0,.36), 0 0 0 1px rgba(214,175,112,.2);
+
+                                      }
+
+                                      .pcmuseum .pc-filipino .pc-paper-table > div {
+
+                                        border-radius: 7px;
+
+                                        transition: background-color .25s ease, padding-left .25s ease;
+
+                                      }
+
+                                      .pcmuseum .pc-filipino .pc-paper-table > div:hover {
+
+                                        background: rgba(170,130,75,.10);
+
+                                        padding-left: 10px;
+
+                                      }
+
+                                      .pcmuseum .pc-history-timeline > div {
+
+                                        border-radius: 10px;
+
+                                        padding: 10px 12px;
+
+                                        margin-left: -12px;
+
+                                        transition: background-color .3s ease, transform .3s ease, box-shadow .3s ease;
+
+                                      }
+
+                                      .pcmuseum .pc-history-timeline > div:hover {
+
+                                        background: rgba(226,191,132,.075);
+
+                                        transform: translateX(7px);
+
+                                        box-shadow: inset 2px 0 0 rgba(232,193,124,.75);
+
+                                      }
+
+                                      .pcmuseum .pc-history-timeline > div:hover h3 {
+                                        color: #f2d6a3;
+                                      }
+
+                                    }
+
+                                    /* Heritage House lower floor: editorial card, centered content, refined controls. */
+                                    .qh-ethics-section .qh-ethics-layout {
+
+                                      align-items: center;
+
+                                      gap: clamp(32px, 5vw, 90px);
+
+                                    }
+
+                                    .qh-ethics-section .qh-ethics-intro h1 {
+
+                                      line-height: 1.12;
+
+                                      letter-spacing: -.015em;
+
+                                      text-wrap: balance;
+
+                                    }
+
+                                    .qh-ethics-section .qh-ethics-list {
+
+                                      min-width: 0;
+
+                                    }
+
+                                    .qh-ethics-section .qh-ethics-item {
+
+                                      border: 1px solid rgba(217,176,109,.35);
+
+                                      border-radius: 20px;
+
+                                      background: linear-gradient(135deg,rgba(48,39,31,.97),rgba(24,21,18,.97));
+
+                                      box-shadow: 0 20px 45px rgba(0,0,0,.25);
+
+                                      overflow: hidden;
+
+                                    }
+
+                                    .qh-ethics-section .qh-ethics-item.qh-ethics-active {
+
+                                      box-shadow: 0 22px 50px rgba(0,0,0,.33), inset 0 1px 0 rgba(247,213,158,.08);
+
+                                    }
+
+                                    .qh-ethics-section .qh-ethics-number {
+
+                                      color: #e8c994;
+
+                                    }
+
+                                    .qh-ethics-section .qh-ethics-item p {
+
+                                      line-height: 1.5;
+
+                                      text-wrap: pretty;
+
+                                    }
+
+                                    .qh-ethics-section .qh-ethics-controls {
+
+                                      gap: 14px;
+
+                                      align-items: center;
+
+                                    }
+
+                                    .qh-ethics-section .qh-ethics-prev,
+                                    .qh-ethics-section .qh-ethics-next {
+
+                                      min-width: 118px;
+
+                                      border-radius: 999px;
+
+                                      transition: background-color .25s ease, border-color .25s ease,
+                                      box-shadow .25s ease, transform .25s ease, color .25s ease;
+
+                                    }
+
+                                    .qh-ethics-section .qh-ethics-counter {
+
+                                      letter-spacing: .16em;
+
+                                      font-variant-numeric: tabular-nums;
+
+                                    }
+
+                                    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+                                      .qh-ethics-section .qh-ethics-item.qh-ethics-active {
+
+                                        transition: box-shadow .35s ease, border-color .35s ease, filter .35s ease;
+
+                                      }
+
+                                      .qh-ethics-section .qh-ethics-item.qh-ethics-active:hover {
+
+                                        border-color: rgba(245,203,136,.8);
+
+                                        box-shadow: 0 24px 60px rgba(0,0,0,.38), 0 0 26px rgba(213,164,87,.13);
+
+                                        filter: brightness(1.09);
+
+                                      }
+
+                                      .qh-ethics-section .qh-ethics-prev:not(:disabled):hover,
+                                      .qh-ethics-section .qh-ethics-next:not(:disabled):hover {
+
+                                        transform: translateY(-3px);
+
+                                        background: rgba(219,172,94,.14);
+
+                                        border-color: #e5bb76;
+
+                                        box-shadow: 0 7px 20px rgba(211,160,76,.16);
+
+                                        color: #f6ddad;
+
+                                      }
+
+                                    }
+
+                                    @media (max-width: 700px) {
+
+                                      .qh-ethics-section .qh-ethics-layout {
+                                        gap: 22px;
+                                      }
+
+                                      .qh-ethics-section .qh-ethics-item {
+                                        border-radius: 14px;
+                                      }
+
+                                      .qh-ethics-section .qh-ethics-prev,
+                                      .qh-ethics-section .qh-ethics-next {
+                                        min-width: 0;
+                                      }
+
+                                    }
+
+                                    /* Museum-wide editorial hover treatment: main-page cards, details and gallery. */
+                                    @media (hover: hover) and (pointer: fine) {
+
+                                      .qms-page :is(.qms-info-card,.qms-room,.qms-guidelines > *),
+                                      .qh-page :is(.qh-story,.qh-guidelines,.qh-details,.qh-gallery-slide) {
+
+                                        transition: transform .35s cubic-bezier(.2,.8,.2,1),
+                                        box-shadow .35s ease, border-color .35s ease,
+                                        background-color .35s ease, filter .35s ease;
+
+                                      }
+
+                                      .qms-page :is(.qms-info-card,.qms-room,.qms-guidelines > *):hover,
+                                      .qh-page :is(.qh-story,.qh-guidelines,.qh-details):hover {
+
+                                        transform: translateY(-4px);
+
+                                        box-shadow: 0 14px 35px rgba(0,0,0,.24), 0 0 20px rgba(218,176,105,.14);
+
+                                        border-color: rgba(232,191,119,.48);
+
+                                        filter: brightness(1.07);
+
+                                      }
+
+                                      .qms-page .qms-info-rows > div,
+                                      .qh-page .qh-detail-row {
+
+                                        transition: background-color .25s ease, padding-left .25s ease;
+
+                                      }
+
+                                      .qms-page .qms-info-rows > div:hover,
+                                      .qh-page .qh-detail-row:hover {
+
+                                        background-color: rgba(211,172,105,.09);
+
+                                        padding-left: 10px;
+
+                                      }
+
+                                      .qms-page .qms-room img,
+                                      .qh-page .qh-gallery-slide img {
+
+                                        transition: filter .45s ease, transform .45s ease;
+
+                                      }
+
+                                      .qms-page .qms-room:hover img,
+                                      .qh-page .qh-gallery-slide:hover img {
+
+                                        filter: brightness(1.09) saturate(1.08);
+
+                                      }
+
+                                      .qh-page .qh-gallery-slide:hover {
+
+                                        box-shadow: 0 0 26px rgba(218,176,105,.22);
+
+                                        border-color: rgba(232,191,119,.55);
+
+                                      }
+
+                                      .qms-page :is(.qms-room-nav button,.qms-directions a,.qms-rooms a),
+                                      .qh-page :is(.qh-gallery-controls button,.qh-detail-button,.qh-directions a) {
+
+                                        transition: transform .25s ease, box-shadow .25s ease,
+                                        border-color .25s ease, background-color .25s ease;
+
+                                      }
+
+                                      .qms-page :is(.qms-room-nav button,.qms-directions a,.qms-rooms a):not(:disabled):hover,
+                                      .qh-page :is(.qh-gallery-controls button,.qh-detail-button,.qh-directions a):not(:disabled):hover {
+
+                                        transform: translateY(-2px);
+
+                                        box-shadow: 0 5px 18px rgba(215,172,97,.2);
+
+                                        border-color: rgba(239,196,121,.75);
+
+                                      }
+
+                                      .placeholder-page .museum-placeholder-image {
+
+                                        transition: transform .45s ease, filter .45s ease, box-shadow .45s ease;
+
+                                      }
+
+                                      .placeholder-page .museum-placeholder-image:hover {
+
+                                        transform: translateY(-5px);
+
+                                        filter: brightness(1.08);
+
+                                        box-shadow: 0 14px 36px rgba(0,0,0,.25),0 0 22px rgba(218,176,105,.22);
+
+                                      }
+
+                                    }
+
+                                    @media (prefers-reduced-motion: reduce) {
+
+                                      .qms-page :is(.qms-info-card,.qms-room,.qms-guidelines > *),
+                                      .qh-page :is(.qh-story,.qh-guidelines,.qh-details,.qh-gallery-slide) {
+
+                                        transition: none !important;
+
+                                      }
+
+                                    }
+
+                                    /* Stable museum statistics and information rows.
+                                    Keep the original padding and divider geometry on hover. */
+                                    @media (hover: hover) and (pointer: fine) {
+
+                                      :is(.pcmuseum .pc-stats, .pcmuseum .pc-hero-facts,
+                                      .qms-page .qms-stats, .qms-page .qms-facts,
+                                      .qh-page .qh-hero-facts) > *,
+                                      :is(.pcmuseum .pc-stats, .pcmuseum .pc-hero-facts,
+                                      .qms-page .qms-stats, .qms-page .qms-facts,
+                                      .qh-page .qh-hero-facts) > *:hover {
+
+                                        transform: none !important;
+
+                                        translate: none !important;
+
+                                        filter: none !important;
+
+                                        box-shadow: none !important;
+
+                                        background: transparent !important;
+
+                                        transition: none !important;
+
+                                      }
+
+                                      .qms-page .qms-features article,
+                                      .qms-page .qms-features article:hover,
+                                      .pcmuseum #pc-overview .pc-feature-highlights > div,
+                                      .pcmuseum #pc-overview .pc-feature-highlights > div:hover {
+
+                                        box-shadow: none !important;
+
+                                        background: transparent !important;
+
+                                      }
+
+                                      .qms-page .qms-info-rows > div,
+                                      .qms-page .qms-info-rows > div:hover,
+                                      .qh-page .qh-detail-row,
+                                      .qh-page .qh-detail-row:hover,
+                                      .qh-page .qh-detail-note,
+                                      .qh-page .qh-detail-note:hover {
+
+                                        transform: none !important;
+
+                                        box-shadow: none !important;
+
+                                        background: transparent !important;
+
+                                        filter: none !important;
+
+                                        transition: none !important;
+
+                                      }
+
+                                    }
