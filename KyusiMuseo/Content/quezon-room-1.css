@@ -1359,3 +1359,22 @@ html:has(.qr1) {
         max-width: none;
     }
 }
+
+/* Source citation immediately below the historical YouTube recording. */
+.qr1 .qr1-video-credit {
+  width: min(100%, 700px);
+  max-width: 700px;
+  margin: 8px 0 28px !important;
+  color: #ada498;
+  font: 400 12px/1.6 Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+}
+.qr1 .qr1-video-credit a {
+  color: #e7c68b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.qr1 .qr1-video-credit a:hover,
+.qr1 .qr1-video-credit a:focus-visible {
+  color: #f5dfb8;
+}
