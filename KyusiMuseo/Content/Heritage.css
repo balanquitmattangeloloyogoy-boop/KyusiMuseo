@@ -1249,3 +1249,29 @@ body .km-floating-actions {
         transition: none;
     }
 }
+
+/* Keep Heritage House overview panels still, without hover glow or outlines. */
+.qh-page #qh-overview :is(.qh-story,.qh-guidelines,.qh-details),
+.qh-page #qh-overview :is(.qh-story,.qh-guidelines,.qh-details):hover,
+.qh-page #qh-overview :is(.qh-story,.qh-guidelines,.qh-details):focus-within {
+    transform: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+    transition: none !important;
+}
+.qh-page #qh-overview .qh-story {
+    border: 0 !important;
+    outline: none;
+}
+.qh-page #qh-overview .qh-guidelines {
+    border: 0 !important;
+    outline: none;
+}
+.qh-page #qh-overview .qh-detail-row,
+.qh-page #qh-overview .qh-detail-row:hover {
+    background: transparent !important;
+    transform: none !important;
+    padding-left: 0 !important;
+    box-shadow: none !important;
+    transition: none !important;
+}
