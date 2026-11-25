@@ -3,6 +3,17 @@
 const root=document.getElementById("ts-museum"),data=window.TANDANG_SORA_DATA;
 if(!root||!data)return;document.body.classList.add("ts-page");
 const $=s=>root.querySelector(s),E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+// Image fallback for locally optimized assets: the GitHub source uses PNG, while the
+// local optimizer saves PNG images as filename.png.webp. If PNG is missing,
+// retry its WebP counterpart before any existing image-error placeholder runs.
+root.addEventListener("error",function(event){
+ const image=event.target;
+ if(!(image instanceof HTMLImageElement))return;
+ const source=image.getAttribute("src")||"";
+ if(!/\/Content\/images\/tandang-sora\//i.test(source)||!/\.png(?:\?.*)?$/i.test(source))return;
+ event.stopPropagation();
+ image.setAttribute("src",source.replace(/\.png(\?.*)?$/i,".png.webp$1"));
+},true);
 const images=root.dataset.images,selection={ground:0,second:0},navigation={},sections={};
 let activeFloor=null,visibilityScheduled=false;
 const manualScrollUntil={ground:0,second:0},automatedScrollUntil={ground:0,second:0};
