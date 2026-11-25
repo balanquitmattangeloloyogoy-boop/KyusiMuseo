@@ -1276,3 +1276,33 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
     transform: scale(1.005);
   }
 }
+
+/* No hover glow on Presidential Cars overview; steady vehicle text transitions. */
+/* Museum overview image and its white information card remain visually still. */
+.pcmuseum #pc-overview .pc-overview-image,
+.pcmuseum #pc-overview .pc-overview-image:hover,
+.pcmuseum #pc-overview .pc-overview-image:focus-visible {
+  filter: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+.pcmuseum #pc-overview .pc-overview-side > .pc-paper-card,
+.pcmuseum #pc-overview .pc-overview-side > .pc-paper-card:hover,
+.pcmuseum #pc-overview .pc-overview-side > .pc-paper-card:focus-within {
+  transform: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+/* Vehicle name, model, and details update without the late upward bounce.
+   Leave the car photograph/stage transition and navigation buttons intact. */
+.pcmuseum #pc-cars #pc-car-heading,
+.pcmuseum #pc-cars #pc-car-model-caption,
+.pcmuseum #pc-cars.pc-content-changing #pc-car-heading,
+.pcmuseum #pc-cars.pc-content-changing #pc-car-model-caption,
+.pcmuseum #pc-cars.pc-content-changing .pc-car-details > *,
+.pcmuseum #pc-cars.pc-content-changing .pc-car-specs > * {
+  animation: none !important;
+  transform: none !important;
+}
