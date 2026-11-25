@@ -1030,3 +1030,20 @@
         background: linear-gradient(90deg, rgba(0,0,0,.80), rgba(0,0,0,.22));
     }
 }
+
+/* Precisely center the X inside every Room 2 information-popup circle. */
+.qr2 .qr2-dialog .qr2-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 !important;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  line-height: 1 !important;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  transform: none;
+}
