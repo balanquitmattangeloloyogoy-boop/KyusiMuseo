@@ -72,7 +72,9 @@
     document.getElementById('pc-showcase-prev').addEventListener('click',function(){setShowcase(current-1);});
     document.getElementById('pc-showcase-next').addEventListener('click',function(){setShowcase(current+1);});
     document.getElementById('pc-showcase-next-bottom').addEventListener('click',function(){setShowcase(current+1);});
+    // VEHICLE GALLERY
     // Vehicle content is maintained in PresidentialCarMuseum.cshtml, not in JavaScript.
+    // Keep the markup list as the source of truth for names, specifications and images.
 var cars=Array.prototype.map.call(document.querySelectorAll('#pc-car-data .pc-car-entry'),function(entry){
  var specs=Array.prototype.map.call(entry.querySelectorAll('.pc-entry-specs > div'),function(row){return row.querySelector('dt').textContent+'|'+row.querySelector('dd').textContent;});
  return [entry.querySelector('.pc-entry-name').textContent,entry.querySelector('.pc-entry-model').textContent,entry.querySelector('.pc-entry-year').textContent,entry.querySelector('.pc-entry-description').textContent,specs,entry.getAttribute('data-car-image')];
@@ -84,6 +86,8 @@ var carMotionReduced=window.matchMedia && window.matchMedia('(prefers-reduced-mo
 var carTransitionTimer=null;
 var carContentTimer=null;
 var carTransitionSequence=0;
+// Restart only the car-stage animation when moving between vehicles.
+// A sequence token prevents an earlier timeout from clearing a newer transition.
 function animateCarChange(direction){
  if(!carStage || carMotionReduced)return;
  carTransitionSequence++;
@@ -100,6 +104,7 @@ function animateCarChange(direction){
   if(sequence===carTransitionSequence)carStage.classList.remove('pc-car-entering','pc-car-from-next','pc-car-from-prev');
  },720);
 }
+// Render the selected vehicle without reloading the page; preserve wraparound.
 function setCar(n,initial){
  var previousCar=car;
 
