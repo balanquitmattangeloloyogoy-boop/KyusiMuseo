@@ -2681,3 +2681,22 @@
         height: clamp(220px, 65vw, 340px);
     }
 }
+
+/* Exhibit 05's final two source images are portraits. Keep their portrait
+   dimensions and object-fit:contain; remove only the panel/frame treatment. */
+.ts.ts-second-page .ts-f2-freedom-gallery > .ts-f2-freedom-item:nth-child(n+5) > .ts-f2-freedom-image {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+}
+.ts.ts-second-page .ts-f2-freedom-gallery > .ts-f2-freedom-item:nth-child(n+5) > .ts-f2-freedom-image > img {
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    object-fit: contain;
+}

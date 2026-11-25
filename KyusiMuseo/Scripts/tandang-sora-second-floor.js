@@ -940,6 +940,8 @@ function open(item,push){
  const previousY=window.scrollY;
  if(!active)previousHash=location.hash;
  render(item);main.hidden=true;detail.hidden=false;detail.style.minHeight="";
+ // Update the shared floating menu after switching from the floor overview to this hero.
+ requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));
  if(push)history.pushState({ts:true},"","#ts-"+item.floor+"-"+String(item.num).padStart(2,"0"));
  if(!sameFloor){window.scrollTo({top:0,behavior:"instant"});return;}
  requestAnimationFrame(()=>{

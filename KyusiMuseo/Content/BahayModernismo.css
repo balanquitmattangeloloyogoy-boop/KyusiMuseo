@@ -316,7 +316,7 @@
 .bm .bm-figure{width:6rem;height:4rem;flex:0 0 6rem}
 .bm .bm-figure-strip{gap:.625rem;max-width:100%}
 .bm .bm-photo-toggle{top:1.25rem;right:clamp(1.5rem,4%,4rem);width:2.875rem;height:2.875rem;padding:.5rem;display:grid;place-items:center;border:1px solid #e4cf9b80;border-radius:10px;background:#15120fbb;color:#fff5df;backdrop-filter:blur(4px);box-shadow:0 2px 10px #0005}
-.bm .bm-photo-toggle svg{display:block;width:1.65rem;height:1.65rem;stroke-width:1.8rem}
+.bm .bm-photo-toggle svg{display:block;width:1.65rem;height:1.65rem;stroke-width:1.8px}
 .bm .bm-photo-toggle:hover,.bm .bm-photo-toggle:focus-visible{background:#15120f;color:#fff;border-color:var(--bm-gold)}
 .bm .bm-photo-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .bm .bm-photo-toggle[aria-pressed="false"] .bm-eye-slash{display:none}
@@ -1500,36 +1500,44 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
     }
 }
 
-/* Keep Bahay Modernismo's desktop hero aligned with the Heritage House:
-   140px top space, 55px bottom space, and a three-column facts row. */
+/* Desktop hero: use Heritage House's bottom-anchored layout at every zoom.
+   The description stays on two separate lines with a normal, non-overlapping line-height. */
 @media (min-width: 1025px) {
     .bm .bm-hero {
         min-height: 100svh;
         height: auto;
-        align-items: stretch;
-    }
-    .bm .bm-hero-content {
         display: flex;
-        flex-direction: column;
-        width: 100%;
-        min-height: 100svh;
-        padding-top: 140px;
-        padding-bottom: 55px;
+        align-items: flex-end;
+        padding: 140px clamp(30px, 7vw, 110px) 55px;
+    }
+    .bm .bm-hero .bm-hero-content {
+        position: relative;
+        display: block;
+        width: min(100%, 1080px);
+        min-height: 0;
+        margin: 0;
+        padding: 0;
     }
     .bm .bm-hero .bm-deck {
-        max-width: 820px;
-        margin-bottom: 12px;
+        max-width: none;
+        margin: 0 0 14px;
+        font-size: clamp(16px, 1.18vw, 20px);
+        line-height: 1.55;
     }
-    .bm .bm-hero .bm-underlink {
-        align-self: flex-start;
+    .bm .bm-hero .bm-deck-line {
+        display: block;
+        white-space: nowrap;
     }
     .bm .bm-hero .bm-facts {
         width: 100%;
         max-width: 1080px;
         grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
         gap: 24px;
-        margin-top: auto;
+        margin-top: 22px;
         padding-top: 18px;
     }
     .bm .bm-hero .bm-facts > div { min-width: 0; }
+}
+@media (max-width: 1024px) {
+    .bm .bm-hero .bm-deck-line { display: inline; }
 }

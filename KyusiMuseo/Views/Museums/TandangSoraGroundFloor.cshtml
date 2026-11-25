@@ -5,7 +5,7 @@
 }
 <div id="ts-museum" class="ts ts-floor-page ts-ground-page" data-images="@images" data-floor="ground" data-other-floor-url="@Url.Action("TandangSoraSecondFloor", "Museums")">
     <div id="ts-main">
-        <section class="ts-floor ts-floor-entry" id="ts-ground">
+        <section class="ts-floor ts-floor-entry" data-hero id="ts-ground">
             <div class="ts-inner">
                 <nav class="ts-floor-breadcrumb" aria-label="Museum pages"><a href="@Url.Action("TandangSoraWomensMuseum", "Museums")">&#8592; Museum Overview</a><span aria-hidden="true">/</span><strong>GROUND FLOOR</strong></nav>
                 <header class="ts-floor-head">
@@ -19,7 +19,7 @@
         </section>
     </div>
     <section id="ts-detail" class="ts-detail" hidden aria-label="Exhibit details">
-        <div class="ts-detail-hero">
+        <div class="ts-detail-hero" data-hero>
             <img id="ts-detail-photo" alt="" />
             <div id="ts-detail-art" class="ts-detail-art" hidden aria-hidden="true"></div>
             <div class="ts-detail-shade"></div>
@@ -46,6 +46,6 @@
 @section scripts {
     <script src="@Url.Content("~/Scripts/tandang-sora-data.js")?v=ts-nav-quiz-20261120-v5"></script>
     <script src="@Url.Content("~/Scripts/tandang-sora-chapters.js")?v=ts-nav-quiz-20261120-v5"></script>
-    <script src="@Url.Content("~/Scripts/tandang-sora-ground-floor.js")?v=women-hero-20261123211536"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora-ground-floor.js")?v=women-detail-nav-20261125-v3"></script>
     <script src="@Url.Content("~/Scripts/e-qc-experience.js")?v=eqc-unified-20261122"></script>
 }

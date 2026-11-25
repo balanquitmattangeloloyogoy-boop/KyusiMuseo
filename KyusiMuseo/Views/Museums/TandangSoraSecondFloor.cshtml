@@ -5,7 +5,7 @@
 }
 <div id="ts-museum" class="ts ts-floor-page ts-second-page" data-images="@images" data-floor="second" data-other-floor-url="@Url.Action("TandangSoraGroundFloor", "Museums")">
     <div id="ts-main">
-        <section class="ts-floor ts-second-floor ts-floor-entry" id="ts-second">
+        <section class="ts-floor ts-second-floor ts-floor-entry" data-hero id="ts-second">
             <div class="ts-inner">
                 <nav class="ts-floor-breadcrumb" aria-label="Museum pages"><a href="@Url.Action("TandangSoraWomensMuseum", "Museums")">&#8592; Museum Overview</a><span aria-hidden="true">/</span><strong>SECOND FLOOR</strong></nav>
                 <header class="ts-floor-head">
@@ -19,7 +19,7 @@
         </section>
     </div>
     <section id="ts-detail" class="ts-detail" hidden aria-label="Exhibit details">
-        <div class="ts-detail-hero">
+        <div class="ts-detail-hero" data-hero>
             <img id="ts-detail-photo" alt="" />
             <div id="ts-detail-art" class="ts-detail-art" hidden aria-hidden="true"></div>
             <div class="ts-detail-shade"></div>
@@ -41,10 +41,10 @@
     <div class="km-floating-actions" aria-label="Museum passport and quiz"><button type="button" id="ts-passport-open" class="km-pill" aria-label="E-QC Passport"><span class="km-pill-icon" aria-hidden="true">&#9783;</span><span>E-QC Passport</span><span class="km-pill-meter" aria-hidden="true"><span></span></span><span class="km-pill-count">0/5</span></button><button type="button" id="ts-quiz-open" class="km-pill"><span class="km-pill-icon" aria-hidden="true">&#10022;</span><span>Take Quiz</span></button></div>
 
 </div>
-<link rel="stylesheet" href="@Url.Content("~/Content/TandangSoraSecondFloor.css")?v=ts-heading-gallery-20261125-v2" />
+<link rel="stylesheet" href="@Url.Content("~/Content/TandangSoraSecondFloor.css")?v=ts-portrait-frames-20261125-v3" />
 <link rel="stylesheet" href="@Url.Content("~/Content/e-qc-experience.css")?v=eqc-unified-20261122" />
 @section scripts {
     <script src="@Url.Content("~/Scripts/tandang-sora-data.js")?v=ts-floor-ipaglaban-single-line-20261121-v14"></script>
-    <script src="@Url.Content("~/Scripts/tandang-sora-second-floor.js")?v=women-hero-20261123211536"></script>
+    <script src="@Url.Content("~/Scripts/tandang-sora-second-floor.js")?v=women-detail-nav-20261125-v3"></script>
     <script src="@Url.Content("~/Scripts/e-qc-experience.js")?v=eqc-unified-20261122"></script>
 }
