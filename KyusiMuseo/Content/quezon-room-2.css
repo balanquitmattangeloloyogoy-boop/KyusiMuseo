@@ -194,7 +194,7 @@
     color: var(--gold);
     background: transparent;
     border: 0;
-    border-left: 1px solid var(--gold);
+    border-left: 0;
     padding: 7px 10px;
     cursor: pointer;
     font-size: 12px;
@@ -1117,4 +1117,16 @@
     .qr2 #gallery-5 .qr2-legacy figure::before {
         transition: none !important;
     }
+}
+
+/* Tribute text action: no left border, dark hover block, or border-like shadow. */
+.qr2 .qr2-tribute-card .qr2-card-overlay button,
+.qr2 .qr2-tribute-card .qr2-card-overlay button:hover {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding-left: 0;
+}
+.qr2 .qr2-tribute-card .qr2-card-overlay button:hover {
+    color: #f4d9a3;
 }
