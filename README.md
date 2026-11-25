@@ -164,3 +164,44 @@ After finishing your assigned task, follow these steps.
 Examples:
 - `Updated homepage design`
 - `Added Que
+
+---
+
+## CURRENT PROJECT STRUCTURE AND PRE-PUBLISH CHECKLIST (NOVEMBER 2026)
+
+### Technology and local setup
+- Visual Studio 2026; ASP.NET MVC 5 on **.NET Framework 4.7.2** (not ASP.NET Core).
+- Open the KyusiMuseo solution, restore NuGet packages, build in **Release**, and test in the browser.
+- The shared Razor layout is `KyusiMuseo/Views/Shared/_Layout.cshtml`. It owns the common navigation, styles, and footer.
+- `Controllers/HomeController.cs` handles landing/informational pages.
+- `Controllers/MuseumsController.cs` handles museum routes. Its `GetMuseum` helper resolves catalog entries and returns the appropriate view.
+- `Models/MuseumCatalog.cs` contains museum metadata; `Views/Museums/` contains the Razor exhibit pages.
+
+### Exhibition CSS and JavaScript
+- Keep museum-specific design changes in the corresponding CSS under `KyusiMuseo/Content/`; avoid editing `Site.css` or shared museum UX CSS for a single-page defect.
+- `Scripts/presidential-car-museum.js` controls the Presidential Car Museum gallery. Vehicle names, descriptions, years, images, and specifications are read from `Views/Museums/PresidentialCarMuseum.cshtml`.
+- The CSS files contain multiple historical overrides from iterative design work. **Do not remove or reorder them without browser regression testing**; later selectors may intentionally override earlier ones.
+- When a stylesheet changes, update its version query string in the associated view to prevent a stale browser cache.
+
+### Comments and coding style
+- Comment the **purpose** of controllers, gallery state/conditions, external integrations, and unusual CSS overrides; avoid commenting every routine line.
+- Keep related edits inside the correct museum stylesheet and use clear section headings in longer files.
+- Avoid new inline styles and scripts when a feature already has a dedicated CSS or JavaScript file.
+- Preserve existing URLs, carousel controls, quiz/passport behavior, modal controls, and responsive layouts during cleanup.
+
+### Before publishing
+1. Pull the latest `master`, resolve any uncommitted changes, and restore NuGet packages.
+2. Switch to **Release** configuration and run **Build > Rebuild Solution**.
+3. Test all museum pages and floor/room routes at desktop, laptop, and phone widths.
+4. Test all 16 Presidential Car Museum entries, image loads, controls, popups, and car switches.
+5. Test navigation, burger menu, hover effects, image lightboxes, embedded YouTube content, and external citation links.
+6. Test each museum's quiz: correct answers, failed attempt, retake, pass threshold, passport award, and previously earned stamp.
+7. Verify images, icon paths, fonts, and capitalization on the deployed host (not just `localhost`).
+8. Publish with a **Release** profile. `Web.Release.config` currently removes the compilation debug attribute.
+9. Review any secrets, connection strings, source maps, error pages, and server logging before making the deployment public.
+10. Re-test using the **actual hosted URL**. Browser-local passport progress on `localhost` does not automatically transfer to the hosted domain.
+
+### Audit status
+- Code structure/documentation review and safe comments have been added to the repository.
+- The Shrine hero contained a stray literal character after an image div; this was removed.
+- **Not yet verified:** successful Release build, MVC view compilation, exact UI appearance on every screen size, accessibility, and deployment to a hosting service. The website is **not yet certified ready to publish** until these tests pass.
