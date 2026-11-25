@@ -61,3 +61,16 @@
 @media(prefers-reduced-motion:reduce){
  .qr1 .km-room-zoomable,.qr2 .km-room-zoomable,.qr1 .km-room-next a,.qr2 .km-room-next a{transition:none!important}
 }
+
+/* Center the X on photo/detail lightboxes used in Shrine Rooms 1 and 2. */
+:is(.qr1,.qr2) .km-room-lightbox .km-room-lightbox-close {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 0 !important;
+  line-height: 1 !important;
+  text-align: center;
+}
