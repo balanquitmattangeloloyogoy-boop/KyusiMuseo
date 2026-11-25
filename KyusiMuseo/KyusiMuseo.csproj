@@ -456,7 +456,6 @@
     <Content Include="Views\Museums\PresidentialCarMuseum.cshtml" />
     <Content Include="Views\Museums\BahayModernismo.cshtml" />
     <Content Include="Views\Museums\TandangSoraWomensMuseum.cshtml" />
-    <Content Include="Views\Home\Bibliography.cshtml" />
     <Content Include="Views\Museums\UpperFloor.cshtml" />
     <Content Include="Views\Museums\LowerFloor.cshtml" />
   </ItemGroup>
