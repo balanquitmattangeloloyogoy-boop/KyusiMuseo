@@ -1082,3 +1082,18 @@
   padding: 10px 0 0;
   margin: 0;
 }
+
+/* Monument photo: keep the hover glow, remove only the thin rectangular ring. */
+.qr2 .qr2-monument-grid figure:first-child,
+.qr2 .qr2-monument-grid figure:first-child:hover {
+    border-color: transparent !important;
+    outline: none;
+}
+.qr2 .qr2-monument-grid figure:first-child:hover {
+    /* Preserve soft hover glow and lift; omit the 0 0 0 1px border-like shadow. */
+    box-shadow: 0 12px 40px rgba(0,0,0,.35), 0 0 30px rgba(230,196,137,.16) !important;
+}
+.qr2 .qr2-monument-grid figure:first-child figcaption {
+    border: 0;
+    box-shadow: none;
+}
