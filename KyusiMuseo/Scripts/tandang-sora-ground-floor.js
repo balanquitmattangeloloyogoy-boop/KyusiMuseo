@@ -356,6 +356,23 @@ function next(direction){
  if(direction<0&&active.num===1)return;
  open(list[active.num-1+direction],true);
 }
+// Keep the floating menu clear of the sticky exhibit numbers, including
+// at browser zoom levels where the index grows taller.
+function positionExhibitFloatingMenu(){
+ const toggle=document.getElementById("floatingNavToggle");
+ const index=$("#ts-detail-index");
+ if(!toggle||detail.hidden||!index)return;
+ const box=index.getBoundingClientRect();
+ // When the index sticks to the viewport, position the button below it.
+ if(box.top<=2&&box.bottom>0){
+  toggle.style.top=Math.ceil(box.bottom+12)+"px";
+ }else{
+  toggle.style.removeProperty("top");
+ }
+}
+window.addEventListener("scroll",()=>requestAnimationFrame(positionExhibitFloatingMenu),{passive:true});
+window.addEventListener("resize",()=>requestAnimationFrame(positionExhibitFloatingMenu),{passive:true});
+requestAnimationFrame(positionExhibitFloatingMenu);
 $("#ts-detail-back").addEventListener("click",()=>back(true));
 $("#ts-detail-next").addEventListener("click",()=>next(1));
 function syncHash(){
