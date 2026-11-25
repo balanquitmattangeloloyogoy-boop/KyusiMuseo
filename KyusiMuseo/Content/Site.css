@@ -5423,3 +5423,25 @@ body.km-feature-museum-page .site-header .mobile-menu-toggle{
             }
 
           }
+
+/* Official Kyusi Museo emblem in the header; retains accessible text branding. */
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.site-header .brand .brand-emblem {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .site-header .brand .brand-emblem {
+    width: 32px;
+    height: 32px;
+  }
+  .site-header .brand { gap: 7px; }
+}
