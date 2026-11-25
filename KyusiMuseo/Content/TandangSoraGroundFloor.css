@@ -16,3 +16,16 @@
 .ts.ts-floor-page .ts-detail{min-height:0}
 @media(max-width:700px){.ts.ts-floor-page .ts-floor-entry{padding-top:125px;min-height:560px}.ts.ts-floor-page .ts-floor-breadcrumb{margin-bottom:28px}.ts.ts-floor-page .ts-floor-head{align-items:flex-start}}
 .ts.ts-ground-page .ts-chapter-showcase{width:100%}.ts.ts-ground-page .ts-chapter-copy{max-width:none;text-align:justify;text-justify:inter-word}
+
+/* 2026-11-25: reduce Ground Floor detail heading without changing card titles. */
+.ts.ts-ground-page .ts-detail-title h1 {
+    max-width: min(100%, 1050px);
+    font-size: clamp(34px, 3.4vw, 56px);
+    line-height: 1.12;
+    text-wrap: balance;
+}
+@media (max-width: 700px) {
+    .ts.ts-ground-page .ts-detail-title h1 {
+        font-size: clamp(27px, 6.6vw, 41px);
+    }
+}

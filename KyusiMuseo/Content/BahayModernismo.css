@@ -1499,3 +1499,25 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
         padding-inline: clamp(24px, 6vw, 110px);
     }
 }
+
+/* 2026-11-25: lower the Bahay Modernismo hero content and spread its facts.
+   Desktop only: preserve the established tablet and mobile layouts. */
+@media (min-width: 1025px) {
+    .bm .bm-hero {
+        min-height: max(100svh, 840px);
+        align-items: flex-end;
+    }
+    .bm .bm-hero-content {
+        width: 100%;
+        padding-top: clamp(165px, 19svh, 205px);
+        padding-bottom: clamp(48px, 6svh, 68px);
+    }
+    .bm .bm-hero .bm-facts {
+        width: 100%;
+        max-width: 1240px;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr) minmax(0, 1.45fr);
+        gap: clamp(28px, 4.4vw, 78px);
+        margin-top: clamp(24px, 3.5vh, 38px);
+    }
+    .bm .bm-hero .bm-facts > div { min-width: 0; }
+}
