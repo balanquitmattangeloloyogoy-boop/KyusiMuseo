@@ -18,19 +18,20 @@
 
     <title>@ViewBag.Title - Kyusi Museo</title>
     <!-- Brand icon used in browser tabs and bookmarks. -->
-    <link rel="icon" type="image/svg+xml" href="@Url.Content("~/Content/kyusi-museo-favicon.svg?v=1")" />
+    <link rel="icon" type="image/png" href="@Url.Content("~/Content/images/landing/emblem.png?v=2")" />
 
     <!-- Shared page styles. -->
     <link rel="stylesheet"
-          href="@Url.Content("~/Content/Site.css?v=museums-hover-fast-1")" />
+          href="@Url.Content("~/Content/Site.css?v=20261125-official-logo")" />
     <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-museum-ux.css?v=20261122-floating-nav")" />
     @RenderSection("styles", required: false)
 </head>
 <body class="@(hasFloatingNav ? "has-floating-nav" : null) @(System.String.Equals(currentController, "Museums", System.StringComparison.OrdinalIgnoreCase) && new[] { "BahayModernismo", "TandangSoraWomensMuseum", "TandangSoraGroundFloor", "TandangSoraSecondFloor" }.Contains(currentAction) ? "km-feature-museum-page" : null)" data-nav-controller="@currentController" data-nav-page="@(hasFloatingNav ? currentAction : null)">
     <!-- Top navigation bar. -->
     <header class="site-header" id="siteHeader">
-        <a class="brand" href="@Url.Action("Index", "Home")">
-            Kyusi Museo
+        <a class="brand" href="@Url.Action("Index", "Home")" aria-label="Kyusi Museo - Home">
+            <img class="brand-emblem" src="@Url.Content("~/Content/images/landing/emblem.png")" alt="" width="38" height="38" />
+            <span>Kyusi Museo</span>
         </a>
 
         <button class="mobile-menu-toggle"
