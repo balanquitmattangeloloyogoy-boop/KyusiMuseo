@@ -2644,17 +2644,17 @@
 /* 2026-11-25: refine Second Floor hero headings and Exhibit 05 images. */
 .ts.ts-second-page .ts-detail-title h1 {
     max-width: min(100%, 1050px);
-    font-size: clamp(34px, 3.4vw, 56px);
+    font-size: clamp(30px, 3.15vw, 52px);
     line-height: 1.12;
     text-wrap: balance;
 }
 @media (max-width: 700px) {
     .ts.ts-second-page .ts-detail-title h1 {
-        font-size: clamp(27px, 6.6vw, 41px);
+        font-size: clamp(25px, 6.1vw, 37px);
     }
 }
-/* First four exhibit photos share equal-sized image panels without frames.
-   Preserve the full photographs and leave the last two gallery items alone. */
+/* First four exhibit photos fill identically sized, frameless image panels.
+   Leave the separate fifth and sixth gallery items unchanged. */
 .ts.ts-second-page .ts-f2-freedom-gallery > .ts-f2-freedom-item:nth-child(-n+4) > .ts-f2-freedom-image {
     width: 100%;
     height: clamp(220px, 22vw, 310px);
@@ -2669,7 +2669,8 @@
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center;
     border: 0;
     border-radius: 0;
     box-shadow: none;

@@ -1500,24 +1500,36 @@ body.bm-page .site-footer .footer-main>*{min-width:0}
     }
 }
 
-/* 2026-11-25: lower the Bahay Modernismo hero content and spread its facts.
-   Desktop only: preserve the established tablet and mobile layouts. */
+/* Keep Bahay Modernismo's desktop hero aligned with the Heritage House:
+   140px top space, 55px bottom space, and a three-column facts row. */
 @media (min-width: 1025px) {
     .bm .bm-hero {
-        min-height: max(100svh, 840px);
-        align-items: flex-end;
+        min-height: 100svh;
+        height: auto;
+        align-items: stretch;
     }
     .bm .bm-hero-content {
+        display: flex;
+        flex-direction: column;
         width: 100%;
-        padding-top: clamp(165px, 19svh, 205px);
-        padding-bottom: clamp(48px, 6svh, 68px);
+        min-height: 100svh;
+        padding-top: 140px;
+        padding-bottom: 55px;
+    }
+    .bm .bm-hero .bm-deck {
+        max-width: 820px;
+        margin-bottom: 12px;
+    }
+    .bm .bm-hero .bm-underlink {
+        align-self: flex-start;
     }
     .bm .bm-hero .bm-facts {
         width: 100%;
-        max-width: 1240px;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr) minmax(0, 1.45fr);
-        gap: clamp(28px, 4.4vw, 78px);
-        margin-top: clamp(24px, 3.5vh, 38px);
+        max-width: 1080px;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: 24px;
+        margin-top: auto;
+        padding-top: 18px;
     }
     .bm .bm-hero .bm-facts > div { min-width: 0; }
 }
