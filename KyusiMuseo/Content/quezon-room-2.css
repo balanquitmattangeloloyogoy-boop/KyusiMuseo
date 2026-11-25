@@ -1048,52 +1048,73 @@
   transform: none;
 }
 
-/* Gallery 5: plain unframed captions and still photographs (no hover halo). */
-.qr2 #gallery-5 .qr2-legacy figure,
-.qr2 #gallery-5 .qr2-legacy figure:hover,
-.qr2 #gallery-5 .qr2-legacy figure:focus-within {
-  border: 0 !important;
-  outline: 0;
-  box-shadow: none !important;
-  filter: none !important;
-  transform: none !important;
-  background: transparent !important;
-  transition: none !important;
-}
-.qr2 #gallery-5 .qr2-legacy img,
-.qr2 #gallery-5 .qr2-legacy img:hover,
-.qr2 #gallery-5 .qr2-legacy img.km-room-zoomable:hover {
-  border: 0 !important;
-  box-shadow: none !important;
-  filter: none !important;
-  transform: none !important;
-  transition: none !important;
-}
-.qr2 #gallery-5 .qr2-legacy figcaption,
-.qr2 #gallery-5 .qr2-legacy figure:hover figcaption {
-  display: block;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  background: transparent !important;
-  text-shadow: none !important;
-  filter: none !important;
-  transform: none !important;
-  padding: 10px 0 0;
-  margin: 0;
-}
-
-/* Monument photo: keep the hover glow, remove only the thin rectangular ring. */
-.qr2 .qr2-monument-grid figure:first-child,
-.qr2 .qr2-monument-grid figure:first-child:hover {
-    border-color: transparent !important;
+/* Shrine Room 2 photograph hover: soft golden aura without rectangular borders.
+   Applies to Monument and Gallery 5 images, preserving image zoom/lightboxes. */
+.qr2 .qr2-monument-grid figure,
+.qr2 #gallery-5 .qr2-legacy figure {
+    position: relative;
+    isolation: isolate;
+    border: 0 !important;
     outline: none;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1) !important;
 }
-.qr2 .qr2-monument-grid figure:first-child:hover {
-    /* Preserve soft hover glow and lift; omit the 0 0 0 1px border-like shadow. */
-    box-shadow: 0 12px 40px rgba(0,0,0,.35), 0 0 30px rgba(230,196,137,.16) !important;
+.qr2 .qr2-monument-grid figure::before,
+.qr2 #gallery-5 .qr2-legacy figure::before {
+    content: "";
+    position: absolute;
+    inset: 20px 18px 48px;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 28px;
+    background: rgba(230, 185, 103, .32);
+    filter: blur(30px);
+    opacity: 0;
+    transition: opacity .35s ease;
 }
-.qr2 .qr2-monument-grid figure:first-child figcaption {
-    border: 0;
-    box-shadow: none;
+.qr2 .qr2-monument-grid figure:hover,
+.qr2 #gallery-5 .qr2-legacy figure:hover {
+    transform: translateY(-5px) !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+.qr2 .qr2-monument-grid figure:hover::before,
+.qr2 #gallery-5 .qr2-legacy figure:hover::before {
+    opacity: 1;
+}
+.qr2 .qr2-monument-grid figure img,
+.qr2 #gallery-5 .qr2-legacy figure img {
+    border: 0 !important;
+    box-shadow: none !important;
+    transition: filter .35s ease !important;
+}
+.qr2 .qr2-monument-grid figure:hover img,
+.qr2 .qr2-monument-grid figure img:hover,
+.qr2 #gallery-5 .qr2-legacy figure:hover img,
+.qr2 #gallery-5 .qr2-legacy figure img:hover {
+    /* Override shared rectangular drop-shadow, keep warm image highlight. */
+    filter: brightness(1.07) saturate(1.04) !important;
+    box-shadow: none !important;
+}
+.qr2 .qr2-monument-grid figure figcaption,
+.qr2 #gallery-5 .qr2-legacy figure figcaption {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 10px 0 0;
+    margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    .qr2 .qr2-monument-grid figure,
+    .qr2 #gallery-5 .qr2-legacy figure {
+        transform: none !important;
+        transition: none !important;
+    }
+    .qr2 .qr2-monument-grid figure::before,
+    .qr2 #gallery-5 .qr2-legacy figure::before {
+        transition: none !important;
+    }
 }
