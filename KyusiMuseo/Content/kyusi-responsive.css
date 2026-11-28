@@ -56,3 +56,158 @@
 @media(prefers-reduced-motion:reduce){
  :where(.pcmuseum,.qh-page,.qh-detail-page,.qms-page) :where(*, *::before, *::after){scroll-behavior:auto!important}
 }
+
+/* Cross-platform pass (2026-11-28)
+   Tablet menu, touch targets, constrained dialogs and safe-area support.
+   Scoped to shared UI; exhibit transitions and carousel sizing remain untouched. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+main { min-width: 0; }
+main :where(video, iframe) { max-width: 100%; }
+:where(.bm, .ts, .pcmuseum, .qh-page, .qh-detail-page, .qms-page, .qr1, .qr2) {
+  min-width: 0;
+  max-width: 100%;
+}
+:where(.bm, .ts, .pcmuseum, .qh-page, .qh-detail-page, .qms-page, .qr1, .qr2)
+  :where(img, video, iframe) { max-width: 100%; }
+:where(.bm, .ts, .pcmuseum, .qh-page, .qh-detail-page, .qms-page, .qr1, .qr2)
+  :where(h1, h2, h3, p, a) { overflow-wrap: break-word; }
+
+/* The seven-link desktop nav does not fit tablet portrait widths.
+   Limit these overrides to the top header so the post-hero floating menu
+   retains its independent open/close behavior. */
+@media (max-width: 900px) {
+  .site-header,
+  body.km-feature-museum-page .site-header {
+    min-height: 70px;
+    padding: 12px max(16px, 4%);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .site-header .brand { min-width: 0; font-size: 18px; }
+  .site-header .mobile-menu-toggle,
+  body.km-feature-museum-page .site-header .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+  .site-header .main-nav,
+  body.km-feature-museum-page .site-header .main-nav {
+    display: none;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 4px;
+    width: 100%;
+    max-height: calc(100vh - 90px);
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px;
+    background: #171512;
+    border: 1px solid rgba(229, 194, 133, .25);
+    border-radius: 12px;
+  }
+  .site-header .main-nav.mobile-open,
+  body.km-feature-museum-page .site-header .main-nav.mobile-open {
+    display: flex;
+  }
+  .site-header .main-nav > a,
+  .site-header .nav-dropdown-toggle,
+  body.km-feature-museum-page .site-header .main-nav > a,
+  body.km-feature-museum-page .site-header .nav-dropdown-toggle {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 12px;
+    white-space: normal;
+    text-align: left;
+  }
+  .site-header .nav-dropdown,
+  body.km-feature-museum-page .site-header .nav-dropdown { width: 100%; }
+  .site-header .dropdown-menu,
+  body.km-feature-museum-page .site-header .dropdown-menu {
+    display: none;
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    margin: 4px 0 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+  .site-header .nav-dropdown.open > .dropdown-menu,
+  body.km-feature-museum-page .site-header .nav-dropdown.open > .dropdown-menu {
+    display: block;
+  }
+  .site-header .dropdown-menu a,
+  body.km-feature-museum-page .site-header .dropdown-menu a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-height: 44px;
+  }
+}
+
+/* Notched phones and narrow displays: don't clip the quiz/passport controls. */
+@media (max-width: 600px) {
+  body .km-floating-actions {
+    left: calc(9px + env(safe-area-inset-left, 0px)) !important;
+    bottom: calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: calc(100vw - 18px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) !important;
+    flex-wrap: wrap !important;
+  }
+  body .km-floating-actions button.km-pill {
+    min-height: 40px !important;
+    height: auto !important;
+  }
+  body .eqc-overlay { padding: 12px; }
+  body .eqc-modal {
+    width: 100%;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    padding: 26px 18px;
+  }
+  body .eqc-choice,
+  body .eqc-gold { min-height: 44px; }
+  body .eqc-x {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  body .eqc-stamp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body .eqc-foot { flex-wrap: wrap; }
+  body.has-floating-nav > .km-floating-nav-toggle {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    top: calc(16px + env(safe-area-inset-top, 0px));
+  }
+  body.has-floating-nav > .km-floating-nav-panel {
+    top: calc(72px + env(safe-area-inset-top, 0px));
+  }
+}
+@supports (height: 100dvh) {
+  @media (max-width: 600px) {
+    body .eqc-modal { max-height: calc(100dvh - 24px); }
+  }
+}
+@media (max-width: 340px) {
+  .site-header .brand,
+  body.km-feature-museum-page .site-header .brand { font-size: 16px; }
+  body .eqc-stamp-grid { gap: 6px; }
+  body .eqc-stamp { padding: 10px 4px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  body .eqc-overlay { align-items: flex-start; }
+  body.has-floating-nav > .km-floating-nav-panel {
+    max-height: calc(100vh - 94px);
+    max-height: calc(100dvh - 94px);
+  }
+}
