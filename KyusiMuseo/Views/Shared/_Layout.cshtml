@@ -25,6 +25,8 @@
           href="@Url.Content("~/Content/Site.css?v=20261125-official-logo")" />
     <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-museum-ux.css?v=20261122-floating-nav")" />
     @RenderSection("styles", required: false)
+    <!-- Shared cross-device corrections load after page styles. -->
+    <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-responsive.css?v=20261128-cross-platform")" />
 </head>
 <body class="@(hasFloatingNav ? "has-floating-nav" : null) @(System.String.Equals(currentController, "Museums", System.StringComparison.OrdinalIgnoreCase) && new[] { "BahayModernismo", "TandangSoraWomensMuseum", "TandangSoraGroundFloor", "TandangSoraSecondFloor" }.Contains(currentAction) ? "km-feature-museum-page" : null)" data-nav-controller="@currentController" data-nav-page="@(hasFloatingNav ? currentAction : null)">
     <!-- Top navigation bar. -->
