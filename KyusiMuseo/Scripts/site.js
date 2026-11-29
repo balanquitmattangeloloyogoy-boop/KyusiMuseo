@@ -669,40 +669,71 @@ document.addEventListener("DOMContentLoaded", function () {
     } else initializeFloatingNavigation();
 }());
 
-/* Responsive E-QC action dock: in document flow on small viewports
-   so quiz/passport controls cannot cover exhibits or footer text.
-   Uses the existing controls and click handlers; never duplicates them. */
+/* Floating E-QC controls: preserve the existing passport/quiz buttons
+   and measure their actual mobile height so the final content can scroll
+   completely above the action bar. No new controls or handlers are created. */
 (function () {
     "use strict";
-    function initializeActionDock() {
-        var body = document.body;
-        if (!body || body.dataset.kmDockReady === "1") return;
-        body.dataset.kmDockReady = "1";
-        var media = window.matchMedia("(max-width: 768px)");
-        var bar = document.querySelector(".km-floating-actions");
-        if (!bar) return;
 
-        // The shared passport script already uses a body-level fixed bar on desktop.
-        function sync() {
-            var mobile = media.matches;
-            if (mobile) {
-                // Keep the existing bar immediately after the main element.
-                var main = document.querySelector("body > main");
-                if (main && main.nextSibling !== bar) {
-                    main.parentNode.insertBefore(bar, main.nextSibling);
-                }
-                body.classList.add("km-actions-in-flow");
-            } else {
-                body.classList.remove("km-actions-in-flow");
-                // Restore the pre-existing fixed bar behavior on desktop.
-                if (bar.parentElement !== document.body) document.body.appendChild(bar);
+    function initFloatingEqcClearance() {
+        var body = document.body;
+        if (!body || body.dataset.kmEqcClearanceReady === "1") return;
+        body.dataset.kmEqcClearanceReady = "1";
+
+        var bar = null;
+        var resizeObserver = null;
+        var raf = 0;
+
+        function update() {
+            raf = 0;
+            var current = document.querySelector(".km-floating-actions");
+            if (current !== bar) {
+                if (resizeObserver) resizeObserver.disconnect();
+                bar = current;
+                if (bar && resizeObserver) resizeObserver.observe(bar);
             }
+            body.classList.toggle("has-km-actionbar", !!bar);
+            if (bar) {
+                // Existing museum JS moves the action bar to body; keep
+                // the same element so event delegation continues to work.
+                if (bar.parentElement !== body) body.appendChild(bar);
+                var height = Math.ceil(bar.getBoundingClientRect().height);
+                if (height > 0) body.style.setProperty("--km-actionbar-height", height + "px");
+            } else {
+                body.style.removeProperty("--km-actionbar-height");
+            }
+            var headerMenu = document.querySelector(".site-header .main-nav.mobile-open");
+            body.classList.toggle("km-header-menu-open", !!headerMenu);
         }
-        if (media.addEventListener) media.addEventListener("change", sync);
-        else if (media.addListener) media.addListener(sync);
-        sync();
+        function schedule() {
+            if (!raf) raf = window.requestAnimationFrame(update);
+        }
+
+        if ("ResizeObserver" in window) resizeObserver = new ResizeObserver(schedule);
+        if ("MutationObserver" in window) {
+            var observer = new MutationObserver(function (records) {
+                for (var i = 0; i < records.length; i++) {
+                    if (records[i].addedNodes.length || records[i].removedNodes.length ||
+                        records[i].attributeName === "class") {
+                        schedule();
+                        break;
+                    }
+                }
+            });
+            observer.observe(body, {
+                subtree: true,
+                childList: true,
+                attributes: true,
+                attributeFilter: ["class"]
+            });
+        }
+
+        window.addEventListener("resize", schedule, { passive: true });
+        window.addEventListener("orientationchange", schedule, { passive: true });
+        schedule();
     }
+
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initializeActionDock, { once: true });
-    } else initializeActionDock();
+        document.addEventListener("DOMContentLoaded", initFloatingEqcClearance, { once: true });
+    } else initFloatingEqcClearance();
 }());
