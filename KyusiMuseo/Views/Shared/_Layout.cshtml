@@ -14,7 +14,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>@ViewBag.Title - Kyusi Museo</title>
     <!-- Brand icon used in browser tabs and bookmarks. -->
@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-museum-ux.css?v=20261122-floating-nav")" />
     @RenderSection("styles", required: false)
     <!-- Shared cross-device corrections load after page styles. -->
-    <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-responsive.css?v=20261128-cross-platform")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/kyusi-responsive.css?v=20261129-mobile-first")" />
 </head>
 <body class="@(hasFloatingNav ? "has-floating-nav" : null) @(System.String.Equals(currentController, "Museums", System.StringComparison.OrdinalIgnoreCase) && new[] { "BahayModernismo", "TandangSoraWomensMuseum", "TandangSoraGroundFloor", "TandangSoraSecondFloor" }.Contains(currentAction) ? "km-feature-museum-page" : null)" data-nav-controller="@currentController" data-nav-page="@(hasFloatingNav ? currentAction : null)">
     <!-- Top navigation bar. -->
