@@ -451,47 +451,62 @@ body.has-floating-nav .km-floating-nav-links :where(button, a) {
     overflow-wrap: anywhere;
   }
 
-  /* Strict no-overlap option in use: the two quiz/passport buttons are
-     docked immediately after <main>, BEFORE the footer on mobile.
-     They are intentionally not fixed over readable museum content. */
-  html body.km-actions-in-flow > .km-floating-actions {
-    position: static !important;
+  /* Mobile E-QC controls remain floating by request.
+     Reserve space below page content and use a measured bar height, so
+     the last museum paragraph and footer can scroll clear of the bar. */
+  html body.has-km-actionbar > main {
+    padding-bottom: calc(var(--km-actionbar-height, 3.5rem) + 1.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html body.has-km-actionbar > .site-footer {
+    padding-bottom: calc(var(--km-actionbar-height, 3.5rem) + 1.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html { scroll-padding-bottom: calc(var(--km-actionbar-height, 3.5rem) + 1rem + env(safe-area-inset-bottom, 0px)); }
+
+  /* Override the legacy 34px mobile pills defined in e-qc-experience.css. */
+  html body > .km-floating-actions {
+    position: fixed !important;
     inset: auto !important;
     top: auto !important;
     right: auto !important;
-    bottom: auto !important;
-    left: auto !important;
-    z-index: 1 !important;
+    left: calc(.75rem + env(safe-area-inset-left, 0px)) !important;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 1150 !important;
     display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    align-items: center;
-    justify-content: center;
-    width: fit-content !important;
-    max-width: calc(100% - 2 * var(--km-page-gutter)) !important;
-    margin: 1rem auto 1.25rem !important;
-    padding: .45rem !important;
-    border: 1px solid rgba(220,184,120,.34);
-    border-radius: 1.6rem;
-    background: #171310;
-    box-shadow: 0 .75rem 1.75rem rgba(0,0,0,.3);
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: .375rem !important;
+    box-sizing: border-box;
+    width: max-content !important;
+    max-width: calc(100vw - 1.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) !important;
+    margin: 0 !important;
+    padding: .3rem !important;
+    border: 1px solid rgba(230, 197, 135, .45);
+    border-radius: 2rem;
+    background: rgba(17, 15, 12, .96);
+    box-shadow: 0 .625rem 1.5rem rgba(0, 0, 0, .52);
     transform: none !important;
   }
-  html body.km-actions-in-flow > .km-floating-actions :is(.km-pill, button, a) {
+  html body > .km-floating-actions :is(.km-pill, #pc-passport-open,
+       #qms-passport-open, #qh-passport-open, #bm-passport-open,
+       #ts-passport-open) {
     box-sizing: border-box;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
     min-height: var(--km-tap-size) !important;
     height: auto !important;
-    padding: .65rem .75rem !important;
-    white-space: normal !important;
-    text-align: center;
+    max-width: 100% !important;
+    padding: .6rem .65rem !important;
+    font-size: .6875rem !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
   }
-  /* Older rule had accidentally applied padding to nested museum <main>s.
-     Inline mobile actions need none of that reserve. */
-  /* No page-wide padding override: preserve original museum/footer spacing. */
-
-  /* Controls remain visible in the flow, but not behind open overlays. */
+  /* No floating controls over an expanded navigation or the quiz modal. */
   html body.eqc-open > .km-floating-actions,
-  html body.is-floating-nav-open > .km-floating-actions {
+  html body.is-floating-nav-open > .km-floating-actions,
+  html body.km-header-menu-open > .km-floating-actions {
+    opacity: 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
   }
