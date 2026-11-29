@@ -83,6 +83,7 @@ stamps[museum.id]=true;
 try{localStorage.setItem(key,JSON.stringify(stamps))}catch(e){}updatePill()}
 // PASSPORT SCREEN: show the complete stamp collection.
 function passport(){
+ modal.classList.add('eqc-passport-view');
  loadStamps();
 updatePill();
  content.replaceChildren();
@@ -98,6 +99,7 @@ btn.addEventListener('click',close);
 open()
 }
 function alreadyEarned(){
+ modal.classList.remove('eqc-passport-view');
  content.replaceChildren();
  add(content,'p','eqc-eyebrow','E-QC PASSPORT · STAMP COLLECTED');
  add(content,'h2','eqc-heading','You already earned this stamp!');
@@ -113,7 +115,7 @@ retake.addEventListener('click',function(){startQuiz()});
  open();
 }
 // QUIZ FLOW: present five questions, calculate score, then allow claiming/retaking.
-function startQuiz(){index=0;
+function startQuiz(){modal.classList.remove('eqc-passport-view');index=0;
 score=0;
 drawQuiz();
 open()}
@@ -140,6 +142,7 @@ next.disabled=true;
 next.addEventListener('click',function(){if(selected<0)return;if(index===4){finish()}else{index++;drawQuiz()}})
 }
 function finish(){
+ modal.classList.remove('eqc-passport-view');
  content.replaceChildren();
  add(content,'p','eqc-eyebrow','QUIZ COMPLETE · '+museum.name.toUpperCase());
  var passed=score>=4;
