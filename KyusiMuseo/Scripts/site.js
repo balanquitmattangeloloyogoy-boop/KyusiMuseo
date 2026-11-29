@@ -668,3 +668,58 @@ document.addEventListener("DOMContentLoaded", function () {
         document.addEventListener("DOMContentLoaded", initializeFloatingNavigation, { once: true });
     } else initializeFloatingNavigation();
 }());
+
+/* Mobile action-bar clearance. Works when a museum view or e-qc-experience.js
+   moves the passport/quiz controls to <body> after DOMContentLoaded. */
+(function () {
+    "use strict";
+    function initMobileBarClearance() {
+        var root = document.body;
+        if (!root || root.dataset.kmBarClearanceReady === "1") return;
+        root.dataset.kmBarClearanceReady = "1";
+        var observedBar = null;
+        var sizeObserver = null;
+        var frame = 0;
+
+        function sync() {
+            frame = 0;
+            var bar = document.querySelector(".km-floating-actions");
+            if (bar !== observedBar) {
+                if (sizeObserver) sizeObserver.disconnect();
+                observedBar = bar;
+                if (bar && sizeObserver) sizeObserver.observe(bar);
+            }
+            root.classList.toggle("has-km-actionbar", !!bar);
+            if (bar) {
+                var height = Math.ceil(bar.getBoundingClientRect().height);
+                if (height) root.style.setProperty("--km-actionbar-height", height + "px");
+            } else {
+                root.style.removeProperty("--km-actionbar-height");
+            }
+        }
+        function schedule() {
+            if (!frame) frame = window.requestAnimationFrame(sync);
+        }
+        if ("ResizeObserver" in window) sizeObserver = new ResizeObserver(schedule);
+        if ("MutationObserver" in window) {
+            var mutations = new MutationObserver(function (records) {
+                // Only react to added/removed elements, not CSS/class changes.
+                for (var i = 0; i < records.length; i++) {
+                    if (records[i].addedNodes.length || records[i].removedNodes.length) {
+                        schedule();
+                        break;
+                    }
+                }
+            });
+            mutations.observe(root, { childList: true, subtree: true });
+        }
+        window.addEventListener("resize", schedule, { passive: true });
+        window.addEventListener("orientationchange", schedule, { passive: true });
+        sync();
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initMobileBarClearance, { once: true });
+    } else {
+        initMobileBarClearance();
+    }
+}());
