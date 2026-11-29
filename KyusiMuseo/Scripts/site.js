@@ -11,14 +11,67 @@ document.addEventListener("DOMContentLoaded", function () {
         let timer = null;
         let pointerInside = false;
 
+        // Only the first slide has a src at page load. Load later images
+        // on demand and switch only after decoding/loading succeeds.
+        const slideLoads = new Map();
+        let selectionToken = 0;
+
+        function loadSlide(n) {
+            const slide = slides[n];
+            if (!slide) return Promise.resolve(false);
+            if (slide.complete && slide.naturalWidth > 0) return Promise.resolve(true);
+            if (slideLoads.has(n)) return slideLoads.get(n);
+            const url = slide.getAttribute("data-src") || slide.getAttribute("src");
+            if (!url) return Promise.resolve(false);
+            const promise = new Promise(function (resolve) {
+                const image = new Image();
+                image.decoding = "async";
+                image.onload = function () {
+                    slide.src = url;
+                    slide.removeAttribute("data-src");
+                    resolve(true);
+                };
+                image.onerror = function () { resolve(false); };
+                image.src = url;
+            });
+            slideLoads.set(n, promise);
+            return promise;
+        }
+
+        function activateSlide(n) {
+            index = n;
+            slides.forEach(function (slide, i) {
+                slide.classList.toggle("is-active", i === n);
+                slide.setAttribute("aria-hidden", String(i !== n));
+            });
+            dots.forEach(function (dot, i) {
+                dot.classList.toggle("is-active", i === n);
+                dot.setAttribute("aria-pressed", String(i === n));
+            });
+        }
+
         function showSlide(nextIndex) {
             if (!slides.length) return;
-            index = (nextIndex + slides.length) % slides.length;
-            slides.forEach(function (slide, n) {
-                slide.classList.toggle("is-active", n === index);
-                slide.setAttribute("aria-hidden", String(n !== index));
+            const target = (nextIndex + slides.length) % slides.length;
+            const token = ++selectionToken;
+            loadSlide(target).then(function (ready) {
+                if (token !== selectionToken || !ready) return;
+                activateSlide(target);
+                // Load one upcoming image at a time; avoid five simultaneous
+                // requests on mobile data and never show a missing photo.
+                loadSlide((target + 1) % slides.length);
             });
-            dots.forEach(function (dot, n) {
+        }
+
+        function restartTimer() {
+            if (timer !== null) clearInterval(timer);
+            timer = null;
+            if (slides.length < 2 || motion.matches || document.hidden ||
+                pointerInside || heroDots.contains(document.activeElement)) return;
+            timer = setInterval(function () { showSlide(index + 1); }, 5000);
+        }
+
+        dots.forEach(function (dot, n) {
                 dot.classList.toggle("is-active", n === index);
                 dot.setAttribute("aria-pressed", String(n === index));
             });
