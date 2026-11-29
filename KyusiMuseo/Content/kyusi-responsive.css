@@ -487,10 +487,7 @@ body.has-floating-nav .km-floating-nav-links :where(button, a) {
   }
   /* Older rule had accidentally applied padding to nested museum <main>s.
      Inline mobile actions need none of that reserve. */
-  html body.km-actions-in-flow > main,
-  html body.km-actions-in-flow > .site-footer {
-    padding-bottom: 0 !important;
-  }
+  /* No page-wide padding override: preserve original museum/footer spacing. */
 
   /* Controls remain visible in the flow, but not behind open overlays. */
   html body.eqc-open > .km-floating-actions,
