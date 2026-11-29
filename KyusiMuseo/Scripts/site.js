@@ -682,10 +682,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var bar = document.querySelector(".km-floating-actions");
         if (!bar) return;
 
-        var originalParent = bar.parentNode;
-        var placeholder = document.createComment("E-QC action bar original position");
-        originalParent.insertBefore(placeholder, bar);
-
+        // The shared passport script already uses a body-level fixed bar on desktop.
         function sync() {
             var mobile = media.matches;
             if (mobile) {
@@ -697,9 +694,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 body.classList.add("km-actions-in-flow");
             } else {
                 body.classList.remove("km-actions-in-flow");
-                if (placeholder.parentNode) {
-                    placeholder.parentNode.insertBefore(bar, placeholder.nextSibling);
-                }
+                // Restore the pre-existing fixed bar behavior on desktop.
+                if (bar.parentElement !== document.body) document.body.appendChild(bar);
             }
         }
         if (media.addEventListener) media.addEventListener("change", sync);
