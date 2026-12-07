@@ -12,13 +12,10 @@
         },
         modernismo: {
             title: "Bahay Modernismo", address: circleAddress,
-            phoneLabel: "Telephone", phone: "(02) 8731-8391",
-            emails: [
-                { value: "qmc@quezoncity.gov.ph" },
-                { label: "For museum concerns:", value: "bahaymodernismo@gmail.com" },
-                { label: "For group visits and guided tours:", value: "promotion.qctd@quezoncity.gov.ph" }
-            ],
-            extraLabel: "Operating hours", extra: "Tue–Sun, 9:00 AM – 4:00 PM",
+            phoneLabel: "Contact Number", phone: "8988-4242 or +63 953 855 4169 (Viber Only)",
+            emails: [{ value: "museum.qctd@quezoncity.gov.ph" }],
+            extraLabel: "Facebook Page", extra: "https://www.facebook.com/Bahaymodernismo",
+            social: "https://www.facebook.com/Bahaymodernismo",
             map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.1178604458105!2d121.04820747487372!3d14.64925038584294!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7001d065bfd%3A0x7cc04351015277eb!2sBahay%20Modernismo!5e0!3m2!1sen!2sph!4v1795052641088!5m2!1sen!2sph"
         },
         heritage: {
@@ -36,7 +33,10 @@
         },
         tandang: {
             title: "Tandang Sora Women's Museum", address: "Banlat Road, Brgy. Tandang Sora, Quezon City",
-            phone: "", emails: [], extraLabel: "Operating hours", extra: "Tue–Sun, 9:00 AM – 5:00 PM",
+            phoneLabel: "Contact Number", phone: "8988-4242 or +63 953 855 4169 (Viber Only)",
+            emails: [{ value: "museum.qctd@quezoncity.gov.ph" }],
+            extraLabel: "Facebook Page", extra: "https://www.facebook.com/tsorawomensmuseum",
+            social: "https://www.facebook.com/tsorawomensmuseum",
             map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.5203311413675!2d121.04301507487477!3d14.68314158581317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7005b740bf3%3A0xf57c028539aa1027!2sTandang%20Sora%20Women's%20Museum!5e0!3m2!1sen!2sph!4v1795052725184!5m2!1sen!2sph"
         },
         tourism: {
