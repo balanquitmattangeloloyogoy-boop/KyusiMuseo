@@ -69,3 +69,11 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
  .eqc-assessment-score-card{padding:10px}
  .eqc-assessment-score-value{font-size:22px}
 }
+
+
+/* Required entry Pre-Test overlay */
+.eqc-overlay.eqc-pretest-gate{z-index:100500;background:rgba(8,7,6,.94)}
+.eqc-pretest-gate .eqc-modal{width:min(520px,100%);border-color:#d6b577;box-shadow:0 30px 100px rgba(0,0,0,.8)}
+.eqc-pretest-gate .eqc-x{display:none!important}
+.eqc-pretest-gate .eqc-modal{max-height:calc(100dvh - 32px)}
+.eqc-assessment-choice{width:100%;min-height:48px}
