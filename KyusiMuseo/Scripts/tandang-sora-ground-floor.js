@@ -1,4 +1,8 @@
-(()=>{
+/* Tandang Sora exhibit interactions
+ * Builds the ground-floor and second-floor exhibit content from TANDANG_SORA_DATA.
+ * Keeps floor navigation, selected exhibits, and chapter controls in sync.
+ */
+(()=> {
 "use strict";
 const root=document.getElementById("ts-museum"),data=window.TANDANG_SORA_DATA;
 if(!root||!data)return;
