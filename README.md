@@ -91,7 +91,7 @@ We will divide the work into two main groups. One developer will handle the home
 3. Accept the invitation.
 4. Open the KyusiMuseo repository.
 
-**Note:** The repository is private, so you need permission before you can access it.
+**Note:** This repository is public, so anyone can view and clone it. You do not need a repository invitation just to access the code. However, only approved collaborators can push changes directly to the repository.
 
 ---
 
@@ -111,8 +111,8 @@ We will divide the work into two main groups. One developer will handle the home
 
 ### Step 2: Open the Project
 
-1. Find the KyusiMuseo solution file (`.sln`).
-2. Open it using Visual Studio 2026.
+1. Find the KyusiMuseo solution file (`.slnx` or `.sln`, depending on the version included in the repository).
+2. Open the solution file using Visual Studio 2026.
 3. Wait for the project to load and restore any required packages.
 4. Run the project using `Ctrl + F5` to check if it works.
 
