@@ -1,4 +1,8 @@
-(()=>{
+/* Tandang Sora second-floor interactions
+ * Handles the second-floor exhibit experience using the shared museum data.
+ * Keeps image fallback and exhibit navigation behavior consistent with the landing page.
+ */
+(()=> {
 "use strict";
 const root=document.getElementById("ts-museum"),data=window.TANDANG_SORA_DATA;
 if(!root||!data)return;
