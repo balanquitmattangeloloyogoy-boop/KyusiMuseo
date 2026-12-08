@@ -124,9 +124,13 @@ return x}
 function open(){if(overlay.hidden){previous=document.activeElement;overlay.hidden=false;}
 document.body.classList.add('eqc-open');
 modal.focus()}
-function close(){overlay.hidden=true;
-document.body.classList.remove('eqc-open');
-if(previous&&previous.focus)previous.focus()}
+var entryGateActive=false;
+function close(force){
+ if(entryGateActive&&!force)return;
+ overlay.hidden=true;
+ document.body.classList.remove('eqc-open');
+ if(previous&&previous.focus)previous.focus();
+}
 function updatePill(){
  var n=museums.filter(function(m){return stamps[m.id]}).length;
  document.querySelectorAll('.km-floating-actions .km-pill-count').forEach(function(el){el.textContent=n+'/5'});
@@ -274,10 +278,10 @@ function markExplorationComplete(){
  saveAssessmentProgress({explorationCompleted:true,explorationCompletedAt:Date.now()});
  passport();
 }
-function startAssessment(type){
+function startAssessment(type,force){
  loadAssessmentProgress();
  var progress=assessmentProgress[museum.id]||{};
- if(type==='pre'&&hasAssessmentScore(progress.preScore)){showAssessmentResult('pre');return;}
+ if(type==='pre'&&hasAssessmentScore(progress.preScore)&&!force){showAssessmentResult('pre');return;}
  if(type==='post'&&(!hasAssessmentScore(progress.preScore)||!progress.explorationCompleted)){passport();return;}
  assessmentType=type;
  assessmentIndex=0;
@@ -321,7 +325,14 @@ function drawAssessment(){
 function finishAssessment(){
  var now=Date.now();
  if(assessmentType==='pre'){
-  saveAssessmentProgress({preScore:assessmentScore,preCompletedAt:now});
+  saveAssessmentProgress({
+   preScore:assessmentScore,
+   preCompletedAt:now,
+   entryGateCompleted:true,
+   explorationCompleted:false,
+   postScore:null,
+   postCompletedAt:null
+  });
   showAssessmentResult('pre');
  }else{
   saveAssessmentProgress({postScore:assessmentScore,postCompletedAt:now});
@@ -336,10 +347,14 @@ function showAssessmentResult(type){
   add(content,'p','eqc-eyebrow','PRE-TEST COMPLETE');
   add(content,'h2','eqc-heading','Your starting score');
   add(content,'p','eqc-sub','You scored '+progress.preScore+' out of 5 ('+Math.round(progress.preScore/5*100)+'%).');
-  add(content,'p','eqc-sub','Now explore the museum exhibits. When you are finished, open your E-QC Passport and select “I’ve finished exploring” to unlock the Post-Test.');
-  var continueButton=add(content,'button','eqc-gold','Continue Exploring');
+  add(content,'p','eqc-sub','Your starting score has been saved. You can now enter the museum and explore its exhibits. After exploring, return to your E-QC Passport to unlock the Post-Test.');
+  var continueButton=add(content,'button','eqc-gold','Enter Museum');
   continueButton.type='button';
-  continueButton.addEventListener('click',close);
+  continueButton.addEventListener('click',function(){
+   entryGateActive=false;
+   overlay.classList.remove('eqc-pretest-gate');
+   close(true);
+  });
   return;
  }
  add(content,'p','eqc-eyebrow','POST-TEST COMPLETE · '+museum.name.toUpperCase());
@@ -354,6 +369,23 @@ function showAssessmentResult(type){
  var retry=add(actions,'button','eqc-gold eqc-assessment-button','Retake Post-Test');
  retry.type='button';
  retry.addEventListener('click',function(){startAssessment('post');});
+}
+
+function showEntryPreTest(){
+ loadAssessmentProgress();
+ var progress=assessmentProgress[museum.id]||{};
+ if(progress.entryGateCompleted)return;
+ entryGateActive=true;
+ overlay.classList.add('eqc-pretest-gate');
+ content.replaceChildren();
+ add(content,'p','eqc-eyebrow','WELCOME · BEFORE ENTERING THE MUSEUM');
+ add(content,'h2','eqc-heading','Take the Pre-Test First');
+ add(content,'p','eqc-sub','Before entering '+museum.name+', answer five short questions to measure your current knowledge. This test is not graded and will not affect your E-QC Passport stamps.');
+ add(content,'p','eqc-sub','After completing the Pre-Test, you can enter the museum and explore its exhibits. A Post-Test will be available after your exploration so you can compare your scores.');
+ var start=add(content,'button','eqc-gold eqc-assessment-button','Start Pre-Test');
+ start.type='button';
+ start.addEventListener('click',function(){startAssessment('pre',true);});
+ open();
 }
 
 overlay.querySelector('.eqc-x').addEventListener('click',close);
@@ -371,4 +403,5 @@ next.click();
 });
 window.addEventListener('storage',function(e){if(e.key===key){loadStamps();updatePill();}});
 updatePill();
+showEntryPreTest();
 })();
