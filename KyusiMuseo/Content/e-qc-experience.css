@@ -77,3 +77,26 @@ body .km-floating-actions .km-pill-count{font-size:12px!important}
 .eqc-pretest-gate .eqc-x{display:none!important}
 .eqc-pretest-gate .eqc-modal{max-height:calc(100dvh - 32px)}
 .eqc-assessment-choice{width:100%;min-height:48px}
+
+
+/* Keep the global site navigation usable above the required Pre-Test screen. */
+body.eqc-pretest-active > .site-header{
+ position:absolute;
+ z-index:100501!important;
+ background:rgba(18,17,15,.98)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+body.eqc-pretest-active > .site-header .main-nav,
+body.eqc-pretest-active > .site-header .mobile-menu-toggle,
+body.eqc-pretest-active > .site-header .dropdown-menu{
+ pointer-events:auto;
+}
+@media(max-width:760px){
+ body.eqc-pretest-active > .site-header .main-nav.mobile-open{
+  display:flex;
+  max-height:calc(100dvh - 96px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+ }
+}

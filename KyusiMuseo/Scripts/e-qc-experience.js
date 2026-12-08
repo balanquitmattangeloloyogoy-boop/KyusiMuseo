@@ -122,13 +122,14 @@ function add(parent,tag,cls,txt){var x=el(tag,cls,txt);
 parent.appendChild(x);
 return x}
 function open(){if(overlay.hidden){previous=document.activeElement;overlay.hidden=false;}
+modal.setAttribute('aria-modal',entryGateActive?'false':'true');
 document.body.classList.add('eqc-open');
 modal.focus()}
 var entryGateActive=false;
 function close(force){
  if(entryGateActive&&!force)return;
  overlay.hidden=true;
- document.body.classList.remove('eqc-open');
+ document.body.classList.remove('eqc-open','eqc-pretest-active');
  if(previous&&previous.focus)previous.focus();
 }
 function updatePill(){
@@ -376,6 +377,7 @@ function showEntryPreTest(){
  var progress=assessmentProgress[museum.id]||{};
  if(progress.entryGateCompleted)return;
  entryGateActive=true;
+ document.body.classList.add('eqc-pretest-active');
  overlay.classList.add('eqc-pretest-gate');
  content.replaceChildren();
  add(content,'p','eqc-eyebrow','WELCOME · BEFORE ENTERING THE MUSEUM');
