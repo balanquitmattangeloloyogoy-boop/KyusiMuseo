@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
 namespace KyusiMuseo.Models
 {
+    /// <summary>
+    /// Holds the information displayed for one museum in the website.
+    /// </summary>
     public class Museum
     {
         public string Slug { get; set; }

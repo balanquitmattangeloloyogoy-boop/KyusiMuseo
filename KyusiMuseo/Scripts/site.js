@@ -1,3 +1,7 @@
+/* Homepage interactions
+ * Handles the landing-page slideshow, featured museum carousel, and related controls.
+ * Shared museum quizzes and exhibit interactions are maintained in their own scripts.
+ */
 
 document.addEventListener("DOMContentLoaded", function () {
     // Changes the hero photo and highlights its dot.

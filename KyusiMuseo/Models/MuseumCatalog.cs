@@ -1,12 +1,15 @@
-﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace KyusiMuseo.Models
 {
+    /// <summary>
+    /// Provides the museum information used by the homepage and museum pages.
+    /// </summary>
     public static class MuseumCatalog
     {
+        /// <summary>
+        /// Returns the museum entries displayed by the website.
+        /// </summary>
         public static List<Museum> GetMuseums()
         {
             return new List<Museum>
@@ -37,7 +40,6 @@ namespace KyusiMuseo.Models
                     Location = "Quezon Memorial Circle",
                     Description = "Discover historical vehicles associated with Philippine presidents.",
                     ImageUrl = "/Content/images/CAr.jpg"
-
                 },
                 new Museum
                 {
