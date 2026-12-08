@@ -375,6 +375,12 @@ function showAssessmentResult(type){
 function showEntryPreTest(){
  loadAssessmentProgress();
  var progress=assessmentProgress[museum.id]||{};
+ // One-time migration: show the required entry Pre-Test again for Quezon Heritage House
+ // if an earlier test run had already saved its completion flag.
+ if(museum.id==='heritage'&&progress.entryGateVersion!=='qh-entry-pretest-v2'){
+  saveAssessmentProgress({entryGateCompleted:false,entryGateVersion:'qh-entry-pretest-v2'});
+  progress=assessmentProgress[museum.id]||{};
+ }
  if(progress.entryGateCompleted)return;
  entryGateActive=true;
  document.body.classList.add('eqc-pretest-active');
