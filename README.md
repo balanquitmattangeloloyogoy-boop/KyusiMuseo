@@ -32,10 +32,10 @@ The website contains pages and exhibit experiences for these five museums:
 - **Museum information pages** – visitors can explore the featured museums and read their exhibit information.
 - **Exhibit and room navigation** – museum pages provide navigation for their available rooms, floors, or exhibit sections.
 - **Image galleries and media** – visitors can view images and other media included in the museum pages.
-- **Museum quizzes** – visitors can answer interactive questions to check what they learned from the museum exhibits.
-- **E-QC Passport** – visitors can collect digital museum stamps as they complete the supported museum activities. Stamp progress is saved in the browser using local storage.
+- **Museum quizzes** – each featured museum has a five-question quiz. Visitors need at least 4 correct answers to pass.
+- **E-QC Passport** – visitors can earn one digital stamp for each museum by passing its quiz. The five-stamp collection is saved in the browser using local storage.
 - **Responsive layout** – the website includes styles intended to support desktop and mobile screen sizes.
-- **General information pages** – the website includes pages such as About, Biography, and Contacts.
+- **General information pages** – the website includes pages such as About, Bibliography, and Contacts.
 
 Feature availability and behavior may vary by museum page. Refer to the corresponding Razor views and JavaScript files for the implementation details.
 
@@ -169,7 +169,7 @@ To keep the shared repository organized:
 6. Review the changed files before creating a pull request.
 7. Build and test the affected pages before merging changes into `master`.
 
-Do not commit passwords, API keys, personal credentials, local publish profiles, or unnecessary Visual Studio-generated files. The repository is public, so source code and committed files can be viewed by anyone.
+Do not commit passwords, API keys, personal credentials, local publish profiles, or unnecessary Visual Studio-generated files. If the repository is made public for submission, anyone can view its source code and committed files. Check the repository visibility before sharing it with your professor.
 
 ## Testing Checklist
 
@@ -184,7 +184,8 @@ Use this checklist when reviewing the website before submission or after making 
 - [ ] Check the Presidential Car Museum exhibit navigation and interactions.
 - [ ] Check Bahay Modernismo exhibit interactions.
 - [ ] Check Tandang Sora landing page and floor navigation.
-- [ ] Test the museum quiz, quiz results, and the E-QC Passport stamp behavior.
+- [ ] Test the five-question quiz on each museum page; confirm that 4/5 passes and a lower score does not award a stamp.
+- [ ] Test the E-QC Passport stamp collection, browser local-storage persistence, and already-earned stamp message.
 - [ ] Check that images, fonts, and media load correctly.
 - [ ] Test the layout on desktop and mobile screen sizes.
 - [ ] Check the browser console for JavaScript errors.
