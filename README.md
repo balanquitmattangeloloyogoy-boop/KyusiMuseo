@@ -1,6 +1,6 @@
 # Kyusi Museo
 
-**Kyusi Museo** is an informational website that presents museums and heritage sites in Quezon City. The project provides visitors with digital museum pages, exhibit information, and interactive activities that help them explore the featured museums.
+**Kyusi Museo** is an informational website that presents museums and heritage sites in Quezon City. The project provides visitors with digital museum pages, exhibit information, and interactive activities, including museum quizzes, that help them explore the featured museums.
 
 This repository contains the source code for the Kyusi Museo website.
 
@@ -32,8 +32,7 @@ The website contains pages and exhibit experiences for these five museums:
 - **Museum information pages** – visitors can explore the featured museums and read their exhibit information.
 - **Exhibit and room navigation** – museum pages provide navigation for their available rooms, floors, or exhibit sections.
 - **Image galleries and media** – visitors can view images and other media included in the museum pages.
-- **Pre-test and post-test activities** – visitors can answer assessment questions as part of the museum experience.
-- **Museum quizzes** – interactive quizzes allow visitors to check what they learned.
+- **Museum quizzes** – visitors can answer interactive questions to check what they learned from the museum exhibits.
 - **E-QC Passport** – visitors can collect digital museum stamps as they complete the supported museum activities. Stamp progress is saved in the browser using local storage.
 - **Responsive layout** – the website includes styles intended to support desktop and mobile screen sizes.
 - **General information pages** – the website includes pages such as About, Biography, and Contacts.
@@ -185,8 +184,7 @@ Use this checklist when reviewing the website before submission or after making 
 - [ ] Check the Presidential Car Museum exhibit navigation and interactions.
 - [ ] Check Bahay Modernismo exhibit interactions.
 - [ ] Check Tandang Sora landing page and floor navigation.
-- [ ] Test the pre-test and post-test flows.
-- [ ] Test quiz results and the E-QC Passport stamp behavior.
+- [ ] Test the museum quiz, quiz results, and the E-QC Passport stamp behavior.
 - [ ] Check that images, fonts, and media load correctly.
 - [ ] Test the layout on desktop and mobile screen sizes.
 - [ ] Check the browser console for JavaScript errors.
