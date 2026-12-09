@@ -35,7 +35,7 @@ The website contains pages and exhibit experiences for these five museums:
 - **Museum quizzes** – each featured museum has a five-question quiz. Visitors need at least 4 correct answers to pass.
 - **E-QC Passport** – visitors can earn one digital stamp for each museum by passing its quiz. The five-stamp collection is saved in the browser using local storage.
 - **Responsive layout** – the website includes styles intended to support desktop and mobile screen sizes.
-- **General information pages** – the website includes pages such as About, Biography, and Contacts.
+- **General information pages** – the website includes pages such as About, Bibliography, and Contacts.
 
 Feature availability and behavior may vary by museum page. Refer to the corresponding Razor views and JavaScript files for the implementation details.
 
