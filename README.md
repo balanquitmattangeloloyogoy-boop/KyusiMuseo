@@ -1,123 +1,198 @@
 # Kyusi Museo
 
-Kyusi Museo is an informational website about museums and heritage sites in Quezon City. It is built with **ASP.NET MVC 5**, **C#**, **Razor**, and **.NET Framework 4.7.2**.
+**Kyusi Museo** is an informational website that presents museums and heritage sites in Quezon City. The project provides visitors with digital museum pages, exhibit information, and interactive activities, including museum quizzes, that help them explore the featured museums.
 
-Repository: https://github.com/balanquitmattangeloloyogoy-boop/KyusiMuseo
+This repository contains the source code for the Kyusi Museo website.
 
-## Project structure
+## Project Information
 
-The solution follows the ASP.NET MVC pattern. Keep each type of work in its intended folder.
-
-| Folder / file | Responsibility |
+| Item | Details |
 |---|---|
-| `KyusiMuseo.slnx` | Visual Studio solution file |
-| `KyusiMuseo/Controllers/` | Handles browser requests and selects views |
-| `KyusiMuseo/Models/` | Holds museum data models and the shared museum catalog |
-| `KyusiMuseo/Views/Home/` | Homepage and general information pages |
-| `KyusiMuseo/Views/Museums/` | Museum exhibits, rooms, and floor pages |
-| `KyusiMuseo/Views/Shared/` | Shared layout and common page elements |
-| `KyusiMuseo/Content/` | Project stylesheets, images, fonts, and icons |
-| `KyusiMuseo/Scripts/` | Project JavaScript for page interactions |
-| `KyusiMuseo/App_Start/` | MVC route, filter, and bundle setup |
-| `KyusiMuseo/Web.config` | ASP.NET application configuration |
-| `.gitignore` | Excludes local and generated files from Git |
+| Project name | Kyusi Museo |
+| Project type | Informational museum website |
+| Framework | ASP.NET MVC 5 |
+| Programming language | C# |
+| Front-end | HTML, CSS, JavaScript, and Razor |
+| Runtime target | .NET Framework 4.7.2 |
+| IDE | Microsoft Visual Studio |
+| Solution file | `KyusiMuseo.slnx` |
 
-Third-party libraries such as Bootstrap, jQuery, and Modernizr are kept in their existing locations. Do not rename or edit vendor files as part of routine project cleanup.
+## Featured Museums
 
-## How the application works
+The website contains pages and exhibit experiences for these five museums:
 
-1. A visitor opens a page URL.
-2. ASP.NET MVC routing maps the URL to a controller action.
-3. The controller returns the matching Razor view. Museum pages use the shared museum catalog where applicable.
-4. The view renders the page and loads its required CSS and JavaScript.
-5. Browser-side scripts handle interactions such as navigation, exhibit galleries, quizzes, and E-QC Passport stamps.
+1. **Quezon Memorial Shrine / Museo ni Manuel L. Quezon** – presents information about the shrine and its exhibition rooms.
+2. **Quezon Heritage House (Tahanan ni Manuel L. Quezon)** – presents the heritage house and its upper- and lower-floor exhibits.
+3. **Presidential Car Museum** – presents the collection of presidential vehicles and related information.
+4. **Bahay Modernismo** – presents exhibits about modern architecture, design, and related topics.
+5. **Tandang Sora Women's Museum** – presents information and exhibits about Tandang Sora and women's contributions to Philippine history.
 
-### Main controllers and models
+## Main Website Features
 
-- `HomeController`: homepage and general informational pages.
-- `MuseumsController`: museum, room, and floor routes. The shared `GetMuseum` helper looks up museum metadata and returns a 404 response when a catalog entry is not found.
-- `Museum`: data model for one museum.
-- `MuseumCatalog`: shared list of museum entries.
-- `HomeViewModel`: data passed from the home controller to the homepage view.
+- **Museum information pages** – visitors can explore the featured museums and read their exhibit information.
+- **Exhibit and room navigation** – museum pages provide navigation for their available rooms, floors, or exhibit sections.
+- **Image galleries and media** – visitors can view images and other media included in the museum pages.
+- **Museum quizzes** – visitors can answer interactive questions to check what they learned from the museum exhibits.
+- **E-QC Passport** – visitors can collect digital museum stamps as they complete the supported museum activities. Stamp progress is saved in the browser using local storage.
+- **Responsive layout** – the website includes styles intended to support desktop and mobile screen sizes.
+- **General information pages** – the website includes pages such as About, Biography, and Contacts.
 
-### Important interactive features
+Feature availability and behavior may vary by museum page. Refer to the corresponding Razor views and JavaScript files for the implementation details.
 
-- `Scripts/e-qc-experience.js`: shared museum quiz and E-QC Passport stamp behavior.
-- `Scripts/kyusi-museum-ux.js`: shared museum-page enhancements and exhibit image viewer.
-- `Scripts/kyusi-room-experience.js`: shared room navigation and progress behavior.
-- `Scripts/presidential-car-museum.js`: Presidential Car Museum interactions.
-- `Scripts/bahay-modernismo.js`: Bahay Modernismo exhibit interactions.
-- `Scripts/tandang-sora-*.js`: Tandang Sora museum and floor interactions.
-- `Scripts/site.js`: homepage slideshow and featured content interactions.
+## System Structure
 
-Keep page-specific code in its corresponding script and stylesheet. Do not move shared behavior into a page-specific file without checking all pages that use it.
+The project follows the Model-View-Controller (MVC) pattern.
 
-## Development setup
+| Folder or file | Purpose |
+|---|---|
+| `KyusiMuseo.slnx` | Visual Studio solution |
+| `KyusiMuseo/Controllers/` | Receives page requests and returns the appropriate views |
+| `KyusiMuseo/Models/` | Contains the museum data model, homepage view model, and museum catalog |
+| `KyusiMuseo/Views/Home/` | Contains the homepage and general information pages |
+| `KyusiMuseo/Views/Museums/` | Contains the museum pages, room pages, floor pages, and shared museum sections |
+| `KyusiMuseo/Views/Shared/` | Contains the shared website layout and common views |
+| `KyusiMuseo/Content/` | Contains project CSS, images, fonts, and other visual assets |
+| `KyusiMuseo/Scripts/` | Contains JavaScript for website and museum interactions |
+| `KyusiMuseo/App_Start/` | Contains route, filter, and bundle configuration |
+| `KyusiMuseo/Web.config` | Contains ASP.NET application configuration |
+| `KyusiMuseo/packages.config` | Lists the NuGet packages used by the project |
+| `.gitignore` | Lists local and generated files that should not be committed |
 
-1. Install Visual Studio with the ASP.NET and web development workload.
-2. Clone this public repository using the HTTPS URL above.
-3. Open `KyusiMuseo.slnx` from the repository root.
-4. Allow NuGet packages to restore.
-5. Set the web project as the startup project if it is not selected automatically.
-6. Build the solution and run it with IIS Express.
-7. Before publishing, build in **Release** mode and test the hosted website.
+Third-party libraries are included in their existing project locations. Their files should be kept separate from project-authored code when making changes.
 
-This is an ASP.NET MVC 5 application on **.NET Framework 4.7.2**. It is not an ASP.NET Core project.
+## How the Website Works
 
-## Team collaboration
+The general request flow is:
 
-Each developer should work on an assigned feature branch rather than committing unfinished changes directly to `master`.
+1. A visitor opens a page using the website navigation or a direct URL.
+2. ASP.NET MVC routing directs the request to the matching controller action.
+3. The controller selects the appropriate Razor view. Museum pages can use the shared museum catalog to retrieve museum information.
+4. The Razor view displays the page content and references the required stylesheets, images, and scripts.
+5. JavaScript handles supported browser interactions, such as exhibit navigation, galleries, quizzes, and E-QC Passport stamp behavior.
 
-| Developer | Main responsibility | Suggested branch |
-|---|---|---|
-| Developer 1 | Homepage and general information pages | `feature/home-pages` |
-| Developer 2 | Quezon Memorial Shrine, Quezon Heritage House, and Presidential Car Museum | `feature/museum-group-a` |
-| Developer 3 | Bahay Modernismo and Tandang Sora Women's Museum | `feature/museum-group-b` |
+### Main Controllers
 
-Before starting a task:
-1. Fetch and pull the latest changes from the target branch.
-2. Create or switch to the correct feature branch.
-3. Check the current branch before editing.
-4. Keep each commit focused and use a clear message.
+- **HomeController** – handles the homepage and general information pages.
+- **MuseumsController** – handles the museum pages, room pages, floor pages, and compatibility redirects for older page URLs. Its shared museum lookup helper returns a not-found response when a museum entry cannot be found.
 
-Before opening a pull request:
-1. Review the changed files.
-2. Build and test the affected pages.
-3. Check that no unrelated files or local settings were included.
-4. Explain what changed and what testing was completed.
+### Main Models
 
-The repository is public, so anyone can view and clone it. Only collaborators with the required permissions can push directly or merge pull requests.
+- **Museum** – represents the information for a museum, including its slug, name, category, location, description, and image path.
+- **MuseumCatalog** – provides the museum entries used by the website.
+- **HomeViewModel** – provides the museum collection displayed on the homepage.
 
-## Code style and comments
+### Important JavaScript Files
 
-- Use four spaces for indentation and keep related code together.
-- Use clear, consistent names for classes, methods, variables, and files.
-- Use XML documentation comments (`///`) for public C# classes or methods when their purpose is not obvious.
-- Use short section comments to explain JavaScript responsibilities, complex conditions, state changes, event handling, and browser storage.
-- Add CSS comments for major sections and unusual overrides that would otherwise be difficult to understand.
-- Comments should explain the purpose or reason behind code; do not add comments to every routine line or simply repeat what the code says.
-- Remove unused imports and code only after checking references and project-file entries.
-- Keep third-party libraries separate from project-authored code.
-- Preserve existing URLs, view names, element IDs, CSS classes, localStorage keys, event handlers, and asset paths unless all related references have been checked.
-- The museum stylesheets contain historical design overrides. Do not reorder or delete CSS rules without checking the affected pages in a browser.
-- Avoid broad formatting changes to large Razor or CSS files when the purpose is only to add comments.
+| File | Main responsibility |
+|---|---|
+| `Scripts/site.js` | Homepage slideshow and featured content interactions |
+| `Scripts/e-qc-experience.js` | Shared quiz and E-QC Passport behavior |
+| `Scripts/kyusi-museum-ux.js` | Shared museum-page enhancements and image viewer |
+| `Scripts/kyusi-room-experience.js` | Shared room navigation and progress behavior |
+| `Scripts/presidential-car-museum.js` | Presidential Car Museum interactions |
+| `Scripts/bahay-modernismo.js` | Bahay Modernismo interactions |
+| `Scripts/tandang-sora-landing.js` | Tandang Sora museum landing-page interactions |
+| `Scripts/tandang-sora-ground-floor.js` | Tandang Sora ground-floor exhibit interactions |
+| `Scripts/tandang-sora-second-floor.js` | Tandang Sora second-floor exhibit interactions |
+| `Scripts/tandang-sora-data.js` | Shared Tandang Sora exhibit data |
 
-## Pre-submission and regression checklist
+Other scripts support the remaining museum pages and general website interactions. Keep page-specific behavior in the appropriate script and shared behavior in the shared scripts.
 
-- [ ] Restore NuGet packages and rebuild the solution in Release mode.
-- [ ] Open the homepage and check the main navigation, slideshow, featured museum carousel, and mobile menu.
-- [ ] Visit all five museum experiences.
-- [ ] Check the Quezon Memorial Shrine room pages and the Quezon Heritage House upper/lower floor pages.
-- [ ] Check all 16 Presidential Car Museum entries and their controls.
-- [ ] Test Bahay Modernismo and Tandang Sora floor navigation and exhibit interactions.
-- [ ] Test quizzes, passing and failing scores, retakes, passport stamps, and previously earned stamps.
-- [ ] Check images, fonts, videos, and external links on the deployed host.
-- [ ] Test desktop and mobile screen sizes.
-- [ ] Review browser console errors and server errors.
-- [ ] Confirm that no passwords, API keys, publish profiles, or other secrets are committed.
+## How to Run the Project
 
-## Cleanup and verification notes
+### Requirements
 
-The repository cleanup branch includes a focused C# organization pass: the homepage view-model filename was corrected to `HomeViewModel.cs`, the project compile entry was updated, and an unused empty content class was removed. Comments and formatting were also improved in selected controllers, models, application startup files, and page scripts.
+- Windows
+- Microsoft Visual Studio with the ASP.NET and web development workload
+- .NET Framework 4.7.2 Developer Pack or targeting pack
+- NuGet package restore support
+- IIS Express (included with the Visual Studio web development tools)
 
-This is not a claim that every file has been fully audited. The project still requires a Visual Studio Release build and browser regression testing. A source review alone cannot confirm that every Razor view, image, interaction, and deployed page works correctly.
+### Setup Instructions
+
+1. Open the repository on GitHub.
+2. Select **Code**, choose **HTTPS**, and copy the repository URL:
+
+   `https://github.com/balanquitmattangeloloyogoy-boop/KyusiMuseo.git`
+
+3. Open Visual Studio.
+4. Select **Git > Clone Repository** and paste the HTTPS URL.
+5. Choose a local folder and clone the repository.
+6. Open `KyusiMuseo.slnx`.
+7. Allow Visual Studio to restore the required NuGet packages.
+8. Set the KyusiMuseo web project as the startup project if it is not already selected.
+9. Build the solution.
+10. Run the project using IIS Express.
+
+If the project reports missing NuGet packages, run package restore and build again. Make sure the .NET Framework 4.7.2 targeting pack is installed.
+
+## Code Organization and Commenting Guidelines
+
+The source code is organized by responsibility so that each part of the website can be located and maintained more easily.
+
+### C# and MVC
+
+- Keep request handling and page navigation in the Controllers folder.
+- Keep data structures and shared museum information in the Models folder.
+- Keep page markup in the appropriate Razor Views.
+- Use clear names for classes, methods, and variables.
+- Use XML documentation comments (`///`) for classes or methods when additional explanation is useful.
+- Remove unused imports only after checking that the code does not depend on them.
+
+### JavaScript
+
+- Keep page-specific interactions in their corresponding JavaScript files.
+- Keep reusable behavior in shared scripts.
+- Add comments for complex conditions, event handling, browser storage, and other logic that may not be immediately clear.
+- Avoid changing existing element IDs, CSS classes, data attributes, or local-storage keys without checking their references in the views and other scripts.
+
+### CSS
+
+- Keep styles in the relevant stylesheet.
+- Use section comments to identify major page areas or components.
+- Preserve the order of existing rules unless the affected pages have been checked. Some styles may intentionally override earlier rules to maintain the website's design.
+- Test the affected pages at desktop and mobile sizes after making styling changes.
+
+### General Commenting Practice
+
+Comments should explain the purpose of a section or why a particular implementation is needed. They should not simply repeat the code or be added to every line. Keep comments short, clear, and updated when the related code changes.
+
+## Repository Collaboration
+
+To keep the shared repository organized:
+
+1. Check the current branch before editing.
+2. Fetch and pull the latest changes from the branch you are working with.
+3. Create a separate feature branch for a new task.
+4. Keep commits focused on related changes.
+5. Use clear commit messages that describe the update.
+6. Review the changed files before creating a pull request.
+7. Build and test the affected pages before merging changes into `master`.
+
+Do not commit passwords, API keys, personal credentials, local publish profiles, or unnecessary Visual Studio-generated files. The repository is public, so source code and committed files can be viewed by anyone.
+
+## Testing Checklist
+
+Use this checklist when reviewing the website before submission or after making changes.
+
+- [ ] Restore NuGet packages and build the solution successfully.
+- [ ] Open the homepage and check the main navigation.
+- [ ] Check the homepage slideshow and featured museum links.
+- [ ] Visit each of the five featured museum pages.
+- [ ] Check the Quezon Memorial Shrine room pages.
+- [ ] Check the Quezon Heritage House upper- and lower-floor pages.
+- [ ] Check the Presidential Car Museum exhibit navigation and interactions.
+- [ ] Check Bahay Modernismo exhibit interactions.
+- [ ] Check Tandang Sora landing page and floor navigation.
+- [ ] Test the museum quiz, quiz results, and the E-QC Passport stamp behavior.
+- [ ] Check that images, fonts, and media load correctly.
+- [ ] Test the layout on desktop and mobile screen sizes.
+- [ ] Check the browser console for JavaScript errors.
+- [ ] Check that no credentials or private configuration files are committed.
+
+## Project Notes
+
+- The project uses ASP.NET MVC 5 and .NET Framework 4.7.2; it is not an ASP.NET Core application.
+- E-QC Passport stamp progress is stored in the visitor's browser local storage. It is not an account-based or server-side passport record.
+- The repository contains both project-authored files and third-party libraries. Avoid changing vendor files unless a dependency update is intended.
+- A successful source-code review does not replace building and testing the application in Visual Studio.
